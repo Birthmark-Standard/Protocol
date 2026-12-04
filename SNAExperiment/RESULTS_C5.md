@@ -4,7 +4,7 @@ C5 ran at commit `fe7d698` on the evaluation seed set, with 100 runs per cell, a
 
 Record-finding accuracy is the share of the target's marked transactions whose record the actor picks. Intervals are 95% and resample whole runs. A row needs at least 50 right and 50 wrong decisions to be stable. An unstable row is marked unstable and is not judged, as the stability rule states.
 
-The tables give record-finding only. The drop shares, the share a fixed first relay recognises and the share of drops not resubmitted are in the raw files on the machine that made the run. `c5_marks_extra.py` reads them. The rows that need them are marked "awaiting the raw files".
+The tables give record-finding only. The drop shares, the share a fixed first relay recognises and the share of drops not resubmitted come from the raw files on the machine that made the run, read by `c5_marks_extra.py` into `results/C5/c5_marks_extra.json`. A drop share is the share of the target's marked transactions with no posted record. For a drop with resubmission it is the share with no posted resubmission.
 
 ## Misses
 
@@ -30,7 +30,10 @@ The tables give record-finding only. The drop shares, the share a fixed first re
 
 3. **Access-network adversary, drop with resubmission, mean 1 hour, R = 1 (item 8).** Predicted 0.3% to 1.8%. Measured 0.27% [0.20%, 0.34%].
 4. **First-relay marks, 1.0 to 1.6 times the baseline (item 5).** Stated without a failure rule. At R = 100 the peak is 1.16% against a baseline of 0.60%: 1.93 times. At R = 1 it is 1.38 times.
-5. **Unstable rows outside their range** (item 8, access-network adversary, R = 1): 0.14% at a mean of 2 hours and 0.06% at 6 hours, against 0.3% to 1.8%. Not judged under the stability rule.
+5. **Validator drop share at Δ = 1,200 s, R = 1 (item 4).** Predicted 25% ± 3 points. Measured 20.21%. The other 15 drop shares lie inside.
+6. **Natural drops at a 1,200-second timeout, R = 100 (item 7).** Predicted 0.6% to 1.0%. Measured 1.13%. At R = 1 it is 0.94%.
+7. **Dropped transactions not resubmitted within the window (item 8), every mean and cell.** Predicted 1.7%, 2.5%, 4.0% and 10.0%, ±1 point, for means of 30 minutes, 1, 2 and 6 hours. Measured 0.08%, 0.62%, 1.91% and 7.90% at R = 1, and 0.08%, 0.49%, 1.75% and 7.43% at R = 100. The first relay's and the access-network adversary's settings give the same shares.
+8. **Unstable rows outside their range** (item 8, access-network adversary, R = 1): 0.14% at a mean of 2 hours and 0.06% at 6 hours, against 0.3% to 1.8%. Not judged under the stability rule.
 
 ## Not testable from this run
 
@@ -44,7 +47,7 @@ The tables give record-finding only. The drop shares, the share a fixed first re
 
 | Prediction | Measured | Result |
 |---|---|---|
-| A fixed first relay recognises 14% to 16% of the target's transactions | | Awaiting the raw files |
+| A fixed first relay recognises 14% to 16% of the target's transactions | 15.29% (R = 1), 14.82% (R = 100) | Met |
 | The access-network adversary and the validator recognise 100% | By construction: every target transaction is marked | Met |
 
 ### 2. Bound
@@ -70,12 +73,21 @@ Chance was stated as about 0.6% at R = 1 and 0.3% at R = 100, with no range. Mea
 
 | Prediction | Measured | Result |
 |---|---|---|
-| Drop shares by Δ, within ±3 points (±1 under 2%) | | Awaiting the raw files |
+| Drop shares by Δ, within ±3 points (±1 under 2%) | See the table below | Missed at Δ = 1,200 s, R = 1; met at the other 15 |
 | Peak at Δ of 600 to 900 s: 3.5% to 6.5% at R = 1 | Δ = 900 s: 4.73% [4.44%, 5.06%] | Met |
 | Peak at Δ of 600 to 900 s: 1.6% to 3.2% at R = 100 | Δ = 900 s: 2.42% [2.17%, 2.66%] | Met |
 | Peak 1.6 to 3.0 times the validator's baseline | 2.10 (R = 1), 2.20 (R = 100) | Met |
 | Above 1,200 s it falls as drops rise | R = 1: 4.13%, 2.92%, 1.14%, 0.04%, 0.00%; R = 100: 2.01%, 1.40%, 0.50%, 0.02%, 0.00% (Δ = 1,200 to 3,600 s) | Met |
 | It does not rise past Δ = 1,800 s | See the line above | Met |
+
+Drop shares by Δ at the 1,800-second timeout:
+
+| Δ (s) | 300 | 600 | 900 | 1,200 | 1,500 | 1,800 | 2,400 | 3,600 |
+|---|---|---|---|---|---|---|---|---|
+| Predicted, R = 1 | 0% | 0.6% | 8% | 25% | 50% | 81% | 100% | 100% |
+| Measured, R = 1 | 0.03% | 0.94% | 6.43% | 20.21% | 48.27% | 79.56% | 99.28% | 100.00% |
+| Predicted, R = 100 | 0% | 0.9% | 6% | 20% | 49% | 80% | 100% | 100% |
+| Measured, R = 100 | 0.04% | 1.13% | 6.81% | 20.76% | 48.20% | 79.91% | 99.24% | 100.00% |
 
 Record-finding by Δ at the 1,800-second timeout:
 
@@ -93,16 +105,16 @@ The rows at 2,400 and 3,600 s are unstable.
 | Rises to 1.4% to 2.8% at R = 1, by Δ = 1,500 s | Peak 1.89% [1.73%, 2.05%] at Δ = 900 s | Met |
 | Rises to 0.6% to 1.3% at R = 100, by Δ = 1,500 s | Peak 1.16% [1.01%, 1.30%] at Δ = 900 s | Met |
 | 1.0 to 1.6 times the first relay's baseline | 1.38 (R = 1), 1.93 (R = 100) | Missed at R = 100 (no failure rule) |
-| Content marks never drop without the match board window | | Awaiting the raw files |
-| With the window, content marks drop 0.5%, 2.8%, 11%, 25%, 47% and 90% at Δ = 600 to 2,400 s | | Awaiting the raw files |
-| Credential marks drop as in item 4 | | Awaiting the raw files |
+| Content marks never drop without the match board window | 0.00% at every Δ, both cells | Met |
+| With the window, content marks drop 0.5%, 2.8%, 11%, 25%, 47% and 90% at Δ = 600 to 2,400 s | R = 1: 0.62%, 2.90%, 10.25%, 25.78%, 49.62%, 90.81%. R = 100: 0.50%, 2.91%, 10.53%, 25.79%, 49.55%, 90.69% | No range given; not judged |
+| Credential marks drop as in item 4 | R = 1: 0.93%, 6.09%, 19.33%, 47.66%, 79.17%, 99.31% at Δ = 600 to 2,400 s, each within 0.9 points of the validator's measured share at the same Δ. R = 100: 1.26%, 6.98%, 20.82%, 48.68%, 80.14%, 99.33%, each within 0.5 points | No range given; not judged |
 
 ### 6. Access-network marks
 
 | Prediction | Measured | Result |
 |---|---|---|
 | All three packets: equal to the baseline at every Δ, within its interval | Four rows' intervals exclude the baseline (see the misses); the other 26 contain it | Missed |
-| All three packets: no marked transaction drops, at any Δ, timeout or window | | Awaiting the raw files |
+| All three packets: no marked transaction drops, at any Δ, timeout or window | 0.00% in all 30 settings | Met |
 | One packet: about 2.0% at R = 1 and 0.9% at R = 100 | Peak 1.82% [1.65%, 2.00%] (R = 1) and 1.20% [1.06%, 1.33%] (R = 100), both at Δ = 900 s | No range given; not judged |
 
 The test used here: the baseline's rate lies outside the row's interval.
@@ -111,8 +123,9 @@ The test used here: the baseline's rate lies outside the row's interval.
 
 | Prediction | Measured | Result |
 |---|---|---|
-| Natural drops: 0.0% to 0.1% at 1,500 s, 0.6% to 1.0% at 1,200 s | | Awaiting the raw files |
-| Validator drop shares move to Δ smaller by 300 and 600 s | | Awaiting the raw files |
+| Natural drops: 0.0% to 0.1% at 1,500 s | 0.03% (R = 1), 0.04% (R = 100) | Met |
+| Natural drops: 0.6% to 1.0% at 1,200 s | 0.94% (R = 1), 1.13% (R = 100) | Missed at R = 100 |
+| Validator drop shares move to Δ smaller by 300 and 600 s | Wherever both settings were run, in both cells, the share at 1,500 s and Δ equals the share at 1,800 s and Δ + 300 s, and the share at 1,200 s and Δ equals it at Δ + 600 s, to the second decimal | Met |
 | Validator peak at R = 1: 3.0% to 5.5% at 1,500 s | 4.06% [3.78%, 4.33%] at Δ = 600 s | Met |
 | Validator peak at R = 1: 2.5% to 5.0% at 1,200 s | 3.44% [3.18%, 3.70%] at Δ = 600 s | Met |
 | Access-network adversary, all three packets: unchanged | | Not testable (not run at shorter timeouts) |
@@ -136,7 +149,7 @@ At R = 100 the validator's peak is 2.12% at 1,500 s and 1.65% at 1,200 s, agains
 |---|---|---|
 | At R = 100 each value is about half of its R = 1 value | Ratios 0.47, 0.52, 0.50 and 0.50 (first relay); 0.62, 0.30, 0.49 and 0.40 (access-network adversary) | No range given; not judged |
 | Every value at or below the actor's unmarked baseline | Every row is below its actor's baseline in both cells | Met |
-| Dropped transactions not resubmitted within the window: 1.7%, 2.5%, 4.0% and 10.0%, ±1 point | | Awaiting the raw files |
+| Dropped transactions not resubmitted within the window: 1.7%, 2.5%, 4.0% and 10.0%, ±1 point | R = 1: 0.08%, 0.62%, 1.91%, 7.90%. R = 100: 0.08%, 0.49%, 1.75%, 7.43% | Missed |
 
 ### 11. Validator withholding
 
@@ -161,7 +174,8 @@ At R = 100 the validator's peak is 2.12% at 1,500 s and 1.65% at 1,200 s, agains
 
 | Prediction | Measured | Result |
 |---|---|---|
-| Under delay, the delayed transactions that drop: 0.2%, 19%, 59% and 79%, ±8 points | | Awaiting the raw files |
+| Under delay, the delayed transactions that drop: 0.2%, 19%, 59% and 79%, ±8 points | Share 100%: 0.16%, 18.94%, 58.30%, 79.64% (R = 1); 0.16%, 18.90%, 58.34%, 79.67% (R = 100). Every other share and item 12 lie within 0.5 points of these | Met |
+| Under withhold, every withheld transaction fails | 100% in every setting | Met |
 
 ### 12. Validator withholding under several validators
 
@@ -184,4 +198,4 @@ Every unstable row lies inside its range.
 | Machine | Windows 11, Python 3.14.10, numpy 2.4.4, scipy 1.18.1, 22 worker processes, Python's UTF-8 mode on |
 | Wall time | 54.9 minutes for the four jobs, after 0.2 minutes for the attackers' models |
 
-The console output is `results/C5/run_log.txt` and the installed packages are `results/C5/versions_before_run.txt`. The raw files are on the machine that made the run.
+The console output is `results/C5/run_log.txt` and the installed packages are `results/C5/versions_before_run.txt`. The raw files are on the machine that made the run; `results/C5/c5_marks_extra.json` holds what `c5_marks_extra.py` read from them.
