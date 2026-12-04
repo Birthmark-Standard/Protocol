@@ -1,0 +1,91 @@
+{
+ "jobs": {
+  "c6": {
+   "hash": "90d42da05aa5514b",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "cp_W0",
+    "cp_W1",
+    "cp_W2",
+    "cp_Wmis",
+    "cp_chain100",
+    "cp_chain50",
+    "otc_W0",
+    "otc_W1",
+    "otc_W2",
+    "otc_Wmis",
+    "otc_chain100",
+    "otc_chain50",
+    "otcL_W0",
+    "otcL_W1",
+    "otcL_W2",
+    "otcL_Wmis",
+    "otcL_chain100",
+    "otcL_chain50",
+    "otcR_W0",
+    "otcR_W1",
+    "otcR_W2",
+    "otcR_Wmis",
+    "otcR_chain100",
+    "otcR_chain50",
+    "otcLR_W0",
+    "otcLR_W1",
+    "otcLR_W2",
+    "otcLR_Wmis",
+    "otcLR_chain100",
+    "otcLR_chain50"
+   ],
+   "runs": 100
+  },
+  "c6_issuer": {
+   "hash": "b040fd0f062450d4",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "iwh_none_L10",
+    "iwh_none_L30",
+    "iwh_none_L60",
+    "iwh_none_L120",
+    "iwh_withhold_L10",
+    "iwh_withhold_L30",
+    "iwh_withhold_L60",
+    "iwh_withhold_L120",
+    "iwh_delay_L10",
+    "iwh_delay_L30",
+    "iwh_delay_L60",
+    "iwh_delay_L120"
+   ],
+   "runs": 100
+  }
+ },
+ "seed_set": "evaluation",
+ "code_commit": "42509f01a7ddbf804fbdf4ac6990ce0d97a82fae",
+ "predictions_commit": {
+  "C3": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C4": "1ad80a6c239bf641326c9fd968debf85f867d2a8",
+  "C5": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C6": "1ebe6100a5791be11071bc883328be71333a7521"
+ },
+ "c2_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-c3-c5-fresh', the volume and the run id",
+  "models": 1000000000,
+  "rates": 1000050000,
+  "operators": 15000000,
+  "coalitions": 18000000
+ },
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.4.4",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "c6,c6_issuer": 73.28794416983922
+ }
+}
