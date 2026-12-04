@@ -1,0 +1,4086 @@
+{
+ "access_d0_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d0_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1200_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1200_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1200_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1200_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1500_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1500_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1500_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1500_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1800_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1800_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1800_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d1800_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d2400_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d2400_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d2400_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d2400_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d300_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d300_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d3600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d3600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d600_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d600_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d60_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d60_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d900_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d900_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d900_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_d900_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0008171112713289963,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0007971303308090816,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m21600 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.07897140110550349,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m21600 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.07433240334794744,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m3600 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.006152367219418364,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m3600 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.004932243921881185,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m7200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.019081951453977397,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_drop_m7200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.017536867277799906,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d0_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d0_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1200_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.13290074501321802,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.09852075254918857
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.10660856935366736
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1200_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.13974691111996806,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.10363472514268546
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.10697743911549384
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1200_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06464792117279505,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1200_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06969908330011954,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1500_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3309781302571497,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.2592273445354014
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.25635439360929557
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1500_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3345456357114388,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.26118954641033343
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.2545943523083819
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1500_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.15938476327805817,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1500_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.16301315265045835,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1800_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.5950492670031242,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.4949016228637082
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.49760348583878
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1800_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.597897568752491,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.4974466806848904
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.4935006723442402
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1800_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.26474405191059847,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d1800_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.268333997608609,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d2400_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.936505647680846,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9931004743423889
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.9046388051127388
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.9115468409586056
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d2400_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9358310083698684,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9933045677726529
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.9064283568639231
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.9073659046765277
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d2400_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.332083633741889,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9931004743423889
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d2400_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.33260263053009165,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9933045677726529
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d300_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00014419610670513006,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0004312203536006587
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d300_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 9.964129135109356e-05,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.000297574765659836
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d3600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.33439077144917084,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d3600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3348445595854922,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d600_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.007257870704157621,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.006893580353296014
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.005519244734931039
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d600_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0075727381426863305,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0057074196455392245
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.004332885103839779
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.003124248978610966,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.004234754882423308,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d60_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d60_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d900_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.03970199471280944,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.027574321413183944
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.030501089324618702
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d900_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.042696293343961744,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.031541003304295545
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.026594949947706614
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d900_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.020379716414323457,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "access_one_d900_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.023365882821841377,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00942081230473446,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.009478672985781977
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.009440813362382006
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.011259465922678347,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.009612496245118618
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.011504556999850535
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0002883922134102601,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0004312203536006587
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00029048656499641723
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0003985651654045963,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.000297574765659836
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0008964589870013029
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d0_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.13290074501321802,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.09852075254918857
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.10660856935366736
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.13974691111996806,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.10363472514268546
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.10697743911549384
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.26777217015140586,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.2722200079713033,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.15948089401586152,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.16326225587883614,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06464792117279505,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1200_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06969908330011954,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3309781302571497,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.2592273445354014
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.25635439360929557
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3345456357114388,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.26118954641033343
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.2545943523083819
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.31973083393415047,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.947103636624982
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.32358509366281385,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9547686356196995
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.2648401826484018,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.2685831008369869,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.15938476327805817,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1500_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.16301315265045835,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.5950492670031242,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.4949016228637082
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.49760348583878
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.597897568752491,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.4974466806848904
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.4935006723442402
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3351117519826965,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9931004743423889
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.33648864089278596,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9933045677726529
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3167988464311463,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.947103636624982
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.31994818652849744,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9547686356196995
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.26474405191059847,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.7917205692108668
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d1800_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.268333997608609,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.8013688439220354
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.936505647680846,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9931004743423889
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.9046388051127388
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.9115468409586056
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9358310083698684,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9933045677726529
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.9064283568639231
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.9073659046765277
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3373708243210767,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9998562598821331
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3387305699481865,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3344388368180726,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9998562598821331
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3348445595854922,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9992560630858504
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.332083633741889,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.9931004743423889
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d2400_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.33260263053009165,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.9933045677726529
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.02345590002403264,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0034858387799564516
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.027301713830211294,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006723442402510105
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.003220379716414312,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.004483858110801098,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00014419610670513006,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0004312203536006587
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d300_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 9.964129135109356e-05,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.000297574765659836
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.33741888968997835,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3387305699481865,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.3344869021869743,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3350936628138701,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.33439077144917084,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d3600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.3348445595854922,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 1.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.007257870704157621,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.006893580353296014
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.005519244734931039
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0075727381426863305,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0057074196455392245
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.004332885103839779
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06767603941360245,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.07358509366281385,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.020475847152126914,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.023614986050219167,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.003124248978610966,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.009343107661348271
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.004234754882423308,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.012646927540544528
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.009805335255948067,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.01523645249389105
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.007755277897458002
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.006390704429920069
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.012156237544838633,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.018747210236571887
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.007810153199158898
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.009861048857014776
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0003364575823119331,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0007187005893344312
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.000697489039457988,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.001190299062639455
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0008964589870013029
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d60_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.0
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_bw R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.03970199471280944,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.027574321413183944
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.030501089324618702
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_bw R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.042696293343961744,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.031541003304295545
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.026594949947706614
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.16241288151886568,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.47664223084662927
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.005744650294413289
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.003340595497458243
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.16689916301315266,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.4868323166195506
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.005106638630219318
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.006574032571343147
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0647440519105984,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.19333045853097597
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.00014361625736036832
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.00014524328249820861
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06994818652849744,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.20815354857908053
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.020379716414323457,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0609458099755642
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_d900_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.023365882821841377,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.06978128254724003
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0008171112713289963,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0007187005893344312
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.0008616975441619878
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0008714596949891407
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0007971303308090816,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.0010415116798095925
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.0006007810153199067
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.0007470491558344561
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m21600 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.07897140110550349,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.0733074601121173
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.08200488295275021
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.0816267247639797
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m21600 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.07433240334794744,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.07216188067251894
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.07314508861519975
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.07769311220678321
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m3600 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.006152367219418364,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.006180825068276552
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.006319115323854652
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.005954974582425554
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m3600 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.004932243921881185,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.00520755839904774
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.004055271853409481
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.005528163753174997
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m7200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.019081951453977397,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6957,
+    "no_record": 0.016961333908293796
+   },
+   "F content": {
+    "marked": 6963,
+    "no_record": 0.019819043515725943
+   },
+   "I content": {
+    "marked": 6885,
+    "no_record": 0.020479302832243973
+   }
+  },
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "first_relay_drop_m7200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.017536867277799906,
+  "no_record_by_path": {
+   "credential": {
+    "marked": 6721,
+    "no_record": 0.01889599761940186
+   },
+   "F content": {
+    "marked": 6658,
+    "no_record": 0.01501952538299789
+   },
+   "I content": {
+    "marked": 6693,
+    "no_record": 0.018676228895861402
+   }
+  },
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00942081230473446,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.011259465922678347,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0002883922134102601,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0003985651654045963,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d0_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.7956260514299447,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.7990733359904344,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.4826724345109349,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.48201474691112,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.20211487623167512,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1200_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.20760263053009165,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.9511175198269647,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.951225587883619,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.7956260514299447,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.7990733359904344,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.4826724345109349,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1500_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.48201474691112,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.992790194664744,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9924272618573137,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.9511175198269647,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.951225587883619,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.7956260514299447,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d1800_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.7990733359904344,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.9999519346310983,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9999003587086489,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.9995674116798846,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9993523316062176,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.992790194664744,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d2400_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.9924272618573137,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06431146359048301,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06805500199282588,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00942081230473446,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.011259465922678347,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0002883922134102601,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d300_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0003985651654045963,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d3600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 1.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.20211487623167512,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.20760263053009165,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06431146359048301,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06805500199282588,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.00942081230473446,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d600_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.011259465922678347,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.015717375630857955,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.016939019529693122,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0006248497957221932,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0011458748505380756,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d60_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1200 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.4826724345109349,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1200 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.48201474691112,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1500 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.20211487623167512,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1500 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.20760263053009165,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1800 R1": {
+  "runs": 100,
+  "marked": 20805,
+  "no_record": 0.06431146359048301,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "validator_d900_t1800 R100": {
+  "runs": 100,
+  "marked": 20072,
+  "no_record": 0.06805500199282588,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 0,
+  "withheld_dropped": 0
+ },
+ "vwh3_delay_L10 R1": {
+  "runs": 100,
+  "marked": 1599,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 63541,
+  "withheld_dropped": 106
+ },
+ "vwh3_delay_L10 R100": {
+  "runs": 100,
+  "marked": 1521,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 132167,
+  "withheld_dropped": 222
+ },
+ "vwh3_delay_L120 R1": {
+  "runs": 100,
+  "marked": 10527,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 415622,
+  "withheld_dropped": 330837
+ },
+ "vwh3_delay_L120 R100": {
+  "runs": 100,
+  "marked": 10096,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 868880,
+  "withheld_dropped": 692403
+ },
+ "vwh3_delay_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 166613,
+  "withheld_dropped": 31712
+ },
+ "vwh3_delay_L30 R100": {
+  "runs": 100,
+  "marked": 4057,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 348198,
+  "withheld_dropped": 65955
+ },
+ "vwh3_delay_L60 R1": {
+  "runs": 100,
+  "marked": 7082,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 274003,
+  "withheld_dropped": 159800
+ },
+ "vwh3_delay_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 572183,
+  "withheld_dropped": 334073
+ },
+ "vwh3_withhold_L10 R1": {
+  "runs": 100,
+  "marked": 1599,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 63541,
+  "withheld_dropped": 63541
+ },
+ "vwh3_withhold_L10 R100": {
+  "runs": 100,
+  "marked": 1521,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 132167,
+  "withheld_dropped": 132167
+ },
+ "vwh3_withhold_L120 R1": {
+  "runs": 100,
+  "marked": 10527,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 415622,
+  "withheld_dropped": 415622
+ },
+ "vwh3_withhold_L120 R100": {
+  "runs": 100,
+  "marked": 10096,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 868880,
+  "withheld_dropped": 868880
+ },
+ "vwh3_withhold_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 166613,
+  "withheld_dropped": 166613
+ },
+ "vwh3_withhold_L30 R100": {
+  "runs": 100,
+  "marked": 4057,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 348198,
+  "withheld_dropped": 348198
+ },
+ "vwh3_withhold_L60 R1": {
+  "runs": 100,
+  "marked": 7082,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 274003,
+  "withheld_dropped": 274003
+ },
+ "vwh3_withhold_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 572183,
+  "withheld_dropped": 572183
+ },
+ "vwh_delay_s100_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 164049,
+  "withheld_dropped": 261
+ },
+ "vwh_delay_s100_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 326257,
+  "withheld_dropped": 537
+ },
+ "vwh_delay_s100_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 1074095,
+  "withheld_dropped": 855459
+ },
+ "vwh_delay_s100_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 2139714,
+  "withheld_dropped": 1704614
+ },
+ "vwh_delay_s100_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 431701,
+  "withheld_dropped": 81749
+ },
+ "vwh_delay_s100_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 858984,
+  "withheld_dropped": 162378
+ },
+ "vwh_delay_s100_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 707254,
+  "withheld_dropped": 412333
+ },
+ "vwh_delay_s100_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 1411069,
+  "withheld_dropped": 823275
+ },
+ "vwh_delay_s10_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 15325,
+  "withheld_dropped": 23
+ },
+ "vwh_delay_s10_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 32850,
+  "withheld_dropped": 55
+ },
+ "vwh_delay_s10_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 100950,
+  "withheld_dropped": 80460
+ },
+ "vwh_delay_s10_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 217470,
+  "withheld_dropped": 173303
+ },
+ "vwh_delay_s10_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 40918,
+  "withheld_dropped": 7918
+ },
+ "vwh_delay_s10_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 86675,
+  "withheld_dropped": 16455
+ },
+ "vwh_delay_s10_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 66642,
+  "withheld_dropped": 39023
+ },
+ "vwh_delay_s10_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 142966,
+  "withheld_dropped": 83601
+ },
+ "vwh_delay_s25_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 40811,
+  "withheld_dropped": 55
+ },
+ "vwh_delay_s25_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 81197,
+  "withheld_dropped": 124
+ },
+ "vwh_delay_s25_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 268517,
+  "withheld_dropped": 213856
+ },
+ "vwh_delay_s25_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 534886,
+  "withheld_dropped": 426173
+ },
+ "vwh_delay_s25_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 108433,
+  "withheld_dropped": 20690
+ },
+ "vwh_delay_s25_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 214211,
+  "withheld_dropped": 40615
+ },
+ "vwh_delay_s25_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 176982,
+  "withheld_dropped": 103296
+ },
+ "vwh_delay_s25_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 351338,
+  "withheld_dropped": 205091
+ },
+ "vwh_delay_s50_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 82373,
+  "withheld_dropped": 127
+ },
+ "vwh_delay_s50_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 163791,
+  "withheld_dropped": 239
+ },
+ "vwh_delay_s50_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 538416,
+  "withheld_dropped": 428923
+ },
+ "vwh_delay_s50_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 1077154,
+  "withheld_dropped": 858271
+ },
+ "vwh_delay_s50_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 216884,
+  "withheld_dropped": 41219
+ },
+ "vwh_delay_s50_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 431737,
+  "withheld_dropped": 81665
+ },
+ "vwh_delay_s50_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 354951,
+  "withheld_dropped": 206965
+ },
+ "vwh_delay_s50_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 708308,
+  "withheld_dropped": 413545
+ },
+ "vwh_withhold_s100_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 164049,
+  "withheld_dropped": 164049
+ },
+ "vwh_withhold_s100_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 326257,
+  "withheld_dropped": 326257
+ },
+ "vwh_withhold_s100_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 1074095,
+  "withheld_dropped": 1074095
+ },
+ "vwh_withhold_s100_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 2139714,
+  "withheld_dropped": 2139714
+ },
+ "vwh_withhold_s100_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 431701,
+  "withheld_dropped": 431701
+ },
+ "vwh_withhold_s100_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 858984,
+  "withheld_dropped": 858984
+ },
+ "vwh_withhold_s100_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 707254,
+  "withheld_dropped": 707254
+ },
+ "vwh_withhold_s100_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 1411069,
+  "withheld_dropped": 1411069
+ },
+ "vwh_withhold_s10_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 15325,
+  "withheld_dropped": 15325
+ },
+ "vwh_withhold_s10_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 32850,
+  "withheld_dropped": 32850
+ },
+ "vwh_withhold_s10_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 100950,
+  "withheld_dropped": 100950
+ },
+ "vwh_withhold_s10_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 217470,
+  "withheld_dropped": 217470
+ },
+ "vwh_withhold_s10_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 40918,
+  "withheld_dropped": 40918
+ },
+ "vwh_withhold_s10_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 86675,
+  "withheld_dropped": 86675
+ },
+ "vwh_withhold_s10_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 66642,
+  "withheld_dropped": 66642
+ },
+ "vwh_withhold_s10_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 142966,
+  "withheld_dropped": 142966
+ },
+ "vwh_withhold_s25_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 40811,
+  "withheld_dropped": 40811
+ },
+ "vwh_withhold_s25_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 81197,
+  "withheld_dropped": 81197
+ },
+ "vwh_withhold_s25_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 268517,
+  "withheld_dropped": 268517
+ },
+ "vwh_withhold_s25_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 534886,
+  "withheld_dropped": 534886
+ },
+ "vwh_withhold_s25_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 108433,
+  "withheld_dropped": 108433
+ },
+ "vwh_withhold_s25_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 214211,
+  "withheld_dropped": 214211
+ },
+ "vwh_withhold_s25_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 176982,
+  "withheld_dropped": 176982
+ },
+ "vwh_withhold_s25_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 351338,
+  "withheld_dropped": 351338
+ },
+ "vwh_withhold_s50_L10 R1": {
+  "runs": 100,
+  "marked": 1596,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 82373,
+  "withheld_dropped": 82373
+ },
+ "vwh_withhold_s50_L10 R100": {
+  "runs": 100,
+  "marked": 1523,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 163791,
+  "withheld_dropped": 163791
+ },
+ "vwh_withhold_s50_L120 R1": {
+  "runs": 100,
+  "marked": 10524,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 538416,
+  "withheld_dropped": 538416
+ },
+ "vwh_withhold_s50_L120 R100": {
+  "runs": 100,
+  "marked": 10094,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 1077154,
+  "withheld_dropped": 1077154
+ },
+ "vwh_withhold_s50_L30 R1": {
+  "runs": 100,
+  "marked": 4170,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 216884,
+  "withheld_dropped": 216884
+ },
+ "vwh_withhold_s50_L30 R100": {
+  "runs": 100,
+  "marked": 4058,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 431737,
+  "withheld_dropped": 431737
+ },
+ "vwh_withhold_s50_L60 R1": {
+  "runs": 100,
+  "marked": 7083,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.15289029510571692,
+  "withheld": 354951,
+  "withheld_dropped": 354951
+ },
+ "vwh_withhold_s50_L60 R100": {
+  "runs": 100,
+  "marked": 6803,
+  "no_record": 0.0,
+  "no_record_by_path": {},
+  "fixed_node_share": 0.1481953883084147,
+  "withheld": 708308,
+  "withheld_dropped": 708308
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "jobs": {
+  "c3_kc": {
+   "hash": "1e9584cd683d17cd",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "all"
+   ],
+   "runs": 100
+  },
+  "c3_conc": {
+   "hash": "8bc29fce4b9018f1",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "f5",
+    "f25"
+   ],
+   "runs": 100
+  },
+  "c3_vol": {
+   "hash": "1c5afd62090d636a",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "v50",
+    "v10",
+    "v0"
+   ],
+   "runs": 100
+  },
+  "c3_kc_r300": {
+   "hash": "72114d44486bd1cf",
+   "cells": [
+    300
+   ],
+   "variants": [
+    "all"
+   ],
+   "runs": 100
+  },
+  "c3_val": {
+   "hash": "70640a80ea2c5111",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "v3"
+   ],
+   "runs": 100
+  }
+ },
+ "seed_set": "evaluation",
+ "code_commit": "fe7d69832c3c06161c58d9ce2d8a502b889dc579",
+ "predictions_commit": {
+  "C3": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C4": "1ad80a6c239bf641326c9fd968debf85f867d2a8",
+  "C5": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C6": "1ebe6100a5791be11071bc883328be71333a7521"
+ },
+ "c2_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-c3-c5-fresh', the volume and the run id",
+  "models": 1000000000,
+  "rates": 1000050000,
+  "operators": 15000000,
+  "coalitions": 18000000
+ },
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.4.4",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "c3_kc,c3_conc,c3_vol,c3_kc_r300,c3_val": 146.71147269805272
+ }
+}
