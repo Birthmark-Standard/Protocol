@@ -294,6 +294,13 @@ def _edits(w, subs, lo, hi):
     return par[o], t0[o], src[o], lat[o]
 
 
+def _own_issuer(w, i):
+    """The issuer of an identity that made no capture in the run: its draw from the split."""
+    src0 = 100_000 if i >= 100_000 else 0
+    v = w.vkey.get(src0)
+    return int(v[i - src0]) if v is not None and 0 <= i - src0 < v.size else 0
+
+
 def simulate(cfg: P.Config, seed: int) -> S.Run:
     """One run of the blind-issued one-time certificates candidate."""
     assert is_onetime(cfg)
@@ -376,7 +383,7 @@ def simulate(cfg: P.Config, seed: int) -> S.Run:
     ident = rf[:, 0].astype(np.int64)
     key = {int(s_): int(k) for s_, k in zip(subs["src"], subs["issuer"]) if k >= 0}
     run.refills = dict(src=ident, t=rf[:, 1], n=rf[:, 2].astype(np.int32),
-                       issuer=np.array([key.get(int(i), 0) for i in ident], np.int8))
+                       issuer=np.array([key.get(int(i), _own_issuer(w, int(i))) for i in ident], np.int8))
     return run
 
 
@@ -478,7 +485,7 @@ def compute(run, m, rng, hooks=None, pick=None):
     keep = AT.scored_mask(run, rec["sub"])
     rec = {k: x[keep] for k, x in rec.items()}
     cand = AT.candidates(run)
-    labels = np.unique(np.r_[cand["dev"], s["src"]])
+    labels = np.unique(np.r_[cand["dev"], s["src"], run.refills["src"]])   # with identities that only refilled
     tie = AT._relabel(labels, rng)
     raw_dev = cand["dev"].copy()
     cand["dev"], rec["dev"] = tie(cand["dev"]), tie(rec["dev"])
