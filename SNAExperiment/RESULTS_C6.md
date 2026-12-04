@@ -1,6 +1,6 @@
 # Results for C6
 
-C6 compares two candidates on the same relay layer: the credential path (C2's main configuration, here with three validators split 50/30/20) and blind-issued one-time certificates, in a natural variant and a lengthened-hold variant, each under the threshold refill rule and the random refill schedule. The first run (items 1 to 15) ran at commit `42509f0` (tag `sna-c6-run1`): `fe7d698` plus the fix logged below. Both use the evaluation seed set, with 100 runs per cell, at R = 1 and 100. The tables are in `results/C6/`; `PREDICTIONS_C6.md` states each prediction, its basis and its failure rule.
+C6 compares two candidates on the same relay layer: the credential path (C2's main configuration, here with three validators split 50/30/20) and blind-issued one-time certificates, in a natural variant and a lengthened-hold variant, each under the threshold refill rule and the random refill schedule. The first run (items 1 to 15) ran at commit `42509f0` (tag `sna-c6-run1`): `fe7d698` plus the fix logged below. The second run (items 16 to 19) ran at commit `d3d9fc4` (tag `sna-c6-run2`). Both use the evaluation seed set, with 100 runs per cell, at R = 1 and 100. The tables are in `results/C6/` and `results/C6_second/`; `PREDICTIONS_C6.md` states each prediction, its basis and its failure rule.
 
 Intervals are 95% and resample whole runs. A row needs at least 50 right and 50 wrong decisions to be stable. An unstable row is marked unstable and is not judged, as the stability rule states. Unstable rows that lie outside their range are listed under the misses all the same.
 
@@ -10,7 +10,7 @@ Intervals are 95% and resample whole runs. A row needs at least 50 right and 50 
 
 The first attempt at this run, at `fe7d698`, stopped at task 550 of 8,400 on an `IndexError` in `sna/onetime.py`. Under the random refill schedule an identity can request certificates in the run without making a capture. The list of identities was built from captures only, so the relabelling of the issuer's identities ran past its end, or, when the identity was not the highest, gave it another identity's label; such an identity's requests were also counted under issuer 0. Commit `42509f0` adds every identity that requested certificates to the list and keeps each one's own issuer. It reaches only `otcR` and `otcLR` under W1, W2 and W-mismatch at R = 100; every task without such an identity gives the same output as at `fe7d698`. The whole of C6 was rerun from `42509f0` into a fresh folder. The partial output of the first attempt is not used.
 
-## Misses
+## Misses, first run
 
 1. **Passive observer (item 1).** Natural, R = 100: 3.16% [3.01%, 3.32%] against 1.5% to 2.9%. Lengthened, R = 1: 5.39% [4.97%, 5.82%] against 1.7% to 2.4%. Lengthened, R = 100: 2.99% [2.84%, 3.13%] against 0.85% to 1.15%.
 2. **Destination (item 3).** Natural, R = 1: 5.41% [4.97%, 5.84%] against 5.6% to 10.4%. Lengthened: 5.40% [5.02%, 5.82%] against 1.9% to 3.5% (R = 1), and 2.95% [2.80%, 3.10%] against 0.9% to 1.7% (R = 100).
@@ -29,6 +29,14 @@ The first attempt at this run, at `fe7d698`, stopped at task 550 of 8,400 on an 
     - Item 9, K = 20, R = 1: natural 99.69% against 33.8% to 82.2%, lengthened 99.79% against 6.6% to 17.3%.
     - Item 15, issuer alone under the random schedule, R = 1, share 30%: 0.00% against 2.2% to 4.2%.
 14. **The order W0 ≤ W-mismatch at R = 1 (item 11), K = 20.** Reversed on the point estimates for the credential path (95.22% against 94.70%) and the lengthened variant (99.79% against 99.79%, W0 higher in the third decimal). Every K = 20 row involved is unstable except the credential path's W-mismatch row.
+
+## Misses, second run
+
+15. **Issuer alone at a batch of 1 (item 16), R = 100.** 5.58%, 8.28% and 12.09% (shares 50%, 30%, 20%) against 0.9% to 5.2%, 1.5% to 8.0% and 2.2% to 11.2%.
+16. **Issuer alone at a batch of 100 (item 16).** R = 1: 4.16% [1.40%, 8.32%] (50%) against 0.7% to 2.1%, and 6.06% [1.15%, 15.59%] (20%) against 0.7% to 2.3%. R = 100: 1.81%, 2.41% and 3.54% against 0.65% to 1.8%, 0.7% to 2.0% and 0.7% to 2.2%.
+17. **A dropping destination (item 17), lengthened.** 12.12% to 13.09% at R = 1 against 2.0% to 4.4%, and 7.76% to 7.97% at R = 100 against 1.0% to 2.2%, at every mean delay.
+18. **A dropping destination (item 17), credential path, R = 100.** At a mean of 6 hours, 5.81% [5.71%, 5.90%] against 3.1% to 5.7%. Across the mean delays it changes beyond its interval: 5.43% [5.33%, 5.52%] at 30 minutes against 5.81% at 6 hours.
+19. **A delaying destination equal to the destination of item 3, within its interval (item 18).** Outside the first run's destination interval in four of six candidate-and-cell pairs: credential path at R = 100 (2.82% and 2.78% against [2.85%, 3.14%]); natural at R = 1 (6.15% against [4.97%, 5.84%]) and R = 100 (2.92% against [2.98%, 3.26%]); lengthened at R = 1 (4.74% against [5.02%, 5.82%]).
 
 ## What would favor each candidate
 
@@ -52,7 +60,7 @@ Applied as written in `PREDICTIONS_C6.md` before the run, at equal latency: the 
 
 **The tracer** did not meet its entry condition (`PREDICTIONS_C4.md`) and was not run in either candidate, so it does not enter the comparison.
 
-## Not testable from this run
+## Not testable from the first run
 
 - **C2's R = 1 decisions** (item 14). The run uses the fresh evaluation seed set. The C2 reproduction test needs C2's raw files, which were not on the run machine.
 - **Both candidates have the same capture times and sources for one seed** (item 14). The run records no capture times. The test suite's check (`test_onetime_shares_captures_with_the_credential_path`) passed on the run machine at `fe7d698`. Every W0 cell has the same number of records in both candidates (20,147 at R = 1, 61,672 at R = 100).
@@ -260,9 +268,86 @@ The 5 pairs in which its interval lies wholly below: the observer, the first rel
 
 ## Second C6 run (items 16 to 19)
 
-Awaiting the second run's tables (`results/C6_second/`).
+### 16. Batch sweep
 
-## The run
+Issuer alone on its own devices' records, natural variant, threshold rule, W0. Each cell reads predicted → measured, for shares 50%, 30% and 20%.
+
+| Batch | R = 1 | R = 100 | Result |
+|---|---|---|---|
+| 1 | 1.8–10.2% → 9.54%; 2.9–14.9% → 14.09%; 4.3–20.3% → 18.54% | 0.9–5.2% → 5.58%; 1.5–8.0% → 8.28%; 2.2–11.2% → 12.09% | Met at R = 1; missed at R = 100 |
+| 5 | 2.7–9.0% → 6.20%; 4.4–13.4% → 9.50%; 6.2–16.7% → 13.24% | 1.3–4.9% → 3.37%; 2.2–7.7% → 5.37%; 3.3–10.8% → 7.62% | Met |
+| 20 | As item 5 → 4.78%, 7.50%, 9.04% | As item 5 → 2.71%, 4.26%, 5.43% | Met |
+| 100 | 0.7–2.1% → 4.16%; 0.7–2.3% → 1.65%; 0.7–2.3% → 6.06% | 0.65–1.8% → 1.81%; 0.7–2.0% → 2.41%; 0.7–2.2% → 3.54% | Missed except 30% at R = 1 |
+
+The batch of 20 reproduces the first run's natural W0 issuer rows exactly.
+
+| Batch | Stock: predicted → measured (R = 1, R = 100) | At normal use: predicted → measured | Kept | Result |
+|---|---|---|---|---|
+| 1 | 1.0 → 1.00, 1.00 | 0.33 h → 0.32 h, 0.33 h | Two weeks → 336 h | Met |
+| 5 | 4.0 → 4.00, 4.00 | 1.33 h → 1.30 h, 1.34 h | Two weeks → 336 h | Met |
+| 20 | 15.5 → 15.50, 15.51 | 5.2 h → 5.03 h, 5.18 h | Two weeks → 336 h | Met |
+| 100 | 75.5 → 75.53, 75.66 | 25.2 h → 24.51 h, 25.29 h | Two weeks → 336 h | Met |
+
+Each stock is within 5%.
+
+### 17. A destination that drops packets
+
+The dropping node's accuracy on the transactions it dropped, once the resubmission posts, by the resubmission's mean delay (30 minutes, 1 hour, 2 hours, 6 hours):
+
+| Candidate | Predicted R = 1 | Measured R = 1 | Predicted R = 100 | Measured R = 100 | Result |
+|---|---|---|---|---|---|
+| Credential path | 6.1% to 11.3% | 9.17%, 9.77%, 9.72%, 9.55% | 3.1% to 5.7% | 5.43%, 5.55%, 5.64%, 5.81% | Missed at 6 hours, R = 100 |
+| Natural | 6.7% to 16.4% | 12.82%, 12.86%, 13.20%, 13.04% | 3.4% to 8.5% | 7.74%, 7.66%, 7.89%, 7.80% | Met |
+| Lengthened | 2.0% to 4.4% | 12.18%, 12.12%, 13.09%, 12.94% | 1.0% to 2.2% | 7.79%, 7.76%, 7.97%, 7.82% | Missed |
+
+| Statement | Measured | Result |
+|---|---|---|
+| Above the destination alone on its normal records (item 3: 5.56%, 5.41%, 5.40% at R = 1; 2.99%, 3.12%, 2.95% at R = 100) | Every row is above, in every candidate and cell | Met |
+| Does not change with the mean delay beyond its interval | Natural and lengthened: every interval overlaps in both cells. Credential path at R = 1: overlap. At R = 100: 5.43% [5.33%, 5.52%] at 30 minutes and 5.81% [5.71%, 5.90%] at 6 hours | Missed for the credential path at R = 100 |
+| The dropping node causes a resubmission of 11.8% of transactions (credential path) and 5% (one-time certificates) | Its scored transactions over every record: 10.9% to 11.5% at R = 1 and 10.6% to 11.6% at R = 100 (credential path); 4.8% to 5.1% and 4.5% to 5.0% (one-time certificates) | No range given; not judged |
+
+### 18. A destination that delays its submissions
+
+| Candidate | Cell | Delaying node, Δ = 600 s and 1,800 s | Destination, item 3 (first run) | Result |
+|---|---|---|---|---|
+| Credential path | R = 1 | 5.53%, 5.41% | 5.56% [5.14%, 6.01%] | Met |
+| Credential path | R = 100 | 2.82%, 2.78% | 2.99% [2.85%, 3.14%] | Missed |
+| Natural | R = 1 | 6.15%, 6.15% | 5.41% [4.97%, 5.84%] | Missed |
+| Natural | R = 100 | 2.92%, 2.92% | 3.12% [2.98%, 3.26%] | Missed |
+| Lengthened | R = 1 | 4.74%, 4.74% | 5.40% [5.02%, 5.82%] | Missed |
+| Lengthened | R = 100 | 2.92%, 2.92% | 2.95% [2.80%, 3.10%] | Met |
+
+The delaying node is scored on the records naming it; item 3 is over every node's records. Against item 3's predicted ranges instead, the credential path and natural rows lie inside and the lengthened rows above (1.9% to 3.5% and 0.9% to 1.7%).
+
+**The observer on the delayed records is below its rate on the others.** Met in every stable pair: for example 1.38% against 2.55% (credential path, Δ = 600 s, R = 100) and 0.49% against 2.96% (lengthened, Δ = 1,800 s, R = 100). At R = 1 the delayed records' rows are unstable except the credential path at Δ = 600 s (2.58% against 4.72%).
+
+### 19. The issuer's long withholding windows
+
+Natural variant, record-finding from the target's refills, pooled over the target's issuer. Every row is unstable (764 to 973 decisions).
+
+| Window | R = 1: none, withhold, delay | R = 100: none, withhold, delay |
+|---|---|---|
+| 6 h | 1.93%, 1.93%, 1.93% | 0.65%, 0.65%, 0.65% |
+| 12 h | 2.30%, 2.30%, 2.30% | 0.79%, 0.91%, 0.91% |
+| 24 h | 2.47%, 2.47%, 2.47% | 1.17%, 1.48%, 1.48% |
+
+Every value lies inside every range of its window and cell (1.0% to 4.0% and up at R = 1; 0.5% to 2.5% and up at R = 100). Unstable; not judged. The tables do not split the rows by the target's issuer's share.
+
+**The share of the issuer's other identities' captures that wait for a certificate.** Not testable. The tables do not carry it, and the raw files count waiting captures without the count of captures the share is taken over.
+
+### The second run
+
+| | |
+|---|---|
+| Code | commit `d3d9fc4`, tag `sna-c6-run2` (`run_info.json`) |
+| Seeds | the evaluation seed set |
+| Jobs | `c6_batch`, `c6_dest`, `c6_issuer_long`, 100 runs each |
+| Machine | Windows 11, Python 3.14.10, numpy 2.4.4, scipy 1.18.1, 20 worker processes, Python's UTF-8 mode on |
+| Wall time | 188.9 minutes |
+
+The batch of 1 logs "divide by zero encountered in log" at `sna/onetime.py:452`. That log of zero marks an identity that made no refill near the record, which the batch-of-1 model rules out; the scoring drops it as infeasible before any decision, and no reported number changes because of it. The console output is `results/C6_second/run_log.txt`.
+
+## The first run
 
 | | |
 |---|---|
