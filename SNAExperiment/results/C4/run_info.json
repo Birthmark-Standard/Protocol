@@ -1,0 +1,45 @@
+{
+ "jobs": {
+  "c4_obs": {
+   "hash": "5de1d6d3b989ae7f",
+   "cells": [
+    1,
+    100
+   ],
+   "variants": [
+    "W0",
+    "W1",
+    "W2",
+    "Wmis",
+    "chain100",
+    "chain50"
+   ],
+   "runs": 100
+  }
+ },
+ "seed_set": "evaluation",
+ "code_commit": "fe7d69832c3c06161c58d9ce2d8a502b889dc579",
+ "predictions_commit": {
+  "C3": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C4": "1ad80a6c239bf641326c9fd968debf85f867d2a8",
+  "C5": "fb61e61ca923ce424976fdaa5497d44daef4c387",
+  "C6": "1ebe6100a5791be11071bc883328be71333a7521"
+ },
+ "c2_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-c3-c5-fresh', the volume and the run id",
+  "models": 1000000000,
+  "rates": 1000050000,
+  "operators": 15000000,
+  "coalitions": 18000000
+ },
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.4.4",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "c4_obs": 1.5372204899787902
+ }
+}
