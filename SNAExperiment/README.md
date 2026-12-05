@@ -4,7 +4,14 @@ This experiment tests the Semantic Non-Assembly property of the Birthmark Protoc
 
 The experiment simulates the protocol's full message flow, with real and decoy traffic. It attacks every record from each internal vantage, with every node of the pool compromised in turn.
 
-The Protocol paper reports it in Appendix C. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. The table below lists each experiment's cells, files and run status. `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` hold each experiment's predictions, committed before its run. For C1 and C2, `RESULTS_C1.md` or `RESULTS_C2.md` has every finding, `results/C1/` or `results/C2/` has the generated tables, data and figures, and `PAPER_TABLE.md` in that folder has the headline tables. The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" describe C3 to C6.
+The Protocol paper reports it in Appendix C. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. Every experiment has been run. The table below lists each experiment's cells, files and code.
+
+- `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` hold each experiment's predictions, committed before its run.
+- `RESULTS_C1.md` to `RESULTS_C6.md` hold every finding.
+- `results/C1/` and `results/C2/` hold the generated tables, data and figures. `PAPER_TABLE.md` in each has the headline tables.
+- `results/C3/` to `results/C6/` and `results/C6_second/` hold the tables of C3 to C6.
+
+The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" describe C3 to C6.
 
 ## Experiments
 
@@ -12,10 +19,13 @@ The Protocol paper reports it in Appendix C. The experiment has been run twice, 
 |---|---|---|---|---|---|
 | C1 | R = 1 and 150 | `results/C1/` | `PREDICTIONS_C1.md` | `RESULTS_C1.md` | `5a138228417cdb522f11712c5d2d4309e4c5ba27`, the commit that added the results. Its code is the same as `0187bc1`. At that commit the configuration hash is `3767ea7a7f82e097`, the value in `results/C1/run_info.json`. |
 | C2 | R = 1, 100 and 300, with the packet-type control | `results/C2/` | `PREDICTIONS_C2.md` | `RESULTS_C2.md` | `d70ca20c5d7008a3efd942312127e883ce63af3e`, recorded in `results/C2/code_commit.txt`. At that commit the configuration hash is `c54e444f07f27a7a`, the value in `results/C2/run_info.json`. `git diff d70ca20 HEAD -- sna` shows any change to the code since. |
-| C3 | R = 1 and 100; R = 300 for decoy knowledge and coalitions | `results/C3/` | `PREDICTIONS_C3.md` | not run | recorded in the run's `run_info.json` |
-| C4 | R = 1 and 100 | `results/C4/` | `PREDICTIONS_C4.md` | not run | recorded in the run's `run_info.json` |
-| C5 | R = 1 and 100 | `results/C5/` | `PREDICTIONS_C5.md` | not run | recorded in the run's `run_info.json` |
-| C6 | R = 1 and 100 | `results/C6/` | `PREDICTIONS_C6.md` | not run | recorded in the run's `run_info.json` |
+| C3 | R = 1 and 100; R = 300 for decoy knowledge and coalitions | `results/C3/` | `PREDICTIONS_C3.md` | `RESULTS_C3.md` | `fe7d69832c3c06161c58d9ce2d8a502b889dc579`, recorded in `results/C3/run_info.json` |
+| C4 | R = 1 and 100 | `results/C4/` | `PREDICTIONS_C4.md` | `RESULTS_C4.md` | `fe7d698`, recorded in `results/C4/run_info.json` |
+| C5 | R = 1 and 100 | `results/C5/` | `PREDICTIONS_C5.md` | `RESULTS_C5.md` | `fe7d698`, recorded in `results/C5/run_info.json` |
+| C6, first run | R = 1 and 100 | `results/C6/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `42509f01a7ddbf804fbdf4ac6990ce0d97a82fae`, tag `sna-c6-run1`, recorded in `results/C6/run_info.json`. It is `fe7d698` with a change to `sna/onetime.py` for identities that request certificates and make no capture in the run. |
+| C6, second run | R = 1 and 100 | `results/C6_second/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `d3d9fc44e884fadd729b71afe8fc4220c4bc2114`, tag `sna-c6-run2`, recorded in `results/C6_second/run_info.json` |
+
+`git diff COMMIT HEAD -- sna` shows any change to the code since an experiment's commit.
 
 The code writes to `results/C2/` by default. `results/C2/` also holds the run's console output (`run_log.txt`) and the Python packages installed on the machine that ran it (`versions_before_run.txt`).
 
@@ -239,7 +249,7 @@ It is resumable: rerunning the same command skips the runs already on disk. Resu
 - `--workers N` sets the worker processes. The default is half the cores. Workers run at below-normal priority, so the machine stays usable. The run prints the elapsed time and an estimate of the time remaining as it goes.
 - `--out DIR` sets the results directory.
 - `python -m sna run --runs 2 --out results/quick` runs every step on two runs per cell, in about 20 minutes on a four-core machine.
-- Fast tests: `python -m pytest tests -q`, under two minutes. The test of C2's R = 1 decisions runs only where `results/C2/raw/` is and the versions are C2's.
+- Fast tests: `python -m pytest tests -q`, about 3 minutes. The test of C2's R = 1 decisions runs only where `results/C2/raw/` is and the versions are C2's.
 
 The full run of C2 took 8.7 hours on 8 worker processes.
 
@@ -258,7 +268,7 @@ These use C2's main configuration, its calibrated D, its windows, its traffic se
 | C4 | Ceiling attacker | Told each transaction's true posting, it picks one of that posting's records. | `sna/krecord.py` |
 | C4 | K records and edit chains | Told that K records share a device, or told an edit chain, it sums the observer's calibrated log posteriors over the records. | `sna/krecord.py` |
 | C4 | Workloads | W1 (lognormal rates), W2 (W1 with sessions), W-mismatch (real devices W2, decoys one rate). | `sna/sim.py` |
-| C4 | Link-level tracer and Registry Node | A global passive observer following every leg on the wire: relays, destinations, validator, and quorum by the protocol's schedules. Pieces of up to 10 arrivals are counted exactly, larger ones by matrix scaling. It scores every device by the joint likelihood of a transaction's three packets. The Registry Node adds the link from each record to its two submissions. Not in any job: in the main configuration it is still below the observer on model seeds, so C4 runs without a tracer row and its tables say so. | `sna/tracer.py` |
+| C4 | Link-level tracer and Registry Node | A global passive observer following every leg on the wire: relays, destinations, validator, and quorum by the protocol's schedules. Pieces of up to 10 arrivals are counted exactly, larger ones by matrix scaling. It scores every device by the joint likelihood of a transaction's three packets. The Registry Node adds the link from each record to its two submissions. It is in no job. In the main configuration it scores below the observer on model seeds, so the C4 tables have no tracer row and say so. | `sna/tracer.py` |
 | C5 | Delay marks and drops | A first relay, the access network or the validator delays its target's packets, or drops one and the device resubmits. Record-finding accuracy: how often the actor picks the marked transaction's record. | `sna/active.py` |
 | C5 | Validator withholding | The validator answers its target and withholds or delays every other credential it serves over a window. | `sna/sim.py`, `sna/active.py` |
 | C3 | Several validators | Three validators, real devices and decoys each split 50/30/20; each validator alone on its own devices' records, and C reading key_ref. | `sna/sim.py`, `sna/attacks.py` |
@@ -294,6 +304,8 @@ Each run of a job writes one record per output file in `raw/`, so a job is resum
 - **Reliability.** For each row, the confidence deciles: mean confidence against hit rate.
 
 **Chance**, in every table: the expected accuracy of naming, for each decision, one candidate drawn uniformly from the candidates the vantage finds feasible for it (a device with a packet the vantage's densities allow, or for C5 a record its density allows), and zero when the truth is not feasible. A variant that changes the candidate set, such as known decoys, gets its chance by the same definition from its own feasible candidates.
+
+Each run's elapsed time is in its `run_info.json`, and its worker count in its `run_log.txt`.
 
 `results/C3_dry_run/` to `results/C6_dry_run/` hold dry runs of C3 to C6 on model seeds (2 runs per cell for C3 and C6, 1 for C4 and C5), and `results/C6_second_dry_run/` one of the second C6 run (1 run per cell).
 
@@ -339,16 +351,19 @@ The job writes `TABLES_C6.md` (and `.json`): one table per vantage with both can
 | Script | What it prints |
 |---|---|
 | `compare_r1.py` | `python compare_r1.py OLD_RESULTS --new NEW_RESULTS` compares the R = 1 cells of two runs, decision by decision, from their `raw/` folders, and prints how many decisions differ and the package versions each run recorded. `raw/` folders are not in this repository; they exist on the machine that made a run. |
+| `c5_marks_extra.py` | `python c5_marks_extra.py results/C5 > c5_marks_extra.json` reads C5's `raw/` files and prints what the C5 tables do not carry, for each setting and cell: the target's marked transactions, the share with no posted record (by path for drops), the share of the target's transactions one fixed node relayed first, and the transactions withheld or delayed. `results/C5/c5_marks_extra.json` is its output for C5. It writes nothing. |
 | `conf_tail.py` | `python conf_tail.py results/C2 --cell main__R100_D100 --vantage content_server` reads one cell's `raw/` files and prints, for one vantage: the calibrated-confidence percentiles; for each level from 0.9 down to 0.05, how many guesses reach it, how many of those are right, and their mean confidence; the confidence in each half of the runs; the belief the model gives each record's true device, and how many records reach 0.5, 0.3, 0.2 and 0.1; the most confident hit and miss; and the `--top` most confident guesses (default 25). `--vantage combined` reads the combined view. It writes nothing. |
 
 ## Contents
 
-`results/C1/` and `results/C2/` hold the same files, except that `code_commit.txt`, `run_log.txt` and `versions_before_run.txt` are in `results/C2/` only.
+In the table, `results/C*/` means `results/C1/` and `results/C2/`. They hold the same files, except that `code_commit.txt`, `run_log.txt` and `versions_before_run.txt` are in `results/C2/` only.
 
 | Path | Contents |
 |---|---|
-| `RESULTS_C1.md`, `RESULTS_C2.md` | every finding |
+| `RESULTS_C1.md` to `RESULTS_C6.md` | every finding |
 | `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` | the predictions, written and committed before the run; each of C3 to C6 lists its changes before the run |
+| `results/C3/` to `results/C6/`, `results/C6_second/` | `TABLES_C3.md` to `TABLES_C6.md`, each with a `.json`; `run_info.json` (the jobs with their cells, variants, runs and configuration hashes, the seeds, the code and predictions commits, the package versions and the elapsed time); `run_log.txt`, the console output; `versions_before_run.txt`, the Python packages on the machine that ran it |
+| `results/C5/c5_marks_extra.json` | the output of `c5_marks_extra.py` for C5 |
 | `results/C3_dry_run/` to `results/C6_dry_run/`, `results/C6_second_dry_run/` | the dry runs on model seeds: their tables, cost per run and `run_info.json` |
 | `C1_C2_figures.csv` | every reported figure of C1 and C2, one row each, with its value in each experiment and whether it changed |
 | `results/C*/summary.json`, `summary.csv` | every row of the main configuration, with the shuffle and the diagnostics |

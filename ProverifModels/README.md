@@ -1,4 +1,4 @@
-# Birthmark Protocol — ProVerif Formal Verification
+# ProVerif Models
 
 This folder contains the ProVerif models supporting the privacy and integrity claims made
 in "The Birthmark Protocol: Achieving Semantic Non-Assembly in Media Provenance." Each
