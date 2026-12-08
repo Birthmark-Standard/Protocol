@@ -22,7 +22,7 @@ E2 asks whether address sharing or address churn stops the K-record attacker fro
 
 ## Sources of numbers
 
-- **Dry run:** `results/E2_dry_run/`, 40 runs per cell on dry-run seeds (1,950,000,000 + 1,000 R + run id), at commit `bf9085a`, with the full run's models and attackers.
+- **Dry run:** `results/E2_dry_run/`, 40 runs per cell on dry-run seeds (1,950,000,000 + 1,000 R + run id), at commit `641b83f`, with the full run's models and attackers.
 
 ## Arithmetic used throughout
 
@@ -179,3 +179,28 @@ At 400 runs per cell, these cells are expected to have fewer than 50 right or 50
 - `addr_share` 5, unmatched, at K = 5, 10 and 20 (almost no wrong decisions).
 - `addr_pool` 3, unmatched, at K = 10 and 20, and `addr_pool` 2, unmatched, at K = 20 (almost no right decisions). `addr_pool` 3, unmatched, at K = 5 is near the limit.
 - The pair-aware "both" rate at K = 2 to 10 in every churn setting, and at K = 20 in the sticky and unmatched settings.
+- The volume-only attacker on `addr_share` 5, unmatched, at K = 5 and 10 (no wrong decisions).
+
+## 8. The volume-only attacker (R = 1)
+
+**Prediction.** For each record the volume-only attacker takes the naive observer's candidate addresses and scores each by its first-hop packet count in the naive observer's windows, with no timing likelihood. Ties go to the lowest tied label, which carries the run's tie order. For K > 1 it sums the counts over the group's records. K = 1 has no grouping given. Every K > 1 rate is given a grouping of K records that you are told come from one device (purity 1, stride 1). Rates at the address level. Lead: the volume-only rate minus the naive rate on the same records and groups, in points.
+
+| Setting | K | Rate | Strict | Chance | Lead over naive |
+|---|---|---|---|---|---|
+| Control | 1 | 3.4% (2.3% to 4.4%) | 3.4% (2.4% to 4.4%) | 1.11% | −1.07 (−2.1 to −0.1) |
+| Control | 5 | 3.9% (2.8% to 5.0%) | 3.9% (2.8% to 5.1%) | 1.43% | −8.12 (−10.0 to −6.3) |
+| Control | 10 | 7.8% (4.9% to 10.8%) | 7.8% (4.9% to 10.8%) | 1.97% | −46.14 (−50.7 to −41.6) |
+| `addr_share` 5, matched | 1 | 8.9% (7.4% to 10.4%) | 8.9% (7.5% to 10.4%) | 4.79% | −1.04 (−2.3 to +0.2) |
+| `addr_share` 5, matched | 5 | 11.0% (8.8% to 13.2%) | 11.0% (8.8% to 13.2%) | 4.83% | −5.84 (−8.2 to −3.5) |
+| `addr_share` 5, matched | 10 | 12.0% (9.1% to 14.8%) | 12.0% (9.1% to 14.8%) | 4.88% | −10.93 (−14.6 to −7.3) |
+| `addr_share` 5, unmatched | 1 | 93.6% (92.6% to 94.6%) | 93.6% (92.7% to 94.6%) | 1.15% | +16.74 (+15.3 to +18.1) |
+| `addr_share` 5, unmatched | 5 | 99.8% to 100.0% | 99.8% to 100.0% | 1.49% | +0.19 (−0.1 to +0.5) |
+| `addr_share` 5, unmatched | 10 | 99.6% to 100.0% | 99.6% to 100.0% | 2.06% | +0.00 (+0.0 to +0.0) |
+
+**Basis.** The dry run, by the arithmetic above. The naive rates on the same records are 4.46%, 12.06% and 53.98% (control), 9.96%, 16.81% and 22.88% (matched) and 76.90%, 99.81% and 100.00% (unmatched).
+
+**Rule for RESULTS.** RESULTS may say "volume explains the unmatched result" only if the volume-only rate on `addr_share` 5, unmatched, is within 5 points of the naive rate at K = 1 and at K = 5. Otherwise RESULTS says "cause not examined".
+
+**Fails if** a measured rate or lead lies outside its range.
+
+**Can fail.** Yes.

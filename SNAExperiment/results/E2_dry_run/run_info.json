@@ -2,7 +2,7 @@
  "seed_set": "model (dry run)",
  "jobs": {
   "e2": {
-   "hash": "9035f00c1979554e",
+   "hash": "4b700e6300211649",
    "cells": {
     "control": [
      1,
@@ -44,14 +44,14 @@
    "runs": 40
   }
  },
- "code_commit": "bf9085aeb0c207f4eee09c022727b376af062859",
+ "code_commit": "641b83f5f4f27f05b7f8e6e572a015e7ea865ca4",
  "predictions_commit": {
-  "E2": "",
-  "E3": "",
-  "E4": "",
-  "E5": ""
+  "E2": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E3": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E4": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E5": "0260a0f877a038fb7001a181b736dff745fb7d4c"
  },
- "c2_config_hash": "c54e444f07f27a7a",
+ "main_config_hash": "c54e444f07f27a7a",
  "seeds": {
   "traffic": "1950000000 + 1000 R + run id (model seeds)",
   "models": {
@@ -76,6 +76,6 @@
  },
  "label": "dry run",
  "elapsed_min": {
-  "e2": 5.178647343317667
+  "e2": 6.813941363493601
  }
 }

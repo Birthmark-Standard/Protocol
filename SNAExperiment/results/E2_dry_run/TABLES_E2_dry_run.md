@@ -129,6 +129,31 @@ Every K > 1 rate is given a grouping of K records that you are told come from on
 | 20 | given | 1 | 1 | addr_pool 3, sticky, mean stay 10 captures, decoys matched | R = 1 | 0.00% [0.00%, 0.00%] | 0.00% | 33.60% [28.65%, 38.40%] | 6.90% | 23.81% [20.16%, 27.60%] | 378 (90 right, 288 wrong; 40 runs) | unstable, stable |
 
 
+## K = 1: the volume-only attacker, no grouping given
+
+The volume-only attacker scores each candidate address of a record (the naive observer's) by its first-hop packet count in the naive observer's windows, with no timing likelihood; for K > 1 it sums the counts over the group's records. Rate: address level. Lead over naive: the volume-only rate minus the naive rate on the same records and groups, in points.
+
+| Setting | Cell | Rate | Chance | Strict | Naive | Lead over naive | Decisions | Stability |
+|---|---|---|---|---|---|---|---|---|
+| addr_share 1, addr_pool 1 | R = 1 | 3.39% [2.64%, 4.17%] | 1.11% | 3.39% [2.69%, 4.19%] | 4.46% | -1.07 [-1.79, -0.34] | 7,965 (270 right, 7,695 wrong; 40 runs) | stable |
+| addr_share 5, decoys matched | R = 1 | 8.91% [7.82%, 10.00%] | 4.79% | 8.91% [7.89%, 10.00%] | 9.96% | -1.04 [-1.89, -0.09] | 7,965 (710 right, 7,255 wrong; 40 runs) | stable |
+| addr_share 5, decoys unmatched | R = 1 | 93.63% [92.93%, 94.35%] | 1.15% | 93.63% [92.92%, 94.34%] | 76.90% | +16.74 [+15.75, +17.77] | 7,965 (7,458 right, 507 wrong; 40 runs) | stable |
+
+
+## K > 1: the volume-only attacker
+
+Every K > 1 rate is given a grouping of K records that you are told come from one device. Purity is the share of the group's records that are that device's; stride s means the group is every s-th record of the device. The volume-only attacker scores each candidate address of a record (the naive observer's) by its first-hop packet count in the naive observer's windows, with no timing likelihood; for K > 1 it sums the counts over the group's records. Rate: address level. Lead over naive: the volume-only rate minus the naive rate on the same records and groups, in points.
+
+| K | Grouping | Purity | Stride | Setting | Cell | Rate | Chance | Strict | Naive | Lead over naive | Decisions | Stability |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | given | 1 | 1 | addr_share 1, addr_pool 1 | R = 1 | 3.93% [3.14%, 4.75%] | 1.43% | 3.93% [3.11%, 4.81%] | 12.06% | -8.12 [-9.40, -6.74] | 1,576 (62 right, 1,514 wrong; 40 runs) | stable |
+| 10 | given | 1 | 1 | addr_share 1, addr_pool 1 | R = 1 | 7.84% [5.88%, 10.17%] | 1.97% | 7.84% [5.79%, 10.10%] | 53.98% | -46.14 [-49.54, -42.93] | 778 (61 right, 717 wrong; 40 runs) | stable |
+| 5 | given | 1 | 1 | addr_share 5, decoys matched | R = 1 | 10.98% [9.40%, 12.61%] | 4.83% | 10.98% [9.41%, 12.63%] | 16.81% | -5.84 [-7.61, -4.20] | 1,576 (173 right, 1,403 wrong; 40 runs) | stable |
+| 10 | given | 1 | 1 | addr_share 5, decoys matched | R = 1 | 11.95% [9.95%, 14.04%] | 4.88% | 11.95% [9.92%, 14.04%] | 22.88% | -10.93 [-13.76, -8.44] | 778 (93 right, 685 wrong; 40 runs) | stable |
+| 5 | given | 1 | 1 | addr_share 5, decoys unmatched | R = 1 | 100.00% [100.00%, 100.00%] | 1.49% | 100.00% [100.00%, 100.00%] | 99.81% | +0.19 [+0.00, +0.44] | 1,576 (1,576 right, 0 wrong; 40 runs) | unstable |
+| 10 | given | 1 | 1 | addr_share 5, decoys unmatched | R = 1 | 100.00% [100.00%, 100.00%] | 2.06% | 100.00% [100.00%, 100.00%] | 100.00% | +0.00 [+0.00, +0.00] | 778 (778 right, 0 wrong; 40 runs) | unstable |
+
+
 ## Regression guard
 
 The control cell (every option at its default) against the reference values of the K-record attacker at R = 1: K = 1 4.67% [4.21%, 5.18%], K = 5 13.05% [11.92%, 14.21%], K = 10 51.44% [49.54%, 53.42%]. The guard holds when the two intervals overlap.
