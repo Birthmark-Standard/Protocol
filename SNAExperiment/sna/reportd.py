@@ -192,6 +192,11 @@ def row(per, share=1, pair=False, seed=0):
 
 
 # --------------------------------------------------------------------------- per experiment
+def _load(out, name):
+    """A cell's runs in run order, so the bootstrap does not depend on the order the runs finished in."""
+    return sorted(RN.load(out, name), key=lambda r: r["run"])
+
+
 def _cells(out, job):
     names = sorted(p.name[:-len(".pkl.gz")] for p in (out / "raw").glob(f"{job}__*.pkl.gz"))
     return [(n.split("__")[1], float(n.split("__")[2][1:]), n) for n in names]
@@ -206,7 +211,7 @@ def _share(job, variant):
 def rows_d1(out):
     rows = []
     for v, R, name in _cells(out, "d1"):
-        recs = RN.load(out, name)
+        recs = _load(out, name)
         temps = temperatures(recs, "naive")
         for K in DX.KS[int(R)]:
             pair = v in DX.D1_PAIR and K > 1
@@ -222,7 +227,7 @@ def rows_d1(out):
 def rows_d2(out):
     rows = []
     for v, R, name in _cells(out, "d2"):
-        recs = RN.load(out, name)
+        recs = _load(out, name)
         temps = {o: temperatures(recs, o) for o in DX.OBSERVERS}
         for K in DX.D2_KS[int(R)]:
             pers = {o: evaluate(recs, o, K, temps=temps[o]) for o in DX.OBSERVERS}
@@ -249,7 +254,7 @@ def rows_d2(out):
 def rows_d3(out):
     rows = []
     for v, R, name in _cells(out, "d3"):
-        recs = RN.load(out, name)
+        recs = _load(out, name)
         temps = temperatures(recs, "naive")
         if v.startswith("c6_"):
             plan = [(K, s, p) for K in DX.D3_C6["K"] for s in DX.D3_C6["strides"] for p in DX.D3_C6["purity"]]
@@ -282,7 +287,7 @@ def rows_d4(out):
             m = pickle.loads(p.read_bytes())
             fits[name] = dict(mc_runs=m.mc_runs, samples=m.samples.get("y", 0), records=m.samples.get("gV", 0))
     for v, R, name in _cells(out, "d4"):
-        recs = RN.load(out, name)
+        recs = _load(out, name)
         for mname in DX.D4_MODELS:
             key = "naive" if mname == "main" else mname
             temps = temperatures(recs, key)
