@@ -1,7 +1,8 @@
 """Experiments E2 to E5: the K-record attacker (sna/krecord.py) under conditions less favourable to it.
 
 E2  address sharing and churn: the wire shows an address, which several identities may share and an identity may
-    change (params addr_share, addr_pool, addr_mode); the attacker names an address.
+    change (params addr_share, addr_pool, addr_mode); the attacker names an address. On three cells a volume-only
+    attacker names the address with the most first-hop packets in the naive observer's windows.
 E3  observer strength and decoy realism: the naive observer; the rate-aware observer with Poisson counts
     (sna/decoys.py, at the address level) and with counts fitted per workload; the capture-aware observer; and the
     capture-distinct oracle (an upper bound), under W0 to W3, W3mis, W1mis and W2mis, and one cell with address
@@ -79,6 +80,7 @@ E2 = {"control": {}, "share2": dict(addr_share=2), "share5": dict(addr_share=5),
       "share5pool2": dict(addr_share=5, addr_pool=2)}
 E2_CELLS = {v: ((1, 100) if v in ("control", "share5", "pool2") else (1,)) for v in E2}
 E2_PAIR = ("pool2", "pool3", "pool2u", "pool3u", "sticky3", "share5pool2")
+E2_VOLUME = ("control", "share5", "share5u")    # the volume-only attacker, at R = 1
 E3 = {"W0": {}, "W1": dict(workload="W1"), "W2": dict(workload="W2"), "W3": dict(workload="W3"),
       "W3mis": dict(workload="W3mis"), "W1mis": dict(workload="W1mis"), "W2mis": dict(workload="W2mis"),
       "share5u": dict(addr_share=5, addr_share_decoy=1)}
@@ -336,6 +338,17 @@ def observer_pass(cand, g, u, truth_sub=None, truth_dev=None):
     return KR.vectors(col, n)
 
 
+class Flat:
+    """The volume-only attacker's density: 1 wherever the naive observer's density g is nonzero, 0 elsewhere. Under it an
+    address's score is the log of its count of the first-hop packets the naive observer sums over for the record."""
+
+    def __init__(self, g):
+        self.g, self.support = g, g.support
+
+    def __call__(self, y):
+        return np.where(np.isfinite(self.g(y)), 0.0, -np.inf)
+
+
 def base_pass(run, m, R, run_id):
     """The naive observer through attacks.compute, with the tie order drawn from TIE_SEED, the cell and the run id.
     Returns (tables, collector)."""
@@ -546,6 +559,9 @@ def work(out, job, R, variant, run_id):
         kw["rate_fit_model"] = dict(runs=rf["runs"], pi_real=rf["pi_real"], real_mean=float(np.mean(rf["real"])),
                                     real_sd=float(np.std(rf["real"])), decoy_mean=float(np.mean(rf["decoy"])),
                                     decoy_sd=float(np.std(rf["decoy"])), n_real=len(rf["real"]), n_decoy=len(rf["decoy"]))
+    if job == "e2" and variant in E2_VOLUME and R == 1:
+        obs["volume"] = pack(*observer_pass(cand, Flat(m.pdf["g"]), u, tab["_rec"]["sub"].astype(np.int64),
+                                            tab["_rec"]["dev"]))
     if job == "e4":
         kw["others"] = others(run, tab, R, run_id, cand, m.pdf["g"])
     if job == "e5":
@@ -586,7 +602,8 @@ def job_hash(job):
     j = JOBS[job]
     blob = json.dumps(dict(job=job, cells=j["cells"], variants=j["variants"], base=P.Config().hash_dict(),
                            main_config_hash=E_PARAMS["main_config_hash"], models=models_needed(job),
-                           observers=OBSERVERS if job == "e3" else None), sort_keys=True, default=str)
+                           observers=OBSERVERS if job == "e3" else None,
+                           volume=E2_VOLUME if job == "e2" else None), sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 

@@ -330,3 +330,30 @@ def test_w1mis_w2mis_keep_the_earlier_rule():
 
 def test_new_w1_leaves_other_workloads_alone():
     assert _fingerprint(S.simulate(_cfg(R=100, workload="Wmis"), 3)) == BEFORE[(100, "Wmis")]
+
+
+def test_volume_attacker_counts_the_naive_observers_packets(small_models):
+    """Each candidate address of the naive observer, scored by its count of first-hop packets inside the record's
+    window where the naive density is nonzero; the same addresses as the naive observer."""
+    run = S.simulate(_cfg(), 25)
+    tab, col = EE.base_pass(run, small_models, 1, 0)
+    cand, u, g = tab["_cand"], tab["_rec"]["u"], small_models.pdf["g"]
+    labs, _ = KR.vectors(col, u.size)
+    lv, sv = EE.observer_pass(cand, EE.Flat(g), u)
+    lo, hi = AT._band(u, g)
+    for i in range(0, u.size, max(1, u.size // 40)):
+        assert np.array_equal(lv[i], labs[i])
+        k = np.nonzero((cand["t"] >= lo[i]) & (cand["t"] < hi[i]))[0]
+        k = k[np.isfinite(g(u[i] - cand["t"][k]))]
+        a, c = np.unique(cand["dev"][k], return_counts=True)
+        assert np.array_equal(a, lv[i]) and np.array_equal(c, np.rint(np.exp(sv[i])).astype(int))
+
+
+def test_volume_decision_sums_counts_and_breaks_ties_by_label():
+    lab = lambda *x: np.array(x, np.int64)  # noqa: E731
+    sc = lambda *x: np.log(np.array(x, float)).astype(np.float32)  # noqa: E731
+    recs = [(lab(3, 5, 9), sc(4, 1, 2)), (lab(5, 9), sc(6, 1))]
+    r = RE.decide_volume(recs, np.array([5]), 5)          # 3: 4, 5: 7, 9: 3
+    assert r["ok"] == 1 and r["strict"] == 1 and r["nall"] == 2 and r["ch"] == 0.5
+    r = RE.decide_volume([(lab(3, 5), sc(2, 2))], np.array([5]), 5)
+    assert r["ok"] == 0                                    # a tie goes to the lowest label

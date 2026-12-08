@@ -164,6 +164,33 @@ def decide(recs, T, pool, mode, pair=False):
     return res
 
 
+VOLUME_K = (1, 5, 10)
+
+
+def decide_volume(recs, pool, mode):
+    """One decision of the volume-only attacker on records [(labels, scores)] told to share a device: each address's
+    first-hop packet count in the naive observer's windows (the exp of its volume score), summed over the records; the
+    address with the highest sum. Equal sums go to the lowest label; labels carry the run's tie order. Right, strict and
+    chance as decide."""
+    recs = [(lab, sc) for lab, sc in recs if lab.size]
+    res = dict(ok=0, strict=0, ch=0.0, chs=0.0, nall=0)
+    if not recs:
+        return res
+    U = np.unique(np.concatenate([lab for lab, _ in recs]))
+    tot = np.zeros(U.size)
+    present = np.zeros((len(recs), U.size), bool)
+    for i, (lab, sc) in enumerate(recs):
+        pos = np.searchsorted(U, lab)
+        tot[pos] += np.rint(np.exp(np.asarray(sc, float)))
+        present[i, pos] = True
+    pick = U[int(np.argmax(tot))]
+    allp = U[present.all(0)]
+    n, k = allp.size, int(np.isin(allp, pool).sum())
+    res.update(ok=int(np.isin(pick, pool)), strict=int(pick == mode), nall=n,
+               ch=(k / n) if n else 0.0, chs=(float(mode in allp) / n) if n else 0.0)
+    return res
+
+
 def groups(meta, K, stride):
     """Disjoint groups of K records of one device: the device's records in time order, split into stride interleaved
     sequences (every stride-th record), each cut into consecutive groups of K. [(rows, identity)]."""
@@ -181,7 +208,7 @@ def groups(meta, K, stride):
 
 def evaluate(recs, key, K, stride=1, purity=1.0, pair=False, temps=None):
     """Per run, the sums over the cell's K-record decisions."""
-    temps = temps or temperatures(recs, key)
+    temps = temps or ({0: 1.0, 1: 1.0} if key == "volume" else temperatures(recs, key))
     per = []
     for r in recs:
         T = temps[r["run"] % 2]
@@ -204,7 +231,9 @@ def evaluate(recs, key, K, stride=1, purity=1.0, pair=False, temps=None):
                     items[w_] = (ol[j], os_[j])
             vals, cnt = np.unique(meta["addr"][rows], return_counts=True)
             mode = int(vals[np.argmax(cnt)])
-            if key in EE.CAPTURE_OBSERVERS and K > 1 and not nrep:
+            if key == "volume":
+                res = decide_volume(items, meta["pools"][d], mode)
+            elif key in EE.CAPTURE_OBSERVERS and K > 1 and not nrep:
                 res = decide_distinct(items, [(cids[i], cL[i]) for i in rows], cap_addr, T, meta["pools"][d], mode)
             else:
                 res = decide(items, T, meta["pools"][d], mode, pair)
@@ -293,6 +322,17 @@ def rows_e2(out):
             rows.append(dict(experiment="E2", variant=v, cell=f"R = {R:g}", observer="naive", K=K,
                              grouping="given" if K > 1 else "none", purity=1.0, stride=1,
                              **row(per, _share("e2", v), pair, seed=_seed(v, R, K))))
+            if v in EE.E2_VOLUME and R == 1 and K in VOLUME_K and "volume" in recs[0]["obs"]:
+                pv = evaluate(recs, "volume", K)
+                for p in pv:
+                    p["K"] = K
+                r_ = dict(experiment="E2", variant=v, cell=f"R = {R:g}", observer="volume", K=K,
+                          grouping="given" if K > 1 else "none", purity=1.0, stride=1,
+                          **row(pv, _share("e2", v), seed=_seed(v, R, K, "volume")))
+                r_["naive"] = rows[-1]["rate"]
+                r_["lead"], r_["lead_lo"], r_["lead_hi"] = boot_diff(
+                    [p["ok"] for p in pv], [p["ok"] for p in per], [p["n"] for p in pv], _seed(v, R, K, "volume", "lead"))
+                rows.append(r_)
     return rows
 
 
@@ -430,6 +470,8 @@ def render(job, rows, dry):
              ("Purity", lambda r: f"{r['purity']:g}" if job != "e4" else f"{r['purity']:g} (actual {r['purity_realized']:.2f})"),
              ("Stride", lambda r: str(r["stride"]))]
     tail = [("Decisions", n_), ("Stability", stab)]
+    vol = [r for r in rows if r.get("observer") == "volume"]
+    rows = [r for r in rows if r.get("observer") != "volume"]
     k1 = [r for r in rows if r.get("K") == 1]
     kk = [r for r in rows if r.get("K", 0) > 1]
     if job == "e2":
@@ -455,6 +497,21 @@ def render(job, rows, dry):
                                             ("Naive", lambda r: pct(r["rate"], r["lo"], r["hi"])), ("Decisions", n_),
                                             ("Stability (both, either)", lambda r: ", ".join(
                                                 "stable" if r[f"pair_{k}_stable"] else "unstable" for k in ("both", "one")))]))
+        if vol:
+            vcols = [("Setting", var), ("Cell", lambda r: r["cell"]), rate, chance, strict,
+                     ("Naive", lambda r: pct(r["naive"])),
+                     ("Lead over naive", lambda r: f"{100 * r['lead']:+.2f} [{100 * r['lead_lo']:+.2f}, "
+                                                   f"{100 * r['lead_hi']:+.2f}]")] + tail
+            vcap = ("The volume-only attacker scores each candidate address of a record (the naive observer's) by its "
+                    "first-hop packet count in the naive observer's windows, with no timing likelihood; for K > 1 it sums "
+                    "the counts over the group's records. Rate: address level. Lead over naive: the volume-only rate minus "
+                    "the naive rate on the same records and groups, in points.")
+            L.append("\n## K = 1: the volume-only attacker, no grouping given\n")
+            L.append(vcap + "\n")
+            L.append(_k1_table([r for r in vol if r["K"] == 1], vcols))
+            L.append("\n## K > 1: the volume-only attacker\n")
+            L.append(HANDICAP + " " + vcap + "\n")
+            L.append(_k1_table([r for r in vol if r["K"] > 1], group + vcols))
         ctl = {r["K"]: r for r in rows if r["variant"] == "control" and r["cell"] == "R = 1"}
         if ctl:
             L.append("\n## Regression guard\n")
