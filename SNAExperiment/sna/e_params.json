@@ -1,0 +1,11 @@
+{
+ "description": "Inputs of E2 to E5: the main configuration's calibrated D and windows, and its configuration hash. Generated once from the main experiment's run_info.json.",
+ "D": 1168.2274123090758,
+ "warmup": 2616.7514729560535,
+ "window": 3600.0,
+ "cooldown": 2616.7514729560535,
+ "window_R1": 233645.48246181518,
+ "window_R100": 7200.0,
+ "window_E4_R100": 36000.0,
+ "main_config_hash": "c54e444f07f27a7a"
+}

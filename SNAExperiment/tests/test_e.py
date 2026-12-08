@@ -264,3 +264,26 @@ def test_e1_worker_reads_the_seed_set(tmp_path):
     assert EX.seed_set_of(tmp_path) == "c2"
     (tmp_path / "run_info.json").write_text(json.dumps({"seed_set": "e1"}))
     assert EX.seed_set_of(tmp_path) == "e1"
+
+
+def test_e_params_equal_the_main_run_info():
+    import json
+    from pathlib import Path
+    from sna import experiment as EX
+    p = Path(__file__).resolve().parent.parent / "results" / "C" "2" / "run_info.json"
+    if not p.exists():
+        pytest.skip("the main experiment's run_info.json is not here")
+    d = json.loads(p.read_text())
+    e = EE.E_PARAMS
+    assert e["D"] == d["D"]["main"] and e["main_config_hash"] == d["config_hash"] == EX.config_hash()
+    for k in ("warmup", "window", "cooldown"):
+        assert e[k] == d["windows"]["main"][k]
+    assert e["window_R1"] == EX.window_s(1, e["D"], e["window"])
+
+
+def test_no_e_code_reads_the_main_results_folder():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent / "sna"
+    needle = "results/" + "C2"
+    for f in ("eexp.py", "reporte.py", "e_params.json", "cli.py", "report.py"):
+        assert needle not in (root / f).read_text(), f

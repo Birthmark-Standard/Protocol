@@ -53,8 +53,9 @@ RATE_FIT_RUNS = {1: 200, 100: 20}              # model runs per cell for the fit
 TIE_SEED, OTHERS_SEED, SIGN_SEED, PURITY_SEED, BOOT_SEED, GAMMA_SEED = (19_000_000, 19_100_000, 19_200_000, 19_300_000,
                                                                        19_400_000, 19_500_000)
 SEED_SETS = ST.SEED_SETS
-R100_WINDOW = ST.C4_WINDOW_R100                # E2, E3 at R = 100: C4's 2-hour window
-E4_R100_WINDOW = 10 * 3600.0                   # E4 at R = 100: a device needs 25 records for K = 5 at stride 5
+E_PARAMS = json.loads((Path(__file__).resolve().parent / "e_params.json").read_text())
+R100_WINDOW = E_PARAMS["window_R100"]          # E2, E3 at R = 100: a 2-hour window
+E4_R100_WINDOW = E_PARAMS["window_E4_R100"]    # E4 at R = 100: a device needs 25 records for K = 5 at stride 5
 N_OTHERS = 400                                 # E4: records of other identities scored per run, for impure groups
 PAIR_TOP = 20                                  # the pair-aware attacker's candidate addresses
 
@@ -114,10 +115,19 @@ def traffic(out, R, run_id):
     return eval_seed(R, run_id) if _C[key] == SEED_SETS[0] else dry_seed(R, run_id)
 
 
+def cell_config(R, window=None, **kw):
+    """The main configuration of one cell, with the D and windows of e_params.json, 100 decoys in flight, and the
+    given options. Without a window, the scored window of R = 1 is extended to 200 real records per run."""
+    D = E_PARAMS["D"]
+    measure = EX.window_s(R, D, E_PARAMS["window"]) if window is None else window
+    return P.Config(real_rate=R / D, decoy_rate=EX.DECOYS / D, measure_s=measure, warmup_len=E_PARAMS["warmup"],
+                    cooldown_len=E_PARAMS["cooldown"], **kw)
+
+
 def config(job, variant, R):
     kw = dict(e2=E2, e3=E3, e4=E4, e5=E5)[job][variant]
     window = None if R == 1 else (E4_R100_WINDOW if job == "e4" else R100_WINDOW)
-    return ST.cell_config(R, window=window, **kw)
+    return cell_config(R, window=window, **kw)
 
 
 def main_config():
@@ -573,7 +583,7 @@ def tasks(out, job, runs, done, runs_of=None):
 def job_hash(job):
     j = JOBS[job]
     blob = json.dumps(dict(job=job, cells=j["cells"], variants=j["variants"], base=P.Config().hash_dict(),
-                           c2=ST.c2_info()["config_hash"], models=models_needed(job),
+                           main_config_hash=E_PARAMS["main_config_hash"], models=models_needed(job),
                            observers=OBSERVERS if job == "e3" else None), sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
@@ -604,7 +614,7 @@ def run(out, jobs, runs=None, workers="auto", label=None, dry=False):
         label = label if (label or "").startswith("dry") else "dry run" + (f": {label}" if label else "")
     info.setdefault("code_commit", ST.git_commit())
     info.setdefault("predictions_commit", {e: ST.git_commit(ROOT / f"PREDICTIONS_{e}.md") for e in ("E2", "E3", "E4", "E5")})
-    info.setdefault("c2_config_hash", ST.c2_info()["config_hash"])
+    info.setdefault("main_config_hash", E_PARAMS["main_config_hash"])
     info.setdefault("seeds", dict(traffic=(f"sha256 of '{EVAL_TAG}', the volume and the run id" if not dry else
                                            f"{DRY_SEED0} + 1000 R + run id (model seeds)"),
                                   models={k: MODEL_SEED0 + v for k, v in SLOT.items()}, tie=TIE_SEED, others=OTHERS_SEED,
