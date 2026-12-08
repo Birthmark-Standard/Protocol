@@ -19,6 +19,7 @@ E1 runs the main experiment and its controls: the passive observer, the six serv
 ## Sources of numbers
 
 - **Dry run:** `results/E1_dry_run/`, 6 runs per cell of every configuration, on dry-run seeds (1,970,000,000 + 1,000 R + run id), at commit `bf9085a`: `python -m sna run --seeds e1_dry --runs 6`. Its figures step stopped on the machine that ran it (a broken image library); every table was written.
+- **R = 1 dry run:** `results/E1_dry_run_r1/`, 30 runs of every R = 1 cell of every configuration, on dry-run seeds no earlier run used (1,980,000,000 + 1,000 R + run id), at commit `fe463ca`: `python -m sna run --seeds e1_dry_r1 --runs 30 --r 1`. Its calibration gives the same D for every configuration. Its figures step stopped on the same machine; every table was written. Item 2's R = 1 counts come from it; every other item keeps the 6-run dry run.
 
 ## Arithmetic used throughout
 
@@ -36,22 +37,16 @@ E1 runs the main experiment and its controls: the passive observer, the six serv
 
 ## 2. Counts in flight
 
-**Prediction.** The mean number of real transactions in flight and the mean number of decoys in flight, per cell of every configuration. Eight counts, whose dry-run value is more than 3% from its target, have their own range:
+**Prediction.** The mean number of real transactions in flight and the mean number of decoys in flight, per cell of every configuration. Two counts, whose 6-run dry-run value is more than 3% from its target, have their own range:
 
 | Configuration | Cell | Count | Range |
 |---|---|---|---|
-| Main | R = 1 | Real | 0.938 to 0.997 |
-| Every hold off | R = 1 | Real | 0.780 to 1.029 |
-| Every hold off | R = 1 | Decoys | 81.0 to 106.4 |
 | Every hold off | R = 100 | Real | 98.4 to 115.4 |
 | Every hold off | R = 100 | Decoys | 96.7 to 112.4 |
-| Credential path sets the record time | R = 1 | Real | 0.923 to 0.983 |
-| Content paths set the record time | R = 1 | Real | 0.934 to 1.005 |
-| F content path sets the record time | R = 1 | Real | 0.887 to 0.973 |
 
 Every other count is within 3% of its target: R for the real count, 100 for the decoy count.
 
-**Basis.** The calibration brings both counts within 3% at R = 150. Dry run, 6 runs per cell, mean [cluster-bootstrap interval]: main R = 1 real 0.967 [0.949, 0.992]; every hold off R = 1 real 0.905 [0.837, 1.020] and decoys 93.73 [85.87, 104.63], R = 100 real 106.91 [101.08, 113.58] and decoys 104.51 [99.21, 110.81]; credential path R = 1 real 0.953 [0.929, 0.974]; content paths R = 1 real 0.970 [0.940, 0.993]; F content path R = 1 real 0.930 [0.897, 0.960]. The own ranges follow the arithmetic above. Every other count lies within 2.1% of its target, the largest being every hold off at R = 300 (real 296.86, −1.05%; decoys 98.55, −1.45%) and the content paths at R = 300 (decoys 102.03, +2.03%).
+**Basis.** The calibration brings both counts within 3% at R = 150. R = 1, the 30-run dry run, mean [cluster-bootstrap interval]: main real 1.002 [0.975, 1.028] and decoys 99.58 [98.57, 100.51]; every hold off real 0.975 [0.942, 1.010] and decoys 97.70 [95.20, 100.12]; credential path real 1.005 [0.981, 1.028] and decoys 100.27 [99.99, 100.57]; content paths real 1.014 [0.986, 1.042] and decoys 100.18 [99.86, 100.52]; F content path real 1.010 [0.985, 1.037] and decoys 100.11 [99.74, 100.43]. Every R = 1 count lies within 3% of its target (the largest gap is every hold off: real −2.45%, decoys −2.30%), so no R = 1 count has its own range; the six R = 1 rows of the earlier table (main real; every hold off real and decoys; credential path, content paths and F content path real) are dropped. R = 100 and 300, the 6-run dry run: every hold off at R = 100, real 106.91 [101.08, 113.58] and decoys 104.51 [99.21, 110.81], has its own range by the arithmetic above. Every other R = 100 and 300 count lies within 2.1% of its target, the largest being every hold off at R = 300 (real 296.86, −1.05%; decoys 98.55, −1.45%) and the content paths at R = 300 (decoys 102.03, +2.03%).
 
 **Fails if** a count with its own range lies outside it, or any other count is more than 3% from its target.
 
