@@ -20,7 +20,7 @@ E5 asks how much of the K-record result needs a perfectly specified attacker, an
 
 ## Sources of numbers
 
-- **Dry run:** `results/E5_dry_run/`, 40 runs per cell on dry-run seeds, at commit `bf9085a`, with every model above.
+- **Dry run:** `results/E5_dry_run/`, 40 runs per cell on dry-run seeds, at commit `641b83f`, with every model above.
 
 ## Arithmetic used throughout
 
@@ -71,14 +71,27 @@ At K = 10, rung 1 is below rung 0 and rung 2 below rung 1, intervals apart. At K
 
 ## 3. W1
 
-**Prediction.** Under W1 every model's rate is below its chance rate at every K: 0.00% to 0.83% at K = 1, 0.00% to 0.35% at K = 5 and 0.00% to 0.38% at K = 10, against chance of 1.2% to 3.1%.
+**Prediction.** Under W1 every identity, real or decoy, draws its rate multiplier alike. K = 1 has no grouping given. Every K > 1 rate is given a grouping of K records that you are told come from one device (purity 1, stride 1). Rung 0 repeats E3 (W1, naive observer).
 
-**Basis.** The dry run: 0.07% to 0.45% at K = 1, 0.00% to 0.13% at K = 5 and 0.00% at K = 10, for every model.
+| Model | K = 1 | K = 5 | K = 10 |
+|---|---|---|---|
+| n = 1 | 1.87% (0.17% to 3.6%) | 1.76% (0.00% to 3.8%) | 0.86% (0.00% to 2.2%) |
+| n = 3 | 1.86% (0.05% to 3.7%) | 1.76% (0.00% to 3.7%) | 0.86% (0.00% to 2.2%) |
+| n = 10 | 1.80% (0.14% to 3.5%) | 1.83% (0.00% to 4.0%) | 0.86% (0.00% to 2.2%) |
+| n = 30 | 1.77% (0.16% to 3.4%) | 1.76% (0.00% to 3.8%) | 1.00% (0.00% to 2.5%) |
+| Rung 0 | repeats E3 | repeats E3 | repeats E3 |
+| Rung 1 | 1.62% (0.09% to 3.2%) | 1.69% (0.00% to 3.5%) | 0.86% (0.00% to 2.2%) |
+| Rung 2 | 1.15% (0.01% to 2.3%) | 0.98% (0.00% to 2.1%) | 0.57% (0.00% to 1.55%) |
+| Rung 3 | 1.75% (0.17% to 3.3%) | 1.90% (0.00% to 4.1%) | 1.00% (0.00% to 2.5%) |
 
-**Fails if** a measured rate lies outside its range, or is at or above its chance rate.
+Whether a rate lies above or below its chance rate is not predicted: chance is 1.22% to 1.42% at K = 1, 1.48% to 2.11% at K = 5 and 1.77% to 2.91% at K = 10, and every range spans it.
+
+**Basis.** The dry run, by the arithmetic above.
+
+**Fails if** a measured rate lies outside its range.
 
 **Can fail.** Yes.
 
 ## 4. Cells expected to miss the stability rule
 
-From the dry run's rates, at 400 runs per cell: every W1 row at K = 5 and K = 10, and W1 at K = 1 under rung 2.
+From the dry run's rates, at 400 runs per cell: W1 at K = 10 under rung 2 (about 40 right decisions). Every other W1 row at K = 10 is near the limit (about 60 to 70 right decisions).
