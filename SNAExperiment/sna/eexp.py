@@ -1,23 +1,25 @@
-"""Experiments D1 to D4: the K-record attacker of C4 (sna/krecord.py) under conditions C4 did not cover.
+"""Experiments E2 to E5: the K-record attacker (sna/krecord.py) under conditions less favourable to it.
 
-D1  address sharing and churn: the wire shows an address, which several identities may share and an identity may
+E2  address sharing and churn: the wire shows an address, which several identities may share and an identity may
     change (params addr_share, addr_pool, addr_mode); the attacker names an address.
-D2  observer strength and decoy realism: the naive observer, the rate-aware observer (C3's discounting attacker,
-    sna/decoys.py, at the address level), the capture-aware observer, and the capture-distinct oracle (an upper
-    bound), under W0 to W3 and W3mis, and one cell with address sharing whose decoys do not share.
-D3  grouping: the K records are every s-th record of the device (stride), and a share of them may belong to other
-    identities (purity); also the two candidates of C6.
-D4  attacker specification: the observer's models fitted on fewer model runs, and on configurations whose holds are
+E3  observer strength and decoy realism: the naive observer; the rate-aware observer with Poisson counts
+    (sna/decoys.py, at the address level) and with counts fitted per workload; the capture-aware observer; and the
+    capture-distinct oracle (an upper bound), under W0 to W3 and W3mis, and one cell with address sharing whose
+    decoys do not share.
+E4  grouping: the K records are every s-th record of the device (stride), and a share of them may belong to other
+    identities (purity).
+E5  attacker specification: the observer's models fitted on fewer model runs, and on configurations whose holds are
     mis-set, or as one gamma density with no per-hop structure.
 
-Only the passive observer is scored. Every K > 1 attacker is told a grouping of K records that come from one device.
+Only the passive observer is scored. Every K > 1 attacker is given a grouping of K records that it is told come from
+one device.
 
 Truth. A record's device is its identity. Under the address layer the attacker names an address, and the address is
 right when it belongs to the identity's pool. The strict version counts it right only when it is the address the
 group's records used most. Chance is a uniform guess among the addresses feasible in every record of the group.
 
-Seeds. Evaluation: the first 8 bytes of SHA-256 of 'sna-d-fresh|R=<R>|run=<run id>'. Models: MODEL_SEED0 onward.
-Dry runs: DRY_SEED0 + 1000 R + run id. None is used by any earlier experiment, run or model.
+Seeds. Evaluation: the first 8 bytes of SHA-256 of 'sna-e-eval|R=<R>|run=<run id>', shifted right one bit. Models:
+MODEL_SEED0 onward. Dry runs: DRY_SEED0 + 1000 R + run id. None is used by any earlier experiment, run or model.
 """
 from __future__ import annotations
 
@@ -33,7 +35,6 @@ from scipy import stats as SS
 
 from . import analyze as AN
 from . import attacks as AT
-from . import coalition as CO
 from . import decoys as DC
 from . import devscore as DS
 from . import experiment as EX
@@ -44,49 +45,51 @@ from . import sim as S
 from . import stronger as ST
 
 ROOT = ST.ROOT
-EVAL_TAG = "sna-d-fresh"
-MODEL_SEED0 = 1_800_000_000
-DRY_SEED0 = 1_850_000_000
-SLOT = dict(main=0, rate=100_000, mis1=200_000, mis2=300_000, otc=400_000, capture=500_000)
+EVAL_TAG = "sna-e-eval"
+MODEL_SEED0 = 1_900_000_000
+DRY_SEED0 = 1_950_000_000
+SLOT = dict(main=0, rate=100_000, mis1=200_000, mis2=300_000, capture=500_000, rate_fit=600_000)
+RATE_FIT_RUNS = {1: 200, 100: 20}              # model runs per cell for the fitted count model
 TIE_SEED, OTHERS_SEED, SIGN_SEED, PURITY_SEED, BOOT_SEED, GAMMA_SEED = (19_000_000, 19_100_000, 19_200_000, 19_300_000,
                                                                        19_400_000, 19_500_000)
 SEED_SETS = ST.SEED_SETS
-R100_WINDOW = ST.C4_WINDOW_R100                # D1, D2 at R = 100: C4's 2-hour window
-D3_R100_WINDOW = 10 * 3600.0                   # D3 at R = 100: a device needs 25 records for K = 5 at stride 5
-N_OTHERS = 400                                 # D3: records of other identities scored per run, for impure groups
+R100_WINDOW = ST.C4_WINDOW_R100                # E2, E3 at R = 100: C4's 2-hour window
+E4_R100_WINDOW = 10 * 3600.0                   # E4 at R = 100: a device needs 25 records for K = 5 at stride 5
+N_OTHERS = 400                                 # E4: records of other identities scored per run, for impure groups
 PAIR_TOP = 20                                  # the pair-aware attacker's candidate addresses
 
 KS = {1: (1, 2, 3, 5, 10, 20), 100: (1, 5)}
-D2_KS = {1: (1, 5, 10), 100: (1,)}
-D3_KS = (3, 5, 10, 20)
-D3_STRIDES = (1, 2, 5, 10)
-D3_PURITY = ((1.0, (1, 2, 5, 10)), (0.8, (1, 5)), (0.5, (1, 5)))
-D3_R100 = dict(K=(5,), strides=(1, 5), purity=(1.0, 0.8))
-D3_C6 = dict(K=(5, 10), strides=(1, 5), purity=(1.0,))
-D4_KS = (1, 5, 10)
+E3_KS = {1: (1, 5, 10), 100: (1,)}
+E4_KS = (3, 5, 10, 20)
+E4_STRIDES = (1, 2, 5, 10)
+E4_PURITY = ((1.0, (1, 2, 5, 10)), (0.8, (1, 5)), (0.5, (1, 5)))
+E4_R100 = dict(K=(5,), strides=(1, 5), purity=(1.0, 0.8))
+E5_KS = (1, 5, 10)
 LC_RUNS = (1, 3, 10, 30)
 HOLDS = ("relay1_mean", "relay2_mean", "dev_cred_mean", "dev_content_mean", "c_hold_mean", "v_hold_mean", "fanout_mean",
          "gk_mean", "cs_mean", "pm_mean")
 RUNG_FACTOR = {1: (0.75, 1.25), 2: (0.5, 2.0)}   # (down, up) for each rung
 
-D1 = {"control": {}, "share2": dict(addr_share=2), "share5": dict(addr_share=5), "share20": dict(addr_share=20),
+E2 = {"control": {}, "share2": dict(addr_share=2), "share5": dict(addr_share=5), "share20": dict(addr_share=20),
       "share5u": dict(addr_share=5, addr_share_decoy=1),
       "pool2": dict(addr_pool=2), "pool3": dict(addr_pool=3),
       "pool2u": dict(addr_pool=2, addr_pool_decoy=1), "pool3u": dict(addr_pool=3, addr_pool_decoy=1),
       "sticky3": dict(addr_pool=3, addr_mode="sticky", addr_stay=10.0),
       "share5pool2": dict(addr_share=5, addr_pool=2)}
-D1_CELLS = {v: ((1, 100) if v in ("control", "share5", "pool2") else (1,)) for v in D1}
-D1_PAIR = ("pool2", "pool3", "pool2u", "pool3u", "sticky3", "share5pool2")
-D2 = {"W0": {}, "W1": dict(workload="W1"), "W2": dict(workload="W2"), "W3": dict(workload="W3"),
+E2_CELLS = {v: ((1, 100) if v in ("control", "share5", "pool2") else (1,)) for v in E2}
+E2_PAIR = ("pool2", "pool3", "pool2u", "pool3u", "sticky3", "share5pool2")
+E3 = {"W0": {}, "W1": dict(workload="W1"), "W2": dict(workload="W2"), "W3": dict(workload="W3"),
       "W3mis": dict(workload="W3mis"), "share5u": dict(addr_share=5, addr_share_decoy=1)}
-D2_CELLS = {v: ((1,) if v == "share5u" else (1, 100)) for v in D2}
-D3 = {"W0": {}, "c6_cp": "cp_W0", "c6_otc": "otc_W0"}
-D3_CELLS = {"W0": (1, 100), "c6_cp": (1,), "c6_otc": (1,)}
-D4 = {"W0": {}, "W1": dict(workload="W1")}
-D4_CELLS = {"W0": (1,), "W1": (1,)}
-D4_MODELS = tuple(f"lc{n}" for n in LC_RUNS) + ("main", "mis1", "mis2", "gamma")
-OBSERVERS = ("naive", "rate", "capture", "oracle")
-LABEL = {"naive": "naive observer", "rate": "rate-aware observer", "capture": "capture-aware observer",
+E3_CELLS = {v: ((1,) if v == "share5u" else (1, 100)) for v in E3}
+E4 = {"W0": {}}
+E4_CELLS = {"W0": (1, 100)}
+E5 = {"W0": {}, "W1": dict(workload="W1")}
+E5_CELLS = {"W0": (1,), "W1": (1,)}
+E5_MODELS = tuple(f"lc{n}" for n in LC_RUNS) + ("main", "mis1", "mis2", "gamma")
+OBSERVERS = ("naive", "rate", "rate_fit", "capture", "oracle")
+CAPTURE_OBSERVERS = ("capture", "oracle")
+LABEL = {"naive": "naive observer", "rate": "rate-aware observer, Poisson counts (misspecified)",
+         "rate_fit": "rate-aware observer, counts fitted per workload", "capture": "capture-aware observer",
          "oracle": "capture-distinct oracle (upper bound: told capture membership)"}
 
 
@@ -112,10 +115,8 @@ def traffic(out, R, run_id):
 
 
 def config(job, variant, R):
-    if job == "d3" and variant.startswith("c6_"):
-        return ST.c6_config(R, D3[variant])
-    kw = dict(d1=D1, d2=D2, d3=D3, d4=D4)[job][variant]
-    window = None if R == 1 else (D3_R100_WINDOW if job == "d3" else R100_WINDOW)
+    kw = dict(e2=E2, e3=E3, e4=E4, e5=E5)[job][variant]
+    window = None if R == 1 else (E4_R100_WINDOW if job == "e4" else R100_WINDOW)
     return ST.cell_config(R, window=window, **kw)
 
 
@@ -138,7 +139,6 @@ def _model_path(out, name):
 
 
 def build_model(name):
-    from . import onetime as OT
     if name == "main":
         return AT.build_models(main_config(), seed0=MODEL_SEED0 + SLOT["main"])
     if name.startswith("lc"):
@@ -147,9 +147,6 @@ def build_model(name):
         return AT.build_models(misspecified(int(name[3])), seed0=MODEL_SEED0 + SLOT[name])
     if name == "gamma":
         return gamma_model(model(None, "main"))
-    if name == "otc":
-        cfg = P.Config(candidate=P.CANDIDATES[1], **ST.VALIDATORS)
-        return OT.build_models(cfg, seed0=MODEL_SEED0 + SLOT["otc"])
     if name == "capture":
         return capture_model(MODEL_SEED0 + SLOT["capture"])
     raise KeyError(name)
@@ -167,7 +164,7 @@ def model(out, name):
             if p is not None:
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(pickle.dumps(m))
-                print(f"models (D, {name}): {time.time() - t:.0f} s", flush=True)
+                print(f"models (E, {name}): {time.time() - t:.0f} s", flush=True)
             _C[("model", name)] = m
     return _C[("model", name)]
 
@@ -218,7 +215,7 @@ def capture_model(seed0, min_samples=600_000):
 
 
 def rate_model(cfg, seeds):
-    """C3's rate model (sna/decoys.py) at the address level: the mean captures over the run's span of an address that
+    """The Poisson rate model of sna/decoys.py at the address level: the mean captures over the run's span of an address that
     holds a real device and of one that holds decoys only, and the share of addresses that hold a real device."""
     real, dec, n_r, n_all = [], [], 0, 0
     for sd in seeds:
@@ -237,6 +234,46 @@ def rate_model(cfg, seeds):
         dec.append(c[~holds])
     return dict(lam_real=float(np.concatenate(real).mean()), lam_decoy=float(np.concatenate(dec).mean()),
                 pi_real=n_r / n_all)
+
+
+def rate_fit_model(cfg, seeds):
+    """The fitted count model: each address's captures over the run's span (its first-hop packets / 3), for addresses
+    that hold a real device and for decoy-only addresses, pooled over model runs of the same cell and workload, and
+    the share of addresses that hold a real device."""
+    real, dec, n_r, n_all = [], [], 0, 0
+    for sd in seeds:
+        run = S.simulate(cfg, sd)
+        src, c = DC.captures_per_source(run)
+        if run.addresses is None:
+            holds = src < 100_000
+            n_r += cfg.real_devices
+            n_all += cfg.real_devices + cfg.decoy_sources
+        else:
+            ra = {int(a) for i, v in run.addresses.items() if i < 100_000 for a in v}
+            holds = np.isin(src, list(ra))
+            n_r += len(ra)
+            n_all += len({int(a) for v in run.addresses.values() for a in v})
+        real.append(c[holds])
+        dec.append(c[~holds])
+    return dict(real=np.concatenate(real).tolist(), decoy=np.concatenate(dec).tolist(), pi_real=n_r / n_all,
+                runs=len(seeds))
+
+
+def _rate_fit_job(out, job, variant, R):
+    p = Path(out) / "models" / f"d_{rate_key(job, variant, R)}_fit.json"
+    if not p.exists():
+        m = rate_fit_model(config(job, variant, R), [MODEL_SEED0 + SLOT["rate_fit"] + k for k in range(RATE_FIT_RUNS[int(R)])])
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(m))
+    return []
+
+
+def rates_fit(out, job, variant, R):
+    key = ("rate_fit", job, variant, R)
+    if key not in _C:
+        _rate_fit_job(out, job, variant, R)
+        _C[key] = json.loads((Path(out) / "models" / f"d_{rate_key(job, variant, R)}_fit.json").read_text())
+    return _C[key]
 
 
 def rate_key(job, variant, R):
@@ -284,17 +321,12 @@ def observer_pass(cand, g, u, truth_sub=None, truth_dev=None):
     return KR.vectors(col, n)
 
 
-def base_pass(run, m, R, run_id, otc_m=None):
-    """The naive observer through attacks.compute (or onetime.compute), with the tie order drawn from TIE_SEED, the
-    cell and the run id. Returns (tables, collector)."""
+def base_pass(run, m, R, run_id):
+    """The naive observer through attacks.compute, with the tie order drawn from TIE_SEED, the cell and the run id.
+    Returns (tables, collector)."""
     rng = np.random.default_rng([TIE_SEED, int(R), int(run_id)])
     hk = ST._Hooks()
-    if otc_m is not None:
-        from . import onetime as OT
-        pick = int(CO._pick(R, run_id, 4, 1, np.arange(P.N_NODES))[0])
-        tab = OT.compute(run, otc_m, rng, hooks=hk.dict(), pick=pick)
-    else:
-        tab = AT.compute(run, m, rng, vantages=("observer",), hooks=hk.dict())
+    tab = AT.compute(run, m, rng, vantages=("observer",), hooks=hk.dict())
     return tab, hk.col
 
 
@@ -315,13 +347,24 @@ def meta_of(run, tab):
                 labels=labels)
 
 
-def rate_scores(run, tab, vec, rm):
+def rate_scores(run, tab, vec, rm, fitted=False):
     """The rate-aware observer: the naive scores plus the log probability that each address holds a real device,
-    given its captures over the run's span, from the rate model (decoys.discounted at the address level)."""
+    given its captures over the run's span. Poisson counts (decoys.discounted at the address level), or with fitted,
+    the count distributions of the fitted model, each a Gaussian kernel density (Scott's bandwidth) of the pooled
+    counts."""
     src, cnt = DC.captures_per_source(run)
-    k = np.round(cnt).astype(int)
-    lr = rm["pi_real"] * SS.poisson.pmf(k, rm["lam_real"])
-    ld = (1 - rm["pi_real"]) * SS.poisson.pmf(k, rm["lam_decoy"])
+    if fitted:
+        def dens(x):
+            x = np.asarray(x, float)
+            if x.std() == 0:
+                x = x + np.random.default_rng(0).normal(0, 0.5, x.size)
+            return SS.gaussian_kde(x)(cnt)
+        lr = rm["pi_real"] * np.maximum(dens(rm["real"]), 1e-300)
+        ld = (1 - rm["pi_real"]) * np.maximum(dens(rm["decoy"]), 1e-300)
+    else:
+        k = np.round(cnt).astype(int)
+        lr = rm["pi_real"] * SS.poisson.pmf(k, rm["lam_real"])
+        ld = (1 - rm["pi_real"]) * SS.poisson.pmf(k, rm["lam_decoy"])
     with np.errstate(divide="ignore", invalid="ignore"):
         logp = np.log(lr) - np.log(lr + ld)
     lab_t = tab["_tie"](src)
@@ -384,25 +427,23 @@ def exact_captures(cand, cid):
 
 
 def capture_scores(cand, u, g, capm, inferred=True):
-    """The capture-aware observer (inferred) or the capture-distinct oracle: per record, each address's log summed
-    likelihood over its captures. A capture of three packets scores log p(u - last | last - first) from the capture
-    model; a capture of one or two packets scores the mean of the per-packet density g over its packets."""
+    """The capture-aware observer (inferred) or the capture-distinct oracle: per record, each capture's log likelihood.
+    A capture of three packets scores log p(u - last | last - first) from the capture model; a capture of one or two
+    packets scores the mean of the per-packet density g over its packets. Returns per record (capture ids, log
+    likelihoods) and each capture's address. An address's score for one record is its captures' summed likelihood
+    (capture_to_address); a group of K records is decided over distinct captures (reporte.decide_distinct)."""
     cl = clusters(cand, capm["span"], inferred)
     o = np.argsort(cl["last"], kind="stable")
     cl = {k: v[o] for k, v in cl.items()}
     J = capm["joint"]
     ymin = min(g.support[0], J.support[0])
     ymax = max(g.support[1], J.support[1])
-    labs, scs = [], []
+    ids, scs = [], []
     for ur in u:
         a = np.searchsorted(cl["last"], ur - ymax - capm["span"])
         b = np.searchsorted(cl["last"], ur - min(ymin, 0.0), side="right")
         idx = np.arange(a, b)
         idx = idx[cl["first"][idx] <= ur - ymin]
-        if idx.size == 0:
-            labs.append(np.zeros(0, np.int64))
-            scs.append(np.zeros(0))
-            continue
         L = np.full(idx.size, -np.inf)
         full = cl["n"][idx] == 3
         if full.any():
@@ -415,23 +456,25 @@ def capture_scores(cand, u, g, capm, inferred=True):
             with np.errstate(divide="ignore"):
                 L[~full] = np.log(np.nanmean(np.where(np.isnan(tt), np.nan, np.exp(gl)), 1))
         ok = np.isfinite(L)
-        d, L = cl["dev"][idx][ok], L[ok]
-        if d.size == 0:
-            labs.append(np.zeros(0, np.int64))
-            scs.append(np.zeros(0))
-            continue
-        ud, inv = np.unique(d, return_inverse=True)
-        mx = np.full(ud.size, -np.inf)
-        np.maximum.at(mx, inv, L)
-        tot = np.zeros(ud.size)
-        np.add.at(tot, inv, np.exp(L - mx[inv]))
-        labs.append(ud)
-        scs.append(np.log(tot) + mx)
-    return labs, scs
+        ids.append(idx[ok].astype(np.int64))
+        scs.append(L[ok])
+    return ids, scs, cl["dev"]
+
+
+def capture_to_address(ids, L, cap_addr):
+    """One record's address-level scores from its captures: each address's log summed likelihood."""
+    if ids.size == 0:
+        return np.zeros(0, np.int64), np.zeros(0)
+    ud, inv = np.unique(cap_addr[ids], return_inverse=True)
+    mx = np.full(ud.size, -np.inf)
+    np.maximum.at(mx, inv, L)
+    tot = np.zeros(ud.size)
+    np.add.at(tot, inv, np.exp(L - mx[inv]))
+    return ud, np.log(tot) + mx
 
 
 def others(run, tab, R, run_id, cand, g):
-    """D3: N_OTHERS records introduced in the window, of any identity, drawn at random and scored by the observer, for
+    """E4: N_OTHERS records introduced in the window, of any identity, drawn at random and scored by the observer, for
     the records that make a group impure."""
     s = run.subs
     cfg = run.cfg
@@ -458,36 +501,40 @@ def rec_name(job, variant, R):
 
 
 def work(out, job, R, variant, run_id):
-    from . import onetime as OT
     cfg = config(job, variant, R)
-    otc = OT.is_onetime(cfg)
     t = time.time()
-    run = (OT.simulate if otc else S.simulate)(cfg, traffic(out, R, run_id))
+    run = S.simulate(cfg, traffic(out, R, run_id))
     t_sim = time.time() - t
     t = time.time()
     m = model(out, "main")
-    tab, col = base_pass(run, m, R, run_id, otc_m=model(out, "otc") if otc else None)
+    tab, col = base_pass(run, m, R, run_id)
     meta = meta_of(run, tab)
     n = tab["_rec"]["sub"].size
     vec = KR.vectors(col, n)
     obs = {"naive": pack(*vec)}
     kw = {}
     cand, u = tab["_cand"], tab["_rec"]["u"]
-    if job == "d2":
+    if job == "e3":
         rm = rates(out, job, variant, R)
         obs["rate"] = pack(*rate_scores(run, tab, vec, rm))
+        rf = rates_fit(out, job, variant, R)
+        obs["rate_fit"] = pack(*rate_scores(run, tab, vec, rf, fitted=True))
         capm = model(out, "capture")
         g = m.pdf["g"]
-        obs["capture"] = pack(*capture_scores(cand, u, g, capm, inferred=True))
-        obs["oracle"] = pack(*capture_scores(cand, u, g, capm, inferred=False))
+        for name, inf in (("capture", True), ("oracle", False)):
+            ids, L, cap_addr = capture_scores(cand, u, g, capm, inferred=inf)
+            obs[name] = dict(pack(ids, L), cap_addr=cap_addr.astype(np.int64))
         cl = clusters(cand, capm["span"], True)
         kw["capture_inference"] = dict(captures_inferred=int(cl["n"].size), captures_true=int(np.unique(cand["sub"]).size),
                                        full=int((cl["n"] == 3).sum()), exact=exact_captures(cand, cl["cid"]))
         kw["rate_model"] = rm
-    if job == "d3" and not variant.startswith("c6_"):
-        kw["others"] = others(run, tab, R, run_id, cand, (model(out, "otc") if otc else m).pdf["g"])
-    if job == "d4":
-        for name in D4_MODELS:
+        kw["rate_fit_model"] = dict(runs=rf["runs"], pi_real=rf["pi_real"], real_mean=float(np.mean(rf["real"])),
+                                    real_sd=float(np.std(rf["real"])), decoy_mean=float(np.mean(rf["decoy"])),
+                                    decoy_sd=float(np.std(rf["decoy"])), n_real=len(rf["real"]), n_decoy=len(rf["decoy"]))
+    if job == "e4":
+        kw["others"] = others(run, tab, R, run_id, cand, m.pdf["g"])
+    if job == "e5":
+        for name in E5_MODELS:
             if name == "main":
                 continue
             mm = model(out, name)
@@ -497,15 +544,15 @@ def work(out, job, R, variant, run_id):
 
 
 JOBS = {
-    "d1": dict(variants=D1, cells=D1_CELLS),
-    "d2": dict(variants=D2, cells=D2_CELLS),
-    "d3": dict(variants=D3, cells=D3_CELLS),
-    "d4": dict(variants=D4, cells=D4_CELLS),
+    "e2": dict(variants=E2, cells=E2_CELLS),
+    "e3": dict(variants=E3, cells=E3_CELLS),
+    "e4": dict(variants=E4, cells=E4_CELLS),
+    "e5": dict(variants=E5, cells=E5_CELLS),
 }
 
 
 def models_needed(job):
-    return dict(d1=("main",), d2=("main", "capture"), d3=("main", "otc"), d4=("main",) + D4_MODELS[:-1] + ("gamma",))[job]
+    return dict(e2=("main",), e3=("main", "capture"), e4=("main",), e5=("main",) + E5_MODELS[:-1] + ("gamma",))[job]
 
 
 def tasks(out, job, runs, done, runs_of=None):
@@ -523,12 +570,13 @@ def tasks(out, job, runs, done, runs_of=None):
 def job_hash(job):
     j = JOBS[job]
     blob = json.dumps(dict(job=job, cells=j["cells"], variants=j["variants"], base=P.Config().hash_dict(),
-                           c2=ST.c2_info()["config_hash"], models=models_needed(job)), sort_keys=True, default=str)
+                           c2=ST.c2_info()["config_hash"], models=models_needed(job),
+                           observers=OBSERVERS if job == "e3" else None), sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-# runs per cell of the full runs, from the dry run (PREDICTIONS_D1.md to PREDICTIONS_D4.md)
-RUNS = {"d1": 400, "d2": 400, "d3": 400, "d4": 400}
+# runs per cell of the full runs (PREDICTIONS_E2.md to PREDICTIONS_E5.md)
+RUNS = {"e2": 400, "e3": 400, "e4": 400, "e5": 400}
 
 
 def run(out, jobs, runs=None, workers="auto", label=None, dry=False):
@@ -552,7 +600,7 @@ def run(out, jobs, runs=None, workers="auto", label=None, dry=False):
     if dry:
         label = label if (label or "").startswith("dry") else "dry run" + (f": {label}" if label else "")
     info.setdefault("code_commit", ST.git_commit())
-    info.setdefault("predictions_commit", {e: ST.git_commit(ROOT / f"PREDICTIONS_{e}.md") for e in ("D1", "D2", "D3", "D4")})
+    info.setdefault("predictions_commit", {e: ST.git_commit(ROOT / f"PREDICTIONS_{e}.md") for e in ("E2", "E3", "E4", "E5")})
     info.setdefault("c2_config_hash", ST.c2_info()["config_hash"])
     info.setdefault("seeds", dict(traffic=(f"sha256 of '{EVAL_TAG}', the volume and the run id" if not dry else
                                            f"{DRY_SEED0} + 1000 R + run id (model seeds)"),
@@ -569,10 +617,14 @@ def run(out, jobs, runs=None, workers="auto", label=None, dry=False):
     for job in jobs:
         for name in models_needed(job):
             model(out, name)
-        if job == "d2":
-            for var, cells in D2_CELLS.items():
+        if job == "e3":
+            from . import runner as RN_
+            for var, cells in E3_CELLS.items():
                 for R in cells:
                     rates(out, job, var, R)
+            RN_.execute([(str(out), job, var, R) for var, cells in E3_CELLS.items() for R in cells
+                         if not (Path(out) / "models" / f"d_{rate_key(job, var, R)}_fit.json").exists()],
+                        _rate_fit_job, out, workers, label="fitted count models")
     done = lambda name: RN.done_runs(out, name)  # noqa: E731
     todo = []
     for job in jobs:
@@ -584,8 +636,8 @@ def run(out, jobs, runs=None, workers="auto", label=None, dry=False):
     p.write_text(json.dumps(info, indent=1))
     dry_ = info.get("label", "").startswith("dry")
     (out / ("costs_dry_run.json" if dry_ else "costs.json")).write_text(json.dumps(costs(out), indent=1))
-    from . import reportd as RD
-    RD.write_all(out, dry_)
+    from . import reporte as RE
+    RE.write_all(out, dry_)
 
 
 def costs(out):
@@ -601,7 +653,7 @@ def costs(out):
 
 def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(prog="python -m sna.dexp")
+    ap = argparse.ArgumentParser(prog="python -m sna.eexp")
     ap.add_argument("jobs", nargs="+", choices=sorted(JOBS))
     ap.add_argument("--runs", type=int, default=None, help="runs per cell (default: each job's count in RUNS)")
     ap.add_argument("--out", required=True)
@@ -611,9 +663,9 @@ def main(argv=None):
     ap.add_argument("--tables", action="store_true", help="only rewrite the tables from the raw files")
     a = ap.parse_args(argv)
     if a.tables:
-        from . import reportd as RD
+        from . import reporte as RE
         info = json.loads((Path(a.out) / "run_info.json").read_text())
-        RD.write_all(Path(a.out), info.get("label", "").startswith("dry"))
+        RE.write_all(Path(a.out), info.get("label", "").startswith("dry"))
         return
     run(a.out, a.jobs, a.runs, a.workers, a.label, a.dry)
 

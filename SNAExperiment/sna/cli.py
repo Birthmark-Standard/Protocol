@@ -1,8 +1,10 @@
-"""Command line: python -m sna run [--runs N] [--workers N] [--out DIR]
+"""Command line: python -m sna run [--runs N] [--workers N] [--out DIR] [--seeds SET]
 
   run   calibrates D under every configuration's own holds, builds the attacker's models, simulates
         and scores every run of the main configuration and the controls, and writes every file in
-        results/C2/. Resumable: rerunning the same command skips the runs already on disk.
+        the results directory (default results/E1/). Resumable: rerunning the same command skips the
+        runs already on disk. --seeds picks the traffic seed set: e1 (default), e1_dry (a dry run on
+        model seeds) or c2 (C2's).
 
 Results depend on the cell and run id only, never on the worker count or the order runs finish in.
 """
@@ -18,13 +20,17 @@ from . import report
 from . import runner as RN
 
 
-def run(out, runs, workers):
+def run(out, runs, workers, seeds="e1"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     p = out / "run_info.json"
     info = json.loads(p.read_text()) if p.exists() else {}
     if info and info.get("config_hash") != EX.config_hash():
         raise SystemExit(f"{out} holds runs made under other settings. Use a new --out directory, or empty that one.")
+    if info and info.get("seed_set", "c2") != seeds:
+        raise SystemExit(f"{out} holds runs on the {info.get('seed_set', 'c2')} seeds. Use --seeds "
+                         f"{info.get('seed_set', 'c2')} to resume it, or a new --out directory.")
+    info["seed_set"] = seeds
     t0 = time.time()
     if "D" not in info:
         info["calibration"] = {}
@@ -43,7 +49,7 @@ def run(out, runs, workers):
                 raise SystemExit(f"calibration of {name} did not bring the in-flight counts within 3% of their targets")
         info["D"] = {k: v["D"] for k, v in info["calibration"].items()}
         info.update(config_hash=EX.config_hash(), seeds=dict(calibration=EX.CAL_SEED0, models=EX.MODEL_SEED0,
-                    shuffle=EX.SHUFFLE_SEED, traffic="sha256 of the volume and run id"), decoys=EX.DECOYS, R=list(EX.REAL_R))
+                    shuffle=EX.SHUFFLE_SEED, traffic=EX.SEED_SETS[seeds]), decoys=EX.DECOYS, R=list(EX.REAL_R))
     info["runs_per_cell"] = {EX.MAIN: runs, **{c: min(EX.CONTROL_RUNS[c], runs) for c in EX.CONTROLS}}
     v = EX.versions()                              # recorded, never part of config_hash
     if "versions" not in info:
@@ -67,9 +73,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m sna", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["run"])
-    ap.add_argument("--out", help="results directory (default: results/C2/)")
+    ap.add_argument("--out", help="results directory (default: results/E1/)")
+    ap.add_argument("--seeds", default="e1", choices=sorted(EX.SEED_SETS), help="traffic seed set (default: e1)")
     ap.add_argument("--workers", default="auto", help="worker processes (default: half the cores)")
     ap.add_argument("--runs", type=int, default=EX.RUNS, help="runs per cell of the main configuration (default: %(default)s); "
                     "each control runs its own count or this, whichever is smaller")
     a = ap.parse_args(argv)
-    run(Path(a.out or EX.RESULTS), a.runs, a.workers)
+    run(Path(a.out or EX.RESULTS), a.runs, a.workers, a.seeds)

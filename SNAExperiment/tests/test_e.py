@@ -1,4 +1,4 @@
-"""Fast checks of the D1 to D4 options and attackers."""
+"""Fast checks of the E2 to E5 options and attackers."""
 import hashlib
 
 import numpy as np
@@ -6,10 +6,10 @@ import pytest
 
 from sna import analyze as AN
 from sna import attacks as AT
-from sna import dexp as DX
+from sna import eexp as EE
 from sna import krecord as KR
 from sna import params as P
-from sna import reportd as RD
+from sna import reporte as RE
 from sna import sim as S
 from sna import stronger as ST
 
@@ -152,27 +152,27 @@ def test_w3mis_decoys_are_flat():
 
 @pytest.fixture(scope="module")
 def small_models():
-    return AT.build_models(P.Config(), seed0=DX.MODEL_SEED0, runs=3)
+    return AT.build_models(P.Config(), seed0=EE.MODEL_SEED0, runs=3)
 
 
 def test_observer_pass_reproduces_the_engine(small_models):
     run = S.simulate(_cfg(), 21)
-    tab, col = DX.base_pass(run, small_models, 1, 0)
+    tab, col = EE.base_pass(run, small_models, 1, 0)
     labs, scs = KR.vectors(col, tab["_rec"]["sub"].size)
-    l2, s2 = DX.observer_pass(tab["_cand"], small_models.pdf["g"], tab["_rec"]["u"])
+    l2, s2 = EE.observer_pass(tab["_cand"], small_models.pdf["g"], tab["_rec"]["u"])
     for a, b, c, d in zip(labs, scs, l2, s2):
         assert np.array_equal(a, c) and np.allclose(b, d)
 
 
 def test_decide_without_the_address_layer_is_krecord(small_models):
     run = S.simulate(_cfg(), 23)
-    tab, col = DX.base_pass(run, small_models, 1, 0)
-    meta = DX.meta_of(run, tab)
+    tab, col = EE.base_pass(run, small_models, 1, 0)
+    meta = EE.meta_of(run, tab)
     labs, scs = KR.vectors(col, tab["_rec"]["sub"].size)
-    for rows, d in RD.groups(meta, 3, 1):
+    for rows, d in RE.groups(meta, 3, 1):
         recs = [(labs[i], scs[i]) for i in rows]
         ok, nall, tin = KR.decide(recs, 1.3, d)
-        r = RD.decide(recs, 1.3, meta["pools"][d], d)
+        r = RE.decide(recs, 1.3, meta["pools"][d], d)
         assert r["ok"] == ok and r["nall"] == nall and r["strict"] == ok
         assert r["ch"] == ((1.0 / nall) if (tin and nall) else 0.0)
 
@@ -181,26 +181,26 @@ def test_temperatures_match_c2_without_the_address_layer(small_models):
     recs, recs_c2 = [], []
     for k in range(4):
         run = S.simulate(_cfg(), 30 + k)
-        tab, col = DX.base_pass(run, small_models, 1, k)
-        meta = DX.meta_of(run, tab)
+        tab, col = EE.base_pass(run, small_models, 1, k)
+        meta = EE.meta_of(run, tab)
         meta.pop("labels")
-        recs.append(dict(run=k, meta=meta, obs={"naive": DX.pack(*KR.vectors(col, tab["_rec"]["sub"].size))}))
+        recs.append(dict(run=k, meta=meta, obs={"naive": EE.pack(*KR.vectors(col, tab["_rec"]["sub"].size))}))
         recs_c2.append(dict(run=k, vantages={"observer": tab["observer"]}))
-    assert RD.temperatures(recs, "naive") == KR.temperatures(recs_c2)
+    assert RE.temperatures(recs, "naive") == KR.temperatures(recs_c2)
 
 
 def test_groups_by_stride_are_every_sth_record():
     meta = dict(ident=np.zeros(30, np.int64), u=np.arange(30.0)[::-1].copy())
-    gs = RD.groups(meta, 3, 5)
+    gs = RE.groups(meta, 3, 5)
     assert len(gs) == 10
     for rows, _ in gs:
         assert np.all(np.diff(np.sort(meta["u"][rows])) == 5)
 
 
 def test_misspecified_holds():
-    a, b = DX.misspecified(1), DX.misspecified(2)
+    a, b = EE.misspecified(1), EE.misspecified(2)
     base = P.Config()
-    for h in DX.HOLDS:
+    for h in EE.HOLDS:
         x, y, z = getattr(base, h), getattr(a, h), getattr(b, h)
         assert np.isclose(y / x, 1.25) or np.isclose(y / x, 0.75)
         assert (y > x) == (z > x)
@@ -210,12 +210,57 @@ def test_misspecified_holds():
 def test_rate_model_without_the_address_layer_is_c3s():
     from sna import decoys as DC
     cfg = _cfg(R=1)
-    seeds = [DX.MODEL_SEED0 + DX.SLOT["rate"] + k for k in range(2)]
-    assert DX.rate_model(cfg, seeds) == DC.rate_model(cfg, seeds)
+    seeds = [EE.MODEL_SEED0 + EE.SLOT["rate"] + k for k in range(2)]
+    assert EE.rate_model(cfg, seeds) == DC.rate_model(cfg, seeds)
 
 
 def test_seed_sets_are_new():
-    assert DX.eval_seed(1, 0) != ST.eval_seed(1, 0)
-    assert DX.MODEL_SEED0 > 1_000_500_000 and DX.DRY_SEED0 - DX.MODEL_SEED0 >= 50_000_000
-    h = hashlib.sha256(b"sna-d-fresh|R=1|run=0").digest()
-    assert DX.eval_seed(1, 0) == int.from_bytes(h[:8], "little") >> 1
+    assert EE.eval_seed(1, 0) != ST.eval_seed(1, 0)
+    assert EE.MODEL_SEED0 > 1_000_500_000 and EE.DRY_SEED0 - EE.MODEL_SEED0 >= 50_000_000
+    h = hashlib.sha256(b"sna-e-eval|R=1|run=0").digest()
+    assert EE.eval_seed(1, 0) == int.from_bytes(h[:8], "little") >> 1
+
+
+def test_distinct_captures_stop_one_capture_explaining_every_record():
+    """Address 1 has one capture that fits all three records best; address 2 has three captures, one per record.
+    Summing per record favours address 1; requiring distinct captures names address 2."""
+    cap_addr = np.array([1, 2, 2, 2, 3], np.int64)
+    caps, recs = [], []
+    for i in range(3):
+        ids = np.array([0, 1 + i, 4], np.int64)
+        L = np.array([np.log(0.5), np.log(0.3), np.log(0.2)])
+        caps.append((ids, L))
+        recs.append(EE.capture_to_address(ids, L, cap_addr))
+    soft = RE.decide(recs, 1.0, np.array([2]), 2)
+    dist = RE.decide_distinct(recs, caps, cap_addr, 1.0, np.array([2]), 2)
+    assert soft["ok"] == 0 and dist["ok"] == 1
+
+
+def test_capture_to_address_sums_captures():
+    lab, sc = EE.capture_to_address(np.array([0, 1, 2]), np.log(np.array([0.2, 0.3, 0.5])), np.array([7, 7, 9]))
+    assert list(lab) == [7, 9] and np.allclose(np.exp(sc), [0.5, 0.5])
+
+
+def test_fitted_rate_model_without_the_address_layer_counts_real_and_decoy():
+    cfg = _cfg(R=1)
+    m = EE.rate_fit_model(cfg, [EE.MODEL_SEED0 + EE.SLOT["rate_fit"] + k for k in range(2)])
+    assert len(m["real"]) == 2 and len(m["decoy"]) == 2 * cfg.decoy_sources
+    assert np.isclose(m["pi_real"], cfg.real_devices / (cfg.real_devices + cfg.decoy_sources))
+
+
+def test_e1_traffic_seeds_are_new():
+    from sna import experiment as EX
+    c2 = {EX.traffic_seed(R, k) for R in (1, 100, 300) for k in range(100)}
+    e1 = {EX.traffic_seed(R, k, "e1") for R in (1, 100, 300) for k in range(100)}
+    dry = {EX.traffic_seed(R, k, "e1_dry") for R in (1, 100, 300) for k in range(100)}
+    assert not (c2 & e1) and not (c2 & dry) and not (e1 & dry) and len(e1) == 300
+    h = hashlib.sha256(b"sna-e1|R=1|run=0").digest()
+    assert EX.traffic_seed(1, 0, "e1") == int.from_bytes(h[:8], "little") >> 1
+
+
+def test_e1_worker_reads_the_seed_set(tmp_path):
+    import json
+    from sna import experiment as EX
+    assert EX.seed_set_of(tmp_path) == "c2"
+    (tmp_path / "run_info.json").write_text(json.dumps({"seed_set": "e1"}))
+    assert EX.seed_set_of(tmp_path) == "e1"
