@@ -256,6 +256,9 @@ def row(per, share=1, pair=False, seed=0):
         out["pair_one"], out["pair_one_lo"], out["pair_one_hi"] = boot(g("pair_one"), n, seed + 3)
         out["pair_chance_both"] = float(g("pair_ch_both").sum() / max(n.sum(), 1))
         out["pair_chance_one"] = float(g("pair_ch_one").sum() / max(n.sum(), 1))
+        for k_ in ("both", "one"):
+            right = int(g(f"pair_{k_}").sum())
+            out[f"pair_{k_}_stable"] = right >= AN.MIN_EACH and int(n.sum()) - right >= AN.MIN_EACH
     return out
 
 
@@ -449,7 +452,9 @@ def render(job, rows, dry):
                                             ("Chance, both", lambda r: pct(r["pair_chance_both"])),
                                             ("Either", lambda r: pct(r["pair_one"], r["pair_one_lo"], r["pair_one_hi"])),
                                             ("Chance, either", lambda r: pct(r["pair_chance_one"])),
-                                            ("Naive", lambda r: pct(r["rate"], r["lo"], r["hi"])), ("Decisions", n_)]))
+                                            ("Naive", lambda r: pct(r["rate"], r["lo"], r["hi"])), ("Decisions", n_),
+                                            ("Stability (both, either)", lambda r: ", ".join(
+                                                "stable" if r[f"pair_{k}_stable"] else "unstable" for k in ("both", "one")))]))
         ctl = {r["K"]: r for r in rows if r["variant"] == "control" and r["cell"] == "R = 1"}
         if ctl:
             L.append("\n## Regression guard\n")

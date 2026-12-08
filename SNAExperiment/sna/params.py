@@ -65,7 +65,7 @@ CANDIDATES = ("credential path", "blind-issued one-time certificates")
 RESUB_WAIT_S = 2400.0      # a device that sees no record by this long after capture resubmits
 WITHHOLD_GAP_S = 7200.0    # validator withholding: time between one window's end and the next one's start
 
-# --------------------------------------------------------------------------- D1 to D4 options
+# --------------------------------------------------------------------------- address layer and W3 (E2 to E5)
 ADDR_OFFSET = 300_000      # source addresses under the address layer: ADDR_OFFSET + k (identities stay below it)
 DIURNAL_AMP = 0.6          # W3: rate factor 1 + DIURNAL_AMP cos(2 pi (t - DIURNAL_PEAK_S) / 1 day), mean 1
 DIURNAL_PEAK_S = 14 * 3600.0   # simulation time zero is 00:00
@@ -130,7 +130,7 @@ class Config:
     mark_node: int = -1                # mark_actor "destination": the node that drops or delays every packet it is the destination of
     otc_refill_rule: str = "threshold" # "threshold" (at otc_refill_at) or "random" (a Poisson schedule independent of captures)
     otc_random_factor: float = 1.25    # random schedule: refills at this factor x the identity's long-run rate / otc_batch
-    # the address layer of D1 to D4: the wire shows an address, the truth stays with the identity; defaults are C2's
+    # the address layer of E2 to E5: the wire shows an address, the truth stays with the identity; defaults are C2's
     addr_share: int = 1                # identities per address (address sharing)
     addr_share_decoy: int = -1         # decoy-only addresses' group size: -1 the same as addr_share (matched), 1 one each
     addr_pool: int = 1                 # addresses per identity (address churn)

@@ -278,7 +278,7 @@ def _workload(w, rate, n_src, decoy, kind):
 
 
 def _assign_addresses(cfg, seed):
-    """The address layer (D1 to D4), on its own random stream: each identity's pool of addresses. For each of the
+    """The address layer (E2 to E5), on its own random stream: each identity's pool of addresses. For each of the
     addr_pool slots, every identity with a pool that large is placed at random in a group of addr_share identities, and
     each group is one address, so real devices share addresses with decoys. A group without a real device is split
     again into groups of the decoys' own size (addr_share_decoy; -1: addr_share). Decoys have addr_pool_decoy slots

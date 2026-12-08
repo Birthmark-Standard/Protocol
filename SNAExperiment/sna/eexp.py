@@ -180,6 +180,9 @@ class GammaModels:
         self.samples = samples
 
 
+GammaModels.__module__ = "sna.eexp"           # pickled models load the same when this module runs as __main__
+
+
 def gamma_model(m):
     g = m.pdf["g"]
     x = g.lo + g.bw * (np.arange(g.logd.size) + 0.5)
@@ -644,7 +647,7 @@ def costs(out):
     """Mean worker seconds of one run of each job, variant and cell (simulation and scoring), from the raw files."""
     from . import runner as RN
     res = {}
-    for p in sorted((Path(out) / "raw").glob("d*__*.pkl.gz")):
+    for p in sorted((Path(out) / "raw").glob("e*__*.pkl.gz")):
         name = p.name[:-len(".pkl.gz")]
         recs = RN.load(out, name)
         res[name.replace("__", "|")] = float(np.mean([r["sim_seconds"] + r["score_seconds"] for r in recs])) if recs else None
