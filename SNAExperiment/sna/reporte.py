@@ -391,7 +391,7 @@ VARIANT_TEXT = {
     "pool2u": "addr_pool 2, per_record, decoys unmatched", "pool3u": "addr_pool 3, per_record, decoys unmatched",
     "sticky3": "addr_pool 3, sticky, mean stay 10 captures, decoys matched",
     "share5pool2": "addr_share 5 and addr_pool 2, decoys matched",
-    "W0": "W0", "W1": "W1", "W2": "W2", "W3": "W3", "W3mis": "W3mis"}
+    "W0": "W0", "W1": "W1", "W2": "W2", "W3": "W3", "W3mis": "W3mis", "W1mis": "W1mis", "W2mis": "W2mis"}
 MODEL_TEXT = {"lc1": "fitted on 1 model run", "lc3": "fitted on 3 model runs", "lc10": "fitted on 10 model runs",
               "lc30": "fitted on 30 model runs", "main": "rung 0: the repo's exact model (full set)",
               "mis1": "rung 1: every hold's mean x 0.75 or 1.25", "mis2": "rung 2: every hold's mean x 0.5 or 2",

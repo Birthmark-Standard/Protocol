@@ -4,8 +4,8 @@ E2  address sharing and churn: the wire shows an address, which several identiti
     change (params addr_share, addr_pool, addr_mode); the attacker names an address.
 E3  observer strength and decoy realism: the naive observer; the rate-aware observer with Poisson counts
     (sna/decoys.py, at the address level) and with counts fitted per workload; the capture-aware observer; and the
-    capture-distinct oracle (an upper bound), under W0 to W3 and W3mis, and one cell with address sharing whose
-    decoys do not share.
+    capture-distinct oracle (an upper bound), under W0 to W3, W3mis, W1mis and W2mis, and one cell with address
+    sharing whose decoys do not share.
 E4  grouping: the K records are every s-th record of the device (stride), and a share of them may belong to other
     identities (purity).
 E5  attacker specification: the observer's models fitted on fewer model runs, and on configurations whose holds are
@@ -80,8 +80,10 @@ E2 = {"control": {}, "share2": dict(addr_share=2), "share5": dict(addr_share=5),
 E2_CELLS = {v: ((1, 100) if v in ("control", "share5", "pool2") else (1,)) for v in E2}
 E2_PAIR = ("pool2", "pool3", "pool2u", "pool3u", "sticky3", "share5pool2")
 E3 = {"W0": {}, "W1": dict(workload="W1"), "W2": dict(workload="W2"), "W3": dict(workload="W3"),
-      "W3mis": dict(workload="W3mis"), "share5u": dict(addr_share=5, addr_share_decoy=1)}
-E3_CELLS = {v: ((1,) if v == "share5u" else (1, 100)) for v in E3}
+      "W3mis": dict(workload="W3mis"), "W1mis": dict(workload="W1mis"), "W2mis": dict(workload="W2mis"),
+      "share5u": dict(addr_share=5, addr_share_decoy=1)}
+E3_R1_ONLY = ("W1mis", "W2mis", "share5u")
+E3_CELLS = {v: ((1,) if v in E3_R1_ONLY else (1, 100)) for v in E3}
 E4 = {"W0": {}}
 E4_CELLS = {"W0": (1, 100)}
 E5 = {"W0": {}, "W1": dict(workload="W1")}

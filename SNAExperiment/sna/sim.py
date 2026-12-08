@@ -83,6 +83,7 @@ class Run:
 class World:
     def __init__(self, cfg: P.Config, seed: int):
         self.cfg = cfg
+        self.seed = seed
         ss = np.random.SeedSequence(seed)
         streams = ss.spawn(15)
         # streams 4, 5, 8 and 11 are reserved and unused here; stream 13 draws the relays when
@@ -242,22 +243,49 @@ def _pushed(w, posts, node):
     return np.sort(known, axis=1)[:, 1]
 
 
-def _workload(w, rate, n_src, decoy, kind):
-    """Capture times and sources under W1 or W2 (rng_work): each identity a Poisson process at its own
-    rate, a lognormal factor of the device rate scaled to mean 1 over the population; under W2 a share of
-    identities also has sessions at SESSION_MULT times its rate. The population's total rate is kept. A
-    single real device (R = 1) keeps the cell's rate under W1, and has sessions under W2."""
+_SESSION_LEN = np.mean(P.SESSION_MIN) * 60
+SESSION_BOOST = 1.0 + (P.SESSION_MULT - 1) * _SESSION_LEN * P.SESSION_PER_S   # mean rate multiple of a session identity
+
+
+def _joint_draw(w, sessions):
+    """The multipliers and session status of every identity under W1 and W2, on their own random stream: real devices
+    and decoys alike draw a lognormal multiplier (spread W_SIGMA, mean 1) and, under W2, sessions with probability
+    SESSION_SHARE. One scaling constant serves every identity: the mean of multiplier x session boost over all."""
+    if getattr(w, "joint", None) is None:
+        cfg = w.cfg
+        n_r = max(cfg.real_devices, 1) if cfg.real_rate > 0 else 0
+        n_d = cfg.decoy_sources
+        rg = np.random.default_rng([int(w.seed), 0x5151])
+        m = np.exp(rg.normal(-P.W_SIGMA ** 2 / 2, P.W_SIGMA, n_r + n_d))
+        sess = (rg.random(n_r + n_d) < P.SESSION_SHARE) if sessions else np.zeros(n_r + n_d, bool)
+        C = float(np.mean(m * np.where(sess, SESSION_BOOST, 1.0)))
+        w.joint = dict(real=(m[:n_r], sess[:n_r]), decoy=(m[n_r:], sess[n_r:]), C=C)
+    return w.joint
+
+
+def _workload(w, rate, n_src, decoy, kind, joint=False):
+    """Capture times and sources under W1 or W2 (rng_work for arrivals): each identity a Poisson process at its own
+    rate, a lognormal factor of the device rate; under W2 a share of identities also has sessions at SESSION_MULT
+    times its rate.
+
+    joint (W1, W2): every identity, real or decoy, draws its multiplier and sessions alike (_joint_draw), with one
+    scaling constant over all identities. Otherwise (W1mis, W2mis, and the real devices of Wmis): each population is
+    scaled to its own total rate, and a single real device (R = 1) keeps the cell's rate under W1 and always has
+    sessions under W2."""
     rg, H, n = w.rng_work, w.cfg.horizon_s, max(n_src, 1)
     if rate <= 0:
         return np.zeros(0), np.zeros(0, np.int64)
-    m = np.exp(rg.normal(-P.W_SIGMA ** 2 / 2, P.W_SIGMA, n))
-    m = np.ones(n) if n == 1 else m / m.mean()
-    sess = np.zeros(n, bool)
-    if kind == "W2":
-        sess = np.ones(n, bool) if (n == 1 and not decoy) else rg.random(n) < P.SESSION_SHARE
-    mean_len = np.mean(P.SESSION_MIN) * 60
-    boost = 1.0 + (P.SESSION_MULT - 1) * mean_len * P.SESSION_PER_S      # mean rate multiple of a session identity
-    base = rate * m / np.sum(m * np.where(sess, boost, 1.0))              # each identity's rate between sessions
+    boost = SESSION_BOOST
+    if joint:
+        m, sess = _joint_draw(w, kind == "W2")["decoy" if decoy else "real"]
+        base = rate / n * m / w.joint["C"]                                  # each identity's rate between sessions
+    else:
+        m = np.exp(rg.normal(-P.W_SIGMA ** 2 / 2, P.W_SIGMA, n))
+        m = np.ones(n) if n == 1 else m / m.mean()
+        sess = np.zeros(n, bool)
+        if kind == "W2":
+            sess = np.ones(n, bool) if (n == 1 and not decoy) else rg.random(n) < P.SESSION_SHARE
+        base = rate * m / np.sum(m * np.where(sess, boost, 1.0))          # each identity's rate between sessions
     ts, ss = [], []
     for i in range(n):
         k = rg.poisson(base[i] * H)
@@ -353,6 +381,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         kind = "W0" if (cfg.workload == "Wmis" and decoy) else ("W2" if cfg.workload == "Wmis" else cfg.workload)
         if cfg.workload == "W3mis":
             kind = "W0" if decoy else "W3"
+        joint = cfg.workload in ("W1", "W2")
+        if cfg.workload in ("W1mis", "W2mis"):
+            kind = cfg.workload[:2]
         if kind == "W3":
             t0, src = _diurnal(w, rate, n_src)
             src = src0 + src
@@ -362,7 +393,7 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
             t0 = np.sort(r.uniform(0, H, S))
             src = src0 + r.integers(0, max(n_src, 1), S)
         else:
-            t0, src = _workload(w, rate, n_src, decoy, kind)
+            t0, src = _workload(w, rate, n_src, decoy, kind, joint)
             src = src0 + src
             S = t0.shape[0]
         lat_src = r.uniform(*P.LAT_EXT_MS, size=(max(n_src, 1), P.N_NODES)) / 1000

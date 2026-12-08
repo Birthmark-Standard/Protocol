@@ -103,7 +103,9 @@ class Config:
     # options added for C3 to C5; every default is C2's behavior
     decoy_factor: float = 1.0          # decoy concentration: fewer decoy identities, each at this multiple of a device's rate
     workload: str = "W0"               # W0 one rate; W1 lognormal rates; W2 W1 with sessions; Wmis real devices W2, decoys W0;
-                                       #   W3 one rate times the diurnal factor; W3mis real devices W3, decoys W0
+                                       #   W3 one rate times the diurnal factor; W3mis real devices W3, decoys W0.
+                                       #   W1 and W2 draw every identity alike; W1mis and W2mis keep the earlier rule
+                                       #   (a single real device at the plain rate, or always with sessions)
     edit_share: float = 0.0            # share of captures that are edited (edit chains); 0 = no edits
     edit_same_source: float = 1.0      # share of edits sent from the capture's own source address
     quorum_timeout_s: float = QUORUM_TIMEOUT_S

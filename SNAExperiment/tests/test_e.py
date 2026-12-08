@@ -31,8 +31,13 @@ def _fingerprint(run):
 
 
 # fingerprints of seed 3 made with the code before the address layer and W3 were added
-BEFORE = {(1, "W0"): "d8c6c78649204a9f", (100, "W0"): "5ec10f43b111f58b", (100, "W1"): "8a827cd811ae9e96",
-          (100, "Wmis"): "b3bfdd4efd7f2f65"}
+# W1 is now drawn jointly; the earlier W1 rule is W1mis, which must give the earlier run bit for bit
+# Fingerprints from the simulator before the joint W1 and W2 draw. W1mis and W2mis carry the earlier W1 and W2 rule.
+BEFORE = {(1, "W0"): "d8c6c78649204a9f", (100, "W0"): "5ec10f43b111f58b", (100, "Wmis"): "b3bfdd4efd7f2f65",
+          (1, "W3"): "19bdd385da355254", (100, "W3"): "ad685074eff383ff",
+          (1, "W3mis"): "96ea2f2381fe2469", (100, "W3mis"): "be4697a5863e008f",
+          (1, "W1mis"): "0ed5bdc92397981d", (100, "W1mis"): "8a827cd811ae9e96",
+          (1, "W2mis"): "9492c20ebc752024", (100, "W2mis"): "023fe88dc950edc9"}
 
 
 @pytest.mark.parametrize("key", list(BEFORE))
@@ -287,3 +292,41 @@ def test_no_e_code_reads_the_main_results_folder():
     needle = "results/" + "C2"
     for f in ("eexp.py", "reporte.py", "e_params.json", "cli.py", "report.py"):
         assert needle not in (root / f).read_text(), f
+
+
+def test_w1_w2_draw_the_real_device_like_a_decoy():
+    """Over many runs at R = 1, the real device's multiplier comes from the decoys' distribution and its session share
+    is the decoys'; one scaling constant serves every identity."""
+    from scipy import stats
+    real_m, dec_m, real_s, dec_s = [], [], [], []
+    for sd in range(300):
+        w = S.World(_cfg(workload="W2"), 1000 + sd)
+        j = S._joint_draw(w, True)
+        real_m.append(j["real"][0][0])
+        real_s.append(j["real"][1][0])
+        dec_m.append(j["decoy"][0])
+        dec_s.append(j["decoy"][1])
+        m_all = np.r_[j["real"][0], j["decoy"][0]]
+        s_all = np.r_[j["real"][1], j["decoy"][1]]
+        assert np.isclose(j["C"], np.mean(m_all * np.where(s_all, S.SESSION_BOOST, 1.0)))
+    dec_m = np.concatenate(dec_m)
+    assert stats.ks_2samp(real_m, dec_m).pvalue > 0.01
+    assert abs(np.mean(real_s) - P.SESSION_SHARE) < 0.07 and abs(np.concatenate(dec_s).mean() - P.SESSION_SHARE) < 0.01
+
+
+def test_w1mis_w2mis_keep_the_earlier_rule():
+    """Under W1mis the one real device's capture count is Poisson at the device rate (no multiplier); under W2mis it
+    always has sessions, which keep its mean rate and spread its count far beyond a Poisson count."""
+    c1, c2 = [], []
+    for sd in range(40):
+        for wl, acc in (("W1mis", c1), ("W2mis", c2)):
+            run = S.simulate(_cfg(hours=30, workload=wl), 2000 + sd)
+            acc.append(int((~run.subs["decoy"]).sum()))
+    c1, c2 = np.array(c1), np.array(c2)
+    assert c1.var() / c1.mean() < 2.0
+    assert c2.var() / c2.mean() > 2.5
+    assert abs(c2.mean() / c1.mean() - 1) < 0.25
+
+
+def test_new_w1_leaves_other_workloads_alone():
+    assert _fingerprint(S.simulate(_cfg(R=100, workload="Wmis"), 3)) == BEFORE[(100, "Wmis")]
