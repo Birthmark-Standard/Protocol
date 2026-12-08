@@ -703,4 +703,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    from sna import eexp as _module            # run as sna.eexp, so the models' classes pickle under one name
+    _module.main()
