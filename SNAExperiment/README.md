@@ -87,6 +87,7 @@ There are six component vantages, the passive observer, and the combined view of
 - The gatekeeper fan-out uses 820 to 860 bytes.
 - A 22-byte TLS 1.3 record overhead, measured on real sessions, is added on the wire.
 - Registry submissions are not transit legs. They travel as gossipsub frames of a constant 284 bytes on the wire.
+- The passive observer selects first-hop packets by size class. The byte values in `params.py` (relay legs 420 to 460 B, fan-out 820 to 860 B) are stand-ins for the classes specified in Integration v62 section 7.3. Results depend on class membership, not on the byte values: `tests/test_padding.py::test_specified_padding_classes_give_the_same_decisions` sets the specified classes and gives the same decisions, run by run.
 
 **Decoys**
 - A decoy is a genuine transaction from a registered identity held by the decoy infrastructure. It is approved, fanned out, posted and finalized exactly as a real transaction, and it produces a permanent registry record.
