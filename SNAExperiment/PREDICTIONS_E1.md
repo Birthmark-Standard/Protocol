@@ -36,13 +36,26 @@ E1 runs the main experiment and its controls: the passive observer, the six serv
 
 ## 2. Counts in flight
 
-**Prediction.** In every cell of every configuration, the mean number of real transactions in flight is within 3% of R, and the mean number of decoys in flight is within 3% of 100.
+**Prediction.** The mean number of real transactions in flight and the mean number of decoys in flight, per cell of every configuration. Eight counts, whose dry-run value is more than 3% from its target, have their own range:
 
-**Basis.** The calibration brings both counts within 3% at R = 150. Dry run, 6 runs per cell: at R = 100 and 300 every main and path-control count is within 2.0%; at R = 1 the real counts are 0.93 to 0.97 (3% to 7% low) and the decoy counts within 0.6%; the every-hold-off cells, whose scored window is 58.4 s, are at 0.90 real and 93.73 decoys (R = 1), 106.91 real and 104.51 decoys (R = 100), and 296.86 real (R = 300).
+| Configuration | Cell | Count | Range |
+|---|---|---|---|
+| Main | R = 1 | Real | 0.938 to 0.997 |
+| Every hold off | R = 1 | Real | 0.780 to 1.029 |
+| Every hold off | R = 1 | Decoys | 81.0 to 106.4 |
+| Every hold off | R = 100 | Real | 98.4 to 115.4 |
+| Every hold off | R = 100 | Decoys | 96.7 to 112.4 |
+| Credential path sets the record time | R = 1 | Real | 0.923 to 0.983 |
+| Content paths set the record time | R = 1 | Real | 0.934 to 1.005 |
+| F content path sets the record time | R = 1 | Real | 0.887 to 0.973 |
 
-**Fails if** any cell of any configuration is more than 3% from either target.
+Every other count is within 3% of its target: R for the real count, 100 for the decoy count.
 
-**Can fail.** Yes. The R = 1 real counts and the every-hold-off cells are the most likely to fail: 6 dry runs moved them by up to 10%. With 100 runs the spread of the mean is about a quarter of that.
+**Basis.** The calibration brings both counts within 3% at R = 150. Dry run, 6 runs per cell, mean [cluster-bootstrap interval]: main R = 1 real 0.967 [0.949, 0.992]; every hold off R = 1 real 0.905 [0.837, 1.020] and decoys 93.73 [85.87, 104.63], R = 100 real 106.91 [101.08, 113.58] and decoys 104.51 [99.21, 110.81]; credential path R = 1 real 0.953 [0.929, 0.974]; content paths R = 1 real 0.970 [0.940, 0.993]; F content path R = 1 real 0.930 [0.897, 0.960]. The own ranges follow the arithmetic above. Every other count lies within 2.1% of its target, the largest being every hold off at R = 300 (real 296.86, −1.05%; decoys 98.55, −1.45%) and the content paths at R = 300 (decoys 102.03, +2.03%).
+
+**Fails if** a count with its own range lies outside it, or any other count is more than 3% from its target.
+
+**Can fail.** Yes.
 
 ## 3. Confirmations set by the match board
 
@@ -111,7 +124,7 @@ The product rises with R from R = 100 to R = 300 for both vantages (point estima
 
 **Basis.** Dry run, on 2 worker processes sharing a 4-core machine with other jobs: the sum over every configuration and cell of the seconds one run takes (simulation, scoring and shuffle test) is 826 s, so 100 runs take about 82,600 worker-seconds, or 1.0 hour on 22 workers at the same speed per worker. R = 300 cells take 81% of it. Calibration (single process) took about 15 minutes, and the models about 1.5 minutes.
 
-**Fails if** the run phase takes more than 3.0 hours on 22 workers.
+**Fails if** the run phase on 22 workers lies outside 0.8 to 2.5 hours, or the whole command outside 1.0 to 3.0 hours.
 
 **Can fail.** Yes. Speed per worker on another machine and operating system is not measured.
 
