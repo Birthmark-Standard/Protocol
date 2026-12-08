@@ -77,6 +77,7 @@ class Run:
     push_phase: np.ndarray = None
     reg_phase: float = 0.0
     post_phase: float = 0.0
+    addresses: dict = None  # under the address layer: each identity's pool of addresses (truth only)
 
 
 class World:
@@ -103,6 +104,7 @@ class World:
         # streams for the C3 to C5 options, spawned after the fifteen above so those are unchanged: the
         # workloads, the edit chains, and the active attacks with their resubmissions
         self.rng_work, self.rng_edit, self.rng_mark, self.rng_val = (np.random.default_rng(s) for s in ss.spawn(4))
+        self.addresses = _assign_addresses(cfg, seed) if cfg.address_layer else None
         self.lat_tab = {}
         self.served = {}
         self.vkey = {}
@@ -275,6 +277,73 @@ def _workload(w, rate, n_src, decoy, kind):
     return t0[o], src[o]
 
 
+def _assign_addresses(cfg, seed):
+    """The address layer (D1 to D4), on its own random stream: each identity's pool of addresses. For each of the
+    addr_pool slots, every identity with a pool that large is placed at random in a group of addr_share identities, and
+    each group is one address, so real devices share addresses with decoys. A group without a real device is split
+    again into groups of the decoys' own size (addr_share_decoy; -1: addr_share). Decoys have addr_pool_decoy slots
+    (-1: addr_pool). Returns {"pool": {identity: array of addresses}, "rng": the stream for later draws}."""
+    rng = np.random.default_rng([int(seed), 0xADD])
+    nr, nd = cfg.real_devices, cfg.decoy_sources
+    share_d = cfg.addr_share if cfg.addr_share_decoy < 0 else cfg.addr_share_decoy
+    pool_r = cfg.addr_pool
+    pool_d = cfg.addr_pool if cfg.addr_pool_decoy < 0 else cfg.addr_pool_decoy
+    ids = np.r_[np.arange(nr), 100_000 + np.arange(nd)].astype(np.int64)
+    size = np.where(ids < 100_000, pool_r, pool_d)
+    pools = {int(i): [] for i in ids}
+    nxt = P.ADDR_OFFSET
+    for slot in range(max(pool_r, pool_d)):
+        part = rng.permutation(ids[size > slot])
+        groups = [part[k:k + cfg.addr_share] for k in range(0, part.size, cfg.addr_share)]
+        real_g = [g for g in groups if (g < 100_000).any()]
+        rest = rng.permutation(np.concatenate([g for g in groups if not (g < 100_000).any()] or [np.zeros(0, np.int64)]))
+        groups = real_g + [rest[k:k + share_d] for k in range(0, rest.size, share_d)]
+        for g in groups:
+            for i in g:
+                pools[int(i)].append(nxt)
+            nxt += 1
+    return dict(pool={i: np.array(v, np.int64) for i, v in pools.items()}, rng=rng)
+
+
+def _capture_addresses(w, t0, src):
+    """The address each capture's three packets leave from: per_record, drawn uniformly from the identity's pool for
+    every capture; sticky, the identity stays on one address for a geometric number of captures (mean addr_stay), then
+    moves to another address of its pool."""
+    cfg, A = w.cfg, w.addresses
+    rng, out = A["rng"], np.empty(src.size, np.int64)
+    for i in np.unique(src):
+        rows = np.nonzero(src == i)[0]
+        rows = rows[np.argsort(t0[rows], kind="stable")]
+        pool = A["pool"][int(i)]
+        if pool.size == 1:
+            out[rows] = pool[0]
+        elif cfg.addr_mode == "per_record":
+            out[rows] = pool[rng.integers(0, pool.size, rows.size)]
+        elif cfg.addr_mode == "sticky":
+            cur, k = int(rng.integers(0, pool.size)), 0
+            while k < rows.size:
+                stay = int(rng.geometric(1.0 / cfg.addr_stay))
+                out[rows[k:k + stay]] = pool[cur]
+                k += stay
+                cur = (cur + 1 + int(rng.integers(0, pool.size - 1))) % pool.size
+        else:
+            raise ValueError(cfg.addr_mode)
+    return out
+
+
+def _diurnal(w, rate, n_src):
+    """W3 (rng_work): each identity a Poisson process at the device rate times 1 + DIURNAL_AMP cos(2 pi (t - peak) / day),
+    drawn by thinning a process at the peak rate. The population's mean rate is kept."""
+    rg, H, n = w.rng_work, w.cfg.horizon_s, max(n_src, 1)
+    if rate <= 0:
+        return np.zeros(0), np.zeros(0, np.int64)
+    top = 1.0 + P.DIURNAL_AMP
+    t = np.sort(rg.uniform(0, H, rg.poisson(rate * top * H)))
+    keep = rg.random(t.size) < (1.0 + P.DIURNAL_AMP * np.cos(2 * np.pi * (t - P.DIURNAL_PEAK_S) / P.DAY_S)) / top
+    t = t[keep]
+    return t, rg.integers(0, n, t.size).astype(np.int64)
+
+
 def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None, src=None, lat=None, gen=0):
     """One stream of transactions (real devices, or the decoy infrastructure's identities) up to
     the horizon. Both streams run the same code; the decoy flag is truth only. t0, src and lat (one row
@@ -282,7 +351,13 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
     cfg, H = w.cfg, w.cfg.horizon_s
     if t0 is None:
         kind = "W0" if (cfg.workload == "Wmis" and decoy) else ("W2" if cfg.workload == "Wmis" else cfg.workload)
-        if kind == "W0":
+        if cfg.workload == "W3mis":
+            kind = "W0" if decoy else "W3"
+        if kind == "W3":
+            t0, src = _diurnal(w, rate, n_src)
+            src = src0 + src
+            S = t0.shape[0]
+        elif kind == "W0":
             S = int(r.poisson(rate * H)) if rate > 0 else 0
             t0 = np.sort(r.uniform(0, H, S))
             src = src0 + r.integers(0, max(n_src, 1), S)
@@ -299,10 +374,11 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
     C, F, I, A, B, D, E, G, Hh = _roles(r, S, w.gk_set, rng_relays=w.rng_relays if cfg.overlap else None)
 
     mk = _marks(w, S, src, decoy, gen)
-    (_, _, arr_c), ev_cred = _chain(w, r, t0, src, lat, A, B, C, (CRED1, CRED2, CRED3), sub, cfg.dev_cred_mean, *mk["d"][0])
-    (_, _, arr_f), ev_ca = _chain(w, r, t0, src, lat, D, E, F, (CA1, CA2, CA3), sub, cfg.dev_content_mean, *mk["d"][1])
+    wire = src if w.addresses is None else _capture_addresses(w, t0, src)    # the source address on the wire
+    (_, _, arr_c), ev_cred = _chain(w, r, t0, wire, lat, A, B, C, (CRED1, CRED2, CRED3), sub, cfg.dev_cred_mean, *mk["d"][0])
+    (_, _, arr_f), ev_ca = _chain(w, r, t0, wire, lat, D, E, F, (CA1, CA2, CA3), sub, cfg.dev_content_mean, *mk["d"][1])
     dev_i = cfg.dev_content_mean if cfg.dev_content_i_mean < 0 else cfg.dev_content_i_mean
-    (_, _, arr_i), ev_cb = _chain(w, r, t0, src, lat, G, Hh, I, (CB1, CB2, CB3), sub, dev_i, *mk["d"][2])
+    (_, _, arr_i), ev_cb = _chain(w, r, t0, wire, lat, G, Hh, I, (CB1, CB2, CB3), sub, dev_i, *mk["d"][2])
 
     # C -> V -> C: C holds on its node clock, then sends CV-1; V processes, holds on its own clock,
     # and replies (APPROVED with sigma_V; the reply is padded in the relay class either way)
@@ -397,6 +473,8 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         out[name] = (hold, det, post, ok, ready, known)
 
     extra = {}
+    if w.addresses is not None:
+        extra["addr"] = wire
     if cfg.overlap:
         extra["overlap"] = cross_path_overlap(dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=Hh, I=I))
     return dict(t0=t0, src=src, decoy=np.full(S, decoy), C=C, F=F, I=I, A=A, B=B, D=D, E=E, G=G, H=Hh, **extra,
@@ -680,4 +758,5 @@ def simulate(cfg: P.Config, seed: int) -> Run:
             subs[k] = np.where(v >= 0, rank[np.maximum(v, 0)], -1)
     return Run(cfg=cfg, events=events, subs=subs, phase=w.phase, gk_phase=w.gk_phase, gk_set=w.gk_set,
                bundle_phase=w.bundle_phase, push_phase=w.push_phase, reg_phase=w.reg_phase,
-               post_phase=w.post_phase, horizon=cfg.horizon_s)
+               post_phase=w.post_phase, horizon=cfg.horizon_s,
+               addresses=None if w.addresses is None else w.addresses["pool"])
