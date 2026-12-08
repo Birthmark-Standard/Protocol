@@ -199,7 +199,7 @@ At 400 runs per cell, these cells are expected to have fewer than 50 right or 50
 
 **Basis.** The dry run, by the arithmetic above. The naive rates on the same records are 4.46%, 12.06% and 53.98% (control), 9.96%, 16.81% and 22.88% (matched) and 76.90%, 99.81% and 100.00% (unmatched).
 
-**Rule for RESULTS.** RESULTS may say "volume explains the unmatched result" only if the volume-only rate on `addr_share` 5, unmatched, is within 5 points of the naive rate at K = 1 and at K = 5. Otherwise RESULTS says "cause not examined".
+**Rule for RESULTS.** RESULTS may say "a volume-only attacker names the device's address as often as the naive observer" only if, on `addr_share` 5 unmatched, the volume-only rate is at or above the naive rate minus 5 points at K = 1 and at K = 5. RESULTS does not say that volume is the cause: the volume-only count includes the packets of the record's own capture, so it is partly a timing proxy (control, K = 1: 3.4% against chance of 1.11%). Otherwise RESULTS says "cause not examined".
 
 **Fails if** a measured rate or lead lies outside its range.
 
