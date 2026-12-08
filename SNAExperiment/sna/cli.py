@@ -4,7 +4,8 @@
         and scores every run of the main configuration and the controls, and writes every file in
         the results directory (default results/E1/). Resumable: rerunning the same command skips the
         runs already on disk. --seeds picks the traffic seed set: e1 (default), e1_dry (a dry run on
-        model seeds) or c2 (C2's).
+        model seeds), e1_dry_r1 (the R = 1 dry run on its own model seeds) or c2 (C2's). --r limits the
+        cells to the given real volumes.
 
 Results depend on the cell and run id only, never on the worker count or the order runs finish in.
 """
@@ -20,7 +21,7 @@ from . import report
 from . import runner as RN
 
 
-def run(out, runs, workers, seeds="e1"):
+def run(out, runs, workers, seeds="e1", Rs=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     p = out / "run_info.json"
@@ -51,6 +52,9 @@ def run(out, runs, workers, seeds="e1"):
         info.update(config_hash=EX.config_hash(), seeds=dict(calibration=EX.CAL_SEED0, models=EX.MODEL_SEED0,
                     shuffle=EX.SHUFFLE_SEED, traffic=EX.SEED_SETS[seeds]), decoys=EX.DECOYS, R=list(EX.REAL_R))
     info["runs_per_cell"] = {EX.MAIN: runs, **{c: min(EX.CONTROL_RUNS[c], runs) for c in EX.CONTROLS}}
+    Rs = tuple(EX.REAL_R) if Rs is None else tuple(Rs)
+    if Rs != tuple(EX.REAL_R):
+        info["cells_run"] = list(Rs)
     v = EX.versions()                              # recorded, never part of config_hash
     if "versions" not in info:
         info["versions"] = v
@@ -63,7 +67,7 @@ def run(out, runs, workers, seeds="e1"):
     done = lambda name, R: RN.done_runs(out, EX.rec_name(name, R))  # noqa: E731
     todo = []
     for name, n in info["runs_per_cell"].items():
-        todo += EX.tasks(out, name, n, info["D"][name], info["windows"][name], done)
+        todo += EX.tasks(out, name, n, info["D"][name], info["windows"][name], done, Rs)
     RN.execute(todo, EX.worker, out, workers, label="run")
     report.write_all(out, info)
     print(f"done in {(time.time() - t0) / 60:.1f} min; results in {out}", flush=True)
@@ -78,5 +82,6 @@ def main(argv=None):
     ap.add_argument("--workers", default="auto", help="worker processes (default: half the cores)")
     ap.add_argument("--runs", type=int, default=EX.RUNS, help="runs per cell of the main configuration (default: %(default)s); "
                     "each control runs its own count or this, whichever is smaller")
+    ap.add_argument("--r", type=float, nargs="+", help="real volumes to run (default: every cell)")
     a = ap.parse_args(argv)
-    run(Path(a.out or EX.RESULTS), a.runs, a.workers, a.seeds)
+    run(Path(a.out or EX.RESULTS), a.runs, a.workers, a.seeds, a.r)

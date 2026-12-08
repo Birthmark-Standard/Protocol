@@ -258,7 +258,10 @@ def test_e1_traffic_seeds_are_new():
     c2 = {EX.traffic_seed(R, k) for R in (1, 100, 300) for k in range(100)}
     e1 = {EX.traffic_seed(R, k, "e1") for R in (1, 100, 300) for k in range(100)}
     dry = {EX.traffic_seed(R, k, "e1_dry") for R in (1, 100, 300) for k in range(100)}
+    r1 = {EX.traffic_seed(R, k, "e1_dry_r1") for R in (1, 100, 300) for k in range(100)}
     assert not (c2 & e1) and not (c2 & dry) and not (e1 & dry) and len(e1) == 300
+    assert not (r1 & (c2 | e1 | dry)) and len(r1) == 300
+    assert not (r1 & {EX.CAL_SEED0 + k for k in range(EX.CAL_RUNS)})
     h = hashlib.sha256(b"sna-e1|R=1|run=0").digest()
     assert EX.traffic_seed(1, 0, "e1") == int.from_bytes(h[:8], "little") >> 1
 
