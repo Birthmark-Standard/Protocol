@@ -2,7 +2,7 @@
  "seed_set": "model (dry run)",
  "jobs": {
   "e3": {
-   "hash": "9d33e71bdc9a9f11",
+   "hash": "bb6b2c253213bcd3",
    "cells": {
     "W0": [
      1,
@@ -24,6 +24,12 @@
      1,
      100
     ],
+    "W1mis": [
+     1
+    ],
+    "W2mis": [
+     1
+    ],
     "share5u": [
      1
     ]
@@ -31,14 +37,14 @@
    "runs": 40
   }
  },
- "code_commit": "bf9085aeb0c207f4eee09c022727b376af062859",
+ "code_commit": "63a78d0504a4d98b8ed73c528e745e8b8e4bc938",
  "predictions_commit": {
-  "E2": "",
-  "E3": "",
-  "E4": "",
-  "E5": ""
+  "E2": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E3": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E4": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E5": "0260a0f877a038fb7001a181b736dff745fb7d4c"
  },
- "c2_config_hash": "c54e444f07f27a7a",
+ "main_config_hash": "c54e444f07f27a7a",
  "seeds": {
   "traffic": "1950000000 + 1000 R + run id (model seeds)",
   "models": {
@@ -63,6 +69,6 @@
  },
  "label": "dry run",
  "elapsed_min": {
-  "e3": 4.9696722229321795
+  "e3": 5.9435768842697145
  }
 }
