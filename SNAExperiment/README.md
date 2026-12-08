@@ -4,7 +4,7 @@ This experiment tests the Semantic Non-Assembly property of the Birthmark Protoc
 
 The experiment simulates the protocol's full message flow, with real and decoy traffic. It attacks every record from each internal vantage, with every node of the pool compromised in turn.
 
-The Protocol paper reports it in Appendix C. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. Experiments D1 to D4 test C4's K-record attacker under conditions C4 did not cover. The table below lists each experiment's cells, files and code.
+The Protocol paper reports it in Appendix B. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. Experiments D1 to D4 test C4's K-record attacker under conditions C4 did not cover. The table below lists each experiment's cells, files and code.
 
 - `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` hold each experiment's predictions, committed before its run.
 - `RESULTS_C1.md` to `RESULTS_C6.md` hold every finding.
