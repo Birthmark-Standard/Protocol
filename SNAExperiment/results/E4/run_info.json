@@ -1,0 +1,48 @@
+{
+ "seed_set": "evaluation",
+ "jobs": {
+  "e4": {
+   "hash": "3cd52d79831a13ae",
+   "cells": {
+    "W0": [
+     1,
+     100
+    ]
+   },
+   "runs": 400
+  }
+ },
+ "code_commit": "e181ccd239739b778405faf3d742a0609dcd28cb",
+ "predictions_commit": {
+  "E2": "5719eb15f9f3741437e44b6044f0c18e8e505ba9",
+  "E3": "bbbf072de21db5e18180df6e62e5711d28fe796d",
+  "E4": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E5": "41330d3b745629caff7d1c3543097fb20ad049d7"
+ },
+ "main_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-e-eval', the volume and the run id",
+  "models": {
+   "main": 1900000000,
+   "rate": 1900100000,
+   "mis1": 1900200000,
+   "mis2": 1900300000,
+   "capture": 1900500000,
+   "rate_fit": 1900600000
+  },
+  "tie": 19000000,
+  "others": 19100000,
+  "signs": 19200000,
+  "purity": 19300000,
+  "gamma": 19500000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "e4": 6.724683698018392
+ }
+}
