@@ -382,6 +382,12 @@ python -m sna.eexp e5 --out results/E5
 
 E2 to E5 are resumable as the main experiment is, and write `TABLES_E2.md` to `TABLES_E5.md` (each with a `.json`) and `costs.json`, the mean worker seconds of one run per cell. `--dry` makes a dry run on model seeds; `--tables` rewrites the tables from the raw files. `results/E1_dry_run/` to `results/E5_dry_run/` hold the dry runs.
 
+`python -m sna.compare E1` (or `E2` to `E5`) reads `results/E1/` and `PREDICTIONS_E1.md` and writes `results/E1/COMPARISON.md`: one line per item or part, with the measured value, the range as printed and one word, held, failed or unstable. `--dir` names another folder to read, `--to` another folder to write. It stops with a message if the folder lacks a file it needs. E1's item 8 (cost) reads the console output, so E1 runs with its output saved:
+
+```
+python -m sna run --out results/E1 --workers 22 2>&1 | tee results/E1/run_log.txt
+```
+
 ## Scripts
 
 | Script | What it prints |
