@@ -105,7 +105,7 @@ class Item:
 
     def cell(self, label, measured, predicted, word, dist=None, unit="points"):
         if word == "failed":
-            self.fails.append(f"{label}: {measured}, {dist:.2f} {unit} outside {predicted}")
+            self.fails.append(f"{label}: {measured}, {dist:.2f}{' ' + unit if unit else ''} outside {predicted}")
         elif word == "unstable":
             self.unstable.append(label)
         else:
