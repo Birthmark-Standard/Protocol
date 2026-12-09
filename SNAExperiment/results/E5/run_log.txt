@@ -1,0 +1,29 @@
+models (E, main): 17 s
+models (E, lc1): 0 s
+models (E, lc3): 0 s
+models (E, lc10): 1 s
+models (E, lc30): 4 s
+models (E, mis1): 15 s
+models (E, mis2): 14 s
+models (E, gamma): 0 s
+e5: 800 runs on 4 workers
+e5: 40/800 runs, 0.3 min elapsed, ETA 5.4 min
+e5: 80/800 runs, 0.5 min elapsed, ETA 4.9 min
+e5: 120/800 runs, 0.8 min elapsed, ETA 4.6 min
+e5: 160/800 runs, 1.1 min elapsed, ETA 4.4 min
+e5: 200/800 runs, 1.4 min elapsed, ETA 4.1 min
+e5: 240/800 runs, 1.6 min elapsed, ETA 3.8 min
+e5: 280/800 runs, 1.9 min elapsed, ETA 3.6 min
+e5: 320/800 runs, 2.2 min elapsed, ETA 3.3 min
+e5: 360/800 runs, 2.5 min elapsed, ETA 3.0 min
+e5: 400/800 runs, 2.8 min elapsed, ETA 2.8 min
+e5: 440/800 runs, 3.0 min elapsed, ETA 2.5 min
+e5: 480/800 runs, 3.3 min elapsed, ETA 2.2 min
+e5: 520/800 runs, 3.6 min elapsed, ETA 1.9 min
+e5: 560/800 runs, 3.9 min elapsed, ETA 1.7 min
+e5: 600/800 runs, 4.2 min elapsed, ETA 1.4 min
+e5: 640/800 runs, 4.4 min elapsed, ETA 1.1 min
+e5: 680/800 runs, 4.7 min elapsed, ETA 0.8 min
+e5: 720/800 runs, 5.0 min elapsed, ETA 0.6 min
+e5: 760/800 runs, 5.3 min elapsed, ETA 0.3 min
+e5: 800/800 runs, 5.6 min elapsed, ETA 0.0 min
