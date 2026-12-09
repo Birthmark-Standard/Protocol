@@ -231,7 +231,8 @@ def compare(src, dst):
                 continue
             r = d["typed"]
             x, lo, hi = (100 * r[k] for k in ("dev_contribution", "dev_contribution_lo", "dev_contribution_hi"))
-            meas = f"{x:+.2f} [{lo:+.2f}, {hi:+.2f}]"
+            dp = 4 if mode == "zero" else 2                 # item 11 fails on any non-zero value: show it
+            meas = f"{x:+.{dp}f} [{lo:+.{dp}f}, {hi:+.{dp}f}]"
             if not r.get("stable"):
                 pr = "0.00 [0.00, 0.00]" if mode == "zero" else f"{rng[R][0]:+.2f} to {rng[R][1]:+.2f}"
                 it.cell(lab + ", lead", meas, pr, "unstable")

@@ -1,0 +1,64 @@
+windows (main): longest capture to finalization 2316.8 s; warm-up 2616.8 s, window 3600.0 s, cool-down 2616.8 s
+windows (no_holds): longest capture to finalization 37.6 s; warm-up 42.4 s, window 58.4 s, cool-down 42.4 s
+windows (first_relay_cred): longest capture to finalization 2406.0 s; warm-up 2717.5 s, window 3738.7 s, cool-down 2717.5 s
+windows (first_relay_content): longest capture to finalization 22673.7 s; warm-up 25609.8 s, window 35232.7 s, cool-down 25609.8 s
+windows (first_relay_f): longest capture to finalization 22673.7 s; warm-up 25609.8 s, window 35232.7 s, cool-down 25609.8 s
+calibration (main): D = 1168.2 s; in flight at R = 150: real 148.82, decoys 100.39
+calibration (no_holds): D = 20.5 s; in flight at R = 150: real 148.57, decoys 100.92
+calibration (first_relay_cred): D = 1174.3 s; in flight at R = 150: real 148.21, decoys 100.30
+calibration (first_relay_content): D = 10944.9 s; in flight at R = 150: real 148.01, decoys 99.78
+calibration (first_relay_f): D = 7569.9 s; in flight at R = 150: real 148.07, decoys 99.58
+models (main): 93 Monte Carlo runs, 18 s
+models (no_holds): 137 Monte Carlo runs, 15 s
+models (first_relay_cred): 84 Monte Carlo runs, 15 s
+models (first_relay_content): 27 Monte Carlo runs, 17 s
+models (first_relay_f): 27 Monte Carlo runs, 20 s
+run: 1500 runs on 22 workers
+run: 50/1500 runs, 5.9 min elapsed, ETA 172.1 min
+run: 100/1500 runs, 9.7 min elapsed, ETA 135.6 min
+run: 150/1500 runs, 15.5 min elapsed, ETA 139.3 min
+run: 200/1500 runs, 21.0 min elapsed, ETA 136.8 min
+run: 250/1500 runs, 26.5 min elapsed, ETA 132.3 min
+run: 300/1500 runs, 31.2 min elapsed, ETA 124.6 min
+run: 350/1500 runs, 34.1 min elapsed, ETA 112.1 min
+run: 400/1500 runs, 36.2 min elapsed, ETA 99.7 min
+run: 450/1500 runs, 38.5 min elapsed, ETA 89.9 min
+run: 500/1500 runs, 40.6 min elapsed, ETA 81.2 min
+run: 550/1500 runs, 42.8 min elapsed, ETA 74.0 min
+run: 600/1500 runs, 45.1 min elapsed, ETA 67.6 min
+run: 650/1500 runs, 51.5 min elapsed, ETA 67.4 min
+run: 700/1500 runs, 55.9 min elapsed, ETA 63.9 min
+run: 750/1500 runs, 62.3 min elapsed, ETA 62.3 min
+run: 800/1500 runs, 68.7 min elapsed, ETA 60.1 min
+run: 850/1500 runs, 74.8 min elapsed, ETA 57.2 min
+run: 900/1500 runs, 80.6 min elapsed, ETA 53.7 min
+run: 950/1500 runs, 86.3 min elapsed, ETA 50.0 min
+run: 1000/1500 runs, 92.1 min elapsed, ETA 46.0 min
+run: 1050/1500 runs, 97.8 min elapsed, ETA 41.9 min
+run: 1100/1500 runs, 103.2 min elapsed, ETA 37.5 min
+run: 1150/1500 runs, 108.9 min elapsed, ETA 33.1 min
+run: 1200/1500 runs, 115.1 min elapsed, ETA 28.8 min
+run: 1250/1500 runs, 128.7 min elapsed, ETA 25.7 min
+run: 1300/1500 runs, 139.2 min elapsed, ETA 21.4 min
+run: 1350/1500 runs, 153.1 min elapsed, ETA 17.0 min
+run: 1400/1500 runs, 166.8 min elapsed, ETA 11.9 min
+run: 1450/1500 runs, 180.0 min elapsed, ETA 6.2 min
+run: 1500/1500 runs, 195.9 min elapsed, ETA 0.0 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "C:\Users\samry\Github\Protocol\SNAExperiment\sna\__main__.py", line 10, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\samry\Github\Protocol\SNAExperiment\sna\cli.py", line 87, in main
+    run(Path(a.out or EX.RESULTS), a.runs, a.workers, a.seeds, a.r)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samry\Github\Protocol\SNAExperiment\sna\cli.py", line 72, in run
+    report.write_all(out, info)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\samry\Github\Protocol\SNAExperiment\sna\report.py", line 313, in write_all
+    figures(out, rows, stats)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samry\Github\Protocol\SNAExperiment\sna\report.py", line 480, in figures
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
