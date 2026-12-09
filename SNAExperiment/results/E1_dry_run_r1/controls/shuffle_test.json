@@ -1,0 +1,20 @@
+{
+ "R1_D100": {
+  "records": 6031,
+  "runs": 30,
+  "labels_mean": 101.0,
+  "shuffle_mismatches": 1,
+  "scored_equals_derived": true,
+  "feasible_count_mismatches": 0,
+  "exact_accuracy": 0.009900990099009901,
+  "exact_chance": 0.009900990099009901,
+  "mean_accuracy_over_permutations": 0.009833360968330294,
+  "mean_chance_over_permutations": 0.009894011654768121,
+  "sd_accuracy_over_permutations": 0.001757366603150019,
+  "permutations": 200,
+  "interval_coverage": 0.92,
+  "scored_accuracy": 0.0072956391974796884,
+  "scored_chance": 0.009924271176839087,
+  "scored_percentile": 0.05
+ }
+}

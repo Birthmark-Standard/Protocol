@@ -1,11 +1,11 @@
-"""Analysis of the run's per-decision records, and every file in results/C2/.
+"""Analysis of the run's per-decision records, and every file in the results directory (OUT below).
 
-results/C2/summary.json, summary.csv   every row of the main configuration
-results/C2/controls/                   each control's rows, the shuffle test, the intended-path shares
-results/C2/timing.json                 every stage's delay, capture to finalization, packet-type delays
-results/C2/run_info.json               seeds, runs per cell, D, the calibration and the in-flight counts
-results/C2/TABLES.md, PAPER_TABLE.md   the tables
-results/C2/figures/                    the figures
+OUT/summary.json, summary.csv           every row of the main configuration
+OUT/controls/                           each control's rows, the shuffle test, the intended-path shares
+OUT/timing.json                         every stage's delay, capture to finalization, packet-type delays
+OUT/run_info.json                       seeds, runs per cell, D, the calibration and the in-flight counts
+OUT/TABLES.md, PAPER_TABLE.md           the tables
+OUT/figures/                            the figures
 """
 from __future__ import annotations
 
@@ -287,7 +287,7 @@ def _dump(path, obj):
     Path(path).write_text(json.dumps(obj, indent=1, default=float))
 
 
-# --------------------------------------------------------------------------- every file in results/C2/
+# --------------------------------------------------------------------------- every file in the results directory
 def write_all(out, run_info):
     out = Path(out)
     res = {name: analyze_config(out, name) for name in EX.CONFIGS}
@@ -315,6 +315,17 @@ def write_all(out, run_info):
           flush=True)
 
 
+D_TOLERANCE_S = 0.1
+
+
+def d_check(D):
+    """The calibrated D against the D of sna/e_params.json (the main configuration's), flagged beyond 0.1 s."""
+    ref = json.loads((Path(__file__).resolve().parent / "e_params.json").read_text())["D"]
+    diff = D - ref
+    flag = "FLAG: differs by more than 0.1 s" if abs(diff) > D_TOLERANCE_S else "within 0.1 s"
+    return f"Calibrated D = {D:.2f} s; e_params.json D = {ref:.2f} s; difference {diff:+.2f} s: {flag}."
+
+
 def write_tables(out, res, info):
     rows, shuffle, diag, stats = res[EX.MAIN]
     cells = [EX.cell_key(R) for R in EX.REAL_R if EX.cell_key(R) in stats]
@@ -328,6 +339,7 @@ def write_tables(out, res, info):
     for name, x in info["in_flight"].items():
         for cell, v in x.items():
             md.append(f"| {EX.LABEL[name]} | {cell} | {v['real']:.2f} ({v['target_real']:g}) | {v['decoys']:.2f} ({v['target_decoys']}) | {v['runs']} |")
+    md += ["", "## Calibration against e_params.json", "", d_check(D)]
     md += ["", "## Windows", "", "| Configuration | Longest capture to finalization in the calibration | Warm-up | Scored window | Cool-down |",
            "|---|---|---|---|---|"]
     for name, w in info.get("windows", {}).items():

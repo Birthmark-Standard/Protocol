@@ -4,14 +4,14 @@ This experiment tests the Semantic Non-Assembly property of the Birthmark Protoc
 
 The experiment simulates the protocol's full message flow, with real and decoy traffic. It attacks every record from each internal vantage, with every node of the pool compromised in turn.
 
-The Protocol paper reports it in Appendix C. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. Experiments D1 to D4 test C4's K-record attacker under conditions C4 did not cover. The table below lists each experiment's cells, files and code.
+The Protocol paper reports it in Appendix B. The experiment has been run twice, as experiments C1 and C2. Experiments C3, C4 and C5 test stronger attackers. Experiment C6 compares two candidates: the credential path and blind-issued one-time certificates. Experiments E1 to E5 repeat the main experiment on new seeds (E1) and test the K-record attacker under conditions less favourable to it (E2 to E5). The table below lists each experiment's cells, files and code.
 
 - `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` hold each experiment's predictions, committed before its run.
 - `RESULTS_C1.md` to `RESULTS_C6.md` hold every finding.
 - `results/C1/` and `results/C2/` hold the generated tables, data and figures. `PAPER_TABLE.md` in each has the headline tables.
 - `results/C3/` to `results/C6/` and `results/C6_second/` hold the tables of C3 to C6.
 
-The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" describe C3 to C6, and "Experiments D1 to D4" describes D1 to D4.
+The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" describe C3 to C6, and "Experiments E1 to E5" describes E1 to E5.
 
 ## Experiments
 
@@ -24,14 +24,15 @@ The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" des
 | C5 | R = 1 and 100 | `results/C5/` | `PREDICTIONS_C5.md` | `RESULTS_C5.md` | `fe7d698`, recorded in `results/C5/run_info.json` |
 | C6, first run | R = 1 and 100 | `results/C6/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `42509f01a7ddbf804fbdf4ac6990ce0d97a82fae`, tag `sna-c6-run1`, recorded in `results/C6/run_info.json`. It is `fe7d698` with a change to `sna/onetime.py` for identities that request certificates and make no capture in the run. |
 | C6, second run | R = 1 and 100 | `results/C6_second/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `d3d9fc44e884fadd729b71afe8fc4220c4bc2114`, tag `sna-c6-run2`, recorded in `results/C6_second/run_info.json` |
-| D1 | R = 1; R = 100 for three settings | `results/D1/` | `PREDICTIONS_D1.md` | not run | recorded in the run's `run_info.json` |
-| D2 | R = 1 and 100 | `results/D2/` | `PREDICTIONS_D2.md` | not run | recorded in the run's `run_info.json` |
-| D3 | R = 1; R = 100 with a 10-hour window | `results/D3/` | `PREDICTIONS_D3.md` | not run | recorded in the run's `run_info.json` |
-| D4 | R = 1 | `results/D4/` | `PREDICTIONS_D4.md` | not run | recorded in the run's `run_info.json` |
+| E1 | R = 1, 100 and 300, with the controls | `results/E1/` | `PREDICTIONS_E1.md` | not run | recorded in the run's `run_info.json` |
+| E2 | R = 1; R = 100 for three settings | `results/E2/` | `PREDICTIONS_E2.md` | not run | recorded in the run's `run_info.json` |
+| E3 | R = 1 and 100 | `results/E3/` | `PREDICTIONS_E3.md` | not run | recorded in the run's `run_info.json` |
+| E4 | R = 1; R = 100 with a 10-hour window | `results/E4/` | `PREDICTIONS_E4.md` | not run | recorded in the run's `run_info.json` |
+| E5 | R = 1 | `results/E5/` | `PREDICTIONS_E5.md` | not run | recorded in the run's `run_info.json` |
 
 `git diff COMMIT HEAD -- sna` shows any change to the code since an experiment's commit.
 
-The code writes to `results/C2/` by default. `results/C2/` also holds the run's console output (`run_log.txt`) and the Python packages installed on the machine that ran it (`versions_before_run.txt`).
+`python -m sna run` writes to `results/E1/` by default, on the E1 seeds; C2 ran it with `--seeds c2`. `results/C2/` also holds the run's console output (`run_log.txt`) and the Python packages installed on the machine that ran it (`versions_before_run.txt`).
 
 C2's R = 1 cell repeats C1's R = 1 cell: the same traffic, seeds and models. Its stored figures equal C1's (`C1_C2_figures.csv`).
 
@@ -86,6 +87,7 @@ There are six component vantages, the passive observer, and the combined view of
 - The gatekeeper fan-out uses 820 to 860 bytes.
 - A 22-byte TLS 1.3 record overhead, measured on real sessions, is added on the wire.
 - Registry submissions are not transit legs. They travel as gossipsub frames of a constant 284 bytes on the wire.
+- The passive observer selects first-hop packets by size class. The byte values in `params.py` (relay legs 420 to 460 B, fan-out 820 to 860 B) are stand-ins for the classes specified in Integration v62 section 7.3. Results depend on class membership, not on the byte values: `tests/test_padding.py::test_specified_padding_classes_give_the_same_decisions` sets the specified classes and gives the same decisions, run by run.
 
 **Decoys**
 - A decoy is a genuine transaction from a registered identity held by the decoy infrastructure. It is approved, fanned out, posted and finalized exactly as a real transaction, and it produces a permanent registry record.
@@ -245,15 +247,16 @@ On Windows, use `py -m pip install -r requirements.txt` and `py -m sna run`.
 1. calibrates D;
 2. builds the attacker's models;
 3. simulates and scores every run of the main configuration and the controls;
-4. writes every file in `results/C2/`.
+4. writes every file in the results directory (`results/E1/` by default).
 
 It is resumable: rerunning the same command skips the runs already on disk. Results depend only on the cell and run id, not on the worker count or completion order. A results directory written under other settings is refused.
 
 - `--runs N` sets the main configuration's runs per cell. Each control runs its own count or N, whichever is smaller.
 - `--workers N` sets the worker processes. The default is half the cores. Workers run at below-normal priority, so the machine stays usable. The run prints the elapsed time and an estimate of the time remaining as it goes.
 - `--out DIR` sets the results directory.
+- `--seeds SET` sets the traffic seed set: `e1` (default), `e1_dry` or `c2`. A results directory is resumed only on its own seed set.
 - `python -m sna run --runs 2 --out results/quick` runs every step on two runs per cell, in about 20 minutes on a four-core machine.
-- Fast tests: `python -m pytest tests -q`, about 3 minutes. `tests/test_d.py` checks the D1 to D4 options. The test of C2's R = 1 decisions runs only where `results/C2/raw/` is and the versions are C2's.
+- Fast tests: `python -m pytest tests -q`, about 3 minutes. `tests/test_e.py` checks the E1 to E5 options. The test of C2's R = 1 decisions runs only where `results/C2/raw/` is and the versions are C2's.
 
 The full run of C2 took 8.7 hours on 8 worker processes.
 
@@ -350,31 +353,40 @@ python -m sna.stronger c6_batch c6_dest c6_issuer_long --runs 100 --out results/
 
 The job writes `TABLES_C6.md` (and `.json`): one table per vantage with both candidates in adjacent rows for each cell and workload, and each candidate's measured latency beside it; then the spread, calibration and reliability sections of the C3 to C5 tables. `C6_PARTIES.md` lists what each party holds in each candidate, from the design descriptions only.
 
-## Experiments D1 to D4
+## Experiments E1 to E5
 
-D1 to D4 test the K-record attacker of C4 (`sna/krecord.py`) under conditions less favourable to it. They use C2's main configuration, D and windows, and score the passive observer only. Edit chains are off. Their seeds are new: evaluation seeds from SHA-256 of `sna-d-fresh|R=<R>|run=<run id>`, models from seed 1,800,000,000, dry runs from 1,850,000,000. Every new option is off by default, and with every option off the simulator gives C2's run bit for bit.
+**E1** is the main experiment and its controls on new traffic seeds: the same configuration, cells, runs per cell, vantages, controls and tables as the main experiment described above, run with `python -m sna run`. Its traffic seeds are the first 8 bytes of SHA-256 of `sna-e1|R=<R>|run=<run id>`, shifted right one bit. The `--seeds` option selects the seed set: `e1` (the default), `e1_dry` (a dry run on model seeds, 1,970,000,000 + 1,000 R + run id) or `c2`.
 
-Every K > 1 rate is given a grouping: the attacker is told that the K records come from one device. The tables give K, whether the grouping is given, its purity and its stride beside every K > 1 rate. K = 1 has no grouping and has its own tables.
+**E2 to E5** test the K-record attacker (`sna/krecord.py`) under conditions less favourable to it. They use the main configuration at R = 1 (one real device, 100 decoys, a 64.9-hour window holding about 200 real records), score the passive observer only, and run 400 runs per cell. Edit chains are off. Evaluation seeds are the first 8 bytes of SHA-256 of `sna-e-eval|R=<R>|run=<run id>`, shifted right one bit; models come from seed 1,900,000,000 and dry runs from 1,950,000,000. Every option is off by default, and with every option off the simulator gives the same run, bit for bit, as before the options existed.
 
-**The address layer** (`params.py`, `sim.py`). The wire shows an address; the truth stays with the identity. `addr_share` identities share an address, placed at random in groups, so a real device shares an address with decoys. `addr_pool` addresses belong to each identity; a capture's three packets leave from one of them, drawn per capture (`per_record`) or kept for a geometric stay of mean `addr_stay` captures (`sticky`). Decoys copy the structure (matched) or do not (`addr_share_decoy` 1: decoy-only addresses hold one decoy; `addr_pool_decoy` 1: decoys keep one address). The attacker names an address. It is right when the address belongs to the device; the strict version requires the address the group's records used most. Under sharing the user-level rate is the address-level rate divided by `addr_share`, calculated, not measured.
+Every K > 1 rate is given a grouping of K records that you are told come from one device. The tables give K, the grouping, its purity and its stride beside every K > 1 rate. K = 1 has no grouping and has its own tables. Every table leads with the rate, its interval and chance.
+
+**The address layer** (`params.py`, `sim.py`). The wire shows an address; the truth stays with the identity. `addr_share` identities share an address, placed at random in groups, so a real device shares an address with decoys. `addr_pool` addresses belong to each identity; a capture's three packets leave from one of them, drawn per capture (`per_record`) or kept for a geometric stay of mean `addr_stay` captures (`sticky`). Decoys copy the structure (matched) or do not (`addr_share_decoy` 1: decoy-only addresses hold one decoy; `addr_pool_decoy` 1: decoys keep one address). The attacker names an address. It is right when the address belongs to the device; the strict rate requires the address the group's records used most. The user-level rate assumes a uniform guess among the users on the named address: the address-level rate divided by `addr_share`.
 
 | Experiment | What changes | Attackers |
 |---|---|---|
-| D1 | `addr_share` 1, 2, 5, 20 and `addr_pool` 2, 3, matched and unmatched; `sticky`; `addr_share` 5 with `addr_pool` 2 | The naive observer and K-record attacker; on churn, also the pair-aware attacker: for each pair of the 20 addresses with the highest K-sum, each record scored by the better of the two, the best pair named |
-| D2 | Workloads W0 to W2, W3 (every identity's rate × (1 + 0.6 cos(2π (t − 14 h) / 24 h)), time zero at 00:00) and W3mis (real devices W3, decoys W0); `addr_share` 5 with unmatched decoys | The naive observer; the rate-aware observer (C3's discounting attacker at the address level); the capture-aware observer, which groups an address's packets into captures from the wire and scores each capture once, by the record time after its last packet given its spread; the capture-distinct oracle, the same told the true captures (an upper bound) |
-| D3 | Stride (every s-th record of the device, s = 1, 2, 5, 10) and purity (a share of a group's records replaced by other identities' records from the same window); C6's two candidates at strides 1 and 5 | The naive K-record attacker |
-| D4 | The observer's models fitted on 1, 3, 10 and 30 model runs and the full set; on configurations with every hold's mean × 0.75 or 1.25, and × 0.5 or 2; and as one gamma density with no per-hop structure | The naive observer and K-record attacker |
+| E2 | `addr_share` 1, 2, 5, 20 and `addr_pool` 2, 3, matched and unmatched; `sticky`; `addr_share` 5 with `addr_pool` 2. R = 100 for the control, `addr_share` 5 and `addr_pool` 2 (2-hour window) | The naive observer and K-record attacker; on churn, also the pair-aware attacker: for each pair of the 20 addresses with the highest K-sum, each record scored by the better of the two, the best pair named. On the control and `addr_share` 5, matched and unmatched, at R = 1, also the volume-only attacker: each of the naive observer's candidate addresses scored by its first-hop packet count in the naive observer's windows, with no timing likelihood, summed over the group's records |
+| E3 | Workloads W0, W1 (each identity's rate a lognormal multiple of the device rate), W2 (W1 with sessions for 20% of identities), W3 (every identity's rate × (1 + 0.6 cos(2π (t − 14 h) / 24 h)), time zero at 00:00) and W3mis (real devices W3, decoys W0), at R = 1 and 100. Under W1 and W2 every identity, real or decoy, draws its multiplier and its session status alike, with one scaling constant over all identities. W1mis and W2mis, at R = 1: the one real device at the device rate (W1mis) or always with sessions (W2mis); decoys draw as under W1 or W2, scaled over the decoys alone. `addr_share` 5 with unmatched decoys at R = 1 | The naive observer; the rate-aware observer with Poisson counts (misspecified) and with counts fitted per workload on model seeds; the capture-aware observer, which groups an address's packets into captures from the wire, scores each capture once by the record time after its last packet given its spread, and requires a group's K records to come from K distinct captures; the capture-distinct oracle, the same told the true captures (an upper bound) |
+| E4 | Stride (every s-th record of the device, s = 1, 2, 5, 10) and purity (a share of a group's records replaced by other identities' records from the same window, rounded to whole records). R = 100 with a 10-hour window | The naive K-record attacker |
+| E5 | The observer's models fitted on 1, 3, 10 and 30 model runs and the full set; on configurations with every hold's mean × 0.75 or 1.25, and × 0.5 or 2; and as one gamma density with no per-hop structure. W0 and W1 | The naive observer and K-record attacker |
 
 Run from this directory, one experiment per folder:
 
 ```
-python -m sna.dexp d1 --out results/D1
-python -m sna.dexp d2 --out results/D2
-python -m sna.dexp d3 --out results/D3
-python -m sna.dexp d4 --out results/D4
+python -m sna run --out results/E1
+python -m sna.eexp e2 --out results/E2
+python -m sna.eexp e3 --out results/E3
+python -m sna.eexp e4 --out results/E4
+python -m sna.eexp e5 --out results/E5
 ```
 
-Each runs 400 runs per cell (`--runs` changes it), is resumable as C2's is, and writes `TABLES_D1.md` to `TABLES_D4.md` (each with a `.json`) and `costs.json`, the mean worker seconds of one run per cell. `--dry` makes a dry run on model seeds; `--tables` rewrites the tables from the raw files. `results/D1_dry_run/` to `results/D4_dry_run/` hold dry runs of 40 runs per cell.
+E2 to E5 are resumable as the main experiment is, and write `TABLES_E2.md` to `TABLES_E5.md` (each with a `.json`) and `costs.json`, the mean worker seconds of one run per cell. `--dry` makes a dry run on model seeds; `--tables` rewrites the tables from the raw files. `results/E1_dry_run/` to `results/E5_dry_run/` hold the dry runs.
+
+`python -m sna.compare E1` (or `E2` to `E5`) reads `results/E1/` and `PREDICTIONS_E1.md` and writes `results/E1/COMPARISON.md`: one line per item or part, with the measured value, the range as printed and one word, held, failed or unstable. `--dir` names another folder to read, `--to` another folder to write. It stops with a message if the folder lacks a file it needs. E1's item 8 (cost) reads the console output, so E1 runs with its output saved:
+
+```
+python -m sna run --out results/E1 --workers 22 2>&1 | tee results/E1/run_log.txt
+```
 
 ## Scripts
 
@@ -392,8 +404,8 @@ In the table, `results/C*/` means `results/C1/` and `results/C2/`. They hold the
 |---|---|
 | `RESULTS_C1.md` to `RESULTS_C6.md` | every finding |
 | `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` | the predictions, written and committed before the run; each of C3 to C6 lists its changes before the run |
-| `PREDICTIONS_D1.md` to `PREDICTIONS_D4.md` | the predictions of D1 to D4, from their dry runs |
-| `results/D1_dry_run/` to `results/D4_dry_run/` | the dry runs of D1 to D4 on model seeds: their tables, cost per run and `run_info.json` |
+| `PREDICTIONS_E1.md` to `PREDICTIONS_E5.md` | the predictions of E1 to E5, from their dry runs |
+| `results/E1_dry_run/` to `results/E5_dry_run/` | the dry runs of E1 to E5 on model seeds |
 | `results/C3/` to `results/C6/`, `results/C6_second/` | `TABLES_C3.md` to `TABLES_C6.md`, each with a `.json`; `run_info.json` (the jobs with their cells, variants, runs and configuration hashes, the seeds, the code and predictions commits, the package versions and the elapsed time); `run_log.txt`, the console output; `versions_before_run.txt`, the Python packages on the machine that ran it |
 | `results/C5/c5_marks_extra.json` | the output of `c5_marks_extra.py` for C5 |
 | `results/C3_dry_run/` to `results/C6_dry_run/`, `results/C6_second_dry_run/` | the dry runs on model seeds: their tables, cost per run and `run_info.json` |
@@ -420,8 +432,8 @@ In the table, `results/C*/` means `results/C1/` and `results/C2/`. They hold the
 | `sna/decoys.py`, `sna/coalition.py`, `sna/krecord.py`, `sna/tracer.py`, `sna/active.py`, `sna/devscore.py` | the C3 to C5 attackers |
 | `sna/onetime.py` | blind-issued one-time certificates: its simulator and its attackers |
 | `sna/report345.py` | the C3 to C6 tables |
-| `sna/dexp.py` | the D1 to D4 jobs, cells, settings, models and attackers |
-| `sna/reportd.py` | the D1 to D4 tables |
+| `sna/eexp.py` | the E2 to E5 jobs, cells, settings, models and attackers |
+| `sna/reporte.py` | the E2 to E5 tables |
 | `C6_PARTIES.md` | what each party holds in each candidate of C6 |
 | `tests/` | fast tests |
 

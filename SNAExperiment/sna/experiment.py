@@ -26,7 +26,7 @@ from . import params as P
 from . import sim as S
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results" / "C2"
+RESULTS = ROOT / "results" / "E1"
 
 REAL_R = (1, 100, 300)                           # real transactions in flight
 DECOYS = 100                                     # decoy transactions in flight
@@ -94,10 +94,35 @@ def config(name, R, D, win=None):
                     warmup_len=win["warmup"], cooldown_len=win["cooldown"], **CONFIGS[name])
 
 
-def traffic_seed(R, run_id):
-    """Seed of one run's traffic. It depends on the real volume and the run only."""
-    h = hashlib.sha256(f"sna|R={R:g}|run={run_id}|control=0".encode()).digest()
+SEED_SETS = {
+    "c2": "sha256 of 'sna|R=<R>|run=<run id>|control=0' (C1 and C2)",
+    "e1": "sha256 of 'sna-e1|R=<R>|run=<run id>'",
+    "e1_dry": "1,970,000,000 + 1,000 R + run id (model seeds, dry run)",
+    "e1_dry_r1": "1,980,000,000 + 1,000 R + run id (model seeds, the R = 1 dry run)",
+}
+E1_DRY_SEED0 = 1_970_000_000
+E1_DRY_R1_SEED0 = 1_980_000_000
+
+
+def traffic_seed(R, run_id, seed_set="c2"):
+    """Seed of one run's traffic. It depends on the seed set, the real volume and the run only."""
+    if seed_set == "c2":
+        h = hashlib.sha256(f"sna|R={R:g}|run={run_id}|control=0".encode()).digest()
+    elif seed_set == "e1":
+        h = hashlib.sha256(f"sna-e1|R={R:g}|run={run_id}".encode()).digest()
+    elif seed_set == "e1_dry":
+        return E1_DRY_SEED0 + 1000 * int(R) + int(run_id)
+    elif seed_set == "e1_dry_r1":
+        return E1_DRY_R1_SEED0 + 1000 * int(R) + int(run_id)
+    else:
+        raise ValueError(seed_set)
     return int.from_bytes(h[:8], "little") >> 1
+
+
+def seed_set_of(out):
+    """The seed set a results directory's runs use: its run_info.json's seed_set; C2's when it names none."""
+    p = Path(out) / "run_info.json"
+    return json.loads(p.read_text()).get("seed_set", "c2") if p.exists() else "c2"
 
 
 def config_hash():
@@ -262,13 +287,15 @@ _W = {}
 def worker(out, name, R, run_id, D, win):
     """One run of one cell: simulate once, score every vantage, the shuffle and the diagnostics."""
     mp = model_path(out, name)
+    if _W.get("seed_out") != str(out):
+        _W["seed_set"], _W["seed_out"] = seed_set_of(out), str(out)
     if _W.get("model_key") != str(mp):
         with open(mp, "rb") as f:
             _W["models"] = pickle.load(f)
         _W["model_key"] = str(mp)
     cfg = config(name, R, D, win)
     t = time.time()
-    run = S.simulate(cfg, traffic_seed(R, run_id))
+    run = S.simulate(cfg, traffic_seed(R, run_id, _W["seed_set"]))
     t_sim = time.time() - t
     fin = run.subs["final"] - run.subs["t0"]
     longest = float(np.nanmax(fin))
@@ -288,6 +315,6 @@ def worker(out, name, R, run_id, D, win):
     return [(rec_name(name, R), rec)]
 
 
-def tasks(out, name, runs, D, win, done=lambda name, R: set()):
-    """Every run of one configuration not yet on disk, cells advancing together."""
-    return [(str(out), name, R, k, D, win) for k in range(runs) for R in REAL_R if k not in done(name, R)]
+def tasks(out, name, runs, D, win, done=lambda name, R: set(), Rs=REAL_R):
+    """Every run of one configuration not yet on disk, cells advancing together; Rs limits the cells."""
+    return [(str(out), name, R, k, D, win) for k in range(runs) for R in REAL_R if R in Rs and k not in done(name, R)]

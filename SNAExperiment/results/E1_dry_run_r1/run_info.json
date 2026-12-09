@@ -1,0 +1,272 @@
+{
+ "seed_set": "e1_dry_r1",
+ "calibration": {
+  "main": {
+   "D": 1168.2274123090758,
+   "history": [
+    {
+     "D": 1000.0,
+     "real_in_flight": 174.58761330350188,
+     "decoys_in_flight": 117.344981673261,
+     "mean_residence": 1168.2274123090758,
+     "runs": 40,
+     "R": 150
+    },
+    {
+     "D": 1168.2274123090758,
+     "real_in_flight": 148.82204033473616,
+     "decoys_in_flight": 100.39247035742585,
+     "mean_residence": 1170.1066274057494,
+     "runs": 40,
+     "R": 150
+    }
+   ],
+   "converged": true
+  },
+  "no_holds": {
+   "D": 20.48654390088409,
+   "history": [
+    {
+     "D": 1000.0,
+     "real_in_flight": 3.0566325881184744,
+     "decoys_in_flight": 2.0740694305908702,
+     "mean_residence": 20.48654390088409,
+     "runs": 40,
+     "R": 150
+    },
+    {
+     "D": 20.48654390088409,
+     "real_in_flight": 148.5735310100053,
+     "decoys_in_flight": 100.91723521305263,
+     "mean_residence": 20.485038866635552,
+     "runs": 40,
+     "R": 150
+    }
+   ],
+   "converged": true
+  },
+  "first_relay_cred": {
+   "D": 1174.282506847225,
+   "history": [
+    {
+     "D": 1000.0,
+     "real_in_flight": 175.74148268005735,
+     "decoys_in_flight": 117.9767100212725,
+     "mean_residence": 1174.282506847225,
+     "runs": 40,
+     "R": 150
+    },
+    {
+     "D": 1174.282506847225,
+     "real_in_flight": 148.2071609290408,
+     "decoys_in_flight": 100.30407591026622,
+     "mean_residence": 1173.3169168958786,
+     "runs": 40,
+     "R": 150
+    }
+   ],
+   "converged": true
+  },
+  "first_relay_content": {
+   "D": 10944.858232051613,
+   "history": [
+    {
+     "D": 1000.0,
+     "real_in_flight": 1642.4003547307736,
+     "decoys_in_flight": 1098.6643240355515,
+     "mean_residence": 10944.858232051613,
+     "runs": 40,
+     "R": 150
+    },
+    {
+     "D": 10944.858232051613,
+     "real_in_flight": 148.00688889119937,
+     "decoys_in_flight": 99.7837085002371,
+     "mean_residence": 10963.774809699109,
+     "runs": 40,
+     "R": 150
+    }
+   ],
+   "converged": true
+  },
+  "first_relay_f": {
+   "D": 7569.898725699376,
+   "history": [
+    {
+     "D": 1000.0,
+     "real_in_flight": 1134.8356006734375,
+     "decoys_in_flight": 760.7711791978584,
+     "mean_residence": 7569.898725699376,
+     "runs": 40,
+     "R": 150
+    },
+    {
+     "D": 7569.898725699376,
+     "real_in_flight": 148.06502887213333,
+     "decoys_in_flight": 99.57985038153035,
+     "mean_residence": 7530.815981382881,
+     "runs": 40,
+     "R": 150
+    }
+   ],
+   "converged": true
+  }
+ },
+ "windows": {
+  "main": {
+   "warmup": 2616.7514729560535,
+   "window": 3600.0,
+   "cooldown": 2616.7514729560535,
+   "ratio": 1.0,
+   "longest": 2316.7514729560535
+  },
+  "no_holds": {
+   "warmup": 42.42037459818414,
+   "window": 58.359897809075434,
+   "cooldown": 42.42037459818414,
+   "ratio": 0.016211082724743177,
+   "longest": 37.55704978076119
+  },
+  "first_relay_cred": {
+   "warmup": 2717.5421575794703,
+   "window": 3738.6629446450283,
+   "cooldown": 2717.5421575794703,
+   "ratio": 1.038517484623619,
+   "longest": 2405.986912192385
+  },
+  "first_relay_content": {
+   "warmup": 25609.794020782534,
+   "window": 35232.71484802771,
+   "cooldown": 25609.794020782534,
+   "ratio": 9.786865235563253,
+   "longest": 22673.73445011356
+  },
+  "first_relay_f": {
+   "warmup": 25609.794020782534,
+   "window": 35232.71484802771,
+   "cooldown": 25609.794020782534,
+   "ratio": 9.786865235563253,
+   "longest": 22673.73445011356
+  }
+ },
+ "D": {
+  "main": 1168.2274123090758,
+  "no_holds": 20.48654390088409,
+  "first_relay_cred": 1174.282506847225,
+  "first_relay_content": 10944.858232051613,
+  "first_relay_f": 7569.898725699376
+ },
+ "config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "calibration": 2000000000,
+  "models": 1000000000,
+  "shuffle": 14000000,
+  "traffic": "1,980,000,000 + 1,000 R + run id (model seeds, the R = 1 dry run)"
+ },
+ "decoys": 100,
+ "R": [
+  1,
+  100,
+  300
+ ],
+ "runs_per_cell": {
+  "main": 30,
+  "no_holds": 30,
+  "first_relay_cred": 30,
+  "first_relay_content": 30,
+  "first_relay_f": 30
+ },
+ "cells_run": [
+  1.0
+ ],
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+ },
+ "in_flight": {
+  "main": {
+   "R1_D100": {
+    "real": 1.0015445530096871,
+    "target_real": 1.0,
+    "decoys": 99.58179969744047,
+    "target_decoys": 100,
+    "runs": 30
+   }
+  },
+  "no_holds": {
+   "R1_D100": {
+    "real": 0.9754862087029762,
+    "target_real": 1.0,
+    "decoys": 97.69655553647182,
+    "target_decoys": 100,
+    "runs": 30
+   }
+  },
+  "first_relay_cred": {
+   "R1_D100": {
+    "real": 1.0046913001374826,
+    "target_real": 1.0,
+    "decoys": 100.26991441291474,
+    "target_decoys": 100,
+    "runs": 30
+   }
+  },
+  "first_relay_content": {
+   "R1_D100": {
+    "real": 1.0142245405765498,
+    "target_real": 1.0,
+    "decoys": 100.17814630435642,
+    "target_decoys": 100,
+    "runs": 30
+   }
+  },
+  "first_relay_f": {
+   "R1_D100": {
+    "real": 1.0104653351514588,
+    "target_real": 1.0,
+    "decoys": 100.1058894189366,
+    "target_decoys": 100,
+    "runs": 30
+   }
+  }
+ },
+ "cost": {
+  "main": {
+   "R1_D100": {
+    "sim_seconds": 1.4858043750127157,
+    "score_seconds": 12.556072990099588,
+    "test_seconds": 0.10433087348937989
+   }
+  },
+  "no_holds": {
+   "R1_D100": {
+    "sim_seconds": 1.1144004742304483,
+    "score_seconds": 8.45235956509908,
+    "test_seconds": 0.0
+   }
+  },
+  "first_relay_cred": {
+   "R1_D100": {
+    "sim_seconds": 0.8830923159917196,
+    "score_seconds": 8.618063728014628,
+    "test_seconds": 0.0
+   }
+  },
+  "first_relay_content": {
+   "R1_D100": {
+    "sim_seconds": 0.8683845599492391,
+    "score_seconds": 8.6467067639033,
+    "test_seconds": 0.0
+   }
+  },
+  "first_relay_f": {
+   "R1_D100": {
+    "sim_seconds": 0.8758962154388428,
+    "score_seconds": 11.27554886341095,
+    "test_seconds": 0.0
+   }
+  }
+ }
+}

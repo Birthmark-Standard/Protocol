@@ -1,0 +1,74 @@
+{
+ "seed_set": "model (dry run)",
+ "jobs": {
+  "e3": {
+   "hash": "bb6b2c253213bcd3",
+   "cells": {
+    "W0": [
+     1,
+     100
+    ],
+    "W1": [
+     1,
+     100
+    ],
+    "W2": [
+     1,
+     100
+    ],
+    "W3": [
+     1,
+     100
+    ],
+    "W3mis": [
+     1,
+     100
+    ],
+    "W1mis": [
+     1
+    ],
+    "W2mis": [
+     1
+    ],
+    "share5u": [
+     1
+    ]
+   },
+   "runs": 40
+  }
+ },
+ "code_commit": "63a78d0504a4d98b8ed73c528e745e8b8e4bc938",
+ "predictions_commit": {
+  "E2": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E3": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E4": "0260a0f877a038fb7001a181b736dff745fb7d4c",
+  "E5": "0260a0f877a038fb7001a181b736dff745fb7d4c"
+ },
+ "main_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "1950000000 + 1000 R + run id (model seeds)",
+  "models": {
+   "main": 1900000000,
+   "rate": 1900100000,
+   "mis1": 1900200000,
+   "mis2": 1900300000,
+   "capture": 1900500000,
+   "rate_fit": 1900600000
+  },
+  "tie": 19000000,
+  "others": 19100000,
+  "signs": 19200000,
+  "purity": 19300000,
+  "gamma": 19500000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+ },
+ "label": "dry run",
+ "elapsed_min": {
+  "e3": 5.9435768842697145
+ }
+}

@@ -10,7 +10,7 @@ The target machine is a **Raspberry Pi 4 Model B, 4 GB, Cortex-A72 at 1.5 GHz**,
 
 ## What the papers use, and what `results/` holds
 
-The papers calculate the device-side cost from published benchmarks: the Protocol paper in Appendix B, the Integration paper in Section 8. They report no measurement from this folder and no measurement on a Raspberry Pi.
+The papers calculate the device-side cost from published benchmarks: the Protocol paper in Section 6.1, the Integration paper in Section 8. They report no measurement from this folder and no measurement on a Raspberry Pi.
 
 Every file in `results/` is a dry run on an x86-64 virtual machine. Every file name carries `DRY_RUN_NOT_PI`. These runs show that the scripts build, pass their self-tests and write their output. They are not Raspberry Pi measurements. Every number in `results/` is computed from a raw log in `results/raw/`.
 

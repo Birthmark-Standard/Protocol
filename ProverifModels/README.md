@@ -189,8 +189,8 @@ The correspondence queries, numbered as in the files:
 
 ## Not modeled
 
-- Time. No model carries holds, timing or padding. SNAExperiment evaluates timing (Protocol paper, Appendix C).
-- Selective denial by a compromised validator (Table A.2, row 16).
+- Time. No model carries holds, timing or padding. SNAExperiment evaluates timing (Protocol paper, Appendix B).
+- Selective denial by a compromised validator (Table A.2, row 7).
 - In `BM_Validator_Compromise_Content_SameClass.pv` and the two `BM_Validator_And_*_Content.pv` models, F's record goes to a private channel and the public registry output is fixed, the same in both scenarios whatever the validator does. This excludes selective denial from all three, and the active posting attack of Table 4 from the validator-and-C model. `BM_Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting.pv` drops the fixed output and shows that attack.
 
 ## Naming
