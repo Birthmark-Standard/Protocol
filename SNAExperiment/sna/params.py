@@ -65,6 +65,12 @@ CANDIDATES = ("credential path", "blind-issued one-time certificates")
 RESUB_WAIT_S = 2400.0      # a device that sees no record by this long after capture resubmits
 WITHHOLD_GAP_S = 7200.0    # validator withholding: time between one window's end and the next one's start
 
+# --------------------------------------------------------------------------- D1 to D4 options
+ADDR_OFFSET = 300_000      # source addresses under the address layer: ADDR_OFFSET + k (identities stay below it)
+DIURNAL_AMP = 0.6          # W3: rate factor 1 + DIURNAL_AMP cos(2 pi (t - DIURNAL_PEAK_S) / 1 day), mean 1
+DIURNAL_PEAK_S = 14 * 3600.0   # simulation time zero is 00:00
+DAY_S = 24 * 3600.0
+
 # --------------------------------------------------------------------------- record types
 RT_APPDATA = 0x17
 RT_NOISE = 1
@@ -96,7 +102,8 @@ class Config:
     cooldown_len: float = -1.0         # cool-down after the window (s), with arrivals going on; below 0: as above
     # options added for C3 to C5; every default is C2's behavior
     decoy_factor: float = 1.0          # decoy concentration: fewer decoy identities, each at this multiple of a device's rate
-    workload: str = "W0"               # W0 one rate; W1 lognormal rates; W2 W1 with sessions; Wmis real devices W2, decoys W0
+    workload: str = "W0"               # W0 one rate; W1 lognormal rates; W2 W1 with sessions; Wmis real devices W2, decoys W0;
+                                       #   W3 one rate times the diurnal factor; W3mis real devices W3, decoys W0
     edit_share: float = 0.0            # share of captures that are edited (edit chains); 0 = no edits
     edit_same_source: float = 1.0      # share of edits sent from the capture's own source address
     quorum_timeout_s: float = QUORUM_TIMEOUT_S
@@ -123,6 +130,13 @@ class Config:
     mark_node: int = -1                # mark_actor "destination": the node that drops or delays every packet it is the destination of
     otc_refill_rule: str = "threshold" # "threshold" (at otc_refill_at) or "random" (a Poisson schedule independent of captures)
     otc_random_factor: float = 1.25    # random schedule: refills at this factor x the identity's long-run rate / otc_batch
+    # the address layer of D1 to D4: the wire shows an address, the truth stays with the identity; defaults are C2's
+    addr_share: int = 1                # identities per address (address sharing)
+    addr_share_decoy: int = -1         # decoy-only addresses' group size: -1 the same as addr_share (matched), 1 one each
+    addr_pool: int = 1                 # addresses per identity (address churn)
+    addr_pool_decoy: int = -1          # decoys' addresses per identity: -1 the same as addr_pool (matched), 1 no churn
+    addr_mode: str = "per_record"      # per_record: each capture's address drawn from the pool; sticky: stays of addr_stay mean
+    addr_stay: float = 10.0            # sticky: mean stay on one address, in captures (geometric)
 
     @property
     def max_delay_s(self) -> float:
@@ -134,6 +148,11 @@ class Config:
                 + cap(self.gk_mean) + BUNDLE_S * (INCLUSION_MAX if self.gk_inclusion else 1) + BOARD_PUSH_S)
         content = cap(max(self.dev_content_mean, dev_i)) + relays + cap(self.cs_mean)
         return max(cred, content) + (cap(self.pm_mean) if self.post_match else 0.0) + self.reg_bundle_s + self.reg_post_s + 60.0
+
+    @property
+    def address_layer(self) -> bool:
+        """True when the wire shows addresses that differ from the identities."""
+        return self.addr_share > 1 or self.addr_pool > 1
 
     @property
     def warmup_s(self) -> float:
@@ -184,4 +203,5 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "mark_actor", "mark_mode", "mark_delta", "mark_target", "resub_mean_s", "withhold_share", "withhold_len",
               "withhold_mode", "n_validators", "real_val_split", "decoy_val_split", "candidate", "otc_hold_mean",
               "otc_batch", "otc_refill_at", "cert_expiry_s", "otc_refill_rule", "otc_random_factor",
-              "resub_wait_s", "mark_node")
+              "resub_wait_s", "mark_node", "addr_share", "addr_share_decoy", "addr_pool", "addr_pool_decoy", "addr_mode",
+              "addr_stay")

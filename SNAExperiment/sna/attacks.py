@@ -174,10 +174,10 @@ def _true_samples(run, acc):
     add("gV", rec["u"] - run.events["t_send"][s["ev_cv2"][rec["sub"]]])
 
 
-def build_models(cfg: P.Config, seed0=1_000_000_000, min_samples=300_000, max_runs=200) -> Models:
+def build_models(cfg: P.Config, seed0=1_000_000_000, min_samples=300_000, max_runs=200, runs=None) -> Models:
     """Monte Carlo of the protocol under the configuration attacked, on seeds disjoint from every
     evaluation seed. Delays do not depend on volume (no queueing), so one set of models serves
-    every volume. min_samples counts records."""
+    every volume. min_samples counts records. With runs, exactly that many Monte Carlo runs (seed0 onward)."""
     mc = cfg.with_(decoy_rate=0.0, real_rate=max(cfg.real_rate, 0.2))
     scale = max(1.0, cfg.max_delay_s / REF_DELAY_S)
     bw_y, bw_x = BW_Y * scale, BW_X * scale
@@ -186,7 +186,10 @@ def build_models(cfg: P.Config, seed0=1_000_000_000, min_samples=300_000, max_ru
     while True:
         _true_samples(S.simulate(mc, seed0 + k), acc)
         k += 1
-        if (sum(x.size for x in acc["gV"]) >= min_samples and k >= 3) or k >= max_runs:
+        if runs is not None:
+            if k >= runs:
+                break
+        elif (sum(x.size for x in acc["gV"]) >= min_samples and k >= 3) or k >= max_runs:
             break
     cat = {n: np.concatenate(v) for n, v in acc.items()}
     m = Models(mc_runs=k, samples={n: int(np.isfinite(v).sum()) for n, v in cat.items()})
