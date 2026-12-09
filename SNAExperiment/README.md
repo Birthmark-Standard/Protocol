@@ -24,11 +24,11 @@ The sections "Experiments C3, C4 and C5" and "Experiment C6: two candidates" des
 | C5 | R = 1 and 100 | `results/C5/` | `PREDICTIONS_C5.md` | `RESULTS_C5.md` | `fe7d698`, recorded in `results/C5/run_info.json` |
 | C6, first run | R = 1 and 100 | `results/C6/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `42509f01a7ddbf804fbdf4ac6990ce0d97a82fae`, tag `sna-c6-run1`, recorded in `results/C6/run_info.json`. It is `fe7d698` with a change to `sna/onetime.py` for identities that request certificates and make no capture in the run. |
 | C6, second run | R = 1 and 100 | `results/C6_second/` | `PREDICTIONS_C6.md` | `RESULTS_C6.md` | `d3d9fc44e884fadd729b71afe8fc4220c4bc2114`, tag `sna-c6-run2`, recorded in `results/C6_second/run_info.json` |
-| E1 | R = 1, 100 and 300, with the controls | `results/E1/` | `PREDICTIONS_E1.md` | not run | recorded in the run's `run_info.json` |
-| E2 | R = 1; R = 100 for three settings | `results/E2/` | `PREDICTIONS_E2.md` | not run | recorded in the run's `run_info.json` |
-| E3 | R = 1 and 100 | `results/E3/` | `PREDICTIONS_E3.md` | not run | recorded in the run's `run_info.json` |
-| E4 | R = 1; R = 100 with a 10-hour window | `results/E4/` | `PREDICTIONS_E4.md` | not run | recorded in the run's `run_info.json` |
-| E5 | R = 1 | `results/E5/` | `PREDICTIONS_E5.md` | not run | recorded in the run's `run_info.json` |
+| E1 | R = 1, 100 and 300, with the controls | `results/E1/` | `PREDICTIONS_E1.md` | `RESULTS_E1.md` | `1a13328`, the parent of the results commit `022ccee`. `results/E1/run_info.json` records no commit. |
+| E2 | R = 1; R = 100 for three settings | `results/E2/` | `PREDICTIONS_E2.md` | `RESULTS_E2.md` | `e181ccd239739b778405faf3d742a0609dcd28cb`, recorded in `results/E2/run_info.json` |
+| E3 | R = 1 and 100 | `results/E3/` | `PREDICTIONS_E3.md` | `RESULTS_E3.md` | `e181ccd`, recorded in `results/E3/run_info.json` |
+| E4 | R = 1; R = 100 with a 10-hour window | `results/E4/` | `PREDICTIONS_E4.md` | `RESULTS_E4.md` | `e181ccd`, recorded in `results/E4/run_info.json` |
+| E5 | R = 1 | `results/E5/` | `PREDICTIONS_E5.md` | `RESULTS_E5.md` | `e181ccd`, recorded in `results/E5/run_info.json` |
 
 `git diff COMMIT HEAD -- sna` shows any change to the code since an experiment's commit.
 
@@ -403,10 +403,12 @@ In the table, `results/C*/` means `results/C1/` and `results/C2/`. They hold the
 
 | Path | Contents |
 |---|---|
-| `RESULTS_C1.md` to `RESULTS_C6.md` | every finding |
+| `RESULTS_C1.md` to `RESULTS_C6.md`, `RESULTS_E1.md` to `RESULTS_E5.md` | every finding; the E files also give the cause of each miss |
 | `PREDICTIONS_C1.md` to `PREDICTIONS_C6.md` | the predictions, written and committed before the run; each of C3 to C6 lists its changes before the run |
 | `PREDICTIONS_E1.md` to `PREDICTIONS_E5.md` | the predictions of E1 to E5, from their dry runs |
 | `results/E1_dry_run/` to `results/E5_dry_run/` | the dry runs of E1 to E5 on model seeds |
+| `results/E1/` to `results/E5/` | the tables, `run_info.json`, `run_log.txt`, `versions_before_run.txt` and `COMPARISON.md` (each item against its predicted range); E1 also `timing.json`, `summary.json`, `controls/` and `figures/`, the figures drawn after the run from `summary.json` and `timing.json` |
+| `results/examine_e.txt` | the output of `examine_e.py` |
 | `results/C3/` to `results/C6/`, `results/C6_second/` | `TABLES_C3.md` to `TABLES_C6.md`, each with a `.json`; `run_info.json` (the jobs with their cells, variants, runs and configuration hashes, the seeds, the code and predictions commits, the package versions and the elapsed time); `run_log.txt`, the console output; `versions_before_run.txt`, the Python packages on the machine that ran it |
 | `results/C5/c5_marks_extra.json` | the output of `c5_marks_extra.py` for C5 |
 | `results/C3_dry_run/` to `results/C6_dry_run/`, `results/C6_second_dry_run/` | the dry runs on model seeds: their tables, cost per run and `run_info.json` |
