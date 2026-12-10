@@ -569,3 +569,79 @@ Taken in implementing it:
 - **In flight** is reported three ways: the real device's captures, its rule 1 decoys, and the decoy population.
 - **Tie order** on a new seed, 19,600,000.
 - **E6 code** is in `sna/e6.py`, beside `sna/eexp.py`, so E2 to E5's code paths stay as they ran. Command: `python -m sna.e6 --out results/E6 [--dry] [--runs N]`.
+
+## Addendum: six cells added after the first dry run
+
+These cells were added after the first dry run (`results/E6_dry_run/`, stage 2 above), to close two gaps in E6's own design. Stage A of this addendum is committed before any run of a new cell. Its expectations are directional, recorded as given, and the new dry run may contradict them. Stage C adds numeric ranges from the new dry run.
+
+What the first dry run showed:
+- No arm had the hourly batch alone. At W0 the batch with rule 1 took the naive K = 10 rate from 51.9% to 3.1%, and the run cannot say how much is the batch and how much is rule 1.
+- At the low law the batch with rule 1 still left naive K = 5 at 19.0% and K = 10 at 49.4%. Rule 1 puts the background at only about one decoy an hour per identity.
+- The sess law mixes a real device that is always bursty with decoys that are 20% bursty. The baseline observer (about 20%) and the fitted rate-aware observer (28.5%) find the device, with or without the mechanism.
+
+### The new cells (R = 1)
+
+| Cell | Law | Options |
+|---|---|---|
+| `W0_batch`: batch only | W0 | `rule1` off, `partial_ratio` 0, `reg_post_s` 3600, `post_phase_zero` on |
+| `low_batch`: batch only | low | the same |
+| `sess_batch`: batch only | sess (W2mis) | the same |
+| `low_r1x3`: rule 1 at 3 an hour, batch | low | `rule1` on with `rule1_rate` 3, skip on, `reg_post_s` 3600, `post_phase_zero` on, `partial_ratio` 0 |
+| `sessm_control`: control, sess matched | sessm: W2, E3's joint law (the real device is drawn like every decoy identity: a lognormal multiplier and sessions with probability 20%) | no mechanism, posting every 120 s |
+| `sessm_r1`: rule 1 with skip, batch, sess matched | sessm: W2 | `rule1` on, `rule1_rate` 1, skip on, `reg_post_s` 3600, `post_phase_zero` on, `partial_ratio` 0 |
+
+The eleven earlier cells stay as they are. The full run has 17 cells. Every new cell keeps the identity counts (1 real device, 100 decoy identities), the windows of its law (W0, sess and sessm: 64.9 hours; low: 194.7 hours) and the warm-up and cool-down of its posting schedule (hourly: 6,096.75 s).
+
+**`rule1_rate`** (default 1): rule 1 decoy triggers per clock hour per identity. The hour's `rule1_rate` times are drawn uniformly and sorted. With the skip on, each capture in the hour cancels the next pending trigger after it, one trigger per capture, if one is pending. With `rule1_rate` 1 this is the rule of the eleven earlier cells.
+
+**Within an interval.** In A1, A4 and A5 "X is within the interval of Y" means X's point estimate lies inside Y's 95% interval. This is stricter than the overlap of two intervals used in items 5 and 7.
+
+### A1. The batch carries most of the W0 effect
+
+**Stage A expectation.** At W0 the batch-only arm's naive K = 10 rate is within the interval of the rule 1 with batch arm. Basis: a busy device rarely lets the hourly decoy fire, so rule 1 adds little at W0. Can fail.
+
+**Basis.** As stated in the expectation. By the arithmetic of the parameters, the skip removes 69% of the hourly decoys at W0.
+
+**Fails if** the naive K = 10 rate of `W0_batch` lies outside the 95% interval of `W0_r1`'s.
+
+**Can fail.** Yes.
+
+### A2. Rule 1 helps sparse devices
+
+**Stage A expectation.** At low, the batch-only arm's naive K = 5 and K = 10 rates are above those of rule 1 with batch, with the intervals wholly apart. Basis: rule 1 adds background where there was little. Can fail.
+
+**Basis.** As stated in the expectation.
+
+**Fails if** at K = 5 or at K = 10 the naive interval of `low_batch` does not lie wholly above `low_r1`'s.
+
+**Can fail.** Yes.
+
+### A3. A higher decoy rate helps further, but not to chance
+
+**Stage A expectation.** At low, rule 1 at 3 an hour has naive K = 5 and K = 10 rates below rule 1 at 1 an hour, with the intervals wholly apart, and K = 10 stays above chance. Basis: protection against K grows in proportion to background volume, so about 2.5 times the background buys about 2.5 times the records. A rough hand estimate puts K = 10 near 15% to 25%. Treat that as a guess. Can fail.
+
+**Basis.** As stated in the expectation. The 15% to 25% figure is a guess and is not judged.
+
+**Fails if** at K = 5 or at K = 10 the naive interval of `low_r1x3` does not lie wholly below `low_r1`'s, or the naive K = 10 interval of `low_r1x3` does not lie wholly above its chance rate.
+
+**Can fail.** Yes.
+
+### A4. Matching removes the profile leak
+
+**Stage A expectation.** At sess matched, the baseline and fitted rate-aware observers' K = 1 rates are within the naive observer's interval, in both the control and the mechanism arm. Basis: E3's W2 law, where the fitted observer's K = 1 rate was about the naive observer's. Can fail.
+
+**Basis.** As stated in the expectation. E3 at W2, R = 1: naive 11.61% [7.99%, 15.61%], fitted 11.80% (`RESULTS_E3.md`).
+
+**Fails if** in `sessm_control` or `sessm_r1` the baseline or the fitted rate-aware observer's K = 1 rate lies outside the naive observer's K = 1 interval.
+
+**Can fail.** Yes.
+
+### A5. Batch alone does not touch the profile leak
+
+**Stage A expectation.** At sess (W2mis), the baseline observer's K = 1 rate with batch only is within the interval of its rate with rule 1 and the batch. Can fail.
+
+**Basis.** As stated in the expectation.
+
+**Fails if** the baseline observer's K = 1 rate in `sess_batch` lies outside the 95% interval of its K = 1 rate in `sess_r1`.
+
+**Can fail.** Yes.
