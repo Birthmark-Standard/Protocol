@@ -212,11 +212,11 @@ def gamma_model(m):
 CAP_BW_Y, CAP_BW_X = 10.0, 30.0               # the capture-level density's bins: it has two dimensions, so wider than g's
 
 
-def capture_model(seed0, min_samples=600_000):
+def capture_model(seed0, min_samples=600_000, cfg=None):
     """The capture-level density from the model seeds: log p(u - last | last - first), u the record time and first and
     last the departures of a capture's first and last first-hop packet, and the longest spread seen. Bins of CAP_BW_Y
-    and CAP_BW_X seconds."""
-    mc = main_config().with_(decoy_rate=0.0, real_rate=0.2)
+    and CAP_BW_X seconds. cfg: the configuration attacked (default: the main configuration)."""
+    mc = (main_config() if cfg is None else cfg).with_(decoy_rate=0.0, real_rate=0.2)
     xs, ys, k = [], [], 0
     while sum(y.size for y in ys) < min_samples or k < 3:
         run = S.simulate(mc, seed0 + k)
@@ -427,7 +427,7 @@ def clusters(cand, span, inferred=True):
             cid[j] = c
             n += 1
     else:
-        _, cid = np.unique(cand["sub"], return_inverse=True)
+        _, cid = np.unique(true_groups(cand["sub"]), return_inverse=True)
     cid = cid.astype(np.int64)
     nc = int(cid.max()) + 1 if cid.size else 0
     o = np.lexsort((t, cid))
@@ -441,9 +441,17 @@ def clusters(cand, span, inferred=True):
     return dict(dev=cd, first=np.nanmin(times, 1), last=np.nanmax(times, 1), n=np.minimum(cnt, 3), times=times, cid=cid)
 
 
+def true_groups(sub):
+    """Each packet's true capture: its sub, or for a packet of no capture (sub -1: a rule 2 partial packet, E6) a group of
+    its own. Every E2 to E5 packet belongs to a capture, so there it is sub itself."""
+    sub = np.asarray(sub, np.int64)
+    return np.where(sub >= 0, sub, -1 - np.arange(sub.size, dtype=np.int64))
+
+
 def exact_captures(cand, cid):
-    """Inferred captures that are exactly one true capture: all its packets and only them."""
-    sub = cand["sub"]
+    """Inferred captures that are exactly one true capture: all its packets and only them (a packet of no capture is a
+    group of its own)."""
+    sub = true_groups(cand["sub"])
     pairs = np.unique(np.stack([cid, sub], 1), axis=0)
     one_sub = np.bincount(pairs[:, 0]) == 1
     ok_c = np.nonzero(one_sub)[0]

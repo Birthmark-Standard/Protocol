@@ -139,6 +139,11 @@ class Config:
     addr_pool_decoy: int = -1          # decoys' addresses per identity: -1 the same as addr_pool (matched), 1 no churn
     addr_mode: str = "per_record"      # per_record: each capture's address drawn from the pool; sticky: stays of addr_stay mean
     addr_stay: float = 10.0            # sticky: mean stay on one address, in captures (geometric)
+    # the device decoy mechanism of E6; every default leaves the run as before
+    rule1: bool = False                # rule 1: every identity sends a full decoy transaction once per clock hour
+    rule1_skip: bool = True            # rule 1: skip the hour's decoy if the identity captured earlier in that hour
+    partial_ratio: float = 0.0         # rule 2: round(3 x ratio) partial first-hop packets per transaction sent
+    post_phase_zero: bool = False      # the registry's posting schedule starts at time zero (batches on the clock's hours)
 
     @property
     def max_delay_s(self) -> float:
@@ -206,4 +211,4 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "withhold_mode", "n_validators", "real_val_split", "decoy_val_split", "candidate", "otc_hold_mean",
               "otc_batch", "otc_refill_at", "cert_expiry_s", "otc_refill_rule", "otc_random_factor",
               "resub_wait_s", "mark_node", "addr_share", "addr_share_decoy", "addr_pool", "addr_pool_decoy", "addr_mode",
-              "addr_stay")
+              "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero")
