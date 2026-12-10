@@ -142,6 +142,7 @@ class Config:
     # the device decoy mechanism of E6; every default leaves the run as before
     rule1: bool = False                # rule 1: every identity sends a full decoy transaction once per clock hour
     rule1_skip: bool = True            # rule 1: skip the hour's decoy if the identity captured earlier in that hour
+    rule1_rate: int = 1                # rule 1: decoy triggers per clock hour; each capture cancels the next pending one
     partial_ratio: float = 0.0         # rule 2: round(3 x ratio) partial first-hop packets per transaction sent
     post_phase_zero: bool = False      # the registry's posting schedule starts at time zero (batches on the clock's hours)
 
@@ -211,4 +212,4 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "withhold_mode", "n_validators", "real_val_split", "decoy_val_split", "candidate", "otc_hold_mean",
               "otc_batch", "otc_refill_at", "cert_expiry_s", "otc_refill_rule", "otc_random_factor",
               "resub_wait_s", "mark_node", "addr_share", "addr_share_decoy", "addr_pool", "addr_pool_decoy", "addr_mode",
-              "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero")
+              "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate")

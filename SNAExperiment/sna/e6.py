@@ -57,16 +57,22 @@ HOURLY_COOLDOWN = EE.E_PARAMS["cooldown"] + (HOURLY_POST_S - P.REG_POST_S)
 LOW_SCALE = 1.0 / 6.0
 LOW_MIN_REAL = 100                             # the low law's window: at least 100 real records per run on average
 
-LAWS = {"W0": dict(scale=1.0, kw={}), "low": dict(scale=LOW_SCALE, kw={}), "sess": dict(scale=1.0, kw=dict(workload="W2mis"))}
+LAWS = {"W0": dict(scale=1.0, kw={}), "low": dict(scale=LOW_SCALE, kw={}), "sess": dict(scale=1.0, kw=dict(workload="W2mis")),
+        "sessm": dict(scale=1.0, kw=dict(workload="W2"))}   # sess matched: E3's joint W2, the device drawn like every decoy
 BATCH = dict(reg_post_s=HOURLY_POST_S, post_phase_zero=True)
 ARMS = {"control": {}, "r1": dict(rule1=True, **BATCH), "r1exact": dict(rule1=True),
-        "r1noskip": dict(rule1=True, rule1_skip=False, **BATCH), "r12": dict(rule1=True, partial_ratio=1.0, **BATCH)}
+        "r1noskip": dict(rule1=True, rule1_skip=False, **BATCH), "r12": dict(rule1=True, partial_ratio=1.0, **BATCH),
+        "batch": dict(BATCH), "r1x3": dict(rule1=True, rule1_rate=3, **BATCH)}
 ARM_TEXT = {"control": "control: no mechanism, posting every 120 s", "r1": "rule 1 with skip, hourly batch",
             "r1exact": "rule 1 with skip, exact times (posting every 120 s)", "r1noskip": "rule 1 without skip, hourly batch",
-            "r12": "rules 1 and 2 (partial ratio 1.0), hourly batch"}
+            "r12": "rules 1 and 2 (partial ratio 1.0), hourly batch", "batch": "batch only (hourly batch, no rule 1)",
+            "r1x3": "rule 1 at 3 an hour with skip, hourly batch"}
 CELLS = (("W0", "control"), ("W0", "r1"), ("W0", "r12"),
          ("low", "control"), ("low", "r1"), ("low", "r1exact"), ("low", "r1noskip"), ("low", "r12"),
-         ("sess", "control"), ("sess", "r1"), ("sess", "r12"))
+         ("sess", "control"), ("sess", "r1"), ("sess", "r12"),
+         # the addendum (PREDICTIONS_E6.md), added after the first dry run
+         ("W0", "batch"), ("low", "batch"), ("sess", "batch"), ("low", "r1x3"), ("sessm", "control"), ("sessm", "r1"))
+ADDENDUM = ("W0_batch", "low_batch", "sess_batch", "low_r1x3", "sessm_control", "sessm_r1")
 VARIANTS = tuple(f"{law}_{arm}" for law, arm in CELLS)
 OBSERVERS = ("naive", "rate_fit", "capture", "oracle", "baseline")
 LABEL = dict(EE.LABEL, rate_fit="rate-aware observer, counts fitted per cell",
@@ -273,19 +279,24 @@ def rec_name(variant):
     return f"e6__{variant}__R1"
 
 
-def tasks(out, runs, done):
-    return [(str(out), v, k) for k in range(runs) for v in VARIANTS if k not in done(rec_name(v))]
+def tasks(out, runs, done, variants=VARIANTS):
+    return [(str(out), v, k) for k in range(runs) for v in variants if k not in done(rec_name(v))]
 
 
-def job_hash():
-    blob = json.dumps(dict(job="e6", cells=CELLS, configs={v: config(v).hash_dict() for v in VARIANTS},
+def job_hash(variants=VARIANTS):
+    blob = json.dumps(dict(job="e6", cells=[list(c) for c in CELLS if f"{c[0]}_{c[1]}" in variants],
+                           configs={v: config(v).hash_dict() for v in variants},
                            main_config_hash=EE.E_PARAMS["main_config_hash"], models=MODELS, observers=OBSERVERS, KS=KS,
                            rate_fit_runs=RATE_FIT_RUNS), sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-def run(out, runs=None, workers="auto", label=None, dry=False):
+def run(out, runs=None, workers="auto", label=None, dry=False, variants=None, models_from=None):
+    """Run the cells (default: all) into out. models_from: a results folder whose timing and capture models are copied
+    in first; they come from the same model seeds, so they are the models this run would build."""
+    import shutil
     from . import runner as RN
+    variants = tuple(VARIANTS if variants is None else variants)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     p = out / "run_info.json"
@@ -294,12 +305,20 @@ def run(out, runs=None, workers="auto", label=None, dry=False):
     if info.get("seed_set", seed_set) != seed_set:
         raise SystemExit(f"{out} holds runs on the {info['seed_set']} seeds. Use a new folder.")
     info["seed_set"] = seed_set
-    h = job_hash()
+    h = job_hash(variants)
     old = info.get("jobs", {}).get("e6")
     if old and old["hash"] != h:
         raise SystemExit(f"{out} holds e6 runs made under other settings. Use a new folder.")
     n = runs if runs is not None else RUNS
-    info.setdefault("jobs", {})["e6"] = dict(hash=h, cells=[list(c) for c in CELLS], runs=max(n, (old or {}).get("runs", 0)))
+    info.setdefault("jobs", {})["e6"] = dict(hash=h, cells=[list(c) for c in CELLS if f"{c[0]}_{c[1]}" in variants],
+                                             runs=max(n, (old or {}).get("runs", 0)))
+    if models_from is not None:
+        info.setdefault("models_copied_from", str(models_from))
+        for name in MODELS:
+            src, dst = Path(models_from) / "models" / f"e6_{name}.pkl", out / "models" / f"e6_{name}.pkl"
+            if src.exists() and not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(src, dst)
     if dry:
         label = label if (label or "").startswith("dry") else "dry run" + (f": {label}" if label else "")
     if label:
@@ -311,7 +330,7 @@ def run(out, runs=None, workers="auto", label=None, dry=False):
                                            f"{DRY_SEED0} + 1000 R + run id (model seeds)"),
                                   models={k: MODEL_SEED0 + v for k, v in SLOT.items()}, tie=TIE_SEED))
     info.setdefault("windows", {v: dict(warmup=config(v).warmup_s, window=config(v).measure_s,
-                                        cooldown=config(v).cooldown_len) for v in VARIANTS})
+                                        cooldown=config(v).cooldown_len) for v in variants})
     v = EX.versions()
     if "versions" not in info:
         info["versions"] = v
@@ -321,12 +340,12 @@ def run(out, runs=None, workers="auto", label=None, dry=False):
     t0 = time.time()
     for name in MODELS:
         model(out, name)
-    RN.execute([(str(out), v) for v in VARIANTS if not _fit_path(out, v).exists()], fit_job, out, workers,
+    RN.execute([(str(out), v) for v in variants if not _fit_path(out, v).exists()], fit_job, out, workers,
                label="fitted count models")
     t_models = time.time() - t0
     done = lambda name: RN.done_runs(out, name)  # noqa: E731
     t1 = time.time()
-    RN.execute(tasks(out, n, done), work, out, workers, label="e6")
+    RN.execute(tasks(out, n, done, variants), work, out, workers, label="e6")
     info = json.loads(p.read_text())
     info.setdefault("elapsed_min", {})["models"] = info.get("elapsed_min", {}).get("models", 0.0) + t_models / 60
     info["elapsed_min"]["e6"] = info["elapsed_min"].get("e6", 0.0) + (time.time() - t1) / 60
@@ -341,19 +360,41 @@ def costs(out):
     res = {}
     for v in VARIANTS:
         recs = RN.load(out, rec_name(v))
+        if not recs:
+            continue
         res[v] = dict(sim=float(np.mean([r["sim_seconds"] for r in recs])), score=float(np.mean([r["score_seconds"] for r in recs])),
                       runs=len(recs)) if recs else None
     return res
 
 
 # =========================================================================== tables
-def rows(out):
+def volume(v, counts):
+    """Mean first-hop packets an hour per identity over the run's horizon, for the real device and for a decoy identity:
+    each transaction puts 3 packets on the first hop, plus its partial packets."""
+    cfg = config(v)
+    ppt, hours = packets_per_transaction(cfg), cfg.horizon_s / 3600.0
+    real_tx = counts["real_captures"] + counts["device_rule1_decoys"]
+    dec_tx = counts["transactions"] - real_tx
+    return dict(real=real_tx * ppt / (cfg.real_devices * hours), decoy=dec_tx * ppt / (cfg.decoy_sources * hours))
+
+
+def _folder_of(out, extra, v):
+    from . import runner as RN
+    for f in (out,) + tuple(extra):
+        if RN.load(f, rec_name(v)):
+            return Path(f)
+    return None
+
+
+def rows(out, extra=()):
+    """The table rows of every cell found in out, or else in the extra folders (in order)."""
     from . import reporte as RE
     res = []
     for v in VARIANTS:
-        recs = RE._load(out, rec_name(v))
-        if not recs:
+        f = _folder_of(out, extra, v)
+        if f is None:
             continue
+        recs = RE._load(f, rec_name(v))
         temps = {o: RE.temperatures(recs, o) for o in OBSERVERS}
         law, arm = split(v)
         for K in KS:
@@ -373,16 +414,16 @@ def rows(out):
         cn = {k: float(np.mean([r["counts"][k] for r in recs])) for k in recs[0]["counts"]}
         ci = [r["capture_inference"] for r in recs]
         res.append(dict(experiment="E6", variant=v, law=law, arm=arm, observer="cell", K=0, runs=len(recs), flight=fl,
-                        counts=cn, window=config(v).measure_s, warmup=config(v).warmup_s,
+                        counts=cn, volume=volume(v, cn), folder=f.name, window=config(v).measure_s, warmup=config(v).warmup_s,
                         capture_inference={k: int(sum(c[k] for c in ci)) for k in ci[0]},
                         sim_seconds=float(np.mean([r["sim_seconds"] for r in recs])),
                         score_seconds=float(np.mean([r["score_seconds"] for r in recs]))))
     return res
 
 
-def write_tables(out, dry=False):
+def write_tables(out, dry=False, extra=()):
     out = Path(out)
-    rs = rows(out)
+    rs = rows(out, extra)
     name = "TABLES_E6" + ("_dry_run" if dry else "")
     (out / f"{name}.json").write_text(json.dumps(rs, indent=1, default=str))
     (out / f"{name}.md").write_text(render(rs, dry))
@@ -411,6 +452,31 @@ def render(rs, dry):
     L.append(RE._k1_table([r for r in obs if r["K"] > 1], [("K", lambda r: str(r["K"])), ("Grouping", lambda r: r["grouping"]),
                                                             ("Purity", lambda r: "1"), ("Stride", lambda r: "1")] + cols))
     cells = [r for r in rs if r["observer"] == "cell"]
+    by = {(r["variant"], r["observer"], r["K"]): r for r in obs}
+    L.append("\n## Which part does what\n")
+    L.append("For each law: the control, the hourly batch alone, rule 1 with the batch, and rules 1 and 2 with the batch. "
+             "The naive observer at K = 1, 5 and 10, and the baseline and fitted rate-aware observers at K = 1.\n")
+    for law in ("W0", "low", "sess"):
+        arms = [a for a in ("control", "batch", "r1", "r12") if (f"{law}_{a}", "naive", 1) in by]
+        if not arms:
+            continue
+        L.append(f"\n### {law}\n")
+        L.append("| Arm | Naive, K = 1 | Naive, K = 5 | Naive, K = 10 | Baseline, K = 1 | Fitted rate-aware, K = 1 |\n"
+                 "|---|---|---|---|---|---|\n")
+        for a in arms:
+            v = f"{law}_{a}"
+            q = lambda o, K: pct(by[(v, o, K)]["rate"], by[(v, o, K)]["lo"], by[(v, o, K)]["hi"])  # noqa: E731
+            L.append(f"| {ARM_TEXT[a]} | {q('naive', 1)} | {q('naive', 5)} | {q('naive', 10)} | {q('baseline', 1)} | "
+                     f"{q('rate_fit', 1)} |\n")
+    L.append("\n## Volume\n")
+    L.append("Mean first-hop packets an hour per identity over the run's horizon (3 per transaction, plus its partial packets), "
+             "for the real device and for a decoy identity, beside the transactions in flight over the scored window.\n")
+    L.append("| Cell | Real device, packets an hour | Decoy identity, packets an hour | Real in flight | "
+             "Device's rule 1 decoys in flight | Decoy population in flight |\n|---|---|---|---|---|---|\n")
+    for r in cells:
+        f, vo = r["flight"], r["volume"]
+        L.append(f"| {cell(r)} | {vo['real']:.2f} | {vo['decoy']:.2f} | {f['real']:.3f} | {f['device_decoys']:.3f} | "
+                 f"{f['decoy_population']:.2f} |\n")
     L.append("\n## Cells: windows, in flight and traffic\n")
     L.append("Per run, means over the runs. In flight over the scored window: the real device's own captures, its rule 1 "
              "decoys, and the decoy population (captures and rule 1 decoys of the decoy identities).\n")
@@ -456,12 +522,19 @@ def main(argv=None):
     ap.add_argument("--label", default=None)
     ap.add_argument("--dry", action="store_true", help="a dry run on model seeds, labelled as one")
     ap.add_argument("--tables", action="store_true", help="only rewrite the tables from the raw files")
+    ap.add_argument("--cells", nargs="+", choices=VARIANTS, help="run these cells only (default: every cell)")
+    ap.add_argument("--models-from", help="a results folder whose E6 timing and capture models are copied in first")
+    ap.add_argument("--with", dest="extra", nargs="*", default=[],
+                    help="further results folders whose cells the tables include when this folder lacks them")
     a = ap.parse_args(argv)
     if a.tables:
         info = json.loads((Path(a.out) / "run_info.json").read_text())
-        write_tables(Path(a.out), info.get("label", "").startswith("dry"))
+        write_tables(Path(a.out), info.get("label", "").startswith("dry"), tuple(Path(x) for x in a.extra))
         return
-    run(a.out, a.runs, a.workers, a.label, a.dry)
+    run(a.out, a.runs, a.workers, a.label, a.dry, a.cells, a.models_from)
+    if a.extra:
+        info = json.loads((Path(a.out) / "run_info.json").read_text())
+        write_tables(Path(a.out), info.get("label", "").startswith("dry"), tuple(Path(x) for x in a.extra))
 
 
 if __name__ == "__main__":

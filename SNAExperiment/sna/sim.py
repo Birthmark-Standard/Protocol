@@ -700,9 +700,11 @@ def real_capture(s):
 
 def _rule1(w, real, dec, sub0):
     """Rule 1 (E6): for every identity, real and decoy alike, and every clock hour h of the horizon (time zero is 00:00;
-    hour h is [3600 h, 3600 (h + 1)) s), a time u drawn uniformly in the hour. At u the identity sends a full decoy
-    transaction under its own source id, unless rule1_skip is on and the identity made a capture in [3600 h, u). A
-    decoy identity's own captures stand for other users' real captures, so the skip treats them as captures. The times
+    hour h is [3600 h, 3600 (h + 1)) s), rule1_rate times drawn uniformly in the hour and sorted: the hour's triggers.
+    At each trigger the identity sends a full decoy transaction under its own source id. With rule1_skip, each capture
+    in the hour cancels the next pending trigger after it, one trigger per capture, if one is pending; with one trigger
+    an hour, the hour's decoy is skipped when the identity made a capture in [3600 h, u). A decoy identity's own
+    captures stand for other users' real captures, so the skip treats them as captures. The times
     of every identity are drawn on rng_rule1 before the skip and before any transaction, so the arms with and
     without it draw the same times. Returns the real
     identities' and the decoy identities' decoy transactions (each a transaction table, self_decoy set by the caller)."""
@@ -712,16 +714,27 @@ def _rule1(w, real, dec, sub0):
     groups = [(decoy, src0, n, caps) for decoy, src0, n, caps in
               ((False, 0, cfg.real_devices if cfg.real_rate > 0 else 0, real), (True, 100_000, cfg.decoy_sources, dec))
               if n > 0]
-    draws = [start[None, :] + rg.uniform(0.0, 3600.0, (n, nh)) for _, _, n, _ in groups]   # every hour, before any skip
+    k = max(int(cfg.rule1_rate), 1)
+    # every hour's triggers, before any skip: (identities, hours, triggers), sorted within the hour; with one trigger
+    # an hour the draw is the same numbers in the same order as a draw of shape (identities, hours)
+    draws = [np.sort(start[None, :, None] + rg.uniform(0.0, 3600.0, (n, nh, k)), axis=2) for _, _, n, _ in groups]
     out = []
     for (decoy, src0, n, caps), u in zip(groups, draws):
         keep = u < H
         if cfg.rule1_skip:
             for i in range(n):
                 c = np.sort(caps["t0"][caps["src"] == src0 + i])
-                keep[i] &= np.searchsorted(c, u[i]) - np.searchsorted(c, start) == 0
-        ii, hh = np.nonzero(keep)
-        t0, src = u[ii, hh], src0 + ii.astype(np.int64)
+                hc = np.floor(c / 3600.0).astype(np.int64)
+                for h in np.unique(hc[hc < nh]):
+                    j = 0                                   # the first trigger not yet fired or cancelled
+                    for x in c[hc == h]:
+                        while j < k and u[i, h, j] <= x:     # triggers before this capture have fired
+                            j += 1
+                        if j < k:                            # the next pending trigger after the capture
+                            keep[i, h, j] = False
+                            j += 1
+        ii, hh, jj = np.nonzero(keep)
+        t0, src = u[ii, hh, jj], src0 + ii.astype(np.int64)
         o = np.argsort(t0, kind="stable")
         t0, src = t0[o], src[o]
         x = gen_transactions(w, rg, 0.0, 0, src0, sub0, decoy=decoy, t0=t0, src=src, lat=w.lat_tab[src0][src - src0])

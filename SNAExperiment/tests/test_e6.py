@@ -17,7 +17,7 @@ from sna import stronger as ST
 from test_e import BEFORE, _fingerprint
 
 D = 1168.2274123090758
-NEW = ("rule1", "rule1_skip", "partial_ratio", "post_phase_zero")
+NEW = ("rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate")
 
 
 def _cfg(scale=1.0, hours=6.0, **kw):
@@ -30,7 +30,7 @@ def test_new_fields_leave_the_hash():
     for f in NEW:
         assert f in P.NEW_FIELDS
     d = P.Config().hash_dict()
-    assert d == P.Config(rule1=False, rule1_skip=True, partial_ratio=0.0, post_phase_zero=False).hash_dict()
+    assert d == P.Config(rule1=False, rule1_skip=True, partial_ratio=0.0, post_phase_zero=False, rule1_rate=1).hash_dict()
     assert all(f not in d for f in NEW)
 
 
@@ -193,7 +193,7 @@ def test_phase_zero_posts_on_the_hour():
 
 
 def test_cells_keep_the_identity_counts_and_set_the_windows():
-    assert len(E6.VARIANTS) == 11
+    assert len(E6.VARIANTS) == 17 and set(E6.ADDENDUM) <= set(E6.VARIANTS)
     for v in E6.VARIANTS:
         cfg = E6.config(v)
         assert cfg.real_devices == 1 and cfg.decoy_sources == 100 and not cfg.address_layer
@@ -206,6 +206,15 @@ def test_cells_keep_the_identity_counts_and_set_the_windows():
         real_per_run = cfg.real_rate * cfg.measure_s
         assert real_per_run >= (100 - 1e-9 if law == "low" else 200 - 1e-9)
     assert E6.config("sess_r1").workload == "W2mis" and E6.config("W0_r12").partial_ratio == 1.0
+    for law in ("W0", "low", "sess"):
+        c = E6.config(f"{law}_batch")
+        assert not c.rule1 and c.partial_ratio == 0 and c.reg_post_s == 3600.0 and c.post_phase_zero
+    c = E6.config("low_r1x3")
+    assert c.rule1 and c.rule1_rate == 3 and c.rule1_skip and c.reg_post_s == 3600.0 and c.partial_ratio == 0
+    assert E6.config("sessm_control").workload == "W2" and not E6.config("sessm_control").rule1
+    assert E6.config("sessm_control").reg_post_s == P.REG_POST_S
+    c = E6.config("sessm_r1")
+    assert c.workload == "W2" and c.rule1 and c.rule1_rate == 1 and c.reg_post_s == 3600.0 and c.post_phase_zero
 
 
 def test_baseline_scores_the_excess_over_an_address_own_rate():
@@ -227,3 +236,54 @@ def test_baseline_scores_the_excess_over_an_address_own_rate():
     T0, T1 = t.min(), t.max()
     mu = (t2.size - n) / (T1 - T0 - 100.0) * 100.0
     assert np.isclose(sc[1], n * np.log1p(3 / mu) - 3)
+
+
+# --------------------------------------------------------------------------- rule1_rate (the addendum)
+# fingerprints of seed 23 made with the rule 1 code before rule1_rate existed (one trigger an hour)
+BEFORE_RATE = {"w0_r1_batch": "336a8c398faeeea2", "low_r1_skip": "f6cab62dc6b3b399", "low_r1_noskip": "c469a76524230c5d",
+               "w0_r12": "b994583a1ab2c439", "w2mis_r1": "4b011ffa84821e01"}
+BEFORE_RATE_CFG = {"w0_r1_batch": (1.0, dict(rule1=True, reg_post_s=3600.0, post_phase_zero=True)),
+                   "low_r1_skip": (1 / 6, dict(rule1=True)), "low_r1_noskip": (1 / 6, dict(rule1=True, rule1_skip=False)),
+                   "w0_r12": (1.0, dict(rule1=True, partial_ratio=1.0)), "w2mis_r1": (1.0, dict(rule1=True, workload="W2mis"))}
+
+
+@pytest.mark.parametrize("key", list(BEFORE_RATE))
+def test_rule1_rate_1_is_the_earlier_rule_bit_for_bit(key):
+    sc, kw = BEFORE_RATE_CFG[key]
+    assert _fingerprint(S.simulate(_cfg(sc, **kw), 23)) == BEFORE_RATE[key]
+    assert _fingerprint(S.simulate(_cfg(sc, rule1_rate=1, **kw), 23)) == BEFORE_RATE[key]
+
+
+def test_rule1_rate_3_without_skip_sends_three_an_hour():
+    cfg = _cfg(1 / 6, rule1=True, rule1_skip=False, rule1_rate=3)
+    run = S.simulate(cfg, 29)
+    t0, src, sd = _hour_table(run)
+    whole = int(cfg.horizon_s // 3600)
+    h = np.floor(t0[sd] / 3600).astype(int)
+    for i in np.unique(src[sd]):
+        cnt = np.bincount(h[src[sd] == i], minlength=whole + 1)
+        assert (cnt[:whole] == 3).all()
+
+
+def test_rule1_rate_3_skip_cancels_the_next_pending_trigger_per_capture():
+    """The arms with and without the skip draw the same triggers; with the skip, each capture in an hour cancels the
+    next pending trigger after it, one per capture, if one is pending."""
+    a = S.simulate(_cfg(1 / 6, hours=24, rule1=True, rule1_skip=False, rule1_rate=3), 31)
+    b = S.simulate(_cfg(1 / 6, hours=24, rule1=True, rule1_skip=True, rule1_rate=3), 31)
+    ta, sa, da = _hour_table(a)
+    tb, sb, db = _hour_table(b)
+    for i in np.unique(sa[da]):
+        trig = np.sort(ta[da & (sa == i)])
+        caps = np.sort(ta[~da & (sa == i)])
+        want = []
+        for h in np.unique(np.floor(trig / 3600)):
+            u = trig[np.floor(trig / 3600) == h]
+            alive = np.ones(u.size, bool)
+            for c in caps[np.floor(caps / 3600) == h]:
+                nxt = np.nonzero(alive & (u > c))[0]
+                if nxt.size:
+                    alive[nxt[0]] = False
+            want += list(u[alive])
+        got = np.sort(tb[db & (sb == i)])
+        assert np.allclose(got, np.sort(want))
+    assert np.array_equal(ta[~da], tb[~db])
