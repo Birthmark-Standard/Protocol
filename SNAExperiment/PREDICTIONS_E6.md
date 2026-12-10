@@ -570,9 +570,18 @@ Taken in implementing it:
 - **Tie order** on a new seed, 19,600,000.
 - **E6 code** is in `sna/e6.py`, beside `sna/eexp.py`, so E2 to E5's code paths stay as they ran. Command: `python -m sna.e6 --out results/E6 [--dry] [--runs N]`.
 
+From the addendum:
+- **`rule1_rate`** (default 1): the hour's triggers are drawn uniformly and sorted, all before the skip, on the same random stream as before (a draw of shape identities x hours x rate; at rate 1 the same numbers in the same order). With the skip, each capture in the hour cancels the next pending trigger after it, one trigger per capture, if one is pending. This rule for more than one trigger an hour is the prompt's stand-in. At rate 1 every earlier rule 1 run is reproduced bit for bit (`tests/test_e6.py`, fingerprints made before the change).
+- **Cell names.** `W0_batch`, `low_batch`, `sess_batch`, `low_r1x3`, `sessm_control`, `sessm_r1`; the law `sessm` is W2, E3's joint law.
+- **"Within the interval"** in A1, A4 and A5: the point estimate inside the other row's 95% interval (stated in the addendum).
+- **The new cells' dry run** went into its own folder, `results/E6_dry_run_addendum/`, so the first dry run's folder is unchanged. The timing and capture models were copied from it (the same seeds give the same models). The full run builds every model itself.
+- **Volume** is computed from each run's counts over the whole horizon: the real device's captures and rule 1 decoys, and the decoy identities' transactions, each times its first-hop packets per transaction.
+
 ## Addendum: six cells added after the first dry run
 
-These cells were added after the first dry run (`results/E6_dry_run/`, stage 2 above), to close two gaps in E6's own design. Stage A of this addendum is committed before any run of a new cell. Its expectations are directional, recorded as given, and the new dry run may contradict them. Stage C adds numeric ranges from the new dry run.
+These cells were added after the first dry run (`results/E6_dry_run/`, stage 2 above), to close two gaps in E6's own design. Stage A of this addendum was committed before any run of a new cell (commit `0479e52`). Its expectations are directional, recorded as given, and the new dry run may contradict them. Stage C (this version) adds, under each item, the new dry run's result and numeric ranges, by the arithmetic used throughout.
+
+**Source of stage C.** The dry run of the six new cells, `results/E6_dry_run_addendum/`, 40 runs per cell on the dry-run seeds (the first dry run's seeds), at commit `f04520b`, with the timing and capture models copied from `results/E6_dry_run/` (the same model seeds) and a fitted count model built for each new cell: `python -m sna.e6 --out results/E6_dry_run_addendum --dry --runs 40 --workers 4 --cells W0_batch low_batch sess_batch low_r1x3 sessm_control sessm_r1 --models-from results/E6_dry_run --with results/E6_dry_run`. Its tables (`TABLES_E6_dry_run.md`) include the eleven earlier cells from `results/E6_dry_run/`, so the 'which part does what' and volume tables are complete.
 
 What the first dry run showed:
 - No arm had the hourly batch alone. At W0 the batch with rule 1 took the naive K = 10 rate from 51.9% to 3.1%, and the run cannot say how much is the batch and how much is rule 1.
@@ -604,6 +613,16 @@ The eleven earlier cells stay as they are. The full run has 17 cells. Every new 
 
 **Fails if** the naive K = 10 rate of `W0_batch` lies outside the 95% interval of `W0_r1`'s.
 
+**Stage C: the dry run and ranges.** Dry run: batch only 3.71% [2.37%, 5.12%], unstable; rule 1 with the batch 3.07% [1.93%, 4.29%], unstable. The batch-only rate is inside rule 1's interval. Against the stage A expectation: the dry run agrees. Both rows miss the stability rule in the dry run (fewer than 50 right decisions in 40 runs); at 400 runs they are expected to pass it.
+
+| Cell | Observer | K | Dry run | Chance | Predicted (range) |
+|---|---|---|---|---|---|
+| `W0_batch` | Naive | 10 | 3.71% [2.37%, 5.12%], unstable | 1.01% | 3.71% (1.81% to 5.60%) |
+| `W0_r1` | Naive | 10 | 3.07% [1.93%, 4.29%], unstable | 0.99% | 3.07% (1.44% to 4.69%) |
+| `W0_control` | Naive | 10 | 51.92% [49.02%, 54.94%] | 1.93% | 51.92% (47.84% to 56.01%) |
+
+**Stage C also fails if** a measured rate in the table lies outside its range. A row unstable in the full run is reported and not judged.
+
 **Can fail.** Yes.
 
 ### A2. Rule 1 helps sparse devices
@@ -613,6 +632,19 @@ The eleven earlier cells stay as they are. The full run has 17 cells. Every new 
 **Basis.** As stated in the expectation.
 
 **Fails if** at K = 5 or at K = 10 the naive interval of `low_batch` does not lie wholly above `low_r1`'s.
+
+**Stage C: the dry run and ranges.** Dry run: K = 5: batch only 48.73% against rule 1 with the batch 18.99%, wholly above; K = 10: batch only 95.35% against rule 1 with the batch 49.35%, wholly above. Against the stage A expectation: the dry run agrees.
+
+| Cell | Observer | K | Dry run | Chance | Predicted (range) |
+|---|---|---|---|---|---|
+| `low_control` | Naive | 5 | 99.37% [98.84%, 99.87%], unstable | 69.04% | 99.37% (98.65% to 100.00%) |
+| `low_batch` | Naive | 5 | 48.73% [44.69%, 52.40%] | 8.34% | 48.73% (43.42% to 54.05%) |
+| `low_r1` | Naive | 5 | 18.99% [15.82%, 22.36%] | 1.02% | 18.99% (14.47% to 23.50%) |
+| `low_control` | Naive | 10 | 100.00% [100.00%, 100.00%], unstable | 99.49% | 99.23% to 100.00% |
+| `low_batch` | Naive | 10 | 95.35% [92.69%, 97.65%], unstable | 42.90% | 95.35% (91.92% to 98.77%) |
+| `low_r1` | Naive | 10 | 49.35% [43.93%, 54.69%] | 1.06% | 49.35% (41.93% to 56.78%) |
+
+**Stage C also fails if** a measured rate in the table lies outside its range. A row unstable in the full run is reported and not judged.
 
 **Can fail.** Yes.
 
@@ -624,6 +656,17 @@ The eleven earlier cells stay as they are. The full run has 17 cells. Every new 
 
 **Fails if** at K = 5 or at K = 10 the naive interval of `low_r1x3` does not lie wholly below `low_r1`'s, or the naive K = 10 interval of `low_r1x3` does not lie wholly above its chance rate.
 
+**Stage C: the dry run and ranges.** Dry run: K = 5: 3 an hour 6.84% against 1 an hour 18.99%, wholly below; K = 10: 3 an hour 11.89% against 1 an hour 49.35%, wholly below; K = 10 at 3 an hour 11.89% [8.90%, 14.96%], unstable against chance 0.99%, wholly above. The stage A guess for K = 10 was 15% to 25%. Against the stage A expectation: the dry run agrees. The K = 10 row at 3 an hour misses the stability rule in the dry run; at 400 runs it is expected to pass it.
+
+| Cell | Observer | K | Dry run | Chance | Predicted (range) |
+|---|---|---|---|---|---|
+| `low_r1x3` | Naive | 5 | 6.84% [5.07%, 8.72%] | 0.99% | 6.84% (4.31% to 9.36%) |
+| `low_r1` | Naive | 5 | 18.99% [15.82%, 22.36%] | 1.02% | 18.99% (14.47% to 23.50%) |
+| `low_r1x3` | Naive | 10 | 11.89% [8.90%, 14.96%], unstable | 0.99% | 11.89% (7.70% to 16.07%) |
+| `low_r1` | Naive | 10 | 49.35% [43.93%, 54.69%] | 1.06% | 49.35% (41.93% to 56.78%) |
+
+**Stage C also fails if** a measured rate in the table lies outside its range. A row unstable in the full run is reported and not judged.
+
 **Can fail.** Yes.
 
 ### A4. Matching removes the profile leak
@@ -633,6 +676,19 @@ The eleven earlier cells stay as they are. The full run has 17 cells. Every new 
 **Basis.** As stated in the expectation. E3 at W2, R = 1: naive 11.61% [7.99%, 15.61%], fitted 11.80% (`RESULTS_E3.md`).
 
 **Fails if** in `sessm_control` or `sessm_r1` the baseline or the fitted rate-aware observer's K = 1 rate lies outside the naive observer's K = 1 interval.
+
+**Stage C: the dry run and ranges.** Dry run: `sessm_control`, baseline 9.63% against the naive interval [3.99%, 17.99%], inside; `sessm_control`, rate-aware, fitted 8.89% against the naive interval [3.99%, 17.99%], inside; `sessm_r1`, baseline 8.23% against the naive interval [0.88%, 20.74%], inside; `sessm_r1`, rate-aware, fitted 7.76% against the naive interval [0.88%, 20.74%], inside. Against the stage A expectation: the dry run agrees. The naive intervals at sess matched are wide (3.99% to 17.99% in the control, 0.88% to 20.74% with rule 1): under W2 the one real device draws its own rate multiplier per run, as under E3's W1 and W2 (`RESULTS_E3.md`), so a few runs carry the rate.
+
+| Cell | Observer | K | Dry run | Chance | Predicted (range) |
+|---|---|---|---|---|---|
+| `sessm_control` | Naive | 1 | 11.65% [3.99%, 17.99%] | 1.40% | 11.65% (1.99% to 21.32%) |
+| `sessm_control` | Baseline | 1 | 9.63% [3.77%, 15.20%] | 1.40% | 9.63% (1.74% to 17.52%) |
+| `sessm_control` | Rate-aware, fitted | 1 | 8.89% [3.18%, 13.90%] | 1.40% | 8.89% (1.49% to 16.29%) |
+| `sessm_r1` | Naive | 1 | 10.49% [0.88%, 20.74%] | 0.99% | 10.49% (0.00% to 24.20%) |
+| `sessm_r1` | Baseline | 1 | 8.23% [1.65%, 14.98%] | 0.99% | 8.23% (0.00% to 17.43%) |
+| `sessm_r1` | Rate-aware, fitted | 1 | 7.76% [0.00%, 17.66%] | 0.99% | 7.76% (0.00% to 19.95%) |
+
+**Stage C also fails if** a measured rate in the table lies outside its range. A row unstable in the full run is reported and not judged.
 
 **Can fail.** Yes.
 
@@ -644,4 +700,149 @@ The eleven earlier cells stay as they are. The full run has 17 cells. Every new 
 
 **Fails if** the baseline observer's K = 1 rate in `sess_batch` lies outside the 95% interval of its K = 1 rate in `sess_r1`.
 
+**Stage C: the dry run and ranges.** Dry run: baseline with batch only 16.03% [13.45%, 18.57%]; with rule 1 and the batch 19.88% [17.17%, 22.40%]. The batch-only rate is outside the other's interval. Against the stage A expectation: the dry run contradicts it.
+
+| Cell | Observer | K | Dry run | Chance | Predicted (range) |
+|---|---|---|---|---|---|
+| `sess_batch` | Baseline | 1 | 16.03% [13.45%, 18.57%] | 1.12% | 16.03% (12.49% to 19.56%) |
+| `sess_r1` | Baseline | 1 | 19.88% [17.17%, 22.40%] | 0.99% | 19.88% (16.27% to 23.49%) |
+| `sess_control` | Baseline | 1 | 21.65% [19.12%, 24.16%] | 1.38% | 21.65% (18.17% to 25.13%) |
+| `sess_batch` | Naive | 1 | 4.53% [2.61%, 6.93%] | 1.12% | 4.53% (1.56% to 7.51%) |
+
+**Stage C also fails if** a measured rate in the table lies outside its range. A row unstable in the full run is reported and not judged.
+
 **Can fail.** Yes.
+
+### Addendum stage C: volume and in flight, every cell (dry runs)
+
+Mean first-hop packets an hour per identity over the run's horizon (3 per transaction plus its partial packets), beside the transactions in flight over the scored window. The eleven earlier cells come from the first dry run, the six new ones (marked) from this one.
+
+| Cell | Real device, first-hop packets an hour | Decoy identity, first-hop packets an hour | Real in flight | Device's rule 1 decoys in flight | Decoy population in flight |
+|---|---|---|---|---|---|
+| `W0_control` | 9.26 | 9.27 | 0.990 | 0.000 | 99.59 |
+| `W0_r1` | 10.25 | 10.20 | 2.480 | 0.263 | 273.76 |
+| `W0_r12` | 20.50 | 20.40 | 2.480 | 0.263 | 273.76 |
+| `low_control` | 1.55 | 1.55 | 0.167 | 0.000 | 16.62 |
+| `low_r1` | 3.89 | 3.89 | 0.420 | 0.627 | 103.78 |
+| `low_r1exact` | 3.88 | 3.89 | 0.167 | 0.250 | 41.82 |
+| `low_r1noskip` | 4.55 | 4.55 | 0.420 | 0.806 | 122.04 |
+| `low_r12` | 7.79 | 7.78 | 0.420 | 0.627 | 103.78 |
+| `sess_control` | 9.51 | 9.23 | 1.012 | 0.000 | 99.18 |
+| `sess_r1` | 10.50 | 10.62 | 2.497 | 0.305 | 284.68 |
+| `sess_r12` | 20.99 | 21.23 | 2.497 | 0.305 | 284.68 |
+| `W0_batch` (new) | 9.26 | 9.27 | 2.480 | 0.000 | 248.85 |
+| `low_batch` (new) | 1.55 | 1.55 | 0.420 | 0.000 | 41.50 |
+| `sess_batch` (new) | 9.35 | 9.26 | 2.497 | 0.000 | 248.58 |
+| `low_r1x3` (new) | 9.44 | 9.43 | 0.420 | 2.123 | 253.21 |
+| `sessm_control` (new) | 10.06 | 9.22 | 1.064 | 0.000 | 99.04 |
+| `sessm_r1` (new) | 11.49 | 10.59 | 2.718 | 0.338 | 284.00 |
+
+### Addendum stage C: cost
+
+The dry run of the six new cells took 18.3 minutes on 4 worker processes (Linux): 9.3 minutes for the six fitted count models and 2.6 minutes for the 240 runs; the timing and capture models were copied. One run of each new cell takes 15 worker-seconds; one run of every one of the 17 cells takes 47.
+
+| Cell | Simulation, s per run | Scoring, s per run |
+|---|---|---|
+| `W0_batch` | 1.4 | 0.7 |
+| `low_batch` | 0.5 | 0.5 |
+| `sess_batch` | 1.4 | 0.6 |
+| `low_r1x3` | 4.4 | 1.2 |
+| `sessm_control` | 1.3 | 0.6 |
+| `sessm_r1` | 1.7 | 0.8 |
+
+The full run, 17 cells at 400 runs: about 79 minutes of runs on 4 workers, plus about 25 minutes to build the models (timing and capture models, and 17 fitted count models), about 104 minutes in all on this machine. 400 runs per cell stand.
+
+### Addendum stage C: every new cell, observer and K
+
+| Cell | Observer | K | Dry run | Predicted (range) | Lead over naive, predicted |
+|---|---|---|---|---|---|
+| `W0_batch` | Naive | 1 | 3.43% [2.27%, 4.67%] | 3.43% (1.77% to 5.08%) | - |
+| `W0_batch` | Naive | 5 | 3.28% [2.23%, 4.37%] | 3.28% (1.81% to 4.76%) | - |
+| `W0_batch` | Naive | 10 | 3.71% [2.37%, 5.12%], unstable | 3.71% (1.81% to 5.60%) | - |
+| `W0_batch` | Rate-aware, fitted | 1 | 1.54% [0.74%, 2.49%] | 1.54% (0.33% to 2.75%) | -1.89 (-3.14 to -0.64) |
+| `W0_batch` | Rate-aware, fitted | 5 | 1.77% [1.01%, 2.64%], unstable | 1.77% (0.64% to 2.89%) | -1.52 (-2.42 to -0.61) |
+| `W0_batch` | Rate-aware, fitted | 10 | 1.15% [0.39%, 2.03%], unstable | 1.15% (0.02% to 2.28%) | -2.56 (-4.05 to -1.06) |
+| `W0_batch` | Capture-aware | 1 | 2.79% [1.87%, 3.81%] | 2.79% (1.45% to 4.13%) | -0.64 (-1.38 to +0.11) |
+| `W0_batch` | Capture-aware | 5 | 2.21% [1.45%, 2.97%], unstable | 2.21% (1.16% to 3.27%) | -1.07 (-2.43 to +0.28) |
+| `W0_batch` | Capture-aware | 10 | 7.16% [5.57%, 8.83%] | 7.16% (4.91% to 9.42%) | +3.45 (+1.24 to +5.67) |
+| `W0_batch` | Oracle | 1 | 3.08% [1.95%, 4.26%] | 3.08% (1.48% to 4.67%) | -0.35 (-1.05 to +0.35) |
+| `W0_batch` | Oracle | 5 | 2.21% [1.46%, 3.03%], unstable | 2.21% (1.13% to 3.30%) | -1.07 (-2.58 to +0.44) |
+| `W0_batch` | Oracle | 10 | 6.39% [4.71%, 8.11%] | 6.39% (4.04% to 8.74%) | +2.69 (+0.30 to +5.08) |
+| `W0_batch` | Baseline | 1 | 2.38% [1.46%, 3.35%] | 2.38% (1.07% to 3.69%) | -1.05 (-2.55 to +0.45) |
+| `W0_batch` | Baseline | 5 | 2.78% [1.77%, 3.87%], unstable | 2.78% (1.33% to 4.23%) | -0.51 (-2.26 to +1.25) |
+| `W0_batch` | Baseline | 10 | 2.30% [1.13%, 3.74%], unstable | 2.30% (0.51% to 4.10%) | -1.41 (-3.87 to +1.06) |
+| `low_batch` | Naive | 1 | 5.17% [4.15%, 6.17%] | 5.17% (3.77% to 6.56%) | - |
+| `low_batch` | Naive | 5 | 48.73% [44.69%, 52.40%] | 48.73% (43.42% to 54.05%) | - |
+| `low_batch` | Naive | 10 | 95.35% [92.69%, 97.65%], unstable | 95.35% (91.92% to 98.77%) | - |
+| `low_batch` | Rate-aware, fitted | 1 | 4.30% [3.37%, 5.15%] | 4.30% (3.07% to 5.53%) | -0.87 (-1.77 to +0.03) |
+| `low_batch` | Rate-aware, fitted | 5 | 42.66% [37.77%, 47.50%] | 42.66% (35.94% to 49.37%) | -6.08 (-10.59 to -1.56) |
+| `low_batch` | Rate-aware, fitted | 10 | 91.47% [88.20%, 94.60%], unstable | 91.47% (87.06% to 95.89%) | -3.88 (-7.13 to -0.62) |
+| `low_batch` | Capture-aware | 1 | 5.09% [4.10%, 6.08%] | 5.09% (3.73% to 6.45%) | -0.07 (-0.70 to +0.55) |
+| `low_batch` | Capture-aware | 5 | 66.46% [62.80%, 69.94%] | 66.46% (61.53% to 71.38%) | +17.72 (+13.75 to +21.69) |
+| `low_batch` | Capture-aware | 10 | 99.48% [98.69%, 100.00%], unstable | 99.48% (98.58% to 100.00%) | +4.13 (+1.06 to +7.21) |
+| `low_batch` | Oracle | 1 | 5.21% [4.21%, 6.24%] | 5.21% (3.81% to 6.62%) | +0.05 (-0.53 to +0.63) |
+| `low_batch` | Oracle | 5 | 66.58% [62.85%, 70.25%] | 66.58% (61.48% to 71.69%) | +17.85 (+13.73 to +21.96) |
+| `low_batch` | Oracle | 10 | 99.48% [98.69%, 100.00%], unstable | 99.48% (98.58% to 100.00%) | +4.13 (+1.09 to +7.18) |
+| `low_batch` | Baseline | 1 | 4.10% [2.94%, 5.29%] | 4.10% (2.48% to 5.72%) | -1.07 (-2.64 to +0.50) |
+| `low_batch` | Baseline | 5 | 16.46% [13.49%, 19.50%] | 16.46% (12.30% to 20.61%) | -32.28 (-38.04 to -26.51) |
+| `low_batch` | Baseline | 10 | 70.54% [65.24%, 75.72%] | 70.54% (63.31% to 77.78%) | -24.81 (-33.06 to -16.55) |
+| `sess_batch` | Naive | 1 | 4.53% [2.61%, 6.93%] | 4.53% (1.56% to 7.51%) | - |
+| `sess_batch` | Naive | 5 | 4.00% [2.20%, 6.03%] | 4.00% (1.36% to 6.64%) | - |
+| `sess_batch` | Naive | 10 | 3.16% [1.56%, 5.10%], unstable | 3.16% (0.71% to 5.60%) | - |
+| `sess_batch` | Rate-aware, fitted | 1 | 29.04% [25.58%, 32.47%] | 29.04% (24.28% to 33.80%) | +24.51 (+19.56 to +29.46) |
+| `sess_batch` | Rate-aware, fitted | 5 | 29.39% [25.84%, 32.66%] | 29.39% (24.68% to 34.10%) | +25.39 (+20.36 to +30.42) |
+| `sess_batch` | Rate-aware, fitted | 10 | 32.32% [27.66%, 36.76%] | 32.32% (26.04% to 38.61%) | +29.17 (+22.92 to +35.42) |
+| `sess_batch` | Capture-aware | 1 | 4.77% [2.59%, 7.38%] | 4.77% (1.46% to 8.07%) | +0.24 (-0.55 to +1.02) |
+| `sess_batch` | Capture-aware | 5 | 5.38% [3.47%, 7.22%] | 5.38% (2.79% to 7.97%) | +1.38 (-1.13 to +3.89) |
+| `sess_batch` | Capture-aware | 10 | 4.55% [2.76%, 6.52%], unstable | 4.55% (1.95% to 7.14%) | +1.39 (-0.51 to +3.28) |
+| `sess_batch` | Oracle | 1 | 4.48% [2.42%, 6.95%] | 4.48% (1.36% to 7.61%) | -0.05 (-0.66 to +0.56) |
+| `sess_batch` | Oracle | 5 | 4.69% [2.95%, 6.66%] | 4.69% (2.13% to 7.25%) | +0.69 (-1.21 to +2.59) |
+| `sess_batch` | Oracle | 10 | 4.04% [2.18%, 6.30%], unstable | 4.04% (1.20% to 6.88%) | +0.88 (-1.18 to +2.95) |
+| `sess_batch` | Baseline | 1 | 16.03% [13.45%, 18.57%] | 16.03% (12.49% to 19.56%) | +11.49 (+7.81 to +15.18) |
+| `sess_batch` | Baseline | 5 | 16.76% [14.24%, 19.23%] | 16.76% (13.32% to 20.20%) | +12.76 (+8.94 to +16.57) |
+| `sess_batch` | Baseline | 10 | 18.31% [15.51%, 21.13%] | 18.31% (14.43% to 22.19%) | +15.15 (+11.24 to +19.06) |
+| `low_r1x3` | Naive | 1 | 3.08% [2.38%, 3.78%] | 3.08% (2.11% to 4.05%) | - |
+| `low_r1x3` | Naive | 5 | 6.84% [5.07%, 8.72%] | 6.84% (4.31% to 9.36%) | - |
+| `low_r1x3` | Naive | 10 | 11.89% [8.90%, 14.96%], unstable | 11.89% (7.70% to 16.07%) | - |
+| `low_r1x3` | Rate-aware, fitted | 1 | 1.44% [0.63%, 2.46%] | 1.44% (0.18% to 2.70%) | -1.64 (-2.93 to -0.34) |
+| `low_r1x3` | Rate-aware, fitted | 5 | 1.77% [0.38%, 3.86%], unstable | 1.77% (0.00% to 4.17%) | -5.06 (-7.82 to -2.31) |
+| `low_r1x3` | Rate-aware, fitted | 10 | 2.33% [0.26%, 5.56%], unstable | 2.33% (0.00% to 5.98%) | -9.56 (-14.66 to -4.46) |
+| `low_r1x3` | Capture-aware | 1 | 3.23% [2.56%, 3.96%] | 3.23% (2.26% to 4.20%) | +0.15 (-0.36 to +0.66) |
+| `low_r1x3` | Capture-aware | 5 | 1.39% [0.64%, 2.24%], unstable | 1.39% (0.28% to 2.50%) | -5.44 (-7.97 to -2.92) |
+| `low_r1x3` | Capture-aware | 10 | 3.10% [1.53%, 4.85%], unstable | 3.10% (0.81% to 5.39%) | -8.79 (-13.37 to -4.20) |
+| `low_r1x3` | Oracle | 1 | 3.18% [2.39%, 3.99%] | 3.18% (2.07% to 4.29%) | +0.10 (-0.46 to +0.66) |
+| `low_r1x3` | Oracle | 5 | 2.28% [1.37%, 3.25%], unstable | 2.28% (0.98% to 3.58%) | -4.56 (-7.35 to -1.76) |
+| `low_r1x3` | Oracle | 10 | 3.10% [1.55%, 4.91%], unstable | 3.10% (0.78% to 5.42%) | -8.79 (-13.12 to -4.45) |
+| `low_r1x3` | Baseline | 1 | 3.13% [2.33%, 4.08%] | 3.13% (1.92% to 4.33%) | +0.05 (-1.12 to +1.22) |
+| `low_r1x3` | Baseline | 5 | 5.70% [4.44%, 7.05%], unstable | 5.70% (3.89% to 7.50%) | -1.14 (-3.63 to +1.35) |
+| `low_r1x3` | Baseline | 10 | 8.01% [5.66%, 10.32%], unstable | 8.01% (4.79% to 11.23%) | -3.88 (-9.57 to +1.82) |
+| `sessm_control` | Naive | 1 | 11.65% [3.99%, 17.99%] | 11.65% (1.99% to 21.32%) | - |
+| `sessm_control` | Naive | 5 | 11.05% [3.69%, 17.34%] | 11.05% (1.62% to 20.47%) | - |
+| `sessm_control` | Naive | 10 | 10.94% [2.99%, 18.31%] | 10.94% (0.37% to 21.52%) | - |
+| `sessm_control` | Rate-aware, fitted | 1 | 8.89% [3.18%, 13.90%] | 8.89% (1.49% to 16.29%) | -2.76 (-5.12 to -0.40) |
+| `sessm_control` | Rate-aware, fitted | 5 | 8.31% [2.75%, 13.22%] | 8.31% (1.09% to 15.54%) | -2.73 (-5.30 to -0.16) |
+| `sessm_control` | Rate-aware, fitted | 10 | 7.65% [2.05%, 12.31%] | 7.65% (0.56% to 14.73%) | -3.29 (-7.23 to +0.64) |
+| `sessm_control` | Capture-aware | 1 | 11.72% [4.40%, 18.24%] | 11.72% (2.17% to 21.28%) | +0.07 (-0.30 to +0.44) |
+| `sessm_control` | Capture-aware | 5 | 13.26% [6.26%, 18.99%] | 13.26% (4.47% to 22.05%) | +2.21 (-0.60 to +5.02) |
+| `sessm_control` | Capture-aware | 10 | 15.88% [7.24%, 23.85%] | 15.88% (4.42% to 27.35%) | +4.94 (+0.99 to +8.90) |
+| `sessm_control` | Oracle | 1 | 11.88% [4.69%, 18.12%] | 11.88% (2.61% to 21.15%) | +0.23 (-0.12 to +0.58) |
+| `sessm_control` | Oracle | 5 | 14.83% [7.29%, 21.06%] | 14.83% (5.32% to 24.34%) | +3.78 (+1.83 to +5.73) |
+| `sessm_control` | Oracle | 10 | 17.65% [9.90%, 23.97%] | 17.65% (7.93% to 27.36%) | +6.71 (+2.50 to +10.91) |
+| `sessm_control` | Baseline | 1 | 9.63% [3.77%, 15.20%] | 9.63% (1.74% to 17.52%) | -2.02 (-5.94 to +1.89) |
+| `sessm_control` | Baseline | 5 | 10.64% [5.05%, 16.40%] | 10.64% (2.80% to 18.48%) | -0.41 (-4.61 to +3.80) |
+| `sessm_control` | Baseline | 10 | 15.06% [9.00%, 20.83%] | 15.06% (6.89% to 23.23%) | +4.12 (-3.02 to +11.25) |
+| `sessm_r1` | Naive | 1 | 10.49% [0.88%, 20.74%] | 10.49% (0.00% to 24.20%) | - |
+| `sessm_r1` | Naive | 5 | 10.54% [0.80%, 21.95%] | 10.54% (0.00% to 25.14%) | - |
+| `sessm_r1` | Naive | 10 | 10.14% [0.70%, 21.28%] | 10.14% (0.00% to 24.34%) | - |
+| `sessm_r1` | Rate-aware, fitted | 1 | 7.76% [0.00%, 17.66%] | 7.76% (0.00% to 19.95%) | -2.73 (-5.98 to +0.52) |
+| `sessm_r1` | Rate-aware, fitted | 5 | 7.83% [0.00%, 16.65%] | 7.83% (0.00% to 19.32%) | -2.71 (-6.37 to +0.95) |
+| `sessm_r1` | Rate-aware, fitted | 10 | 7.81% [0.00%, 17.37%] | 7.81% (0.00% to 19.80%) | -2.33 (-5.96 to +1.30) |
+| `sessm_r1` | Capture-aware | 1 | 10.49% [0.94%, 21.21%] | 10.49% (0.00% to 24.48%) | +0.00 (+0.00 to +0.00) |
+| `sessm_r1` | Capture-aware | 5 | 10.25% [1.70%, 19.72%] | 10.25% (0.00% to 22.69%) | -0.29 (-3.86 to +3.29) |
+| `sessm_r1` | Capture-aware | 10 | 10.02% [1.80%, 19.57%] | 10.02% (0.00% to 22.29%) | -0.12 (-2.93 to +2.69) |
+| `sessm_r1` | Oracle | 1 | 10.09% [0.90%, 20.60%] | 10.09% (0.00% to 23.69%) | -0.40 (-1.02 to +0.22) |
+| `sessm_r1` | Oracle | 5 | 9.22% [1.94%, 16.98%] | 9.22% (0.00% to 19.60%) | -1.32 (-6.38 to +3.73) |
+| `sessm_r1` | Oracle | 10 | 9.56% [2.02%, 18.17%] | 9.56% (0.00% to 20.71%) | -0.58 (-4.58 to +3.41) |
+| `sessm_r1` | Baseline | 1 | 8.23% [1.65%, 14.98%] | 8.23% (0.00% to 17.43%) | -2.26 (-8.11 to +3.59) |
+| `sessm_r1` | Baseline | 5 | 8.24% [1.59%, 15.53%] | 8.24% (0.00% to 17.86%) | -2.30 (-8.60 to +3.99) |
+| `sessm_r1` | Baseline | 10 | 8.62% [1.88%, 15.43%] | 8.62% (0.00% to 17.98%) | -1.52 (-7.45 to +4.42) |
