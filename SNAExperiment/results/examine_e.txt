@@ -1,0 +1,71 @@
+
+## E1 (committed files)
+
+Window halves, E1, main, R = 1: +1.15 [+0.18, +2.11]
+Window halves, E1, no_holds, R = 1: +0.02 [-0.41, +0.43]
+Window halves, E1, first_relay_cred, R = 1: +0.61 [-0.29, +1.39]
+Window halves, E1, first_relay_content, R = 1: +0.35 [-0.74, +1.44]
+Window halves, E1, first_relay_f, R = 1: -0.17 [-0.99, +0.68]
+Window halves, E1_dry_run, main, R = 1: +1.49 [-1.46, +4.75]
+Window halves, E1_dry_run, no_holds, R = 1: +1.42 [-0.12, +2.89]
+Window halves, E1_dry_run, first_relay_cred, R = 1: +0.51 [-2.17, +3.42]
+Window halves, E1_dry_run, first_relay_content, R = 1: +3.94 [+0.38, +8.83]
+Window halves, E1_dry_run, first_relay_f, R = 1: +0.82 [-1.44, +3.02]
+Window halves, E1_dry_run_r1, main, R = 1: +0.14 [-1.18, +1.42]
+Window halves, E1_dry_run_r1, no_holds, R = 1: +0.30 [-0.31, +0.88]
+Window halves, E1_dry_run_r1, first_relay_cred, R = 1: +0.76 [-0.73, +2.30]
+Window halves, E1_dry_run_r1, first_relay_content, R = 1: +1.49 [-0.81, +3.79]
+Window halves, E1_dry_run_r1, first_relay_f, R = 1: +0.17 [-1.18, +1.52]
+Every hold off, R = 300: typed minus pooled 1.167e-05 of 85710 records = 1.0 decision(s).
+E1, Passive observer, R = 300: 1.41% [1.32, 1.50]
+E1, Content server, R = 300: 1.66% [1.58, 1.73]
+E1, main, R = 1, typed lead -0.10 [-0.22, +0.02]
+E1_dry_run, Passive observer, R = 300: 1.83% [1.66, 2.01]
+E1_dry_run, Content server, R = 300: 1.78% [1.47, 2.03]
+E1_dry_run, main, R = 1, typed lead +0.43 [+0.09, +0.80]
+Cost, E1: one run of every cell 2534 worker-seconds; the run's total 70.4 worker-hours; platform Windows-11-10.0.26300-SP0.
+Cost, E1_dry_run: one run of every cell 826 worker-seconds; the run's total 1.4 worker-hours; platform Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39.
+E1 run phase 195.9 min on 22 workers: 71.8 worker-hours available.
+
+## addr_share 5, unmatched (E2 and E3): runs with the device alone on its address
+
+addr_share 5 with addr_share_decoy 1: 101 identities (1 device, 100 decoys) are placed in a random order and cut into groups of 5, which leaves one group of 1. The device is alone on its address when it lands in that group: probability 1/101 per run.
+Evaluation seeds, runs 0 to 399: 7 runs [37, 145, 176, 182, 196, 333, 389] (expected 3.96; P(at least 7) 0.107). Dry-run seeds, runs 0 to 39: 0 runs (expected 0.40; P(none) 0.67).
+E2 naive K = 1: every run 76.48%; without those runs 77.78% (17435 wrong decisions); in those runs 5.12%.
+E2 naive K = 3: every run 95.99%; without those runs 97.62% (619 wrong decisions); in those runs 6.13%.
+E2 naive K = 5: every run 98.36%; without those runs 99.90% (15 wrong decisions); in those runs 13.43%.
+E2 naive K = 10: every run 98.99%; without those runs 100.00% (0 wrong decisions); in those runs 43.17%.
+E2 naive K = 20: every run 99.66%; without those runs 100.00% (0 wrong decisions); in those runs 80.88%.
+E2 volume K = 1: every run 92.56%; without those runs 94.16% (4581 wrong decisions); in those runs 4.14%.
+E2 volume K = 5: every run 98.24%; without those runs 99.97% (5 wrong decisions); in those runs 3.53%.
+E2 volume K = 10: every run 98.35%; without those runs 100.00% (0 wrong decisions); in those runs 7.19%.
+E3 rate K = 1: every run 98.22%; without those runs 100.00% (0 wrong decisions); in those runs 0.00%.
+E3 rate K = 5: every run 98.21%; without those runs 100.00% (0 wrong decisions); in those runs 0.00%.
+E3 rate K = 10: every run 98.22%; without those runs 100.00% (0 wrong decisions); in those runs 0.00%.
+E3 rate_fit K = 1: every run 98.20%; without those runs 99.99% (9 wrong decisions); in those runs 0.00%.
+E3 rate_fit K = 5: every run 98.21%; without those runs 100.00% (0 wrong decisions); in those runs 0.00%.
+E3 rate_fit K = 10: every run 98.22%; without those runs 100.00% (0 wrong decisions); in those runs 0.00%.
+
+## addr_pool 2, unmatched, K = 20 (E2)
+
+Dry run, 40 runs: 0 right of 378. Full run, 400 runs: 56 right of 3810 (1.47%), a right decision in 54 runs.
+Temperature fitted on the dry run 2.5119, on the full run 2.5119.
+dry-run seeds, runs 40 to 399, K = 10: 106 right of 7041 (1.51%), a right decision in 91 of 360 runs.
+dry-run seeds, runs 40 to 399, K = 20: 38 right of 3424 (1.11%), a right decision in 37 of 360 runs.
+evaluation seeds, runs 400 to 599, K = 10: 55 right of 3898 (1.41%), a right decision in 47 of 200 runs.
+evaluation seeds, runs 400 to 599, K = 20: 22 right of 1897 (1.16%), a right decision in 21 of 200 runs.
+
+## W1 at R = 1: the device's record count and the naive observer (E3; E5 uses the same runs)
+
+E3: 400 runs, rate 7.95%. Device records per run: min 13, median 134, 90% 439, 99% 1196, max 1432. Top 10% of runs by records: 35.6% of records, 96.0% of right decisions. Rate by third of record count: 0.00% (13 to 95), 0.08% (96 to 198), 11.68% (200 to 1432). Correlation of records and per-run rate: +0.81.
+E3_dry_run: 40 runs, rate 1.69%. Device records per run: min 12, median 146, 90% 358, 99% 535, max 536. Top 10% of runs by records: 25.1% of records, 76.2% of right decisions. Rate by third of record count: 0.00% (12 to 102), 0.25% (107 to 207), 2.64% (234 to 536). Correlation of records and per-run rate: +0.71.
+e3__W1__R1, naive, K = 1: standard error of a 40-run rate, resampled from the full run 4.96 points; from the dry run itself 0.59 points.
+
+## Rate-aware observers at R = 1 (E3): dry run against full run
+
+e3__W1__R1, naive, K = 1: full 7.95%, dry 1.69%; permutation p 0.218 (two-sided, runs as units). Full run: runs with a right decision 23%, top 10% of runs hold 97% of right decisions, correlation of the device's records and per-run rate +0.81. Device records per run, standard deviation: full 219.0, dry 131.7.
+e3__W3__R1, rate, K = 1: full 4.25%, dry 1.72%; permutation p 0.044 (two-sided, runs as units). Full run: runs with a right decision 55%, top 10% of runs hold 59% of right decisions, correlation of the device's records and per-run rate +0.73. Device records per run, standard deviation: full 14.6, dry 11.5.
+e3__W3mis__R1, rate, K = 1: full 6.93%, dry 2.53%; permutation p 0.041 (two-sided, runs as units). Full run: runs with a right decision 49%, top 10% of runs hold 62% of right decisions, correlation of the device's records and per-run rate +0.73. Device records per run, standard deviation: full 14.6, dry 11.5.
+e3__W3mis__R1, rate_fit, K = 1: full 8.13%, dry 4.28%; permutation p 0.030 (two-sided, runs as units). Full run: runs with a right decision 90%, top 10% of runs hold 43% of right decisions, correlation of the device's records and per-run rate +0.68. Device records per run, standard deviation: full 14.6, dry 11.5.
+e3__W2mis__R1, rate, K = 1: full 0.59%, dry 0.06%; permutation p 0.051 (two-sided, runs as units). Full run: runs with a right decision 20%, top 10% of runs hold 81% of right decisions, correlation of the device's records and per-run rate -0.32. Device records per run, standard deviation: full 29.9, dry 24.8.
+e3__W3__R1, rate, K = 1: standard error of a 40-run rate, resampled from the full run 1.26 points; from the dry run itself 0.58 points.
