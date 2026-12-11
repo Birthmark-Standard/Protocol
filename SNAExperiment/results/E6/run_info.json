@@ -1,0 +1,192 @@
+{
+ "seed_set": "evaluation",
+ "jobs": {
+  "e6": {
+   "hash": "e76d8302d2d958bf",
+   "cells": [
+    [
+     "W0",
+     "control"
+    ],
+    [
+     "W0",
+     "r1"
+    ],
+    [
+     "W0",
+     "r12"
+    ],
+    [
+     "low",
+     "control"
+    ],
+    [
+     "low",
+     "r1"
+    ],
+    [
+     "low",
+     "r1exact"
+    ],
+    [
+     "low",
+     "r1noskip"
+    ],
+    [
+     "low",
+     "r12"
+    ],
+    [
+     "sess",
+     "control"
+    ],
+    [
+     "sess",
+     "r1"
+    ],
+    [
+     "sess",
+     "r12"
+    ],
+    [
+     "W0",
+     "batch"
+    ],
+    [
+     "low",
+     "batch"
+    ],
+    [
+     "sess",
+     "batch"
+    ],
+    [
+     "low",
+     "r1x3"
+    ],
+    [
+     "sessm",
+     "control"
+    ],
+    [
+     "sessm",
+     "r1"
+    ]
+   ],
+   "runs": 400
+  }
+ },
+ "code_commit": "01e51e024c30ec069ef5fc5dff2566540a896f19",
+ "predictions_commit": {
+  "E6": "01e51e024c30ec069ef5fc5dff2566540a896f19"
+ },
+ "main_config_hash": "c54e444f07f27a7a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-e6-eval', the volume and the run id",
+  "models": {
+   "main": 1990000000,
+   "hourly": 1990100000,
+   "capture": 1990200000,
+   "capture_hourly": 1990300000,
+   "rate_fit": 1990400000
+  },
+  "tie": 19600000
+ },
+ "windows": {
+  "W0_control": {
+   "warmup": 2616.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 2616.7514729560535
+  },
+  "W0_r1": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "W0_r12": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "low_control": {
+   "warmup": 2616.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 2616.7514729560535
+  },
+  "low_r1": {
+   "warmup": 6096.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 6096.7514729560535
+  },
+  "low_r1exact": {
+   "warmup": 2616.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 2616.7514729560535
+  },
+  "low_r1noskip": {
+   "warmup": 6096.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 6096.7514729560535
+  },
+  "low_r12": {
+   "warmup": 6096.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 6096.7514729560535
+  },
+  "sess_control": {
+   "warmup": 2616.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 2616.7514729560535
+  },
+  "sess_r1": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "sess_r12": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "W0_batch": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "low_batch": {
+   "warmup": 6096.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 6096.7514729560535
+  },
+  "sess_batch": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  },
+  "low_r1x3": {
+   "warmup": 6096.7514729560535,
+   "window": 700936.4473854456,
+   "cooldown": 6096.7514729560535
+  },
+  "sessm_control": {
+   "warmup": 2616.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 2616.7514729560535
+  },
+  "sessm_r1": {
+   "warmup": 6096.7514729560535,
+   "window": 233645.48246181518,
+   "cooldown": 6096.7514729560535
+  }
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 0.0004972338676452637,
+  "e6": 92.47646602789561
+ }
+}

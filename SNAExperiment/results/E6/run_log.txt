@@ -1,0 +1,36 @@
+fitted count models: nothing to do
+e6: 6800 runs on 4 workers
+e6: 550/6800 runs, 7.1 min elapsed, ETA 81.2 min
+e6: 600/6800 runs, 7.8 min elapsed, ETA 80.5 min
+e6: 800/6800 runs, 10.5 min elapsed, ETA 78.4 min
+e6: 1250/6800 runs, 16.5 min elapsed, ETA 73.2 min
+e6: 1400/6800 runs, 18.5 min elapsed, ETA 71.4 min
+e6: 1600/6800 runs, 21.2 min elapsed, ETA 68.8 min
+e6: 1700/6800 runs, 22.5 min elapsed, ETA 67.6 min
+e6: 1800/6800 runs, 23.9 min elapsed, ETA 66.4 min
+e6: 1850/6800 runs, 24.6 min elapsed, ETA 65.8 min
+e6: 1950/6800 runs, 25.9 min elapsed, ETA 64.5 min
+e6: 2000/6800 runs, 26.6 min elapsed, ETA 63.8 min
+e6: 2050/6800 runs, 27.2 min elapsed, ETA 63.1 min
+e6: 2250/6800 runs, 29.9 min elapsed, ETA 60.6 min
+e6: 2400/6800 runs, 32.0 min elapsed, ETA 58.7 min
+e6: 2550/6800 runs, 34.1 min elapsed, ETA 56.8 min
+e6: 3200/6800 runs, 43.0 min elapsed, ETA 48.4 min
+e6: 3250/6800 runs, 43.7 min elapsed, ETA 47.7 min
+e6: 3300/6800 runs, 44.4 min elapsed, ETA 47.1 min
+e6: 3400/6800 runs, 46.0 min elapsed, ETA 46.0 min
+e6: 3600/6800 runs, 48.8 min elapsed, ETA 43.4 min
+e6: 3950/6800 runs, 53.6 min elapsed, ETA 38.7 min
+e6: 4100/6800 runs, 55.6 min elapsed, ETA 36.6 min
+e6: 4200/6800 runs, 57.0 min elapsed, ETA 35.3 min
+e6: 4250/6800 runs, 57.6 min elapsed, ETA 34.6 min
+e6: 4650/6800 runs, 63.1 min elapsed, ETA 29.2 min
+e6: 5750/6800 runs, 78.1 min elapsed, ETA 14.3 min
+e6: 5800/6800 runs, 78.7 min elapsed, ETA 13.6 min
+e6: 5950/6800 runs, 80.8 min elapsed, ETA 11.5 min
+e6: 6350/6800 runs, 86.2 min elapsed, ETA 6.1 min
+e6: 6500/6800 runs, 88.3 min elapsed, ETA 4.1 min
+e6: 6550/6800 runs, 89.0 min elapsed, ETA 3.4 min
+e6: 6600/6800 runs, 89.7 min elapsed, ETA 2.7 min
+e6: 6700/6800 runs, 91.1 min elapsed, ETA 1.4 min
+e6: 6800/6800 runs, 92.5 min elapsed, ETA 0.0 min
