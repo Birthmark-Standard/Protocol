@@ -1,0 +1,18 @@
+Table build after the run process was stopped for memory. Each line is one cell, built in its own process by sna.e6.rows on results/E6/raw at commit 01e51e0. Seconds and peak memory per cell.
+W0_r12 16 rows 332s maxrss 11.2 GB
+W0_control 16 rows 211s maxrss 2.3 GB
+W0_r1 16 rows 237s maxrss 4.3 GB
+low_control 16 rows 81s maxrss 0.6 GB
+low_r1 16 rows 108s maxrss 1.6 GB
+low_r1exact 16 rows 93s maxrss 1.2 GB
+low_r1noskip 16 rows 108s maxrss 1.8 GB
+low_r12 16 rows 134s maxrss 3.9 GB
+sess_control 16 rows 210s maxrss 2.1 GB
+sess_r1 16 rows 250s maxrss 4.4 GB
+sess_r12 16 rows 337s maxrss 11.7 GB
+W0_batch 16 rows 231s maxrss 4.0 GB
+low_batch 16 rows 93s maxrss 0.8 GB
+sess_batch 16 rows 239s maxrss 3.9 GB
+low_r1x3 16 rows 119s maxrss 3.2 GB
+sessm_control 16 rows 211s maxrss 2.1 GB
+sessm_r1 16 rows 243s maxrss 4.4 GB
