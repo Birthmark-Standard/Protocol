@@ -31,6 +31,7 @@ LEG_NAMES = {CRED1: "Cred-1", CRED2: "Cred-2", CRED3: "Cred-3", CA1: "ContA-1", 
              CB1: "ContB-1", CB2: "ContB-2", CB3: "ContB-3", CV1: "CV-1", CV2: "CV-2", GK1: "GK-1", GK2: "GK-2",
              GK3: "GK-3", REG_F: "Reg-F", REG_I: "Reg-I", REG_RELAY: "Reg relay"}
 K_BIRTHMARK = 0
+K_PARTIAL = 1            # rule 2 (E6): a partial decoy packet, first hop only; no transaction, no record
 
 
 class _Events:
@@ -105,6 +106,11 @@ class World:
         # streams for the C3 to C5 options, spawned after the fifteen above so those are unchanged: the
         # workloads, the edit chains, and the active attacks with their resubmissions
         self.rng_work, self.rng_edit, self.rng_mark, self.rng_val = (np.random.default_rng(s) for s in ss.spawn(4))
+        # streams for the device decoy mechanism (E6), spawned after the others so those are unchanged: rule 1's hourly
+        # decoys and rule 2's partial packets
+        self.rng_rule1, self.rng_partial = (np.random.default_rng(s) for s in ss.spawn(2))
+        if cfg.post_phase_zero:                  # batches on the clock's hours (time zero is 00:00); the draw is still taken
+            self.post_phase = 0.0
         self.addresses = _assign_addresses(cfg, seed) if cfg.address_layer else None
         self.lat_tab = {}
         self.served = {}
@@ -640,12 +646,19 @@ def gen_birthmark(w: World):
     real = gen_transactions(w, w.rng_real, cfg.real_rate / grow, cfg.real_devices, 0, 0, decoy=False)
     S_r = real["t0"].shape[0]
     dec = gen_transactions(w, w.rng_decoy, cfg.decoy_rate / grow, cfg.decoy_sources, 100_000, S_r, decoy=True)
-    subs = {k: np.concatenate([real[k], dec[k]]) for k in real}
+    parts = [real, dec]
+    if cfg.rule1:
+        parts += _rule1(w, real, dec, S_r + dec["t0"].shape[0])
+        for i, x in enumerate(parts):
+            x["self_decoy"] = np.full(x["t0"].shape[0], i >= 2)
+    subs = {k: np.concatenate([x[k] for x in parts]) for k in real}
     S = subs["t0"].shape[0]
     subs["parent"] = np.full(S, -1, np.int64)
     subs["root"] = np.arange(S)
     subs["gen"] = np.zeros(S, np.int8)
     _register(w, subs, 0, S, S_r, 0)
+    if cfg.partial_ratio > 0:
+        _partials(w, subs, S)
     if cfg.edit_share > 0:
         e = w.rng_edit
         edited = e.random(S) < cfg.edit_share
@@ -674,6 +687,93 @@ def gen_birthmark(w: World):
         lo, S = S, subs["t0"].shape[0]
         _register(w, subs, lo, S, lo + n_real, gen)
     return subs
+
+
+def real_capture(s):
+    """True for the transactions that are a real device's own captures: not from the decoy population and not a rule 1
+    decoy (a device's rule 1 decoys carry the device's source id, so the source id alone does not tell them apart)."""
+    m = ~s["decoy"]
+    if "self_decoy" in s:
+        m = m & ~s["self_decoy"]
+    return m
+
+
+def _rule1(w, real, dec, sub0):
+    """Rule 1 (E6): for every identity, real and decoy alike, and every clock hour h of the horizon (time zero is 00:00;
+    hour h is [3600 h, 3600 (h + 1)) s), rule1_rate times drawn uniformly in the hour and sorted: the hour's triggers.
+    At each trigger the identity sends a full decoy transaction under its own source id. With rule1_skip, each capture
+    in the hour cancels the next pending trigger after it, one trigger per capture, if one is pending; with one trigger
+    an hour, the hour's decoy is skipped when the identity made a capture in [3600 h, u). A decoy identity's own
+    captures stand for other users' real captures, so the skip treats them as captures. The times
+    of every identity are drawn on rng_rule1 before the skip and before any transaction, so the arms with and
+    without it draw the same times. Returns the real
+    identities' and the decoy identities' decoy transactions (each a transaction table, self_decoy set by the caller)."""
+    cfg, H, rg = w.cfg, w.cfg.horizon_s, w.rng_rule1
+    nh = int(np.ceil(H / 3600.0))
+    start = 3600.0 * np.arange(nh)
+    groups = [(decoy, src0, n, caps) for decoy, src0, n, caps in
+              ((False, 0, cfg.real_devices if cfg.real_rate > 0 else 0, real), (True, 100_000, cfg.decoy_sources, dec))
+              if n > 0]
+    k = max(int(cfg.rule1_rate), 1)
+    # every hour's triggers, before any skip: (identities, hours, triggers), sorted within the hour; with one trigger
+    # an hour the draw is the same numbers in the same order as a draw of shape (identities, hours)
+    draws = [np.sort(start[None, :, None] + rg.uniform(0.0, 3600.0, (n, nh, k)), axis=2) for _, _, n, _ in groups]
+    out = []
+    for (decoy, src0, n, caps), u in zip(groups, draws):
+        keep = u < H
+        if cfg.rule1_skip:
+            for i in range(n):
+                c = np.sort(caps["t0"][caps["src"] == src0 + i])
+                hc = np.floor(c / 3600.0).astype(np.int64)
+                for h in np.unique(hc[hc < nh]):
+                    j = 0                                   # the first trigger not yet fired or cancelled
+                    for x in c[hc == h]:
+                        while j < k and u[i, h, j] <= x:     # triggers before this capture have fired
+                            j += 1
+                        if j < k:                            # the next pending trigger after the capture
+                            keep[i, h, j] = False
+                            j += 1
+        ii, hh, jj = np.nonzero(keep)
+        t0, src = u[ii, hh, jj], src0 + ii.astype(np.int64)
+        o = np.argsort(t0, kind="stable")
+        t0, src = t0[o], src[o]
+        x = gen_transactions(w, rg, 0.0, 0, src0, sub0, decoy=decoy, t0=t0, src=src, lat=w.lat_tab[src0][src - src0])
+        out.append(x)
+        sub0 += t0.shape[0]
+    return out
+
+
+def _partials(w, subs, S):
+    """Rule 2 (E6): round(3 x partial_ratio) partial packets for every transaction an identity sends (captures and rule 1
+    decoys). Each is a first-hop packet on a leg drawn uniformly from Cred-1, ContA-1 and ContB-1, to a node drawn
+    uniformly from the pool, departing at the transaction's capture time plus the hold a real packet on that leg draws
+    (the device's credential or content hold, on a fresh phase). It has the real packets' size class and wire address,
+    no later hop, no transaction and no record. Event kind K_PARTIAL; its sub column names the transaction it
+    accompanies (truth only). Drawn on rng_partial, so every other draw is unchanged."""
+    cfg, r = w.cfg, w.rng_partial
+    k = int(round(3 * cfg.partial_ratio))
+    if k <= 0 or S == 0:
+        return
+    j = np.repeat(np.arange(S), k)
+    n = j.size
+    t0, src = subs["t0"][j], subs["src"][j]
+    wire = (subs["addr"] if "addr" in subs else subs["src"])[j]
+    which = r.integers(0, 3, n)
+    legs = np.array([CRED1, CA1, CB1], np.int64)[which]
+    node = r.integers(0, P.N_NODES, n)
+    dev_i = cfg.dev_content_mean if cfg.dev_content_i_mean < 0 else cfg.dev_content_i_mean
+    dep = np.empty(n)
+    for q, mean in enumerate((cfg.dev_cred_mean, cfg.dev_content_mean, dev_i)):
+        m = which == q
+        dep[m] = LT.hold(r, t0[m], None, mean)
+    dep = dep + _proc(r, n)
+    lat = np.empty(n)
+    for s0 in (0, 100_000):
+        m = (src >= 100_000) == (s0 == 100_000)
+        if m.any():
+            lat[m] = w.lat_tab[s0][src[m] - s0, node[m]]
+    arr = dep + lat + _jit(r, n)
+    w.ev.add(dep, arr, EXT, node, w.size(r, "relay", n), P.RT_APPDATA, K_PARTIAL, legs, j, ext_src=wire)
 
 
 def _children(w, subs, lo, hi):

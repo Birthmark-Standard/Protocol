@@ -154,11 +154,13 @@ def leaves(s, cfg=None):
 
 def in_flight(run):
     """Mean number of real and of decoy transactions in flight over the scored window: from capture to
-    leaving the system."""
+    leaving the system. Real: the real devices' own captures (sim.real_capture); a device's rule 1 decoys count as
+    decoys."""
     s, cfg = run.subs, run.cfg
     a, b = cfg.warmup_s, cfg.warmup_s + cfg.measure_s
     overlap = np.clip(np.minimum(leaves(s), b) - np.maximum(s["t0"], a), 0.0, None)
-    return float(overlap[~s["decoy"]].sum() / (b - a)), float(overlap[s["decoy"]].sum() / (b - a))
+    real = S.real_capture(s)
+    return float(overlap[real].sum() / (b - a)), float(overlap[~real].sum() / (b - a))
 
 
 def finalize_times(s, cfg):

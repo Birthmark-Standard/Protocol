@@ -540,7 +540,7 @@ def role_pair_class(s, sub, X, gk_set):
 
 def scored_mask(run, sub):
     t0 = run.subs["t0"][sub]
-    return (t0 >= run.cfg.warmup_s) & (t0 < run.cfg.warmup_s + run.cfg.measure_s) & ~run.subs["decoy"][sub]
+    return (t0 >= run.cfg.warmup_s) & (t0 < run.cfg.warmup_s + run.cfg.measure_s) & S.real_capture(run.subs)[sub]
 
 
 def n_roles(s, sub, X, gk_set):
