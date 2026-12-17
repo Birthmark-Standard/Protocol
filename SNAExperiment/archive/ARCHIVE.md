@@ -2,7 +2,9 @@
 
 Archived record. The Protocol paper reports the F series. These rounds are not reported.
 
-Any test the paper uses is run again in the F series (`FPLAN.md`). The files of these rounds stay as they are. `results/ARCHIVE_MANIFEST.txt` lists every file under `results/`, with its size and, for tracked and model files, its SHA-256.
+Any test the paper uses is run again in the F series (`../FPLAN.md`). The files of these rounds stay as they are.
+
+Layout. These files were moved here, unchanged, from the top of `SNAExperiment/` (`git mv`, so each keeps its history). Paths in this file and in the archived files are relative to this folder: `results/C1/` is `archive/results/C1/`. The tags `archive-c1-e5` and `archive-e6` hold the layout before the move. `results/ARCHIVE_MANIFEST.txt` lists every file as it was before the move, with its size and, for tracked and model files, its SHA-256.
 
 The commit column gives the code commit recorded in the full run's `run_info.json`. Where a run recorded none, it gives the commit that added the results, marked "results".
 
@@ -28,4 +30,4 @@ Tags:
 - `archive-e6` is on fde5b6c, the tip of `sna-e6`.
 - `sna-c6-run1` is on 42509f0. `sna-c6-run2` is on d3d9fc4.
 
-The raw outputs and the models under `results/*/raw/` and `results/*/models/` are gitignored. They are on the machine that ran each round and are not in the repository.
+The raw outputs and the models (`raw/` and `models/` in each round's folder) are gitignored. They are on the machine that ran each round and are not in the repository. They were not moved: on that machine they are still under `SNAExperiment/results/<round>/`.

@@ -7,7 +7,7 @@ import pytest
 from sna.compare import ROOT
 from sna.compare.__main__ import main
 
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "archive" / "results"
 E1_FILES = ("TABLES.md", "run_info.json", "timing.json", "summary.json")
 
 

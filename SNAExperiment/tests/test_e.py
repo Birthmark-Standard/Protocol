@@ -278,7 +278,7 @@ def test_e_params_equal_the_main_run_info():
     import json
     from pathlib import Path
     from sna import experiment as EX
-    p = Path(__file__).resolve().parent.parent / "results" / "C" "2" / "run_info.json"
+    p = Path(__file__).resolve().parent.parent / "archive" / "results" / "C" "2" / "run_info.json"
     if not p.exists():
         pytest.skip("the main experiment's run_info.json is not here")
     d = json.loads(p.read_text())

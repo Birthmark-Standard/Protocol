@@ -2,7 +2,7 @@
 
 Run from SNAExperiment/ in the checkout that made the run:
 
-    python c5_marks_extra.py results/C5 > c5_marks_extra.json
+    python c5_marks_extra.py archive/results/C5 > c5_marks_extra.json
 
 For each setting and cell it prints, over every run:
   marked           the target's marked transactions in the window
@@ -49,4 +49,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "results/C5")
+    main(sys.argv[1] if len(sys.argv) > 1 else "archive/results/C5")

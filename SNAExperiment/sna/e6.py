@@ -324,7 +324,7 @@ def run(out, runs=None, workers="auto", label=None, dry=False, variants=None, mo
     if label:
         info["label"] = label
     info.setdefault("code_commit", ST.git_commit())
-    info.setdefault("predictions_commit", {"E6": ST.git_commit(ROOT / "PREDICTIONS_E6.md")})
+    info.setdefault("predictions_commit", {"E6": ST.git_commit(ROOT / "archive" / "PREDICTIONS_E6.md")})
     info.setdefault("main_config_hash", EE.E_PARAMS["main_config_hash"])
     info.setdefault("seeds", dict(traffic=(f"sha256 of '{EVAL_TAG}', the volume and the run id" if not dry else
                                            f"{DRY_SEED0} + 1000 R + run id (model seeds)"),

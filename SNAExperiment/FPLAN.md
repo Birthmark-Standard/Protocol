@@ -1,6 +1,6 @@
 # F series plan
 
-The Protocol paper reports the F series only. No C or E result is reported. Any test the paper uses is run again in the F series. The C and E rounds stay as an archived record (`ARCHIVE.md`).
+The Protocol paper reports the F series only. No C or E result is reported. Any test the paper uses is run again in the F series. The C and E rounds stay as an archived record under `archive/` (`archive/ARCHIVE.md`).
 
 This file holds the plan. It holds no predictions. Each F experiment gets its own `PREDICTIONS_F<n>.md`, committed before its run.
 
@@ -84,3 +84,29 @@ How the plan is read in the code. Each point is a choice that the plan did not f
 - **Models.** Every model is keyed by the hash of the configuration it is built under. Cells that differ only in R share timing and capture models.
 - **Batch cut-off option.** `batch_min_wait_s` (default 0): a record waits for the first hour mark at least this long after its finalization.
 - **Decoy-Classifier units.** The classifier is told which packets form a submission (an upper bound on its grouping).
+
+## Smoke run and cost (stage 3)
+
+The smoke run made 2 runs per cell for every cell at every listed R. It used the dry (model) seeds and quick models, in a scratch folder. Its outputs are not in the repository. `smoke/costs.json` holds the cost of each cell, the time of one full build of each model kind, and the proposed runs.
+
+These are proposals. Each experiment's own prompt sets its runs per cell. The proposal is the most runs per cell, up to 400, that fit 12 hours on 4 workers:
+
+| Experiment | Runs per cell | Hours |
+|---|---|---|
+| F1, R = 1 and 100 | 92 | 12.0 |
+| F1, R = 300 | 18 | 11.7 |
+| F2 | 400 | 1.0 |
+| F3 | 400 | 5.6 |
+| F4 | 400 | 0.1 |
+| F6 | 400 | 1.1 |
+| F7 | 400 | 0.5 |
+| F9 | 400 | 0.1 |
+| F10 | 400 | 0.0 |
+| F11 | 400 | 0.3 |
+| F12 | 400 | 0.5 |
+
+Limits found:
+
+- E1's two content-hold controls dominate F1. Their device holds average 2 hours, so a record's candidate band spans hours of packets. A run takes 5 to 10 minutes at R = 1. At R = 100 some runs pass 30 minutes. They were not run at R = 300. The F1 R = 300 line uses an estimate of about an hour per run for them.
+- F2 at R = 100 writes 137 MB of raw output per run, and its tables needed 6 GB for 2 runs. The cause is the capture-aware observer and the oracle with 6 partials over a 20-hour window. At 400 runs this does not fit, so it needs a change before F2's run.
+- F6 with 501 identities peaks at 4.6 GB per worker, so it runs on at most 3 workers in 16 GB.

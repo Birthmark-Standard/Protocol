@@ -3,9 +3,9 @@
     python examine_e.py                       # every part that the files on this machine allow
     python examine_e.py --extra-runs DIR      # also run 400 more addr_pool 2 unmatched runs (about 15 min on 4 cores)
 
-E2 to E5 parts read the raw/ folders of results/E2 to E5 and of their dry runs; raw/ folders are not in this
-repository and exist on the machine that made a run. E1 parts read the committed files of results/E1 and the E1 dry
-runs. results/examine_e.txt is this script's output, with --extra-runs.
+E2 to E5 parts read the raw/ folders of archive/results/E2 to E5 and of their dry runs; raw/ folders are not in this
+repository and exist on the machine that made a run. E1 parts read the committed files of archive/results/E1 and the E1 dry
+runs. archive/results/examine_e.txt is this script's output, with --extra-runs.
 """
 import argparse
 import json
@@ -22,7 +22,7 @@ from sna import reporte as RE
 from sna import runner as RN
 from sna import sim as S
 
-RES = Path(__file__).resolve().parent / "results"
+RES = Path(__file__).resolve().parent / "archive" / "results"
 
 
 def per_run(folder, name, obs, K, key="ok", pair=False, temps=None):
