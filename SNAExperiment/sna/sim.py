@@ -79,6 +79,8 @@ class Run:
     reg_phase: float = 0.0
     post_phase: float = 0.0
     addresses: dict = None  # under the address layer: each identity's pool of addresses (truth only)
+    population: dict = None  # under the joint W1 and W2 draw: each identity's multiplier and session status (truth only)
+    partial_fwd: np.ndarray = None  # partial_drop "later": (first-hop event, forwarded event) rows of the partial packets
 
 
 class World:
@@ -109,6 +111,12 @@ class World:
         # streams for the device decoy mechanism (E6), spawned after the others so those are unchanged: rule 1's hourly
         # decoys and rule 2's partial packets
         self.rng_rule1, self.rng_partial = (np.random.default_rng(s) for s in ss.spawn(2))
+        # the F series (FPLAN.md), spawned after every other stream so those are unchanged: the forwarding of partial
+        # packets under partial_drop "later"
+        self.rng_pfwd = np.random.default_rng(ss.spawn(1)[0])
+        self.partial_fwd = None
+        # the clock time of time zero (s after 00:00): a whole hour drawn per run under clock_random_start, else 0
+        self.clock0 = 3600.0 * int(np.random.default_rng([int(seed), 0xC10C]).integers(0, 24)) if cfg.clock_random_start else 0.0
         if cfg.post_phase_zero:                  # batches on the clock's hours (time zero is 00:00); the draw is still taken
             self.post_phase = 0.0
         self.addresses = _assign_addresses(cfg, seed) if cfg.address_layer else None
@@ -282,9 +290,16 @@ def _workload(w, rate, n_src, decoy, kind, joint=False):
     if rate <= 0:
         return np.zeros(0), np.zeros(0, np.int64)
     boost = SESSION_BOOST
+    own_law = not (decoy and w.cfg.filler_workload)          # fillers on a law of their own take no daily factor
+    amp = w.cfg.diurnal_amp if (joint and own_law) else 0.0
     if joint:
-        m, sess = _joint_draw(w, kind == "W2")["decoy" if decoy else "real"]
+        need = kind == "W2" or (bool(w.cfg.filler_workload) and "W2" in (w.cfg.workload, w.cfg.filler_workload))
+        m, sess = _joint_draw(w, need)["decoy" if decoy else "real"]
+        if kind != "W2":                         # a W1 identity has no sessions, whatever the joint draw holds
+            sess = np.zeros_like(sess)
         base = rate / n * m / w.joint["C"]                                  # each identity's rate between sessions
+        if amp > 0:                                    # the daily factor (FPLAN.md B5): draw at the peak, thin below
+            base = base * (1.0 + amp)
     else:
         m = np.exp(rg.normal(-P.W_SIGMA ** 2 / 2, P.W_SIGMA, n))
         m = np.ones(n) if n == 1 else m / m.mean()
@@ -307,8 +322,19 @@ def _workload(w, rate, n_src, decoy, kind, joint=False):
                     ts.append(rg.uniform(a, b, k))
                     ss.append(np.full(k, i))
     t0, src = np.concatenate(ts), np.concatenate(ss).astype(np.int64)
+    if amp > 0:
+        t0, src = _thin_diurnal(w, t0, src, amp, decoy)
     o = np.argsort(t0, kind="stable")
     return t0[o], src[o]
+
+
+def _thin_diurnal(w, t0, src, amp, decoy):
+    """The W3 daily factor on top of the joint law (FPLAN.md B5): every identity's process was drawn at its rate times
+    1 + amp; each time is kept with probability (1 + amp cos(2 pi (t - peak) / day)) / (1 + amp), on a stream of its
+    own, so the daily mean of every identity's rate is its joint-law rate. Times are thinned in their drawn order."""
+    rg = np.random.default_rng([int(w.seed), 0xD1A3, int(decoy)])
+    keep = rg.random(t0.size) < (1.0 + amp * np.cos(2 * np.pi * (t0 + w.clock0 - P.DIURNAL_PEAK_S) / P.DAY_S)) / (1.0 + amp)
+    return t0[keep], src[keep]
 
 
 def _assign_addresses(cfg, seed):
@@ -373,7 +399,8 @@ def _diurnal(w, rate, n_src):
         return np.zeros(0), np.zeros(0, np.int64)
     top = 1.0 + P.DIURNAL_AMP
     t = np.sort(rg.uniform(0, H, rg.poisson(rate * top * H)))
-    keep = rg.random(t.size) < (1.0 + P.DIURNAL_AMP * np.cos(2 * np.pi * (t - P.DIURNAL_PEAK_S) / P.DAY_S)) / top
+    tc = t + w.clock0 if w.cfg.clock_random_start else t
+    keep = rg.random(t.size) < (1.0 + P.DIURNAL_AMP * np.cos(2 * np.pi * (tc - P.DIURNAL_PEAK_S) / P.DAY_S)) / top
     t = t[keep]
     return t, rg.integers(0, n, t.size).astype(np.int64)
 
@@ -390,6 +417,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         joint = cfg.workload in ("W1", "W2")
         if cfg.workload in ("W1mis", "W2mis"):
             kind = cfg.workload[:2]
+        if decoy and cfg.filler_workload:        # the fillers on their own law (FPLAN.md B6)
+            kind = cfg.filler_workload
+            joint = kind in ("W1", "W2") and cfg.workload in ("W1", "W2")
         if kind == "W3":
             t0, src = _diurnal(w, rate, n_src)
             src = src0 + src
@@ -657,7 +687,7 @@ def gen_birthmark(w: World):
     subs["root"] = np.arange(S)
     subs["gen"] = np.zeros(S, np.int8)
     _register(w, subs, 0, S, S_r, 0)
-    if cfg.partial_ratio > 0:
+    if cfg.partial_ratio > 0 or cfg.partial_count > 0:
         _partials(w, subs, S)
     if cfg.edit_share > 0:
         e = w.rng_edit
@@ -719,9 +749,21 @@ def _rule1(w, real, dec, sub0):
     # an hour the draw is the same numbers in the same order as a draw of shape (identities, hours)
     draws = [np.sort(start[None, :, None] + rg.uniform(0.0, 3600.0, (n, nh, k)), axis=2) for _, _, n, _ in groups]
     out = []
+    win = float(cfg.rule1_skip_window)
+    t_send = np.concatenate(w.ev.parts["t_send"]) if win > 0 else None
     for (decoy, src0, n, caps), u in zip(groups, draws):
         keep = u < H
-        if cfg.rule1_skip:
+        if win > 0:
+            # the skip window (FPLAN.md B1): a trigger is skipped when the identity's last real submission left less than
+            # win before it; a submission leaves at its first first-hop departure (not its capture time)
+            first = np.minimum(np.minimum(t_send[caps["ev_cred"][:, 0]], t_send[caps["ev_ca"][:, 0]]), t_send[caps["ev_cb"][:, 0]])
+            for i in range(n):
+                sends = np.sort(first[caps["src"] == src0 + i])
+                uu = u[i]
+                j = np.searchsorted(sends, uu, side="right")          # sends at or before each trigger
+                last = np.where(j > 0, sends[np.maximum(j - 1, 0)], -np.inf) if sends.size else np.full(uu.shape, -np.inf)
+                keep[i] &= ~(uu - last < win)
+        elif cfg.rule1_skip:
             for i in range(n):
                 c = np.sort(caps["t0"][caps["src"] == src0 + i])
                 hc = np.floor(c / 3600.0).astype(np.int64)
@@ -751,10 +793,13 @@ def _partials(w, subs, S):
     no later hop, no transaction and no record. Event kind K_PARTIAL; its sub column names the transaction it
     accompanies (truth only). Drawn on rng_partial, so every other draw is unchanged."""
     cfg, r = w.cfg, w.rng_partial
-    k = int(round(3 * cfg.partial_ratio))
+    k = int(round(3 * cfg.partial_ratio)) if cfg.partial_count < 0 else int(cfg.partial_count)
     if k <= 0 or S == 0:
         return
-    j = np.repeat(np.arange(S), k)
+    if cfg.partial_random:                       # FPLAN.md B2: a Poisson count per transaction, drawn first
+        j = np.repeat(np.arange(S), r.poisson(k, S))
+    else:
+        j = np.repeat(np.arange(S), k)
     n = j.size
     t0, src = subs["t0"][j], subs["src"][j]
     wire = (subs["addr"] if "addr" in subs else subs["src"])[j]
@@ -773,7 +818,16 @@ def _partials(w, subs, S):
         if m.any():
             lat[m] = w.lat_tab[s0][src[m] - s0, node[m]]
     arr = dep + lat + _jit(r, n)
-    w.ev.add(dep, arr, EXT, node, w.size(r, "relay", n), P.RT_APPDATA, K_PARTIAL, legs, j, ext_src=wire)
+    ids = w.ev.add(dep, arr, EXT, node, w.size(r, "relay", n), P.RT_APPDATA, K_PARTIAL, legs, j, ext_src=wire)
+    if cfg.partial_drop == "later":
+        # FPLAN.md B4: the first relay cannot tell a partial packet: it holds it on its node clock as any first-hop packet
+        # and forwards it to a second node, where it is dropped. Drawn on rng_pfwd, so every other draw is unchanged.
+        f = w.rng_pfwd
+        nxt = (node + 1 + f.integers(0, P.N_NODES - 1, n)) % P.N_NODES
+        rel = LT.hold(f, arr, w.phase[node], cfg.relay1_mean) + _proc(f, n)
+        arr2 = rel + w.lat_int[node, nxt] + _jit(f, n)
+        fid = w.ev.add(rel, arr2, node, nxt, w.size(f, "relay", n), P.RT_APPDATA, K_PARTIAL, legs + 1, j)
+        w.partial_fwd = np.stack([ids, fid], 1)
 
 
 def _children(w, subs, lo, hi):
@@ -864,7 +918,8 @@ def _register(w, subs, lo, hi, split, gen):
     intake = np.where(okf & oki, np.fmax(reach[0], reach[1]), np.nan)
     if cfg.reg_post_s > 0:
         ph = w.post_phase
-        posted = ph + cfg.reg_post_s * np.ceil((intake - ph) / cfg.reg_post_s)
+        cut = intake + cfg.batch_min_wait_s if cfg.batch_min_wait_s > 0 else intake    # the batch cut-off (FPLAN.md)
+        posted = ph + cfg.reg_post_s * np.ceil((cut - ph) / cfg.reg_post_s)
     else:
         posted = intake
     # the midpoint of F's and I's registry submissions (used only by a scoring diagnostic)
@@ -887,7 +942,30 @@ def simulate(cfg: P.Config, seed: int) -> Run:
     for k, v in subs.items():
         if k.startswith("ev_"):
             subs[k] = np.where(v >= 0, rank[np.maximum(v, 0)], -1)
+    pop = None
+    if getattr(w, "joint", None) is not None:
+        pop = dict(real_mult=w.joint["real"][0], real_sess=w.joint["real"][1], decoy_mult=w.joint["decoy"][0],
+                   decoy_sess=w.joint["decoy"][1], C=w.joint["C"])
+    pfwd = None if w.partial_fwd is None else rank[w.partial_fwd]
+    if pop is not None or cfg.clock_random_start:
+        pop = dict(pop or {}, clock0=w.clock0)
     return Run(cfg=cfg, events=events, subs=subs, phase=w.phase, gk_phase=w.gk_phase, gk_set=w.gk_set,
                bundle_phase=w.bundle_phase, push_phase=w.push_phase, reg_phase=w.reg_phase,
                post_phase=w.post_phase, horizon=cfg.horizon_s,
-               addresses=None if w.addresses is None else w.addresses["pool"])
+               addresses=None if w.addresses is None else w.addresses["pool"], population=pop, partial_fwd=pfwd)
+
+
+def batch_offsets(run, sub=None):
+    """FPLAN.md B3: per record (posted transaction), its publish time, its batch index on the registry's posting
+    schedule, and how many batches after its capture it published (0: the first posting boundary at or after the
+    capture). sub: the transactions (default: every posted one)."""
+    s, cfg = run.subs, run.cfg
+    if sub is None:
+        sub = np.nonzero(np.isfinite(s["posted"]))[0]
+    u = s["posted"][sub]
+    if cfg.reg_post_s <= 0:
+        return dict(sub=sub, u=u, batch=np.full(sub.size, -1, np.int64), after=np.full(sub.size, -1, np.int64))
+    P_, ph = cfg.reg_post_s, run.post_phase
+    batch = np.rint((u - ph) / P_).astype(np.int64)
+    first = np.ceil((s["t0"][sub] - ph) / P_).astype(np.int64)
+    return dict(sub=sub, u=u, batch=batch, after=batch - first)

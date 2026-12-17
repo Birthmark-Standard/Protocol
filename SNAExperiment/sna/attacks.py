@@ -77,15 +77,20 @@ def candidates(run):
     for key in ("ev_cred", "ev_ca", "ev_cb", "ev_pk"):           # ev_pk: the one packet of the second candidate
         if key in s:
             fwd_of[s[key][:, 0]] = s[key][:, 1]
+    if getattr(run, "partial_fwd", None) is not None:            # partial_drop "later": the first relay forwards partials
+        fwd_of[run.partial_fwd[:, 0]] = run.partial_fwd[:, 1]
     f = fwd_of[pk]
     sub = np.where(ev["kind"][pk] == S.K_BIRTHMARK, ev["sub"][pk], -1).astype(np.int64)
     leg = ev["leg"][pk]
     ptype = np.full(pk.size, -1, np.int8)
     for lg, k in _PTYPE.items():
         ptype[leg == lg] = k
-    return dict(t=ev["t_send"][pk], sub=sub, msub=sub, dev=ev["ext_src"][pk].astype(np.int64), ptype=ptype, ev=pk,
-                node=ev["dst"][pk].astype(np.int64)[:, None],
-                hold=np.where(f >= 0, ev["t_send"][np.maximum(f, 0)] - ev["t_arr"][pk], np.nan)[:, None])
+    out = dict(t=ev["t_send"][pk], sub=sub, msub=sub, dev=ev["ext_src"][pk].astype(np.int64), ptype=ptype, ev=pk,
+               node=ev["dst"][pk].astype(np.int64)[:, None],
+               hold=np.where(f >= 0, ev["t_send"][np.maximum(f, 0)] - ev["t_arr"][pk], np.nan)[:, None])
+    if run.cfg.partial_drop == "first_relay":                    # the first relay knows the partial packets it dropped
+        out["partial"] = ev["kind"][pk] == S.K_PARTIAL
+    return out
 
 
 class CondPDF:
@@ -703,8 +708,11 @@ def compute(run, m: Models, rng, drop_dev=None, drop_dev_validator=None, vantage
                                       pdf["c"], pdf["c_q"], g, pi=pi) for k in range(run.cfg.n_validators)}
         mine_pk = cand["node"][:, 0] == X
         hold = np.where(mine_pk, cand["hold"][:, 0], np.nan)
+        # partial_drop "first_relay" (FPLAN.md B4): the first relay dropped its own partial packets and knows them, so its
+        # first-hop evidence and its combined view leave them out
+        known_partial = (mine_pk & cand["partial"]) if "partial" in cand else None
 
-        def fn(rows, k0, k1, a=a, mix=mix, role=role, mine_pk=mine_pk, hold=hold):
+        def fn(rows, k0, k1, a=a, mix=mix, role=role, mine_pk=mine_pk, hold=hold, known_partial=known_partial):
             sk = cand["t"][None, k0:k1]
             y = u[rows][:, None] - sk
             lg = g(y)
@@ -722,6 +730,10 @@ def compute(run, m: Models, rng, drop_dev=None, drop_dev_validator=None, vantage
             neg = -np.inf
             res_ = {"first_hop": np.where(ok, lg + t_fh, neg), role: np.where(ok, lg + t_mix, neg),
                     "combined": np.where(ok, lg + t_fh + t_cs + t_mix, neg)}
+            if known_partial is not None and known_partial[k0:k1].any():
+                drop = known_partial[None, k0:k1]
+                res_["first_hop"] = np.where(drop, neg, res_["first_hop"])
+                res_["combined"] = np.where(drop, neg, res_["combined"])
             if multi and role == "cred_processor":
                 t_k = np.zeros(y.shape)
                 for k, mk in mix_k.items():

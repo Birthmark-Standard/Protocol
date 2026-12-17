@@ -67,3 +67,20 @@ B1 to B14 are built on branch `sna-f`. Every new option is off by default. With 
 | B12 | Cost and latency (F10). |
 | B13 | `sna/f.py`: cell registry, CLI, resumable runs, tables one cell at a time with peak memory logged. |
 | B14 | Seeds: evaluation from SHA-256 of `sna-f|R=<R>|run=<run id>`. Models from 2,100,000,000. Dry runs from 2,150,000,000 + 1000 R + run id. |
+
+## Build notes (stage 2)
+
+The code is in `sna/f.py` (registry, workers, tables, command line), `sna/fclass.py` (the Decoy-Classifier) and new options in `sna/params.py` and `sna/sim.py`. `python -m sna.f list` prints every cell.
+
+How the plan is read in the code. Each point is a choice that the plan did not fix.
+
+- **R.** As in E2 to E6: real rate R / D and filler rate 100 / D, D from `e_params.json`. R = 1 gives 1 real device and 100 fillers. R = 100 gives 103 and 103. R = 300 gives 308 and 103. F6 sets its real devices and fillers directly, each at one capture per 20 minutes.
+- **Send time (rule 1).** A submission's send time is the first departure of its three first-hop packets. The skip window replaces E6's in-hour skip when it is above 0.
+- **Partial drop point.** `later`: the first relay holds a partial on its node clock and forwards it to another node, which drops it. So the first relay sees a hold, as for any packet. `first_relay`: the partial stops at the first relay, which knows it and leaves it out of its first-hop and combined likelihoods. E6's partials (option unset) stopped at the first relay with no hold seen, and no vantage left them out.
+- **Daily factor.** The W2 joint law is drawn at its rate times 1 + 0.6, then thinned by the W3 factor on its own stream. Each run starts at a whole hour of the day drawn from its seed (`clock_random_start`). Without that, every run would start at 00:00, and a short window (R = 100) would always fall in the night trough.
+- **Fillers.** Filler identities are E's decoy population. `filler_workload` gives them their own law. A filler on its own law takes no daily factor. The attacker that knows the fillers removes every filler address from its candidates.
+- **E1's controls in F1.** E1's control holds with the F mechanism and population on. E1's controls posted at intake. Here the hourly batch posts them, as in every F run. Their warm-up and cool-down are the bound on capture to posting.
+- **Windows.** F2 at R = 100 uses a 20-hour window (72,000 s), so a typical device has about 60 records for K = 50. F11 at R = 100 uses E4's 36,000 s. Everything else uses E's windows: about 200 real records per run at R = 1, and 1 hour at R = 100 and 300.
+- **Models.** Every model is keyed by the hash of the configuration it is built under. Cells that differ only in R share timing and capture models.
+- **Batch cut-off option.** `batch_min_wait_s` (default 0): a record waits for the first hour mark at least this long after its finalization.
+- **Decoy-Classifier units.** The classifier is told which packets form a submission (an upper bound on its grouping).
