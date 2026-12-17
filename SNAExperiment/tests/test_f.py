@@ -374,3 +374,30 @@ def test_streamed_tables_equal_the_all_at_once_tables(tmp_path, monkeypatch):
         assert any(r["kind"] in ("krecord", "vantage") for r in a)
         assert [r for r in a if r["kind"] == "cost"][0]["runs"] == 4
     assert any(r["kind"] == "auc" for r in F.cell_rows(tmp_path, F.rec_name(tk.id, 1)))
+
+
+# --------------------------------------------------------------------------- F1 follow-up: shuffle check and groups
+def test_permutation_shuffle_check_and_f1_groups(tmp_path, monkeypatch):
+    """The permutation check judges the observer's label shuffle against its stored permutation draws and leaves every
+    other row alone; F1 at R = 1 gets group rows whose runs add up to the cell's runs."""
+    import json
+    tv = F.Cell("T", "v", (1,), "vantages", {}, dict(window={1: 2 * 3600.0}))
+    monkeypatch.setitem(F.REG, tv.id, tv)
+    (tmp_path / "run_info.json").write_text(json.dumps({"seed_set": F.SEED_SETS[1], "quick_models": True}))
+    F._C.clear()
+    name = F.rec_name(tv.id, 1)
+    _write_raw(tmp_path, name, [F.work(tmp_path, tv.id, 1, k)[0][1] for k in range(4)])
+    a = F.cell_rows(tmp_path, name)
+    monkeypatch.setattr(F, "SHUFFLE_CHECK", "permutation")
+    b = F.cell_rows(tmp_path, name)
+    sa = {r["vantage"]: r for r in a if r["kind"] == "shuffle"}
+    sb = {r["vantage"]: r for r in b if r["kind"] == "shuffle"}
+    assert sb["Passive observer"]["check"] == "permutation" and sb["Passive observer"]["lo"] <= sb["Passive observer"]["hi"]
+    assert all(sb[v]["passed"] is None for v in sb if v != "Passive observer")
+    assert all(sa[v]["rate"] == sb[v]["rate"] for v in sa)
+    rest = lambda rows: [json.dumps(r, default=str) for r in rows if r["kind"] != "shuffle"]  # noqa: E731
+    assert rest(a) == rest(b)
+    g = [r for r in a if r["kind"] == "e1_group" and r["vantage"] == "Passive observer"]
+    by = {r["group"]: r["runs"] for r in g}
+    assert by["rate tertile 1 (low)"] + by["rate tertile 2"] + by["rate tertile 3 (high)"] == 4
+    assert by["sessions"] + by["no sessions"] == 4

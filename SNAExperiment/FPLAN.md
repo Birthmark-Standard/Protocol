@@ -126,56 +126,111 @@ Limits found:
 
 ## Run schedule
 
-Hours are wall hours on this 4-core cloud container with 16 GB, from the smoke run's per-run costs. Each row adds up three parts:
+Revised after the F1 dry run. Hours are wall hours on this 4-core cloud container with 16 GB.
 
-- **runs:** worker seconds over the workers;
-- **models:** built once, serially;
-- **tables:** streamed, one process at a time.
+- **F1** uses the dry run's measured mean worker seconds per run of each cell (`results/F1_dry_run/`).
+- **Every other row is an estimate, not a measurement.** It takes the smoke run's per-run cost and multiplies it by the ratio of measured to smoke cost in F1's normal-speed cells: 1.62 at R = 1 and 1.37 at R = 100.
+- Table and model hours are as before. F2's R = 100 table hours were measured on the streamed build of its smoke file.
 
-Table hours are an upper bound for the small cells: the smoke run timed them at about 1 s for 2 runs, mostly process start-up. Peak memory is the larger of a run's and the table build's.
+| Experiment | R | Cells | Runs per cell | Hours | Basis | Peak memory | Workers |
+|---|---|---|---|---|---|---|---|
+| F1 | 1 | 8 | 100 | 10.6 | measured | 1.6 GB | 4 |
+| F1 | 100 | 8 | 100 (six cells); 10 (the two content-hold controls) | 5.6 | measured | 3.8 GB | 4 |
+| F1 | 300 | 6 | **100 (Sam's choice)** | 10.6 (5.3 at 50, 3.2 at 30) | measured | 3.8 GB | 4 |
+| F2 | 1 | 2 | 400 | 0.8 | estimate | 1.0 GB | 4 |
+| F2 | 100 | 2 | 100 (20-hour window) | 14.2 | estimate (tables measured) | 6.0 GB | 4 |
+| F3 | 1 | 15 | 400 | 5.7 | estimate | 1.2 GB | 4 |
+| F3 | 100 | 15 | 400 | 8.3 | estimate | 0.4 GB | 4 |
+| F4 | 1 | 1 | 400 | 1.4 | estimate | 1.0 GB | 4 |
+| F4 | 100 | 1 | 400 | 0.4 | estimate | 0.3 GB | 4 |
+| F6 | 1 | 8 | 400 | 6.1 | estimate | 4.6 GB | 3 |
+| F6 | 100 (not in the registry) | 8 | 400 | about 8.5 | estimate | 8 to 10 GB | 2 |
+| F7 | 1 | 6 | 400 | 1.0 | estimate | 1.0 GB | 4 |
+| F7 | 100 | 6 | 400 | 0.8 | estimate | 0.3 GB | 4 |
+| F9 | 1 | 1 | 400 | 0.3 | estimate | 1.1 GB | 4 |
+| F9 | 100 | 1 | 400 | 0.2 | estimate | 0.4 GB | 4 |
+| F10 | 100 | 2 | 400 | 0.2 | estimate | 0.2 GB | 4 |
+| F11 | 1 | 1 | 400 | 0.1 | estimate | 1.0 GB | 4 |
+| F11 | 100 | 1 | 400 | 0.5 | estimate | 0.6 GB | 4 |
+| F12 | 1 | 7 | 400 | 1.5 | estimate | 1.0 GB | 4 |
+| F12 | 100 | 7 | 400 | 1.3 | estimate | 0.4 GB | 4 |
 
-| Experiment | R | Cells | Runs per cell | Hours: runs | Hours: tables | Hours: total | Peak memory | Workers |
-|---|---|---|---|---|---|---|---|---|
-| F1 | 1 | 8 | 100 | 7.5 | 0.2 | 7.7 | 1.3 GB | 4 |
-| F1 | 100 | 8 | 100 | 5.7 | 0.2 | 5.9 | 0.9 GB | 4 |
-| F1 | 300 | 6 | Sam picks: 18, 30, 50 or 100 | 2.0, 3.4, 5.7 or 11.3 | under 0.1 | 2.0 to 11.3 | 1.3 GB | 4 |
-| F2 | 1 | 2 | 400 | 0.1 | 0.5 | 0.8 | 1.0 GB | 4 |
-| F2 | 100 | 2 | 100 (20-hour window) | 0.2 | 13.9 | 14.1 | 6.0 GB | 4 |
-| F3 | 1 | 15 | 400 | 2.1 | 1.3 | 4.4 | 1.2 GB | 4 |
-| F3 | 100 | 15 | 400 | 3.5 | 3.4 | 6.9 | 0.4 GB | 4 |
-| F4 | 1 | 1 | 400 | 0.1 | 1.2 | 1.3 | 1.0 GB | 4 |
-| F4 | 100 | 1 | 400 | 0.1 | 0.3 | 0.3 | 0.3 GB | 4 |
-| F6 | 1 | 8 | 400 | 1.4 | 3.3 | 5.2 | 4.6 GB | 3 |
-| F6 | 100 (estimate only, not in the registry) | 8 | 400 | about 4 | about 3 | about 7 | 8 to 10 GB | 2 |
-| F7 | 1 | 6 | 400 | 0.3 | 0.5 | 0.8 | 1.0 GB | 4 |
-| F7 | 100 | 6 | 400 | 0.2 | 0.5 | 0.7 | 0.3 GB | 4 |
-| F9 | 1 | 1 | 400 | 0.1 | 0.1 | 0.2 | 1.1 GB | 4 |
-| F9 | 100 | 1 | 400 | 0.1 | 0.1 | 0.2 | 0.4 GB | 4 |
-| F10 | 100 | 2 | 400 | under 0.1 | 0.2 | 0.2 | 0.2 GB | 4 |
-| F11 | 1 | 1 | 400 | under 0.1 | 0.1 | 0.1 | 1.0 GB | 4 |
-| F11 | 100 | 1 | 400 | 0.2 | 0.2 | 0.4 | 0.6 GB | 4 |
-| F12 | 1 | 7 | 400 | 0.3 | 0.6 | 1.4 | 1.0 GB | 4 |
-| F12 | 100 | 7 | 400 | 0.2 | 1.0 | 1.2 | 0.4 GB | 4 |
+**Series total.**
 
-**Total.**
+- With F1 at R = 300 at 100 runs (Sam's choice): 69.6 hours. F1 is 26.8 of them, every other experiment together 42.8.
+- For reference: at 50 runs it would be 64.3 hours, at 30 runs 62.2.
+- F6 at R = 100 would add about 8.5 hours if it is added.
 
-- The registry, without F1 at R = 300: 51.8 hours.
-- With F1 at R = 300: 53.8 hours at 18 runs, 55.2 at 30, 57.5 at 50 and 63.1 at 100.
-- F6 at R = 100 would add about 7 hours if it is added.
+The F1 rows include about 0.2 hours of tables and models at each R.
 
-**F1 at R = 300.** The headline cells are main, the W0 bridge, mechanism-off W0, mechanism-off mixed, no holds and the credential-path control. Their worker seconds per run of all six come to about 1,633. The smoke run did not cover mechanism-off mixed (it was added for `PREDICTIONS_F1.md`), so it is costed as mechanism-off W0. The passive observer's interval at R = 300 is expected to be about this wide:
+**F1 at R = 300.** Sam chose 100 runs per cell. Expected interval widths for the passive observer:
 
-| Runs per cell | Hours | Expected interval width |
+| Runs per cell | Expected interval |
+|---|---|
+| 30 | ±0.18 points |
+| 50 | ±0.14 points |
+| 100 | ±0.10 points |
+
+**F1's content-hold controls at R = 100.** They run 10 runs per cell. Their mean is 2,832 and 2,648 worker seconds per run, with single runs up to 6,019 s.
+
+**Suggested order.** F1 (R = 1 and 100, then R = 300 at 100), F4, F2 (its R = 100 tables run beside F3), F3, F11, F10, F6, F12, F7, F9. F5 is a design note.
+
+## F1 dry-run diagnostics
+
+### Cost (worker seconds per run)
+
+| Cell | R = 1 | R = 100 | R = 300 |
+|---|---|---|---|
+| `F1_main` | 38 | 63 | 402 |
+| `F1_w0_bridge` | 33 | 57 | 438 |
+| `F1_off_w0` | 13 | 14 | 94 |
+| `F1_off_mixed` | 13 | 17 | 70 |
+| `F1_ctl_no_holds` | 11 | 9 | 48 |
+| `F1_ctl_first_relay_cred` | 37 | 74 | 469 |
+| `F1_ctl_first_relay_content` | 682 | 2,832 | not run |
+| `F1_ctl_first_relay_f` | 667 | 2,648 | not run |
+
+These are means over the dry run's runs. Simulation takes under 2 s a run in every cell, so scoring is the cost.
+
+**The two content-hold controls.** Per-record matching dominates.
+
+- **Wide bands.** The record-time density spans 7.3 hours, against 1.55 hours in `F1_main`. The credential processor's mixture spans 6.35 hours, against 0.66.
+- **Many packets per record.** Every record is scored against every packet in its band, at each of the 20 compromised nodes.
+- **Not the cause.** Not the hold queue (simulation takes 0.7 s) and not memory (3.8 GB, as in the other cells).
+- **Why the estimate missed.** Stage A took their R = 100 cost from a single smoke run of 306 s. The dry run's median was 2,857 s.
+
+**Normal cells.** They ran 1.62 times their smoke estimate at R = 1, 1.37 times at R = 100 and 0.90 times at R = 300. A likely cause: the smoke run used quick models, fitted on fewer model runs, which give narrower record-time bands.
+
+**The other experiments.** Every estimate for F2, F3, F6, F11 and F12 came from the same smoke costs, with quick models. None of them has F1's content-hold holds, so only the general ratio applies.
+
+### Label shuffle
+
+The table's shuffle interval resamples whole runs, under one label permutation per run. Under the hourly batch, the observer's pick within a run sits on one or a few sources: records in one batch share a score row. So a run's shuffled hits are all or nothing:
+
+- they vary up to 80 times more than a binomial would allow;
+- 90% of (run, permutation) pairs have no hit at R = 1 in `F1_main`.
+
+The shuffle's own construction predicts a mean of 1 / L per record with a pick. That is the same as the comparator in the tables. Against the 200 stored permutations per run, every cell's observed passive-observer shuffle lies inside the 2.5 to 97.5 percentile band.
+
+**Correction.** The option `--shuffle-check permutation` (off by default) judges the passive observer's shuffle against that band, with the exact mean as comparator. Other vantages store no permutation draws, so they get the comparator only. The dry run's tables with the option on are in `results/F1_dry_run/TABLES_F_shuffle_permutation.md`, next to the old tables.
+
+### ROC areas below 0.5 at R = 1
+
+This is not a code defect: the ROC code matches a direct pairwise count.
+
+**Ties in blocks.** Under the hourly batch, records in one batch share a score row. So they tie in blocks of about 4, up to 29, each block all right or all wrong.
+
+**Confidence measures crowding, not evidence.** Confidence is the top source's share of the band's packets, nearly flat at 0.04 to 0.08. The real device is right almost only in its own busy hours, with 10 or more of its records in one batch: there it is right 16% to 29% of the time, against at most 4% in smaller batches. In those hours its share of the band is smaller than the share a filler in a session holds in a quiet hour. So right picks carry slightly lower confidence than wrong ones.
+
+**The temperature cross-fit makes it worse.** The confidence temperature is fitted on the runs of one parity and applied to the other. In the dry run, 89% to 100% of the right picks fell in even-numbered runs, so the two folds got temperatures of 1.58 and 0.63. Each of these lowers the ROC area:
+
+| Cell, passive observer | Cross-fit | One temperature |
 |---|---|---|
-| 18 | 2.0 | ±0.23 points (0.45 wide) |
-| 30 | 3.4 | ±0.18 points (0.35 wide) |
-| 50 | 5.7 | ±0.14 points (0.27 wide) |
-| 100 | 11.3 | ±0.10 points (0.19 wide) |
+| `F1_main` | 0.198 | 0.286 |
+| `F1_ctl_first_relay_content` | 0.055 | 0.079 |
 
-The widths assume a rate near 2% (the smoke run gave 2.07%) and about 846 scored records per run. E1 at R = 300 had an interval 0.18 points wide at 100 runs with a rate of 1.41%.
+No correction is added.
 
-**F2 at R = 100.** At 100 runs it holds about 9 GB of raw output. Its tables take about 6 minutes per run in one process, so they can run beside the next experiment's runs. Fewer runs cut both in proportion: 50 runs gives 7 hours of tables.
+### Groups at R = 1
 
-**F6 at R = 100 (estimate only).** These are the same eight cells as at R = 1, with about 100 real devices and the fillers changed as at R = 1: 100, 200 and 500 fillers, and filler shares of 90%, 50% and 10%. The estimate scales F2's mechanism-off R = 100 cost (5 s a run at 206 identities over 20 hours, no capture observer) by the identities of each cell. It is not in the registry.
-
-**Suggested order.** F1 (R = 1 and 100, then R = 300), F4, F2 (its R = 100 tables run beside F3), F3, F11, F10, F6, F12, F7, F9. F5 is a design note.
+The F1 tables at R = 1 now carry rates by the real device's realized-rate tertile and by sessions. They use F2's grouping code. A run has one real device, so a group is a set of runs. At R = 100 and 300 the vantage tables do not store each record's device label, so groups are not built there.
