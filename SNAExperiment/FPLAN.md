@@ -136,7 +136,7 @@ Revised after the F1 dry run. Hours are wall hours on this 4-core cloud containe
 |---|---|---|---|---|---|---|---|
 | F1 | 1 | 8 | 100 | 10.6 | measured | 1.6 GB | 4 |
 | F1 | 100 | 8 | 100 (six cells); 10 (the two content-hold controls) | 5.6 | measured | 3.8 GB | 4 |
-| F1 | 300 | 6 | **50 (working number)**; 30 or 100 if Sam says so | 5.3 (3.2 at 30, 10.6 at 100) | measured | 3.8 GB | 4 |
+| F1 | 300 | 6 | **100 (Sam's choice)** | 10.6 (5.3 at 50, 3.2 at 30) | measured | 3.8 GB | 4 |
 | F2 | 1 | 2 | 400 | 0.8 | estimate | 1.0 GB | 4 |
 | F2 | 100 | 2 | 100 (20-hour window) | 14.2 | estimate (tables measured) | 6.0 GB | 4 |
 | F3 | 1 | 15 | 400 | 5.7 | estimate | 1.2 GB | 4 |
@@ -157,13 +157,13 @@ Revised after the F1 dry run. Hours are wall hours on this 4-core cloud containe
 
 **Series total.**
 
-- With F1 at R = 300 at 50 runs: 64.3 hours. F1 is 21.5 of them, every other experiment together 42.8.
-- At 30 runs: 62.2 hours. At 100 runs: 69.6 hours.
+- With F1 at R = 300 at 100 runs (Sam's choice): 69.6 hours. F1 is 26.8 of them, every other experiment together 42.8.
+- For reference: at 50 runs it would be 64.3 hours, at 30 runs 62.2.
 - F6 at R = 100 would add about 8.5 hours if it is added.
 
 The F1 rows include about 0.2 hours of tables and models at each R.
 
-**F1 at R = 300.** The working number is 50 runs per cell until Sam says otherwise. Expected interval widths for the passive observer:
+**F1 at R = 300.** Sam chose 100 runs per cell. Expected interval widths for the passive observer:
 
 | Runs per cell | Expected interval |
 |---|---|
@@ -173,7 +173,7 @@ The F1 rows include about 0.2 hours of tables and models at each R.
 
 **F1's content-hold controls at R = 100.** They run 10 runs per cell. Their mean is 2,832 and 2,648 worker seconds per run, with single runs up to 6,019 s.
 
-**Suggested order.** F1 (R = 1 and 100, then R = 300 at 50), F4, F2 (its R = 100 tables run beside F3), F3, F11, F10, F6, F12, F7, F9. F5 is a design note.
+**Suggested order.** F1 (R = 1 and 100, then R = 300 at 100), F4, F2 (its R = 100 tables run beside F3), F3, F11, F10, F6, F12, F7, F9. F5 is a design note.
 
 ## F1 dry-run diagnostics
 
