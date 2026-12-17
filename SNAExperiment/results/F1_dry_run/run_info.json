@@ -1,0 +1,64 @@
+{
+ "jobs": {
+  "F1_main|R1": {
+   "hash": "1ae0eeb8e4580b60",
+   "runs": 30
+  },
+  "F1_w0_bridge|R1": {
+   "hash": "37dcd207b734b255",
+   "runs": 30
+  },
+  "F1_off_w0|R1": {
+   "hash": "620e59953f3f8ae4",
+   "runs": 30
+  },
+  "F1_off_mixed|R1": {
+   "hash": "ed34c145fc066ef4",
+   "runs": 30
+  },
+  "F1_ctl_no_holds|R1": {
+   "hash": "383b267f1df4d7b5",
+   "runs": 30
+  },
+  "F1_ctl_first_relay_cred|R1": {
+   "hash": "88d73a02b720657e",
+   "runs": 30
+  },
+  "F1_ctl_first_relay_content|R1": {
+   "hash": "77b33c098f5781e2",
+   "runs": 30
+  },
+  "F1_ctl_first_relay_f|R1": {
+   "hash": "d9ed9d47aa136abc",
+   "runs": 30
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run: F1 dry run",
+ "code_commit": "19b42eed693c7d142c44ab888428950fe0523230",
+ "seeds": {
+  "traffic": "2150000000 + 1000 R + run id (model seeds)",
+  "models": {
+   "timing": 2100000000,
+   "capture": 2100100000,
+   "rate_fit": 2100200000,
+   "classifier": 2100300000,
+   "mis1": 2100400000,
+   "mis2": 2100500000,
+   "off": 2100600000
+  },
+  "tie": 21000000,
+  "shuffle": 21100000,
+  "others": 21200000,
+  "purity": 21300000,
+  "signs": 21400000,
+  "boot": 21500000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39"
+ }
+}

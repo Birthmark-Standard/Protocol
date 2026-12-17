@@ -106,16 +106,30 @@ def decide_distinct(recs, caps, cap_addr, T, pool, mode):
 def temperatures(recs, key):
     """Per run parity, the temperature fitted on the other parity's K = 1 decisions: the grid temperature that
     minimizes the mean negative log of the calibrated posterior mass on the record's right addresses."""
+    return temperatures_from([temperature_terms(r, key) for r in recs])
+
+
+def temperature_terms(r, key):
+    """One run's terms of the temperature fit, in record order: its parity and, per record with a right address among
+    its labels, the vector over T_GRID of the negative log calibrated mass on the right addresses."""
+    labs, scs = vectors(r, key)[:2]
+    meta, f = r["meta"], r["run"] % 2
+    terms = []
+    for lab, sc, i in zip(labs, scs, meta["ident"]):
+        t = np.isin(lab, meta["pools"][int(i)])
+        if not t.any():
+            continue
+        x = sc[None, :] / T_GRID[:, None]
+        terms.append(_lse(x) - _lse(x[:, t]))
+    return f, terms
+
+
+def temperatures_from(run_terms):
+    """The fitted temperatures from every run's terms, summed in the order given (the runs' order)."""
     nll, cnt = np.zeros((2, T_GRID.size)), np.zeros(2)
-    for r in recs:
-        labs, scs = vectors(r, key)[:2]
-        meta, f = r["meta"], r["run"] % 2
-        for lab, sc, i in zip(labs, scs, meta["ident"]):
-            t = np.isin(lab, meta["pools"][int(i)])
-            if not t.any():
-                continue
-            x = sc[None, :] / T_GRID[:, None]
-            nll[f] += _lse(x) - _lse(x[:, t])
+    for f, terms in run_terms:
+        for v in terms:
+            nll[f] += v
             cnt[f] += 1
     out = {}
     for fold in (0, 1):

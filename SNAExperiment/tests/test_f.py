@@ -333,3 +333,44 @@ def test_f1_mechanism_off_w0_cell_reproduces_e1_decisions(tmp_path):
             assert np.array_equal(np.asarray(x), np.asarray(f1["vantages"][v][k]), equal_nan=True), (v, k)
     for k, x in e1["shuffle_test"].items():
         assert np.array_equal(np.asarray(x), np.asarray(f1["shuffle_test"][k])), k
+
+
+# --------------------------------------------------------------------------- the streamed tables (FPLAN.md, Sam's decision 1)
+def test_slow_controls_are_not_run_at_r300():
+    for c in ("F1_ctl_first_relay_content", "F1_ctl_first_relay_f"):
+        assert F.REG[c].Rs == (1, 100)
+    assert F.REG["F1_ctl_no_holds"].Rs == (1, 100, 300) and F.REG["F1_main"].Rs == (1, 100, 300)
+
+
+def _write_raw(out, name, recs):
+    import gzip
+    (out / "raw").mkdir(exist_ok=True)
+    with gzip.open(out / "raw" / f"{name}.pkl.gz", "ab") as fh:
+        for r in recs:
+            pickle.dump(r, fh)
+            fh.flush()
+
+
+def test_streamed_tables_equal_the_all_at_once_tables(tmp_path, monkeypatch):
+    """A small case of each table kind: the rows of the streamed build equal those of the build that loads every run at
+    once, bit for bit. The raw files hold the runs out of order, in two gzip members, with one run recorded twice."""
+    import json
+    tk = F.Cell("T", "k", (1,), "krecord", {}, dict(observers=("naive", "rate_fit", "capture", "oracle", "baseline", "volume"),
+                                                  Ks=(1, 2), groups=True, classifier=True, pair=True, window={1: 6 * 3600.0}))
+    to = F.Cell("T", "o", (1,), "krecord", {}, dict(observers=("naive",), others=True, window={1: 6 * 3600.0}))
+    tv = F.Cell("T", "v", (1,), "vantages", {}, dict(window={1: 2 * 3600.0}))
+    for c in (tk, to, tv):
+        monkeypatch.setitem(F.REG, c.id, c)
+    (tmp_path / "run_info.json").write_text(json.dumps({"seed_set": F.SEED_SETS[1], "quick_models": True}))
+    F._C.clear()
+    for c in (tk, to, tv):
+        name = F.rec_name(c.id, 1)
+        recs = {k: F.work(tmp_path, c.id, 1, k)[0][1] for k in range(4)}
+        _write_raw(tmp_path, name, [recs[2], recs[0], recs[3]])
+        _write_raw(tmp_path, name, [recs[1], recs[0]])               # a second member; run 0 again
+        a = F.cell_rows(tmp_path, name, stream=False)
+        b = F.cell_rows(tmp_path, name, stream=True)
+        assert json.dumps(a, default=str) == json.dumps(b, default=str), c.id
+        assert any(r["kind"] in ("krecord", "vantage") for r in a)
+        assert [r for r in a if r["kind"] == "cost"][0]["runs"] == 4
+    assert any(r["kind"] == "auc" for r in F.cell_rows(tmp_path, F.rec_name(tk.id, 1)))

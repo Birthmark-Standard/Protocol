@@ -1,6 +1,6 @@
 # SNA Experiment
 
-> **F series first.** The Protocol paper reports the F series only. `FPLAN.md` holds its plan; F predictions, results files and `results/F*/` folders sit at the top of this folder as they come in. Rounds C1 to C6 and E1 to E6 are an archived record under `archive/`: `archive/ARCHIVE.md` lists each round with its commit, files and tag, and `archive/results/` holds their results folders. The text below describes the archived rounds; its paths point into `archive/`.
+> **F series first.** The Protocol paper reports the F series only. `FPLAN.md` holds its plan; F predictions, results files and `results/F*/` folders sit at the top of this folder as they come in. Rounds C1 to C6 and E1 to E6 are an archived record under `archive/`: `archive/ARCHIVE.md` lists each round with its commit and files, and `archive/results/` holds their results folders. The text below describes the archived rounds; its paths point into `archive/`.
 
 This experiment tests the Semantic Non-Assembly property of the Birthmark Protocol. The question is whether one compromised component can take a public registry record and name the device that produced it more often than a passive network observer can.
 
