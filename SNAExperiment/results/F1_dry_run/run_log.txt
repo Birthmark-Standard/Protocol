@@ -36,3 +36,4 @@ models (F, timing_25291c6dffc16832): 17 s
 f: 84 runs on 4 workers
 f: 4/84 runs, 1.5 min elapsed, ETA 30.9 min
 f: 8/84 runs, 5.6 min elapsed, ETA 52.8 min
+f: 12/84 runs, 20.8 min elapsed, ETA 125.0 min
