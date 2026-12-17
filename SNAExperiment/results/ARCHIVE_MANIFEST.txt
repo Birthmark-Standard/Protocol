@@ -1,0 +1,587 @@
+ARCHIVE MANIFEST of SNAExperiment/results
+Archived record. The Protocol paper reports the F series. These rounds are not reported.
+Each folder lists its tracked files and its gitignored files separately: sha256, bytes, path.
+Tracked files and model files are hashed. Raw files are listed by size only.
+Branch sna-f, made from main at 937c8d0.
+
+Totals: tracked 197 files, 44,707,671 bytes; gitignored 248 files, 6,836,037,344 bytes (raw 116 files, 6,209,895,978 bytes; models 132 files, 626,141,366 bytes).
+
+== results (top level)
+
+tracked: 1 files, 7,004 bytes
+  98ed34db43e8f3df146655fb1644820fcc873538cc9b059cec0214a163f2929b          7,004  results/examine_e.txt
+gitignored: 0 files, 0 bytes
+
+== results/C1
+
+tracked: 18 files, 2,227,144 bytes
+  2c8699bf8e0b07cf48cdc94c4761b8740cf25f1064be2867eec9e1808593d7bd          2,735  results/C1/PAPER_TABLE.md
+  1f3e3b2692dfcd5401742db5a5e86227e7d12fa772ab6079bc3631a012fbf478         50,426  results/C1/TABLES.md
+  69f44c58c8e7e774dc13dbe63bb5d7eeb9952db9e9cc803353e7a673c08169b5         88,123  results/C1/controls/first_relay_content.csv
+  98a1389e77ea3a88c84115d5cd66a5abf41b964fe4545cd530ae2b9357e9b8b4        285,570  results/C1/controls/first_relay_content.json
+  0a4143e4efe42af9ff714686b81377feaa8b185296c980e7377193e0da31c5fd         89,001  results/C1/controls/first_relay_cred.csv
+  4a6f95a6e984f767bc02b843bcaf74ee20bedbd1993961a8b8f59c223b1673e4        285,882  results/C1/controls/first_relay_cred.json
+  ced6219be8ed5ab25194e93e42c3658601b09ede1b6f8e2b02512bc54743b299         88,333  results/C1/controls/first_relay_f.csv
+  bf8090f826e7d3bbc65d21701ccb3c281c4b08ce7b169a55b43529b3ed9f304f        286,102  results/C1/controls/first_relay_f.json
+  18002072300437641a4d98ce038a685e3cd3a0b5ed09477c4129d2f929f293ef         87,094  results/C1/controls/no_holds.csv
+  2228cc4226b3509a1278dd2d3f2357142fa56076d883e1a0a938ce5dc00a8c99        283,044  results/C1/controls/no_holds.json
+  24a2ddaf5f8e39035c758d0d5b009c1a58cb8c12d22b80f948196435f763897e          1,189  results/C1/controls/shuffle_test.json
+  e8be84b5272ba662b890dd67933dcc1e87974412967a92ee483d86ee28e3221e         74,182  results/C1/figures/confidence_reliability.png
+  69a651cad3c238c21e89f00eaa3c4a72bdc1b12e4e8122b8d9e423727de3fdbb         53,098  results/C1/figures/device_named.png
+  66ce11e67dbf231373aa4450af40f4bac36eff7d95ce6f37ce571ac9863754bc         79,725  results/C1/figures/latency.png
+  c4b7fbd4c09830c72d7fcf09a0d385bc4b79d46883a28baad7ce86a50dde3565          7,075  results/C1/run_info.json
+  7fe847da01dba608e5ee3b080a824e104f6a16a743442a5af7802945bfeb988d         88,464  results/C1/summary.csv
+  3bf4f81882c1a532bf28aa73521f74a679cfd7953a309568cf476ac0914e4c5f        262,691  results/C1/summary.json
+  00b328a120ef6054ca362b296f87268136240d2b63a3322fce4ff023ab1ac9aa        114,410  results/C1/timing.json
+gitignored: 0 files, 0 bytes
+
+== results/C2
+
+tracked: 21 files, 3,338,815 bytes
+  68d615bcaa745d1463c2b843d603043bb35929131f3fc13c0f045a1eef302d4e          3,998  results/C2/PAPER_TABLE.md
+  776f1ab639483a93fec453fddfc675cdfe6e0f27f32cff5c7ea85b1b3166a96c         82,407  results/C2/TABLES.md
+  02a7f4923831d5ba52b996335674acacf5a614cacf171084b169b22b99615c01             41  results/C2/code_commit.txt
+  6b01a583eb56f88760e4a0dd21839da1a74205110bbb392b44218cf7ece39201        131,263  results/C2/controls/first_relay_content.csv
+  4ac45e13aebc18cbd4fe5c3ce44e073371cd49cc2852bf4c5755f88b5f768f89        444,751  results/C2/controls/first_relay_content.json
+  3aa0d670abaccb2af641b849fcc5f7b6d085843c435f027c666d6ad342288b7d        133,119  results/C2/controls/first_relay_cred.csv
+  a06fa7d89dd813b33a681c370f34f8fd62e88d3b45892e9822c1d8135435cd57        446,068  results/C2/controls/first_relay_cred.json
+  a75433d3390f6a415e8d93bb5e08694bb078395dfb2feb821e2bbd78550a1fd4        130,343  results/C2/controls/first_relay_f.csv
+  4994f56956e530ad262e145e17e51580047cd0d32d04ccf1ab2d0612461bcd8f        444,159  results/C2/controls/first_relay_f.json
+  02e87906feae510a33f35efdb075b33335f8092097ccc11390d14eb6e628b59f        129,740  results/C2/controls/no_holds.csv
+  deb9605ec2ff927e74c6f498af297ad9572c073cb8a23b342f7cf43ae4e99f41        440,795  results/C2/controls/no_holds.json
+  9684c4973e8ff26e5f6bf51c676a7a0b96ab99f9a75df7cd0bedc1fc4bbe9f35          1,792  results/C2/controls/shuffle_test.json
+  3ccf90261bce631fc6b43f082ffe97b27f50d5a99f26e83b70f0347e7fdedc29         72,498  results/C2/figures/confidence_reliability.png
+  df3d4c7ab863680b5d46fbaea9770ed637bb21efc96553f0abbd7dfa582c83c0         61,104  results/C2/figures/device_named.png
+  839d28f97fb9491407c2eebfe9be8027fa18670c792c360da18bfeadeaf2f280         87,867  results/C2/figures/latency.png
+  140b3eb5ea2f0f5a073bc1361c8865d71c429717911349c32c5fa2a7b7079e8b          8,637  results/C2/run_info.json
+  7be19c893d1d936c81303933ec6b63f054ebb18f873b52a210edd5de7afb8a0f          3,064  results/C2/run_log.txt
+  4d8318df3603f7d1acedce9b2f42969b500bc77af95e67ac67de7b6876ee7871        132,292  results/C2/summary.csv
+  ded3f5447ba273b5648f34844d1f6b47cef2024a137f3949a08bf81f3ee4024e        410,784  results/C2/summary.json
+  2fdb9f7154227ef25b34b958614f4933d38c1b721174b778440a401e5f50e791        172,428  results/C2/timing.json
+  22449595048af653f568ae05961a73033216f060b5305d196f8126167223299f          1,665  results/C2/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C3
+
+tracked: 5 files, 2,185,270 bytes
+  cea244d26745fe01b05064571db028c892e5407fdb847e6b04cb9a26c5235f12      1,906,294  results/C3/TABLES_C3.json
+  2f12ef2bb52139f9a40ac6f3a5e4b2a73a00800d857fe971e87384f3539d451e        214,899  results/C3/TABLES_C3.md
+  3f4d44201dff8d3c938d280740483187a65d2c7755bc4c12b631e35a408ccb13          1,464  results/C3/run_info.json
+  6ec7d0b1e638bbb86d2ecac917433ab478f651ea84ef8e516d8b3a3a64ec8669         62,335  results/C3/run_log.txt
+  4307f519814a3b4a5290e8c7a334209b384220bbc0a64ddd9779486d7cb2e293            278  results/C3/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C3_dry_run
+
+tracked: 4 files, 1,742,237 bytes
+  f97e4a58d004c7b0389661a8ab3a483c10274d6199366af353249838cc09434a      1,558,211  results/C3_dry_run/TABLES_C3_dry_run.json
+  d1045b8aa5463dd722fbe6f971f1b5c1996930ec4880a75bf11a36ae1b99640e        182,211  results/C3_dry_run/TABLES_C3_dry_run.md
+  f741a4ea185f62ed3bb8bc35619eb065fd5f7126265736cc53f7f5ae64bd854e            502  results/C3_dry_run/costs_dry_run.json
+  a07099dc01e947ff61367d23fc12ade34caf48ee8c2962aab66dc122aef1c6d6          1,313  results/C3_dry_run/run_info.json
+gitignored: 0 files, 0 bytes
+
+== results/C4
+
+tracked: 5 files, 286,131 bytes
+  7fba4346214d24008f77c9822f076b9d85fdee57584d0001bcf33fb83dfe37e3        179,897  results/C4/TABLES_C4.json
+  9ef6d418da3e56ffff8007bfaea3a79eae3b839e8a4d8d629916d560dab727e1         42,686  results/C4/TABLES_C4.md
+  0483ea60ba0b55c66e6f3d09d82a98a3b971e742222d0ed693311c3f20a8ba2c            935  results/C4/run_info.json
+  6ec7d0b1e638bbb86d2ecac917433ab478f651ea84ef8e516d8b3a3a64ec8669         62,335  results/C4/run_log.txt
+  4307f519814a3b4a5290e8c7a334209b384220bbc0a64ddd9779486d7cb2e293            278  results/C4/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C4_dry_run
+
+tracked: 4 files, 199,643 bytes
+  d8e1f0f3c65a6e24f15648ff39254b7ccb414a8c2757a6627b522dcec2580afb        157,807  results/C4_dry_run/TABLES_C4_dry_run.json
+  8fd8b43a0489b6cd50a93ee1a8456aa281fd87460cb589d31ffb9203c70851e9         40,371  results/C4_dry_run/TABLES_C4_dry_run.md
+  b388c26b270070d5573ccf92074372576e9d53114f3afa7ea7db8a19e18718ce            483  results/C4_dry_run/costs_dry_run.json
+  d44dbad9ec3327fa882c33b5dee0f91b34e27e2216a2fe92ea365046fef708cb            982  results/C4_dry_run/run_info.json
+gitignored: 0 files, 0 bytes
+
+== results/C5
+
+tracked: 6 files, 893,023 bytes
+  17d8fba8dd0e149d5ccfc22fd3f5a883fdccded00b973690e1affcae85178597        579,727  results/C5/TABLES_C5.json
+  cfc3b44cabaafa8bfb87f4bb0153120ee77e660512bb1c29ff49accdb58a1e4f        157,993  results/C5/TABLES_C5.md
+  853f0e267894d4d6dbacfbbc7f7c6720c97580145d53a04396dc019ff123e702         87,378  results/C5/c5_marks_extra.json
+  cfddaf9c4498f30b0844416d7f81dd279823ecb7b8a2d6a4641f628e8b2714f7          5,312  results/C5/run_info.json
+  6ec7d0b1e638bbb86d2ecac917433ab478f651ea84ef8e516d8b3a3a64ec8669         62,335  results/C5/run_log.txt
+  4307f519814a3b4a5290e8c7a334209b384220bbc0a64ddd9779486d7cb2e293            278  results/C5/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C5_dry_run
+
+tracked: 4 files, 654,405 bytes
+  9f3e97720e0ad5d4444940c70d6083246ede1a9e91e3923c173fdb67e7d065d3        486,128  results/C5_dry_run/TABLES_C5_dry_run.json
+  aefff55afcb34e1e474df5c52ac6cff07cd6707f018b515db94b507f20444016        145,936  results/C5_dry_run/TABLES_C5_dry_run.md
+  3e1906a26f9a086444785a8c7c7f84d99fa26b3a7a0754cb6e8855bad8600c58         16,989  results/C5_dry_run/costs_dry_run.json
+  d284aaa160facd63f19d632e40c3fc08098682ba88b3b2cdf0381a1ea6be14ff          5,352  results/C5_dry_run/run_info.json
+gitignored: 0 files, 0 bytes
+
+== results/C6
+
+tracked: 5 files, 10,438,992 bytes
+  59f28742576fefeef4be6c2b7a7d8ca291e02d5ee6448f7a72c490af8b7ff7c3      9,191,831  results/C6/TABLES_C6.json
+  f96f93aed367ddd2147ed0582e622ce6d43d9ede5a03bf53314b875d8902cced      1,234,858  results/C6/TABLES_C6.md
+  23740fee872d883ecdb18a17c8caa0120589151b0f3a10235bad12792303d7e4          1,754  results/C6/run_info.json
+  cfffee8c1013f09197fcc7519eabc69eec25c458a2b20ba205561eaa5fdb56e3         10,271  results/C6/run_log.txt
+  4307f519814a3b4a5290e8c7a334209b384220bbc0a64ddd9779486d7cb2e293            278  results/C6/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C6_dry_run
+
+tracked: 4 files, 8,788,193 bytes
+  76a595bc4f4f69c5d2aa7a0b44aaff4c014bc0d73f5d447d484af90a66c164ea      7,711,361  results/C6_dry_run/TABLES_C6_dry_run.json
+  570831f8fa98218352f645f851dea6a4d07b1f2e6183473e66239ac30a8b0bd7      1,071,345  results/C6_dry_run/TABLES_C6_dry_run.md
+  890c2959c44e3b85510853d854d8f2c20fcf3d903d550770c543dee5e4952bfe          3,688  results/C6_dry_run/costs_dry_run.json
+  8dae0c3995a10957b87674bf1d453bdf69c42d29e50cc25d6f734ff16643e8be          1,799  results/C6_dry_run/run_info.json
+gitignored: 0 files, 0 bytes
+
+== results/C6_second
+
+tracked: 5 files, 2,365,037 bytes
+  0e9e2327833d671236f01a8e11d0efe331692f50ad331bd2193f7f6588b7d66a      2,082,846  results/C6_second/TABLES_C6.json
+  809e64a8d43cd05f66178f8149927a6958e84e9ee95be0b00477a8baa33c25c4        266,054  results/C6_second/TABLES_C6.md
+  931041366b4957044384c72736c2a7b1de790cb178041207fb85f65ee5237d20          1,806  results/C6_second/run_info.json
+  02bab87ee077609af7d6a758b32772f7506c6028bee0e66bf3f15eb533585c70         14,053  results/C6_second/run_log.txt
+  4307f519814a3b4a5290e8c7a334209b384220bbc0a64ddd9779486d7cb2e293            278  results/C6_second/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/C6_second_dry_run
+
+tracked: 4 files, 1,893,337 bytes
+  fbb46662cb6d079ddd41a04baaddc2e98c75bb59179caf3cf8113f5f9fe875b2      1,654,089  results/C6_second_dry_run/TABLES_C6_dry_run.json
+  4ea68b609cd0bdfc7aac950886ae73e124d8dd730d18976844e09040df5335d4        234,143  results/C6_second_dry_run/TABLES_C6_dry_run.md
+  93ce17fcb25640c654f03eba7189464c5f0e013a0a9a82c8f62aad6f6e05d8db          3,243  results/C6_second_dry_run/costs_dry_run.json
+  20d5ae6a8fe464cbd4d2a34eb360a53d16f2437407e18ae02db00283458356b0          1,862  results/C6_second_dry_run/run_info.json
+gitignored: 0 files, 0 bytes
+
+== results/E1
+
+tracked: 21 files, 3,784,312 bytes
+  359b6c022213f155edbb938de83278dd5a88962c3e064658079f244a60b06b0d         13,283  results/E1/COMPARISON.md
+  a2bc48ad66cdbd7c203eba0448ae07c5b7e2f2a90dced234e44c88cb343cb118          3,991  results/E1/PAPER_TABLE.md
+  80eac3231203c740131e3b117913c0239c75c6acc0edee818b1404d99670f9c3         82,567  results/E1/TABLES.md
+  20f11683ee1ce3418647729cc92dc205c8d612d9ee6e932a340ca687979039bf        154,947  results/E1/controls/first_relay_content.csv
+  14772ab6e0f6a25599925f3a8e29b67a3b306c419e7faae7255d3249cb4f248c        499,605  results/E1/controls/first_relay_content.json
+  cd234aa15313067f327ac467994712a398298d5764270a9ff8ad2760ad2a876d        155,698  results/E1/controls/first_relay_cred.csv
+  5efa6029bb551cc5533d3e06d5a0429d02d112ea0ba74c6e22c1ade577e6e9e3        500,205  results/E1/controls/first_relay_cred.json
+  80459a0b7c58ef62de6c143c67e9ced1b92a8801b1a5923908d2d83d7c99d3f1        153,392  results/E1/controls/first_relay_f.csv
+  c145cda9090834f45ed25b6ae0d56de5074aa84d58b494373333983aa1ce8a9d        498,488  results/E1/controls/first_relay_f.json
+  ca8c83d5d24901b3ceb9c67525b2edc7b7365212135354913af34a4c1625b2db        148,613  results/E1/controls/no_holds.csv
+  1e04ffa7a39ac873bb9c1bc69b9e59d5e3eacaaa9fdacca4a29c7e2054797bbd        487,525  results/E1/controls/no_holds.json
+  cafd72a6cddbe7f1f741dc9154d189ef3584c8ebaf1aefbbcdf3d543223f9a8b          1,785  results/E1/controls/shuffle_test.json
+  cea6b8e034c49bf271a91ebf3ddfc5e467b9ac8bc633d562e3b6628764616f0f         95,386  results/E1/figures/confidence_reliability.png
+  06aebbfd6fad7a7ea4fef11532cd93d377b1d464d969a35847ac05f98365f817         83,506  results/E1/figures/device_named.png
+  a67e1d6404edc3fa30555ab9dee5d9ab7bf32b7aaa3fb1eeb200f13064a3d7a6        100,622  results/E1/figures/latency.png
+  3b2d236987b6c5a487b60e8e8ada58c907ca4e5695fc902ba8c0c792182dab08          8,663  results/E1/run_info.json
+  07c4b062bddf75542fb683c1a0b8b1d98b2736018098883ee0dac615403f9630          3,812  results/E1/run_log.txt
+  65ebe8fc8ca6a32958db0d2fcfbf09c5d261d76220fcf31fafb6158b2993f46c        154,944  results/E1/summary.csv
+  b5b661b1091f8bfd99d8c2b888447d75e5f8154238e78ac7a3bd204c211c7bea        464,812  results/E1/summary.json
+  81370e72fe5235fd3aba04fb44709e2b7e1295500627a9e1ecdb1d463281f162        172,441  results/E1/timing.json
+  7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d             27  results/E1/versions_before_run.txt
+gitignored: 0 files, 0 bytes
+
+== results/E1_dry_run
+
+tracked: 15 files, 3,374,040 bytes
+  f49de63da4cbeb8af7c54dff322e86bfecd63cf1f4c6502eff03faecbaff1a00          3,891  results/E1_dry_run/PAPER_TABLE.md
+  c0029b4af9359a2dd8242015544164d5aea87746707ae9751c17a64bf34e4998         77,502  results/E1_dry_run/TABLES.md
+  076964905d2f1fdd958187f01c3f47e5e53a6d50f29d602eef98ba4f6f812c19        151,824  results/E1_dry_run/controls/first_relay_content.csv
+  0be0aeb1c07664ca560b7cca94af029be82c57e9403f12952f89fc593f15a3e8        491,484  results/E1_dry_run/controls/first_relay_content.json
+  2b079f71d45fe1cfaaf4aec8f462c4b2217e5fbcb81151800a7faaafdbeb83b6        148,853  results/E1_dry_run/controls/first_relay_cred.csv
+  9d595e88c366363344b8bef145a58ecb72c34cf796579917b9c7050d697fd73b        486,748  results/E1_dry_run/controls/first_relay_cred.json
+  f38e5b6c5fe447ee999f33e2e3c3418f48715e80db83c647c26dae9d050c0614        149,884  results/E1_dry_run/controls/first_relay_f.csv
+  c5c1760c041bef4eea6d079ebd4cc802d09777b08e6cbf1f0c3ae4f2071a396b        488,769  results/E1_dry_run/controls/first_relay_f.json
+  1c1155f4831bfc61e99910dd68df31c4f7c18672f850d865b2d8b1816bbce3da        136,696  results/E1_dry_run/controls/no_holds.csv
+  18f287a8b4980073b775ba6b788b85c69b0088f8e9ed3b6749e661c3a54a77e3        465,354  results/E1_dry_run/controls/no_holds.json
+  4a53546cea6e0363daa3055a2dd24cc0e3ef5fb5daf71afd8df9c4e85765083f          1,780  results/E1_dry_run/controls/shuffle_test.json
+  08f0347ac90b470bf463123e2d0e01c43a5ff95e6150fe87d5e1a569740299c9          8,670  results/E1_dry_run/run_info.json
+  f9a6b3e535fe2a084993dec027770c8c8376c7a25f5d5cb08806c9a6b715bc70        146,537  results/E1_dry_run/summary.csv
+  c4acb14714aad3775b8ee506bf8bc364044dba8f773d9ea8b180d6f6a3c581cd        450,901  results/E1_dry_run/summary.json
+  e7b1438774467f2e71ee5d7f06c84c3c03a09f291f767a30572931782baf4033        165,147  results/E1_dry_run/timing.json
+gitignored: 20 files, 173,275,112 bytes
+  1c73ed9e27d36d55bc5db215591e30b83b9b9d6b2463ecf8379d171922b00664     38,513,618  results/E1_dry_run/models/first_relay_content.pkl
+  874121807d334a5c7a6c0cb40096d184cfe459b0e458ca2bf92f481d2ac5bed1      8,724,822  results/E1_dry_run/models/first_relay_cred.pkl
+  08d8f89ad6e4745d0f56cb0004b16d85dc07d50e3273e0bc1360c25dd6866a02     33,305,312  results/E1_dry_run/models/first_relay_f.pkl
+  7a1ac37e026ac1f3102ec51ca4828989ff34520c3840bfd30ea88b11b2d562a8     18,200,826  results/E1_dry_run/models/main.pkl
+  58379b4dacbb64e3879a5e237aac634cc5319484f0bea9fb3c55f45a81837643          8,157  results/E1_dry_run/models/no_holds.pkl
+  (raw, not hashed)                                                     3,931,560  results/E1_dry_run/raw/first_relay_content__R100_D100.pkl.gz
+  (raw, not hashed)                                                     2,728,727  results/E1_dry_run/raw/first_relay_content__R1_D100.pkl.gz
+  (raw, not hashed)                                                    11,396,532  results/E1_dry_run/raw/first_relay_content__R300_D100.pkl.gz
+  (raw, not hashed)                                                     4,022,340  results/E1_dry_run/raw/first_relay_cred__R100_D100.pkl.gz
+  (raw, not hashed)                                                     2,778,286  results/E1_dry_run/raw/first_relay_cred__R1_D100.pkl.gz
+  (raw, not hashed)                                                    10,338,443  results/E1_dry_run/raw/first_relay_cred__R300_D100.pkl.gz
+  (raw, not hashed)                                                     5,854,212  results/E1_dry_run/raw/first_relay_f__R100_D100.pkl.gz
+  (raw, not hashed)                                                     2,764,306  results/E1_dry_run/raw/first_relay_f__R1_D100.pkl.gz
+  (raw, not hashed)                                                    16,844,159  results/E1_dry_run/raw/first_relay_f__R300_D100.pkl.gz
+  (raw, not hashed)                                                     2,096,932  results/E1_dry_run/raw/main__R100_D100.pkl.gz
+  (raw, not hashed)                                                     2,706,279  results/E1_dry_run/raw/main__R1_D100.pkl.gz
+  (raw, not hashed)                                                     5,314,596  results/E1_dry_run/raw/main__R300_D100.pkl.gz
+  (raw, not hashed)                                                       747,114  results/E1_dry_run/raw/no_holds__R100_D100.pkl.gz
+  (raw, not hashed)                                                       891,127  results/E1_dry_run/raw/no_holds__R1_D100.pkl.gz
+  (raw, not hashed)                                                     2,107,764  results/E1_dry_run/raw/no_holds__R300_D100.pkl.gz
+
+== results/E1_dry_run_r1
+
+tracked: 15 files, 1,157,747 bytes
+  22983dff2b3e6009e7d81ab6b49303cab516caca27684e67838f663cb46de368          1,478  results/E1_dry_run_r1/PAPER_TABLE.md
+  14a28ae0c9a3a559ba6c1026d1e23fb777eeb5d895b16771f648f0026034933a         29,050  results/E1_dry_run_r1/TABLES.md
+  4f9a6db23a52dd8c2509fe3b0aa7f30d9eaa56231705f00a42e4ddc3ada11c42         51,801  results/E1_dry_run_r1/controls/first_relay_content.csv
+  e61bda3d8ac1ccf35f2294b91d6e92e4a1200dbce9f3a42eda56f22574d5f401        164,006  results/E1_dry_run_r1/controls/first_relay_content.json
+  d71879933eebcd829f7e470b465624d5423234be722f718637eee579c24e64dc         52,409  results/E1_dry_run_r1/controls/first_relay_cred.csv
+  1c3677d0bccffd9541e10761556c7627394bd0553c12effd92c870dfe37b9c4b        165,251  results/E1_dry_run_r1/controls/first_relay_cred.json
+  26fed7247cceb87f5b59b3591eafdabd760f35e9352248f5e41b7b3e653f612a         51,941  results/E1_dry_run_r1/controls/first_relay_f.csv
+  df22ac3caf5351c0add68a9610c244bab2ca1f4043ad4d6fbd03172d4c76de90        164,046  results/E1_dry_run_r1/controls/first_relay_f.json
+  122871c356a3a73048ae77b5e33bc9041dcc17e55d947c52358f278ee2ec8191         49,767  results/E1_dry_run_r1/controls/no_holds.csv
+  ad7bd03ff69e0b3fdd7b01fabc470f4cc0fa2518037cde3c30528d4a93680cc3        160,331  results/E1_dry_run_r1/controls/no_holds.json
+  ef58a8c742874bba0599ecead7df4c1d64981934bfe2fc4c2a25c9238659bf66            591  results/E1_dry_run_r1/controls/shuffle_test.json
+  fafdaab0fe9e7c08fe1db25534b64df4ea1d75f37bf77bc625e19d296fb9a762          5,861  results/E1_dry_run_r1/run_info.json
+  2a3153d6969663a81aa7516fbe05e934684000ac59ff2132e40fcaf949644280         52,249  results/E1_dry_run_r1/summary.csv
+  11d4c5e7d495d32782d09ab89c3f1fdff1d835e175d62554900dc8e0724153df        153,742  results/E1_dry_run_r1/summary.json
+  979cf9f6d5a013a78368f35001b01f62afee75dc84fe7345f1968ce098e08cdf         55,224  results/E1_dry_run_r1/timing.json
+gitignored: 10 files, 161,128,774 bytes
+  1c73ed9e27d36d55bc5db215591e30b83b9b9d6b2463ecf8379d171922b00664     38,513,618  results/E1_dry_run_r1/models/first_relay_content.pkl
+  874121807d334a5c7a6c0cb40096d184cfe459b0e458ca2bf92f481d2ac5bed1      8,724,822  results/E1_dry_run_r1/models/first_relay_cred.pkl
+  08d8f89ad6e4745d0f56cb0004b16d85dc07d50e3273e0bc1360c25dd6866a02     33,305,312  results/E1_dry_run_r1/models/first_relay_f.pkl
+  7a1ac37e026ac1f3102ec51ca4828989ff34520c3840bfd30ea88b11b2d562a8     18,200,826  results/E1_dry_run_r1/models/main.pkl
+  58379b4dacbb64e3879a5e237aac634cc5319484f0bea9fb3c55f45a81837643          8,157  results/E1_dry_run_r1/models/no_holds.pkl
+  (raw, not hashed)                                                    14,329,043  results/E1_dry_run_r1/raw/first_relay_content__R1_D100.pkl.gz
+  (raw, not hashed)                                                    14,620,377  results/E1_dry_run_r1/raw/first_relay_cred__R1_D100.pkl.gz
+  (raw, not hashed)                                                    14,487,707  results/E1_dry_run_r1/raw/first_relay_f__R1_D100.pkl.gz
+  (raw, not hashed)                                                    14,197,708  results/E1_dry_run_r1/raw/main__R1_D100.pkl.gz
+  (raw, not hashed)                                                     4,741,204  results/E1_dry_run_r1/raw/no_holds__R1_D100.pkl.gz
+
+== results/E2
+
+tracked: 7 files, 122,238 bytes
+  15182751a8743e62ef7429bf6f7a04c1cb2ee9b56ffcded33183a2eb0bbaf824         27,395  results/E2/COMPARISON.md
+  5404e276a2f544a5502bdd6019b496ae511851a3b46195429f3a40d12bcc4a69         60,995  results/E2/TABLES_E2.json
+  5fd7e8dc7b3690a73031934f567690bfefc3affd660578d1871cdf0c02ac8c6e         25,702  results/E2/TABLES_E2.md
+  08ceff1c711d5aa731c41f9fab0f51a78fb598e11dd34e76690d4b7dae09c27c            533  results/E2/costs.json
+  76c5bc292f1d758dd693410c24de39b8d75b0e9d69bff1e0aa9098a134f3c45e          1,368  results/E2/run_info.json
+  c4139cc41b1db9b8ac0869bfaf7f6db295c2aa09c6a861433f5633f413b46c18          5,657  results/E2/run_log.txt
+  37b2a85649c7a11c1739b3d30d2b83a40a767b4cf3b46918f695abc4f02df003            588  results/E2/versions_before_run.txt
+gitignored: 15 files, 336,148,371 bytes
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E2/models/d_main.pkl
+  (raw, not hashed)                                                    30,307,638  results/E2/raw/e2__control__R1.pkl.gz
+  (raw, not hashed)                                                    24,999,994  results/E2/raw/e2__control__R100.pkl.gz
+  (raw, not hashed)                                                    34,148,403  results/E2/raw/e2__pool2__R1.pkl.gz
+  (raw, not hashed)                                                    40,410,965  results/E2/raw/e2__pool2__R100.pkl.gz
+  (raw, not hashed)                                                    23,111,331  results/E2/raw/e2__pool2u__R1.pkl.gz
+  (raw, not hashed)                                                    40,164,610  results/E2/raw/e2__pool3__R1.pkl.gz
+  (raw, not hashed)                                                    23,237,745  results/E2/raw/e2__pool3u__R1.pkl.gz
+  (raw, not hashed)                                                     2,064,080  results/E2/raw/e2__share20__R1.pkl.gz
+  (raw, not hashed)                                                    13,638,651  results/E2/raw/e2__share2__R1.pkl.gz
+  (raw, not hashed)                                                     8,622,511  results/E2/raw/e2__share5__R1.pkl.gz
+  (raw, not hashed)                                                     7,935,070  results/E2/raw/e2__share5__R100.pkl.gz
+  (raw, not hashed)                                                    11,495,370  results/E2/raw/e2__share5pool2__R1.pkl.gz
+  (raw, not hashed)                                                    29,506,479  results/E2/raw/e2__share5u__R1.pkl.gz
+  (raw, not hashed)                                                    28,065,258  results/E2/raw/e2__sticky3__R1.pkl.gz
+
+== results/E2_dry_run
+
+tracked: 4 files, 86,638 bytes
+  c113bd63dd80c19463902084795efa5fbba1bb049700478a9c7cec51b0d1808b         59,480  results/E2_dry_run/TABLES_E2_dry_run.json
+  ef95623442c8c7176248c1d3995cc4a4dd68e7544911d14100ac4cba024fa3d0         25,246  results/E2_dry_run/TABLES_E2_dry_run.md
+  86ed79a37e1543381bccd6edd869cf9ab9dab0e36d2831b78b1a30c546094d55            526  results/E2_dry_run/costs_dry_run.json
+  4861bc9b21dbaaa61b5b6cec593bdc1834fc6a7cf514a5ac46c37723cde9aad5          1,386  results/E2_dry_run/run_info.json
+gitignored: 15 files, 50,071,139 bytes
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E2_dry_run/models/d_main.pkl
+  (raw, not hashed)                                                     3,022,390  results/E2_dry_run/raw/e2__control__R1.pkl.gz
+  (raw, not hashed)                                                     2,477,549  results/E2_dry_run/raw/e2__control__R100.pkl.gz
+  (raw, not hashed)                                                     3,403,385  results/E2_dry_run/raw/e2__pool2__R1.pkl.gz
+  (raw, not hashed)                                                     4,003,404  results/E2_dry_run/raw/e2__pool2__R100.pkl.gz
+  (raw, not hashed)                                                     2,304,107  results/E2_dry_run/raw/e2__pool2u__R1.pkl.gz
+  (raw, not hashed)                                                     4,002,631  results/E2_dry_run/raw/e2__pool3__R1.pkl.gz
+  (raw, not hashed)                                                     2,316,723  results/E2_dry_run/raw/e2__pool3u__R1.pkl.gz
+  (raw, not hashed)                                                       206,505  results/E2_dry_run/raw/e2__share20__R1.pkl.gz
+  (raw, not hashed)                                                     1,360,200  results/E2_dry_run/raw/e2__share2__R1.pkl.gz
+  (raw, not hashed)                                                       860,437  results/E2_dry_run/raw/e2__share5__R1.pkl.gz
+  (raw, not hashed)                                                       790,357  results/E2_dry_run/raw/e2__share5__R100.pkl.gz
+  (raw, not hashed)                                                     1,145,930  results/E2_dry_run/raw/e2__share5pool2__R1.pkl.gz
+  (raw, not hashed)                                                     2,941,141  results/E2_dry_run/raw/e2__share5u__R1.pkl.gz
+  (raw, not hashed)                                                     2,796,114  results/E2_dry_run/raw/e2__sticky3__R1.pkl.gz
+
+== results/E3
+
+tracked: 7 files, 163,066 bytes
+  28e5aed551fe731e750b4480f74ca30de3032711f921d7395dcfeb3e83cd23d4         23,921  results/E3/COMPARISON.md
+  98960754bcf67af99b35b748515a13b07c85ecd99dcd0a682a720e91a2cd917a        101,691  results/E3/TABLES_E3.json
+  e82e5036f47237155463e2aac3f4f8b2619d3192380ad01c133f2ee04f31ad72         29,297  results/E3/TABLES_E3.md
+  6528fb540762db0fa047960b7ec47ecc086ea4beb8847a094ea439c2d8a639fc            456  results/E3/costs.json
+  a107a054aefc095c129593fca2d8ba47bf543655d15cd59c36d5b8d31c4840ea          1,273  results/E3/run_info.json
+  2f2eb94b807b43e70440ce97ff01338d5fe2e8516b0c9115b7e68b46ba607fa6          5,840  results/E3/run_log.txt
+  37b2a85649c7a11c1739b3d30d2b83a40a767b4cf3b46918f695abc4f02df003            588  results/E3/versions_before_run.txt
+gitignored: 41 files, 1,896,095,840 bytes
+  20e384c1c894bb0c2020291fd38fb7c2df1a666020f28d2bd32a0e43917d4e1d         36,090  results/E3/models/d_capture.pkl
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E3/models/d_main.pkl
+  e4de746ffcdec66be6a16476ad87c4208f2f063b1ddaefedc6383f524cffe8c9             86  results/E3/models/d_rate_e3_W0_R1.json
+  ea1ea7075a13dccc2c7e84390d67396936dc3bbf09937b825093acc5028eca12             81  results/E3/models/d_rate_e3_W0_R100.json
+  e4bae5ea4422ccdeb2c5b72db27207a0443fff4c1d6561f7787bac2ff97cc32f         23,017  results/E3/models/d_rate_e3_W0_R100_fit.json
+  4a4eccbebe524c474c0f14e830bda6ba9ebdd8bc84fb20f0417edfa7aa460e98        141,467  results/E3/models/d_rate_e3_W0_R1_fit.json
+  8b022e512d697f95ab7d16d28cfacf4f483def44a904eba6f56032237477e460             85  results/E3/models/d_rate_e3_W1_R1.json
+  b31ef7fe1c664a4d37fad83cd539e9f580b964a3b68b0aa87488953b0675878b             81  results/E3/models/d_rate_e3_W1_R100.json
+  8e383e31d8463e8fd0ba6a14fbd878c5aeabc28c91e56d64b298b2245eb42877         21,438  results/E3/models/d_rate_e3_W1_R100_fit.json
+  601dec2cebfb57450218e0a8f0cd5e7cb7378b10ede204e65e09261348b688cc        134,462  results/E3/models/d_rate_e3_W1_R1_fit.json
+  471c12c9c7cbc2344666b237969cd3b1869435a6f8345690b83b1c1c45746aca             98  results/E3/models/d_rate_e3_W1mis_R1.json
+  318c625b690891bff67d3854430152cbc48f27abfb185405aaf97f1c37ad6217        134,464  results/E3/models/d_rate_e3_W1mis_R1_fit.json
+  d56e9c9ec4f268fea2aa1fe524ee29c2e81cdaa2437b9f693786f6fa2f8a35b8             85  results/E3/models/d_rate_e3_W2_R1.json
+  6196d11b0243ea1e0b8e90cce50e90549dfc6e3338d8e95f8886e4f3ff1c3087             67  results/E3/models/d_rate_e3_W2_R100.json
+  57d99f20ad8f0c6e9bc2057d814c3e1c8bac1ceb79ba67e66a10d10253d23f4c         21,316  results/E3/models/d_rate_e3_W2_R100_fit.json
+  75b6ef5bfc3dc1b0610bde02cbf38efa38a0369aabfd38698846a05d2c0fec66        134,287  results/E3/models/d_rate_e3_W2_R1_fit.json
+  83c11952a45516f7f14cbc96dc118fc29992ada54a1e40ff17c7dbf3acac66ec             85  results/E3/models/d_rate_e3_W2mis_R1.json
+  00c1eb4c57204c7d7271397a7f296186494dda02ac8cd9d084883fb535964db8        134,316  results/E3/models/d_rate_e3_W2mis_R1_fit.json
+  60132eb21e19348fc0e93e063944f9d66ef80734b0df0bce2e10c67e4192f08c             86  results/E3/models/d_rate_e3_W3_R1.json
+  2087b53609c4fec31b627821e79b83c14e056130d9f3b1d1a5dfbe012a0450f6             80  results/E3/models/d_rate_e3_W3_R100.json
+  1fa361a7660591ba5600013cdcb16033b2eee8dfcd0e5b4430c48e21e2bd631d         20,402  results/E3/models/d_rate_e3_W3_R100_fit.json
+  0269eeaf917cf8f48b95e9d92d18c9e8c980cb273aefdb3e62d5dd60c462ebf4        141,467  results/E3/models/d_rate_e3_W3_R1_fit.json
+  81dca4c5ee7bb27d08f7a510347e61e77d202d158feb9b3a695d2034537c3b50             86  results/E3/models/d_rate_e3_W3mis_R1.json
+  d4012bfda7636c8afc9c6158f0799a41f9a03608fdb006cbe8da75157e28dd23             81  results/E3/models/d_rate_e3_W3mis_R100.json
+  293956a9a00a88d0dcc2cdec081423c97f32ef53cad375e8ad0226484e783a40         21,739  results/E3/models/d_rate_e3_W3mis_R100_fit.json
+  a597fdc5aaeed66fef650130c1215b4df6050c90d658cfc8939b73b43b836a64        141,467  results/E3/models/d_rate_e3_W3mis_R1_fit.json
+  f62ca3fa312af82fc13b559b97a14d7244c2a2de0504d04be4014476a6788ac4             98  results/E3/models/d_rate_e3_share5u_R1.json
+  0818ec6f0a46c92cde2e20933287b10ac403017527a6abf66af1472acfbb8c8c        136,152  results/E3/models/d_rate_e3_share5u_R1_fit.json
+  (raw, not hashed)                                                   169,249,296  results/E3/raw/e3__W0__R1.pkl.gz
+  (raw, not hashed)                                                   153,183,827  results/E3/raw/e3__W0__R100.pkl.gz
+  (raw, not hashed)                                                   149,937,707  results/E3/raw/e3__W1__R1.pkl.gz
+  (raw, not hashed)                                                   139,639,785  results/E3/raw/e3__W1__R100.pkl.gz
+  (raw, not hashed)                                                   159,257,517  results/E3/raw/e3__W1mis__R1.pkl.gz
+  (raw, not hashed)                                                   146,000,103  results/E3/raw/e3__W2__R1.pkl.gz
+  (raw, not hashed)                                                   139,004,335  results/E3/raw/e3__W2__R100.pkl.gz
+  (raw, not hashed)                                                   148,657,820  results/E3/raw/e3__W2mis__R1.pkl.gz
+  (raw, not hashed)                                                   182,548,014  results/E3/raw/e3__W3__R1.pkl.gz
+  (raw, not hashed)                                                    63,075,135  results/E3/raw/e3__W3__R100.pkl.gz
+  (raw, not hashed)                                                   170,388,311  results/E3/raw/e3__W3mis__R1.pkl.gz
+  (raw, not hashed)                                                    87,960,635  results/E3/raw/e3__W3mis__R100.pkl.gz
+  (raw, not hashed)                                                   167,509,906  results/E3/raw/e3__share5u__R1.pkl.gz
+
+== results/E3_dry_run
+
+tracked: 4 files, 129,919 bytes
+  304578fa9bb2411268a9292f97b8803253147ccee93e3253532ca8efc1b3eee9         99,663  results/E3_dry_run/TABLES_E3_dry_run.json
+  d79cafb13ae1f869cb133c278a09484932fa99bd46174e22793a2c891d4cba6e         28,508  results/E3_dry_run/TABLES_E3_dry_run.md
+  8f6043c8aeef93db8b2f166a7140ae3d54d7cb2c2177ce0f342cededaab810a8            456  results/E3_dry_run/costs_dry_run.json
+  81a142e30243a8d23bc6c208bf1ac20ce82cb28b3f4d4bdb0209e0782d6ed292          1,292  results/E3_dry_run/run_info.json
+gitignored: 41 files, 204,512,900 bytes
+  20e384c1c894bb0c2020291fd38fb7c2df1a666020f28d2bd32a0e43917d4e1d         36,090  results/E3_dry_run/models/d_capture.pkl
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E3_dry_run/models/d_main.pkl
+  e4de746ffcdec66be6a16476ad87c4208f2f063b1ddaefedc6383f524cffe8c9             86  results/E3_dry_run/models/d_rate_e3_W0_R1.json
+  ea1ea7075a13dccc2c7e84390d67396936dc3bbf09937b825093acc5028eca12             81  results/E3_dry_run/models/d_rate_e3_W0_R100.json
+  e4bae5ea4422ccdeb2c5b72db27207a0443fff4c1d6561f7787bac2ff97cc32f         23,017  results/E3_dry_run/models/d_rate_e3_W0_R100_fit.json
+  4a4eccbebe524c474c0f14e830bda6ba9ebdd8bc84fb20f0417edfa7aa460e98        141,467  results/E3_dry_run/models/d_rate_e3_W0_R1_fit.json
+  8b022e512d697f95ab7d16d28cfacf4f483def44a904eba6f56032237477e460             85  results/E3_dry_run/models/d_rate_e3_W1_R1.json
+  b31ef7fe1c664a4d37fad83cd539e9f580b964a3b68b0aa87488953b0675878b             81  results/E3_dry_run/models/d_rate_e3_W1_R100.json
+  8e383e31d8463e8fd0ba6a14fbd878c5aeabc28c91e56d64b298b2245eb42877         21,438  results/E3_dry_run/models/d_rate_e3_W1_R100_fit.json
+  601dec2cebfb57450218e0a8f0cd5e7cb7378b10ede204e65e09261348b688cc        134,462  results/E3_dry_run/models/d_rate_e3_W1_R1_fit.json
+  471c12c9c7cbc2344666b237969cd3b1869435a6f8345690b83b1c1c45746aca             98  results/E3_dry_run/models/d_rate_e3_W1mis_R1.json
+  318c625b690891bff67d3854430152cbc48f27abfb185405aaf97f1c37ad6217        134,464  results/E3_dry_run/models/d_rate_e3_W1mis_R1_fit.json
+  d56e9c9ec4f268fea2aa1fe524ee29c2e81cdaa2437b9f693786f6fa2f8a35b8             85  results/E3_dry_run/models/d_rate_e3_W2_R1.json
+  6196d11b0243ea1e0b8e90cce50e90549dfc6e3338d8e95f8886e4f3ff1c3087             67  results/E3_dry_run/models/d_rate_e3_W2_R100.json
+  57d99f20ad8f0c6e9bc2057d814c3e1c8bac1ceb79ba67e66a10d10253d23f4c         21,316  results/E3_dry_run/models/d_rate_e3_W2_R100_fit.json
+  75b6ef5bfc3dc1b0610bde02cbf38efa38a0369aabfd38698846a05d2c0fec66        134,287  results/E3_dry_run/models/d_rate_e3_W2_R1_fit.json
+  83c11952a45516f7f14cbc96dc118fc29992ada54a1e40ff17c7dbf3acac66ec             85  results/E3_dry_run/models/d_rate_e3_W2mis_R1.json
+  00c1eb4c57204c7d7271397a7f296186494dda02ac8cd9d084883fb535964db8        134,316  results/E3_dry_run/models/d_rate_e3_W2mis_R1_fit.json
+  60132eb21e19348fc0e93e063944f9d66ef80734b0df0bce2e10c67e4192f08c             86  results/E3_dry_run/models/d_rate_e3_W3_R1.json
+  2087b53609c4fec31b627821e79b83c14e056130d9f3b1d1a5dfbe012a0450f6             80  results/E3_dry_run/models/d_rate_e3_W3_R100.json
+  1fa361a7660591ba5600013cdcb16033b2eee8dfcd0e5b4430c48e21e2bd631d         20,402  results/E3_dry_run/models/d_rate_e3_W3_R100_fit.json
+  0269eeaf917cf8f48b95e9d92d18c9e8c980cb273aefdb3e62d5dd60c462ebf4        141,467  results/E3_dry_run/models/d_rate_e3_W3_R1_fit.json
+  81dca4c5ee7bb27d08f7a510347e61e77d202d158feb9b3a695d2034537c3b50             86  results/E3_dry_run/models/d_rate_e3_W3mis_R1.json
+  d4012bfda7636c8afc9c6158f0799a41f9a03608fdb006cbe8da75157e28dd23             81  results/E3_dry_run/models/d_rate_e3_W3mis_R100.json
+  293956a9a00a88d0dcc2cdec081423c97f32ef53cad375e8ad0226484e783a40         21,739  results/E3_dry_run/models/d_rate_e3_W3mis_R100_fit.json
+  a597fdc5aaeed66fef650130c1215b4df6050c90d658cfc8939b73b43b836a64        141,467  results/E3_dry_run/models/d_rate_e3_W3mis_R1_fit.json
+  f62ca3fa312af82fc13b559b97a14d7244c2a2de0504d04be4014476a6788ac4             98  results/E3_dry_run/models/d_rate_e3_share5u_R1.json
+  0818ec6f0a46c92cde2e20933287b10ac403017527a6abf66af1472acfbb8c8c        136,152  results/E3_dry_run/models/d_rate_e3_share5u_R1_fit.json
+  (raw, not hashed)                                                    16,852,235  results/E3_dry_run/raw/e3__W0__R1.pkl.gz
+  (raw, not hashed)                                                    15,157,359  results/E3_dry_run/raw/e3__W0__R100.pkl.gz
+  (raw, not hashed)                                                    14,028,001  results/E3_dry_run/raw/e3__W1__R1.pkl.gz
+  (raw, not hashed)                                                    13,969,858  results/E3_dry_run/raw/e3__W1__R100.pkl.gz
+  (raw, not hashed)                                                    15,864,547  results/E3_dry_run/raw/e3__W1mis__R1.pkl.gz
+  (raw, not hashed)                                                    13,399,212  results/E3_dry_run/raw/e3__W2__R1.pkl.gz
+  (raw, not hashed)                                                    13,979,500  results/E3_dry_run/raw/e3__W2__R100.pkl.gz
+  (raw, not hashed)                                                    14,855,240  results/E3_dry_run/raw/e3__W2mis__R1.pkl.gz
+  (raw, not hashed)                                                    18,101,638  results/E3_dry_run/raw/e3__W3__R1.pkl.gz
+  (raw, not hashed)                                                     6,272,864  results/E3_dry_run/raw/e3__W3__R100.pkl.gz
+  (raw, not hashed)                                                    16,898,691  results/E3_dry_run/raw/e3__W3mis__R1.pkl.gz
+  (raw, not hashed)                                                     8,750,932  results/E3_dry_run/raw/e3__W3mis__R100.pkl.gz
+  (raw, not hashed)                                                    16,699,374  results/E3_dry_run/raw/e3__share5u__R1.pkl.gz
+
+== results/E4
+
+tracked: 7 files, 36,360 bytes
+  cb15675e3bc7a9cb313b36830c54bd817be6b11287e22e4a3ff8250efe13cba8          4,939  results/E4/COMPARISON.md
+  552144a96b6202d9719a5524e5ca0cf3784a8709fde1f66ac725d950240f016d         22,538  results/E4/TABLES_E4.json
+  40999d1a281df57ddec493f89121729ed884ff814937f0a461d4a661f60a25be          6,201  results/E4/TABLES_E4.md
+  d36e60efb1f56bf452e4578ac858a99110a5a11746b0540df84986955873ba52             70  results/E4/costs.json
+  179f9cf42ac22914496b58fc9afc4093764c35ffecebb544a381186e3da3cda5          1,037  results/E4/run_info.json
+  824c08c93ca27210afd09277a4b288bba64b0e6a8b3e28f88452889fdc6944d5            987  results/E4/run_log.txt
+  37b2a85649c7a11c1739b3d30d2b83a40a767b4cf3b46918f695abc4f02df003            588  results/E4/versions_before_run.txt
+gitignored: 3 files, 265,633,578 bytes
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E4/models/d_main.pkl
+  (raw, not hashed)                                                    65,392,954  results/E4/raw/e4__W0__R1.pkl.gz
+  (raw, not hashed)                                                   181,800,358  results/E4/raw/e4__W0__R100.pkl.gz
+
+== results/E4_dry_run
+
+tracked: 4 files, 29,167 bytes
+  4d8aba377802045f01a210b2a1cdf1ad76563b42e0fd96a83673d1d14be329d1         22,147  results/E4_dry_run/TABLES_E4_dry_run.json
+  b5a8fc2e917cae6b06c7d5e4a3c30135c19c318e7c641ccbda64d2e101fd0a3a          6,058  results/E4_dry_run/TABLES_E4_dry_run.md
+  65502c3b9f018ad61ad7bf3050f6266da4c8f31da74530b1fdb130369cbd0016             68  results/E4_dry_run/costs_dry_run.json
+  9174fcee8e838301c0930ea9c064c3ffcf3c2de1ecc29a1ce9021682f8e1cd40            894  results/E4_dry_run/run_info.json
+gitignored: 3 files, 43,136,229 bytes
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E4_dry_run/models/d_main.pkl
+  (raw, not hashed)                                                     6,528,089  results/E4_dry_run/raw/e4__W0__R1.pkl.gz
+  (raw, not hashed)                                                    18,167,874  results/E4_dry_run/raw/e4__W0__R100.pkl.gz
+
+== results/E5
+
+tracked: 7 files, 52,743 bytes
+  25a75c041d23f8efe6b56ca1444a179e0c4dae720a1d9263520b3e81d580ef9d          8,654  results/E5/COMPARISON.md
+  6772a66d77d70c9e194dcdc835f248d33e629d8d142442334137ee862f17e8fb         32,819  results/E5/TABLES_E5.json
+  490c8f6b068da72d8b56bcc5cb51788fb7e594cb96d32cd7d28773fcfe493098          8,419  results/E5/TABLES_E5.md
+  3ee53f637fe70fb1d34431f64cf7e364276240821f6b2695f5168122ae2d5199             68  results/E5/costs.json
+  0247422c27336c42629f6ebff1fdcd4c7d6ae4be1cdfd4847e7fd0fea5498393          1,053  results/E5/run_info.json
+  758acf0ace1c26c01fec5f6d2276c00d103a58af871fae4060607bbfaedb30ce          1,142  results/E5/run_log.txt
+  37b2a85649c7a11c1739b3d30d2b83a40a767b4cf3b46918f695abc4f02df003            588  results/E5/versions_before_run.txt
+gitignored: 10 files, 418,089,834 bytes
+  8cc1500cced745b0f08bf0d1643abfe15043cd62ef77232f096ff5dc56223a8c         29,216  results/E5/models/d_gamma.pkl
+  bb548d74997818941b593305f480e5ce8fc0bec64ed4da5f43dd4cea5139c5ea     15,401,764  results/E5/models/d_lc1.pkl
+  01e585065322f49533f032e1a37c8d200f86deede9d94183c2a832d0d6921cd9     17,699,448  results/E5/models/d_lc10.pkl
+  76d06acfda8a60a333d2329bf778bdc12d5c6a69784d36834c75b02a60403994     16,212,553  results/E5/models/d_lc3.pkl
+  49d8e5d476dd88492cfa607d225180e8605093d68ea10c59b6ac8670cc71193e     18,230,274  results/E5/models/d_lc30.pkl
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E5/models/d_main.pkl
+  832c93d6bff91be4b395088f03a468c640c8c0d918de59eaa4eaf48420bd606b     15,654,223  results/E5/models/d_mis1.pkl
+  9654c5edc7377526c4bba9a62bc2114201a54954867bb4c9f49740670e6e7745     14,494,134  results/E5/models/d_mis2.pkl
+  (raw, not hashed)                                                   163,654,524  results/E5/raw/e5__W0__R1.pkl.gz
+  (raw, not hashed)                                                   138,273,432  results/E5/raw/e5__W1__R1.pkl.gz
+
+== results/E5_dry_run
+
+tracked: 4 files, 41,693 bytes
+  09e15d6c85827bb2075c23842cb847d2a4c37886e27ebe04421a605873471871         32,354  results/E5_dry_run/TABLES_E5_dry_run.json
+  6054d1092d5bcc3471c53580541977766343112a16a8efda3ed1113c99b25852          8,200  results/E5_dry_run/TABLES_E5_dry_run.md
+  2094511ba60dfc2d3227075c0534243e40e6eb5b60e38c40551b537a8d75ccf8             68  results/E5_dry_run/costs_dry_run.json
+  1b7375e56ffd9acfd53f63ce5bf99f6b572ed8d013162ee2f059e4f6a7564928          1,071  results/E5_dry_run/run_info.json
+gitignored: 10 files, 145,141,680 bytes
+  8cc1500cced745b0f08bf0d1643abfe15043cd62ef77232f096ff5dc56223a8c         29,216  results/E5_dry_run/models/d_gamma.pkl
+  bb548d74997818941b593305f480e5ce8fc0bec64ed4da5f43dd4cea5139c5ea     15,401,764  results/E5_dry_run/models/d_lc1.pkl
+  01e585065322f49533f032e1a37c8d200f86deede9d94183c2a832d0d6921cd9     17,699,448  results/E5_dry_run/models/d_lc10.pkl
+  76d06acfda8a60a333d2329bf778bdc12d5c6a69784d36834c75b02a60403994     16,212,553  results/E5_dry_run/models/d_lc3.pkl
+  49d8e5d476dd88492cfa607d225180e8605093d68ea10c59b6ac8670cc71193e     18,230,274  results/E5_dry_run/models/d_lc30.pkl
+  0d2f6ef24c72a9be062739ed4d80ccd6ac65fad51864ada8655febc3b38315c4     18,440,266  results/E5_dry_run/models/d_main.pkl
+  832c93d6bff91be4b395088f03a468c640c8c0d918de59eaa4eaf48420bd606b     15,654,223  results/E5_dry_run/models/d_mis1.pkl
+  9654c5edc7377526c4bba9a62bc2114201a54954867bb4c9f49740670e6e7745     14,494,134  results/E5_dry_run/models/d_mis2.pkl
+  (raw, not hashed)                                                    16,316,690  results/E5_dry_run/raw/e5__W0__R1.pkl.gz
+  (raw, not hashed)                                                    12,663,112  results/E5_dry_run/raw/e5__W1__R1.pkl.gz
+
+== results/E6
+
+tracked: 8 files, 277,861 bytes
+  d300e5376062cc578e9fbe1601d36dc5910f567381d3c7e7d8c3ff6c56155ad6        198,134  results/E6/TABLES_E6.json
+  0a089c32bf04a89ee8702f59180435a78a344646081c01963615bfa74b89e5fd         66,118  results/E6/TABLES_E6.md
+  19bfd6febe0973c4dbd8e68bc3ebe12ceb7e5a7b1fe42f7b0443edb4b1b20e5b          1,595  results/E6/costs.json
+  9d383f893deb2954c4ed5807e739d65297e9cc665ba07358b2ef6234cbf61837          5,313  results/E6/models_reused.json
+  a254ec889f153d1d125a2a66a547579d30d2077c3cb3a0de4a2428590e48bcff          3,510  results/E6/run_info.json
+  6d5ee0700c8b0be047ea2fe20e9a51c73f86430538fbc66cb9f72243d2a014bb          1,785  results/E6/run_log.txt
+  20e6dd8cff7a8ceb3ef6b09105e8287655a8d07d4e25fc4d751fc40222bc8293            818  results/E6/tables_build_log.txt
+  37b2a85649c7a11c1739b3d30d2b83a40a767b4cf3b46918f695abc4f02df003            588  results/E6/versions_before_run.txt
+gitignored: 38 files, 2,807,480,416 bytes
+  e33f539640f70fe99948dd7d9bbb7b6f34116ecb9666a378be5fe836983b33e3         37,338  results/E6/models/e6_capture.pkl
+  deb352e8afc90e7648f37c339df6668ef676519e7eaff7ac8591cac3552dcb8e        107,029  results/E6/models/e6_capture_hourly.pkl
+  a368e4c98e358b4ba2cfb845fb26e42a7ff2c44bb409af14b89eda9bcd52f5ec      7,450,223  results/E6/models/e6_hourly.pkl
+  ea5dc96d11cbf94a079996b3302631c345e87ecaf76e36e26464754c8e484d7f     18,558,218  results/E6/models/e6_main.pkl
+  278735c39a8aef39d3d9ce1093d3ef6d0119ea8d8b6d0643e83b9e749819b695        141,467  results/E6/models/e6_rate_fit_W0_batch.json
+  372a882abf4fdc436c67f5c0339d0711ed8405d67e41c91c60e290de1e30bb16        141,467  results/E6/models/e6_rate_fit_W0_control.json
+  44720eb1ea870e3b2f75f927240e99c4d180a7134925bcb64ce20ff3942e1369        141,467  results/E6/models/e6_rate_fit_W0_r1.json
+  6ad8032680be4f599216916c53e6a643f815fe2c3f0ec076c5f577f234407d83        141,467  results/E6/models/e6_rate_fit_W0_r12.json
+  321ce3a534e765f690b833ce1516c9aea70f074d4b29faf8a6a9d7f941e01470        133,114  results/E6/models/e6_rate_fit_low_batch.json
+  3fbae9e62c742c5d6e781b592a16052685882644fdfbcb512cb942157c31b2af        132,277  results/E6/models/e6_rate_fit_low_control.json
+  16260b40256669e7155c367abec2f8aeb1af2c4ec5e67ae00cc4233d9616d757        141,467  results/E6/models/e6_rate_fit_low_r1.json
+  a85bdff91d9fd4cc189fc74cd517d4bf50ddd607a610de8ee6ada870b7b393c0        141,467  results/E6/models/e6_rate_fit_low_r12.json
+  0d49fac6843fd8621c1d01542ad40bb032b57bd566f8037959c23c3bf4c939b0        141,467  results/E6/models/e6_rate_fit_low_r1exact.json
+  5383a38af83223db05fd95f6699814f9aa82beda6787dff2f6a8dac2d1df6125        141,467  results/E6/models/e6_rate_fit_low_r1noskip.json
+  0e622dfddcffc5d1a2f99d0bbead94066e103994aecba5999315f90847d39922        141,467  results/E6/models/e6_rate_fit_low_r1x3.json
+  1966b58b932fb1a7422134e72a30bc6ade5a623467bd384f4ecdb5a8788a4416        134,541  results/E6/models/e6_rate_fit_sess_batch.json
+  4bae3a692d144be1f66ede3e119fbd939aa25e6b52c6a8dc9428c77ebdccd03c        134,273  results/E6/models/e6_rate_fit_sess_control.json
+  20368d4f0430e2d217e4636e5a07bd803e444b9ae41710b177768083a5c0e75b        138,934  results/E6/models/e6_rate_fit_sess_r1.json
+  1197e86c19961901bca245e25ea08413262a4df59d382d5f710f6b51f3bb8f9d        143,158  results/E6/models/e6_rate_fit_sess_r12.json
+  0bcc1db691090e1bc71e37dc482c5d9e997b34f5c5555c6b8c41ae94a9adea5e        134,364  results/E6/models/e6_rate_fit_sessm_control.json
+  564155034796a7404339ad30a7d29b15b46bd76c445cf249df67e8683ed633e1        139,013  results/E6/models/e6_rate_fit_sessm_r1.json
+  (raw, not hashed)                                                   148,393,833  results/E6/raw/e6__W0_batch__R1.pkl.gz
+  (raw, not hashed)                                                   159,918,070  results/E6/raw/e6__W0_control__R1.pkl.gz
+  (raw, not hashed)                                                   373,998,660  results/E6/raw/e6__W0_r12__R1.pkl.gz
+  (raw, not hashed)                                                   158,974,397  results/E6/raw/e6__W0_r1__R1.pkl.gz
+  (raw, not hashed)                                                    53,535,106  results/E6/raw/e6__low_batch__R1.pkl.gz
+  (raw, not hashed)                                                    36,905,024  results/E6/raw/e6__low_control__R1.pkl.gz
+  (raw, not hashed)                                                   235,969,767  results/E6/raw/e6__low_r12__R1.pkl.gz
+  (raw, not hashed)                                                   105,420,044  results/E6/raw/e6__low_r1__R1.pkl.gz
+  (raw, not hashed)                                                    77,972,319  results/E6/raw/e6__low_r1exact__R1.pkl.gz
+  (raw, not hashed)                                                   119,657,519  results/E6/raw/e6__low_r1noskip__R1.pkl.gz
+  (raw, not hashed)                                                   211,821,757  results/E6/raw/e6__low_r1x3__R1.pkl.gz
+  (raw, not hashed)                                                   139,927,227  results/E6/raw/e6__sess_batch__R1.pkl.gz
+  (raw, not hashed)                                                   142,158,215  results/E6/raw/e6__sess_control__R1.pkl.gz
+  (raw, not hashed)                                                   372,229,541  results/E6/raw/e6__sess_r12__R1.pkl.gz
+  (raw, not hashed)                                                   157,151,618  results/E6/raw/e6__sess_r1__R1.pkl.gz
+  (raw, not hashed)                                                   140,356,134  results/E6/raw/e6__sessm_control__R1.pkl.gz
+  (raw, not hashed)                                                   144,575,500  results/E6/raw/e6__sessm_r1__R1.pkl.gz
+
+== results/E6_dry_run
+
+tracked: 4 files, 169,003 bytes
+  0c4630a7a1568e28c3435f22fcdcde0939df84efc1731708ff0ba459616a8ab4        125,526  results/E6_dry_run/TABLES_E6_dry_run.json
+  2ba8f59e439eb5b72988f02471e49ba8480244bf0ef2512ee56abc7402a39aac         39,900  results/E6_dry_run/TABLES_E6_dry_run.md
+  c11bf4007363823b25f10fe027c94eb08165e37439f4b7dd6e11ad7f9f8ae6a0          1,016  results/E6_dry_run/costs_dry_run.json
+  dc633b4e6d4a5e74b373ade3706bb66e9c9af207502c5871ceee1300b7c0d4d9          2,561  results/E6_dry_run/run_info.json
+gitignored: 26 files, 223,158,702 bytes
+  e33f539640f70fe99948dd7d9bbb7b6f34116ecb9666a378be5fe836983b33e3         37,338  results/E6_dry_run/models/e6_capture.pkl
+  deb352e8afc90e7648f37c339df6668ef676519e7eaff7ac8591cac3552dcb8e        107,029  results/E6_dry_run/models/e6_capture_hourly.pkl
+  a368e4c98e358b4ba2cfb845fb26e42a7ff2c44bb409af14b89eda9bcd52f5ec      7,450,223  results/E6_dry_run/models/e6_hourly.pkl
+  ea5dc96d11cbf94a079996b3302631c345e87ecaf76e36e26464754c8e484d7f     18,558,218  results/E6_dry_run/models/e6_main.pkl
+  372a882abf4fdc436c67f5c0339d0711ed8405d67e41c91c60e290de1e30bb16        141,467  results/E6_dry_run/models/e6_rate_fit_W0_control.json
+  44720eb1ea870e3b2f75f927240e99c4d180a7134925bcb64ce20ff3942e1369        141,467  results/E6_dry_run/models/e6_rate_fit_W0_r1.json
+  6ad8032680be4f599216916c53e6a643f815fe2c3f0ec076c5f577f234407d83        141,467  results/E6_dry_run/models/e6_rate_fit_W0_r12.json
+  3fbae9e62c742c5d6e781b592a16052685882644fdfbcb512cb942157c31b2af        132,277  results/E6_dry_run/models/e6_rate_fit_low_control.json
+  16260b40256669e7155c367abec2f8aeb1af2c4ec5e67ae00cc4233d9616d757        141,467  results/E6_dry_run/models/e6_rate_fit_low_r1.json
+  a85bdff91d9fd4cc189fc74cd517d4bf50ddd607a610de8ee6ada870b7b393c0        141,467  results/E6_dry_run/models/e6_rate_fit_low_r12.json
+  0d49fac6843fd8621c1d01542ad40bb032b57bd566f8037959c23c3bf4c939b0        141,467  results/E6_dry_run/models/e6_rate_fit_low_r1exact.json
+  5383a38af83223db05fd95f6699814f9aa82beda6787dff2f6a8dac2d1df6125        141,467  results/E6_dry_run/models/e6_rate_fit_low_r1noskip.json
+  4bae3a692d144be1f66ede3e119fbd939aa25e6b52c6a8dc9428c77ebdccd03c        134,273  results/E6_dry_run/models/e6_rate_fit_sess_control.json
+  20368d4f0430e2d217e4636e5a07bd803e444b9ae41710b177768083a5c0e75b        138,934  results/E6_dry_run/models/e6_rate_fit_sess_r1.json
+  1197e86c19961901bca245e25ea08413262a4df59d382d5f710f6b51f3bb8f9d        143,158  results/E6_dry_run/models/e6_rate_fit_sess_r12.json
+  (raw, not hashed)                                                    16,046,821  results/E6_dry_run/raw/e6__W0_control__R1.pkl.gz
+  (raw, not hashed)                                                    37,531,741  results/E6_dry_run/raw/e6__W0_r12__R1.pkl.gz
+  (raw, not hashed)                                                    15,939,768  results/E6_dry_run/raw/e6__W0_r1__R1.pkl.gz
+  (raw, not hashed)                                                     3,727,865  results/E6_dry_run/raw/e6__low_control__R1.pkl.gz
+  (raw, not hashed)                                                    23,914,887  results/E6_dry_run/raw/e6__low_r12__R1.pkl.gz
+  (raw, not hashed)                                                    10,692,064  results/E6_dry_run/raw/e6__low_r1__R1.pkl.gz
+  (raw, not hashed)                                                     7,832,165  results/E6_dry_run/raw/e6__low_r1exact__R1.pkl.gz
+  (raw, not hashed)                                                    12,140,281  results/E6_dry_run/raw/e6__low_r1noskip__R1.pkl.gz
+  (raw, not hashed)                                                    14,467,012  results/E6_dry_run/raw/e6__sess_control__R1.pkl.gz
+  (raw, not hashed)                                                    37,344,262  results/E6_dry_run/raw/e6__sess_r12__R1.pkl.gz
+  (raw, not hashed)                                                    15,830,117  results/E6_dry_run/raw/e6__sess_r1__R1.pkl.gz
+
+== results/E6_dry_run_addendum
+
+tracked: 4 files, 263,653 bytes
+  9770ffe067af696472106dab82663b93af64487dbfad67093cd7bac3f420ecc0        196,480  results/E6_dry_run_addendum/TABLES_E6_dry_run.json
+  f71c3782277ca43fe29c53215f3f36b1753295d642d6dec2dff8dd4b3492c724         64,797  results/E6_dry_run_addendum/TABLES_E6_dry_run.md
+  f7ea9fdeb924c04e28f17ae44f5e4e7e90bb87eca3e69e98ecd129232fa9b250            555  results/E6_dry_run_addendum/costs_dry_run.json
+  5cae13d149316f49a45a23a153703d7ecbd0e1fd64083f502c8679ea4410ca7c          1,821  results/E6_dry_run_addendum/run_info.json
+gitignored: 16 files, 112,164,769 bytes
+  e33f539640f70fe99948dd7d9bbb7b6f34116ecb9666a378be5fe836983b33e3         37,338  results/E6_dry_run_addendum/models/e6_capture.pkl
+  deb352e8afc90e7648f37c339df6668ef676519e7eaff7ac8591cac3552dcb8e        107,029  results/E6_dry_run_addendum/models/e6_capture_hourly.pkl
+  a368e4c98e358b4ba2cfb845fb26e42a7ff2c44bb409af14b89eda9bcd52f5ec      7,450,223  results/E6_dry_run_addendum/models/e6_hourly.pkl
+  ea5dc96d11cbf94a079996b3302631c345e87ecaf76e36e26464754c8e484d7f     18,558,218  results/E6_dry_run_addendum/models/e6_main.pkl
+  278735c39a8aef39d3d9ce1093d3ef6d0119ea8d8b6d0643e83b9e749819b695        141,467  results/E6_dry_run_addendum/models/e6_rate_fit_W0_batch.json
+  321ce3a534e765f690b833ce1516c9aea70f074d4b29faf8a6a9d7f941e01470        133,114  results/E6_dry_run_addendum/models/e6_rate_fit_low_batch.json
+  0e622dfddcffc5d1a2f99d0bbead94066e103994aecba5999315f90847d39922        141,467  results/E6_dry_run_addendum/models/e6_rate_fit_low_r1x3.json
+  1966b58b932fb1a7422134e72a30bc6ade5a623467bd384f4ecdb5a8788a4416        134,541  results/E6_dry_run_addendum/models/e6_rate_fit_sess_batch.json
+  0bcc1db691090e1bc71e37dc482c5d9e997b34f5c5555c6b8c41ae94a9adea5e        134,364  results/E6_dry_run_addendum/models/e6_rate_fit_sessm_control.json
+  564155034796a7404339ad30a7d29b15b46bd76c445cf249df67e8683ed633e1        139,013  results/E6_dry_run_addendum/models/e6_rate_fit_sessm_r1.json
+  (raw, not hashed)                                                    14,881,398  results/E6_dry_run_addendum/raw/e6__W0_batch__R1.pkl.gz
+  (raw, not hashed)                                                     5,439,029  results/E6_dry_run_addendum/raw/e6__low_batch__R1.pkl.gz
+  (raw, not hashed)                                                    21,445,611  results/E6_dry_run_addendum/raw/e6__low_r1x3__R1.pkl.gz
+  (raw, not hashed)                                                    14,059,894  results/E6_dry_run_addendum/raw/e6__sess_batch__R1.pkl.gz
+  (raw, not hashed)                                                    14,510,689  results/E6_dry_run_addendum/raw/e6__sessm_control__R1.pkl.gz
+  (raw, not hashed)                                                    14,851,374  results/E6_dry_run_addendum/raw/e6__sessm_r1__R1.pkl.gz
