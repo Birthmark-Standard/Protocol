@@ -145,6 +145,20 @@ class Config:
     rule1_rate: int = 1                # rule 1: decoy triggers per clock hour; each capture cancels the next pending one
     partial_ratio: float = 0.0         # rule 2: round(3 x ratio) partial first-hop packets per transaction sent
     post_phase_zero: bool = False      # the registry's posting schedule starts at time zero (batches on the clock's hours)
+    # options of the F series (FPLAN.md); every default leaves the run as before
+    rule1_skip_window: float = 0.0     # rule 1 skip window (s): > 0 skips a trigger when the identity's last real submission
+                                       #   left (first first-hop departure) less than this long before it; replaces rule1_skip
+    partial_count: int = -1            # partial packets per transaction sent; -1 = round(3 x partial_ratio)
+    partial_random: bool = False       # the count per transaction is Poisson with mean partial_count
+    partial_drop: str = ""             # "" as E6 (first hop only, no hold seen); "later": the first relay forwards it
+                                       #   after its hold and a later hop drops it; "first_relay": the first relay drops it
+                                       #   and knows it is a partial
+    diurnal_amp: float = 0.0           # W1 and W2 (joint): every identity's rate times 1 + amp cos(2 pi (t - peak) / day)
+    filler_workload: str = ""          # the decoy (filler) identities' law when it differs from the real devices': W0, W1,
+                                       #   W2 or W3; "" = the cell's workload rule
+    batch_min_wait_s: float = 0.0      # a record posts at the first posting boundary at least this long after intake
+    clock_random_start: bool = False   # the daily factor's clock: time zero is a whole hour of the day drawn per run
+                                       #   (default: time zero is 00:00); clock hours stay on the hour
 
     @property
     def max_delay_s(self) -> float:
@@ -212,4 +226,6 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "withhold_mode", "n_validators", "real_val_split", "decoy_val_split", "candidate", "otc_hold_mean",
               "otc_batch", "otc_refill_at", "cert_expiry_s", "otc_refill_rule", "otc_random_factor",
               "resub_wait_s", "mark_node", "addr_share", "addr_share_decoy", "addr_pool", "addr_pool_decoy", "addr_mode",
-              "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate")
+              "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate",
+              "rule1_skip_window", "partial_count", "partial_random", "partial_drop", "diurnal_amp", "filler_workload",
+              "batch_min_wait_s", "clock_random_start")

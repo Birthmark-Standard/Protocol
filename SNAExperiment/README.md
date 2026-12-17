@@ -1,5 +1,7 @@
 # SNA Experiment
 
+> **Archived rounds.** Rounds C1 to C6 and E1 to E6 are an archived record. The Protocol paper reports the F series only. `ARCHIVE.md` lists every archived round with its commit, files and tag. `FPLAN.md` holds the F series plan. The text below describes the archived rounds.
+
 This experiment tests the Semantic Non-Assembly property of the Birthmark Protocol. The question is whether one compromised component can take a public registry record and name the device that produced it more often than a passive network observer can.
 
 The experiment simulates the protocol's full message flow, with real and decoy traffic. It attacks every record from each internal vantage, with every node of the pool compromised in turn.

@@ -191,12 +191,15 @@ def decide_volume(recs, pool, mode):
     return res
 
 
-def groups(meta, K, stride):
+def groups(meta, K, stride, devices=None):
     """Disjoint groups of K records of one device: the device's records in time order, split into stride interleaved
-    sequences (every stride-th record), each cut into consecutive groups of K. [(rows, identity)]."""
+    sequences (every stride-th record), each cut into consecutive groups of K. [(rows, identity)]. devices: only these
+    identities (tied labels); default every one."""
     ident, u = meta["ident"], meta["u"]
     out = []
     for d in np.unique(ident):
+        if devices is not None and int(d) not in devices:
+            continue
         rows = np.nonzero(ident == d)[0]
         rows = rows[np.argsort(u[rows], kind="stable")]
         for off in range(stride):
@@ -206,8 +209,9 @@ def groups(meta, K, stride):
     return out
 
 
-def evaluate(recs, key, K, stride=1, purity=1.0, pair=False, temps=None):
-    """Per run, the sums over the cell's K-record decisions."""
+def evaluate(recs, key, K, stride=1, purity=1.0, pair=False, temps=None, devices=None, purity_seed=None):
+    """Per run, the sums over the cell's K-record decisions. devices: a function of a run's record giving the identities
+    (tied labels) whose groups are decided; default every one."""
     temps = temps or ({0: 1.0, 1: 1.0} if key == "volume" else temperatures(recs, key))
     per = []
     for r in recs:
@@ -217,10 +221,11 @@ def evaluate(recs, key, K, stride=1, purity=1.0, pair=False, temps=None):
         oth = r.get("others")
         if purity < 1.0:
             ol, os_ = EE.unpack(oth["vec"])
-        rng = np.random.default_rng([EE.PURITY_SEED, int(r["run"]), K, stride, int(round(purity * 100))])
+        rng = np.random.default_rng([EE.PURITY_SEED if purity_seed is None else purity_seed, int(r["run"]), K, stride,
+                                     int(round(purity * 100))])
         acc = dict(ok=0, strict=0, ch=0.0, chs=0.0, n=0, pair_both=0, pair_one=0, pair_ch_both=0.0, pair_ch_one=0.0,
                    spacing=0.0, own=0)
-        for rows, d in groups(meta, K, stride):
+        for rows, d in groups(meta, K, stride, None if devices is None else devices(r)):
             items = [(labs[i], scs[i]) for i in rows]
             nrep = int(round((1.0 - purity) * K)) if K > 1 else 0
             if nrep:
