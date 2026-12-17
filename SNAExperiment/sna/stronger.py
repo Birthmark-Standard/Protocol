@@ -1,6 +1,6 @@
 """Experiments C3, C4 and C5: their jobs, cells, variants and the per-run worker.
 
-Every job uses C2's main configuration, its calibrated D and its windows (results/C2/run_info.json), its
+Every job uses C2's main configuration, its calibrated D and its windows (archive/results/C2/run_info.json), its
 traffic seeds and its models, and changes only what its item changes. A job's runs are written as C2's are:
 one raw file per (job, variant, cell), one pickle record per run, appended as runs finish, so a job can be
 stopped and resumed. Results depend on the cell, the variant and the run id only.
@@ -25,7 +25,7 @@ from . import params as P
 from . import sim as S
 
 ROOT = Path(__file__).resolve().parent.parent
-C2_INFO = ROOT / "results" / "C2" / "run_info.json"
+C2_INFO = ROOT / "archive" / "results" / "C2" / "run_info.json"
 RATE_SEED0 = EX.MODEL_SEED0 + 50_000            # model seeds for the discounting attacker's rate model
 EVAL_TAG = "sna-c3-c5-fresh"                   # the evaluation seed set of C3 to C5 (not C2's)
 DRY_SEED0 = EX.MODEL_SEED0 + 300_000             # model seeds of dry runs: DRY_SEED0 + 1000 R + run id
@@ -652,7 +652,7 @@ def run(out, jobs, runs, workers="auto", label=None, dry=False):
     if dry:
         label = label if (label or "").startswith("dry") else "dry run" + (f": {label}" if label else "")
     info.setdefault("code_commit", git_commit())
-    info.setdefault("predictions_commit", {e: git_commit(ROOT / f"PREDICTIONS_{e}.md") for e in ("C3", "C4", "C5", "C6")})
+    info.setdefault("predictions_commit", {e: git_commit(ROOT / "archive" / f"PREDICTIONS_{e}.md") for e in ("C3", "C4", "C5", "C6")})
     info.setdefault("c2_config_hash", c2_info()["config_hash"])
     info.setdefault("seeds", dict(traffic=(f"sha256 of '{EVAL_TAG}', the volume and the run id" if not dry else
                                            f"{DRY_SEED0} + 1000 R + run id (model seeds)"), models=EX.MODEL_SEED0, rates=RATE_SEED0,

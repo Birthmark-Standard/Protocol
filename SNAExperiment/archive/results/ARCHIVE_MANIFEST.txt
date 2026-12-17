@@ -1,4 +1,5 @@
 ARCHIVE MANIFEST of SNAExperiment/results
+Paths are as before the move to archive/. Tracked files are now at archive/<path>. Gitignored raw and model files were not moved.
 Archived record. The Protocol paper reports the F series. These rounds are not reported.
 Each folder lists its tracked files and its gitignored files separately: sha256, bytes, path.
 Tracked files and model files are hashed. Raw files are listed by size only.

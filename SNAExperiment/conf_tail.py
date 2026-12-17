@@ -1,8 +1,8 @@
 """Read-only. Lists the most confident guesses of one vantage in one cell, and how often the
 confident ones were right. Writes nothing. Run from the SNAExperiment folder:
 
-    py conf_tail.py results\\C2 --cell main__R100_D100 --vantage content_server
-    py conf_tail.py results\\C2 --cell main__R100_D100 --vantage combined
+    py conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage content_server
+    py conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage combined
 """
 import argparse
 import sys
@@ -17,7 +17,7 @@ from sna import runner as RU
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out", help="results folder that holds raw\\, for example results\\C2")
+    ap.add_argument("out", help="results folder that holds raw\\, for example archive\\results\\C2")
     ap.add_argument("--cell", default="main__R100_D100")
     ap.add_argument("--vantage", default="content_server")
     ap.add_argument("--top", type=int, default=25)

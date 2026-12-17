@@ -132,8 +132,8 @@ def test_ceiling_expectation():
 def test_c2_r1_reproduction(tmp_path):
     """Two R = 1 runs of C2's main configuration, made now with default options, against C2's own raw files,
     decision by decision. Runs only where C2's raw files are and the versions are C2's."""
-    info = json.loads((ROOT / "results" / "C2" / "run_info.json").read_text())
-    raw = ROOT / "results" / "C2" / "raw"
+    info = json.loads((ROOT / "archive" / "results" / "C2" / "run_info.json").read_text())
+    raw = ROOT / "archive" / "results" / "C2" / "raw"
     if not raw.exists():
         pytest.skip("results/C2/raw is not on this machine; run this test where C2 was made")
     if info.get("versions") != EX.versions():
@@ -144,7 +144,7 @@ def test_c2_r1_reproduction(tmp_path):
     EX.ensure_models(tmp_path, EX.MAIN)
     RN.execute([(str(tmp_path), EX.MAIN, 1, k, info["D"][EX.MAIN], info["windows"][EX.MAIN]) for k in range(2)],
                EX.worker, tmp_path, 1, label="reproduction")
-    res = compare_r1.compare(ROOT / "results" / "C2", tmp_path)
+    res = compare_r1.compare(ROOT / "archive" / "results" / "C2", tmp_path)
     assert res["compared"] > 0 and res["differ"] == 0
 
 
@@ -187,7 +187,7 @@ def test_tracer_counts_small_pieces_exactly():
 def _gate(R, measure_s, seed, grid_off=True):
     """The tracer on a model seed, every hold off: with grid_off, every schedule off too (the gate)."""
     from sna import tracer as TR
-    info = json.loads((ROOT / "results" / "C2" / "run_info.json").read_text())
+    info = json.loads((ROOT / "archive" / "results" / "C2" / "run_info.json").read_text())
     Dn, wn = info["D"]["no_holds"], info["windows"]["no_holds"]
     base = P.Config(**EX.CONFIGS["no_holds"]).with_(grid_off=grid_off)
     m = AT.build_models(base, seed0=EX.MODEL_SEED0, min_samples=60_000)

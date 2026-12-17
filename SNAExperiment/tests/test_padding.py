@@ -4,7 +4,7 @@ The padding constants in params.py are stand-ins. This test sets them to the cla
 (relay legs 1,340 to 1,380 B, validator legs 2,480 to 2,520 B, gatekeeper fan-out 4,960 to 5,000 B), with the
 observer's size-class filter on the same classes, runs the main configuration at R = 1 for three runs, and requires
 every decision to equal the decisions under the repo's constants. With the E1 dry run on disk
-(results/E1_dry_run/, raw and models), it compares against those stored runs; without it, it computes both sides.
+(archive/results/E1_dry_run/, raw and models), it compares against those stored runs; without it, it computes both sides.
 The constants in the repo are not changed."""
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from sna import runner as RN
 from sna import sim as S
 
 ROOT = Path(__file__).resolve().parents[1]
-STORED = ROOT / "results" / "E1_dry_run"
+STORED = ROOT / "archive" / "results" / "E1_dry_run"
 RUNS = 3
 
 RELAY = (1340, 1380)          # Integration v62, section 7.3

@@ -1,8 +1,8 @@
 """Compare an E run with its predictions file and write COMPARISON.md.
 
-    python -m sna.compare E1                       # reads results/E1, writes results/E1/COMPARISON.md
-    python -m sna.compare E3 --dir results/E3      # the folder to read
-    python -m sna.compare E1 --dir results/E1_dry_run --to /tmp/x   # write elsewhere
+    python -m sna.compare E1                       # reads archive/results/E1, writes archive/results/E1/COMPARISON.md
+    python -m sna.compare E3 --dir archive/results/E3      # the folder to read
+    python -m sna.compare E1 --dir archive/results/E1_dry_run --to /tmp/x   # write elsewhere
 
 One line per predictions item (one per cell or part): the measured value, the range as printed in PREDICTIONS_E<n>.md,
 and one word: held, failed or unstable. A failed line names the cell and the distance outside the range. A cell that
@@ -29,7 +29,7 @@ def require(src, names, e):
 
 def items(e):
     """The predictions file, split by '## n.' headings: {n: text}."""
-    s = (ROOT / f"PREDICTIONS_{e}.md").read_text(encoding="utf-8")
+    s = (ROOT / "archive" / f"PREDICTIONS_{e}.md").read_text(encoding="utf-8")
     parts = re.split(r"^## (\d+)\. ", s, flags=re.M)
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}
 

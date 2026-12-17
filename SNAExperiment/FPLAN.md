@@ -1,6 +1,6 @@
 # F series plan
 
-The Protocol paper reports the F series only. No C or E result is reported. Any test the paper uses is run again in the F series. The C and E rounds stay as an archived record (`ARCHIVE.md`).
+The Protocol paper reports the F series only. No C or E result is reported. Any test the paper uses is run again in the F series. The C and E rounds stay as an archived record under `archive/` (`archive/ARCHIVE.md`).
 
 This file holds the plan. It holds no predictions. Each F experiment gets its own `PREDICTIONS_F<n>.md`, committed before its run.
 
