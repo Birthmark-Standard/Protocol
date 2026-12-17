@@ -10,3 +10,7 @@ f: 240 runs on 4 workers
 f: 12/240 runs, 2.6 min elapsed, ETA 50.2 min
 f: 24/240 runs, 15.5 min elapsed, ETA 139.6 min
 f: 36/240 runs, 24.3 min elapsed, ETA 137.6 min
+f: 48/240 runs, 31.8 min elapsed, ETA 127.1 min
+f: 60/240 runs, 39.5 min elapsed, ETA 118.4 min
+f: 72/240 runs, 50.9 min elapsed, ETA 118.7 min
+f: 84/240 runs, 55.4 min elapsed, ETA 102.9 min
