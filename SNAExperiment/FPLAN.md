@@ -136,9 +136,9 @@ Table hours are an upper bound for the small cells: the smoke run timed them at 
 
 | Experiment | R | Cells | Runs per cell | Hours: runs | Hours: tables | Hours: total | Peak memory | Workers |
 |---|---|---|---|---|---|---|---|---|
-| F1 | 1 | 7 | 100 | 7.4 | 0.2 | 7.6 | 1.3 GB | 4 |
-| F1 | 100 | 7 | 100 | 5.6 | 0.2 | 5.8 | 0.9 GB | 4 |
-| F1 | 300 | 5 | Sam picks: 18, 30, 50 or 100 | 1.9, 3.2, 5.3 or 10.7 | under 0.1 | 1.9 to 10.7 | 1.3 GB | 4 |
+| F1 | 1 | 8 | 100 | 7.5 | 0.2 | 7.7 | 1.3 GB | 4 |
+| F1 | 100 | 8 | 100 | 5.7 | 0.2 | 5.9 | 0.9 GB | 4 |
+| F1 | 300 | 6 | Sam picks: 18, 30, 50 or 100 | 2.0, 3.4, 5.7 or 11.3 | under 0.1 | 2.0 to 11.3 | 1.3 GB | 4 |
 | F2 | 1 | 2 | 400 | 0.1 | 0.5 | 0.8 | 1.0 GB | 4 |
 | F2 | 100 | 2 | 100 (20-hour window) | 0.2 | 13.9 | 14.1 | 6.0 GB | 4 |
 | F3 | 1 | 15 | 400 | 2.1 | 1.3 | 4.4 | 1.2 GB | 4 |
@@ -159,18 +159,18 @@ Table hours are an upper bound for the small cells: the smoke run timed them at 
 
 **Total.**
 
-- The registry, without F1 at R = 300: 51.6 hours.
-- With F1 at R = 300: 53.5 hours at 18 runs, 54.8 at 30, 56.9 at 50 and 62.3 at 100.
+- The registry, without F1 at R = 300: 51.8 hours.
+- With F1 at R = 300: 53.8 hours at 18 runs, 55.2 at 30, 57.5 at 50 and 63.1 at 100.
 - F6 at R = 100 would add about 7 hours if it is added.
 
-**F1 at R = 300.** The headline cells are main, the W0 bridge, mechanism-off W0, no holds and the credential-path control. Their worker seconds per run of all five come to 1,537. The passive observer's interval at R = 300 is expected to be about this wide:
+**F1 at R = 300.** The headline cells are main, the W0 bridge, mechanism-off W0, mechanism-off mixed, no holds and the credential-path control. Their worker seconds per run of all six come to about 1,633. The smoke run did not cover mechanism-off mixed (it was added for `PREDICTIONS_F1.md`), so it is costed as mechanism-off W0. The passive observer's interval at R = 300 is expected to be about this wide:
 
 | Runs per cell | Hours | Expected interval width |
 |---|---|---|
-| 18 | 1.9 | ±0.23 points (0.45 wide) |
-| 30 | 3.2 | ±0.18 points (0.35 wide) |
-| 50 | 5.3 | ±0.14 points (0.27 wide) |
-| 100 | 10.7 | ±0.10 points (0.19 wide) |
+| 18 | 2.0 | ±0.23 points (0.45 wide) |
+| 30 | 3.4 | ±0.18 points (0.35 wide) |
+| 50 | 5.7 | ±0.14 points (0.27 wide) |
+| 100 | 11.3 | ±0.10 points (0.19 wide) |
 
 The widths assume a rate near 2% (the smoke run gave 2.07%) and about 846 scored records per run. E1 at R = 300 had an interval 0.18 points wide at 100 runs with a rate of 1.41%.
 

@@ -136,6 +136,7 @@ CELLS = (
     Cell("F1", "main", (1, 100, 300), "vantages", note="the F defaults"),
     Cell("F1", "w0_bridge", (1, 100, 300), "vantages", W0_LAW, note="W0 population, mechanism on"),
     Cell("F1", "off_w0", (1, 100, 300), "vantages", dict(W0_LAW, **MECH_OFF), note="E1's main configuration on F seeds"),
+    Cell("F1", "off_mixed", (1, 100, 300), "vantages", dict(MECH_OFF), note="the F population, mechanism off"),
     # E1's two content-hold controls run at R = 1 and 100 only: their R = 300 runs take hours each (FPLAN.md)
     *(Cell("F1", f"ctl_{c}", (1, 100) if c in SLOW_CONTROLS else (1, 100, 300), "vantages", _ctl(c),
            note=f"E1 control {c}, mechanism on") for c in EX.CONTROLS),
