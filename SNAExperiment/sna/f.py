@@ -34,7 +34,6 @@ import hashlib
 import json
 import math
 import pickle
-import resource
 import subprocess
 import sys
 import time
@@ -202,6 +201,36 @@ CELLS = (
 REG = {c.id: c for c in CELLS}
 EXPERIMENTS = ("F1", "F2", "F3", "F4", "F6", "F7", "F9", "F10", "F11", "F12")
 NOT_BUILT = {"F5": "design note only (F5_DESIGN.md)", "F8": "optional, not built"}
+
+
+# =========================================================================== peak memory
+def peak_rss_gb():
+    """This process's peak resident memory in GB: ru_maxrss on Linux (kB) and macOS (bytes); the peak working set on
+    Windows, which has no resource module; NaN where neither is available."""
+    try:
+        import resource
+        r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return r / 1e9 if sys.platform == "darwin" else r / 1e6
+    except ImportError:
+        pass
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class PMC(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
+                        ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
+                        ("PeakPagefileUsage", ctypes.c_size_t)]
+        c = PMC()
+        c.cb = ctypes.sizeof(PMC)
+        h = ctypes.windll.kernel32.GetCurrentProcess()
+        if ctypes.windll.psapi.GetProcessMemoryInfo(h, ctypes.byref(c), c.cb):
+            return c.PeakWorkingSetSize / 1e9
+    except Exception:
+        pass
+    return math.nan
 
 
 # =========================================================================== seeds and configurations
@@ -482,7 +511,7 @@ def work(out, cid, R, run_id):
     else:
         rec.update(krecord(out, c, cfg, run, R, run_id))
     rec["score_seconds"] = time.time() - t
-    rec["peak_rss_gb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6    # the worker process's peak so far
+    rec["peak_rss_gb"] = peak_rss_gb()                  # the worker process's peak so far
     return [(rec_name(cid, R), rec)]
 
 
@@ -1288,7 +1317,7 @@ def main(argv=None):
         p = Path(a.out) / f"tables{sfx}" / f"{a.name}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(rows, indent=1, default=str))
-        print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB")
+        print(f"peak memory {peak_rss_gb():.2f} GB")
         return
     if a.tables:
         write_tables(Path(a.out), a.shuffle_check)
