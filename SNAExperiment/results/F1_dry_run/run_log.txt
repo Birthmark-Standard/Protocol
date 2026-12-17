@@ -16,3 +16,10 @@ f: 72/240 runs, 50.9 min elapsed, ETA 118.7 min
 f: 84/240 runs, 55.4 min elapsed, ETA 102.9 min
 f: 96/240 runs, 66.2 min elapsed, ETA 99.3 min
 f: 108/240 runs, 86.3 min elapsed, ETA 105.4 min
+f: 120/240 runs, 94.0 min elapsed, ETA 94.0 min
+f: 132/240 runs, 102.9 min elapsed, ETA 84.2 min
+f: 144/240 runs, 108.3 min elapsed, ETA 72.2 min
+f: 156/240 runs, 115.6 min elapsed, ETA 62.3 min
+f: 168/240 runs, 121.2 min elapsed, ETA 51.9 min
+f: 180/240 runs, 129.5 min elapsed, ETA 43.2 min
+f: 192/240 runs, 142.1 min elapsed, ETA 35.5 min
