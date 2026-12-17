@@ -596,13 +596,13 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
         raise SystemExit(f"{out} holds runs on the {info['seed_set']} seeds. Use a new folder.")
     if info and bool(info.get("quick_models")) != bool(quick_models):
         raise SystemExit(f"{out} holds runs made with other model settings. Use a new folder.")
-    h = job_hash(sel)
     jobs = info.setdefault("jobs", {})
-    key = ",".join(sorted({cid for cid, _ in sel}))
-    if key in jobs and jobs[key]["hash"] != h:
-        raise SystemExit(f"{out} holds runs of these cells made under other settings. Use a new folder.")
     n = runs if runs is not None else RUNS
-    jobs[key] = dict(hash=h, cells=[list(x) for x in sel], runs=max(n, jobs.get(key, {}).get("runs", 0)))
+    for cid, R in sel:                         # one entry per cell and R, so cells can be run and resumed apart
+        key, h = f"{cid}|R{R:g}", job_hash([(cid, R)])
+        if key in jobs and jobs[key]["hash"] != h:
+            raise SystemExit(f"{out} holds runs of {key} made under other settings. Use a new folder.")
+        jobs[key] = dict(hash=h, runs=max(n, jobs.get(key, {}).get("runs", 0)))
     info.update(seed_set=seed_set, quick_models=bool(quick_models))
     if dry:
         info["label"] = label if (label or "").startswith("dry") else "dry run" + (f": {label}" if label else "")
