@@ -118,6 +118,7 @@ def _ctl(name):
     return {k: v for k, v in EX.CONFIGS[name].items() if k != "reg_post_s"}
 
 
+SLOW_CONTROLS = ("first_relay_content", "first_relay_f")
 _K2 = dict(observers=OBS_F2, Ks=KS_F2, groups=True, window={100: 72_000.0})
 _K3 = dict(observers=("naive", "rate_fit", "capture", "baseline"), Ks=KS_SHORT, groups=True)
 _KS = dict(observers=OBS_SHORT, Ks=KS_SHORT, groups=True)
@@ -135,7 +136,9 @@ CELLS = (
     Cell("F1", "main", (1, 100, 300), "vantages", note="the F defaults"),
     Cell("F1", "w0_bridge", (1, 100, 300), "vantages", W0_LAW, note="W0 population, mechanism on"),
     Cell("F1", "off_w0", (1, 100, 300), "vantages", dict(W0_LAW, **MECH_OFF), note="E1's main configuration on F seeds"),
-    *(Cell("F1", f"ctl_{c}", (1, 100, 300), "vantages", _ctl(c), note=f"E1 control {c}, mechanism on") for c in EX.CONTROLS),
+    # E1's two content-hold controls run at R = 1 and 100 only: their R = 300 runs take hours each (FPLAN.md)
+    *(Cell("F1", f"ctl_{c}", (1, 100) if c in SLOW_CONTROLS else (1, 100, 300), "vantages", _ctl(c),
+           note=f"E1 control {c}, mechanism on") for c in EX.CONTROLS),
     # F2: the Forensic Attacker against K
     Cell("F2", "on", (1, 100), "krecord", {}, _K2, note="mechanism on"),
     Cell("F2", "off", (1, 100), "krecord", dict(MECH_OFF), _K2, note="mechanism off, the same population"),
@@ -515,7 +518,9 @@ def krecord(out, c, cfg, run, R, run_id):
         elif name in ("capture", "oracle"):
             capm = capture_model(out, cfg)
             ids, L, cap_addr = EE.capture_scores(cand, u, g, capm, inferred=name == "capture")
-            obs[name] = dict(EE.pack(ids, L), cap_addr=cap_addr.astype(np.int64))
+            pk = EE.pack(ids, L)
+            pk["lab"] = pk["lab"].astype(np.int32)       # capture indices: int32 on disk (reporte.vectors reads them as int64)
+            obs[name] = dict(pk, cap_addr=cap_addr.astype(np.int64))
         elif name == "baseline":
             k = cfg.partial_count if cfg.partial_count >= 0 else int(round(3 * cfg.partial_ratio))
             obs[name] = EE.pack(*E6.baseline_scores(cand, u, g, 3 + k))
@@ -784,8 +789,11 @@ def _rows_traffic(recs, cid, R):
     return rows
 
 
-def cell_rows(out, name):
-    """Every table row of one raw file (one cell at one R)."""
+def cell_rows(out, name, stream=True):
+    """Every table row of one raw file (one cell at one R). By default the raw file is streamed run by run
+    (_cell_rows_stream); stream=False loads every run at once (the reference the streamed tables are tested against)."""
+    if stream:
+        return _cell_rows_stream(out, name)
     from . import reporte as RE
     from . import runner as RN
     RE._V.clear()
@@ -797,6 +805,7 @@ def cell_rows(out, name):
     rows = []
     if kind == "vantages":
         rows += _rows_vantages(recs, cid, R)
+        rows += _rows_e1style(recs, cid, R)
     elif kind == "krecord":
         rows += _rows_krecord(recs, cid, R)
     rows += _rows_traffic(recs, cid, R)
@@ -804,6 +813,207 @@ def cell_rows(out, name):
                 score_seconds=float(np.mean([r["score_seconds"] for r in recs])),
                 peak_rss_gb=float(max(r.get("peak_rss_gb", math.nan) for r in recs)))
     rows.append(cost)
+    cfg = config(cid, R)
+    for r in rows:
+        r.setdefault("population", chance_note(cfg))
+    return rows
+
+
+class _Damaged(Exception):
+    pass
+
+
+def _stream(path):
+    """Every record of a raw file in file order, one at a time (gzip members read in sequence). A file the stream cannot
+    read to its end (a member cut off in the middle) raises _Damaged; the caller then falls back to runner.load."""
+    import gzip
+    import zlib
+    try:
+        with gzip.open(path, "rb") as fh:
+            while True:
+                try:
+                    yield pickle.load(fh)
+                except EOFError:
+                    return
+    except (OSError, zlib.error, pickle.UnpicklingError, ValueError, TypeError, AttributeError, IndexError) as e:
+        raise _Damaged(str(e)) from e
+
+
+def _vantage_sums(r):
+    """One run's sums for every vantage and subset: (right, rows, chance), as _rows_vantages takes them."""
+    out = {}
+    for v, t in r["vantages"].items():
+        subsets = [("all", None)]
+        if v in ("first_hop",):
+            subsets.append(("took part", lambda t: (t["took_part_A"] == 1) | (t["took_part_DG"] == 1)))
+        if v in ("cred_processor", "combined"):
+            subsets.append(("took part", lambda t: t["took_part"] == 1))
+        for sname, sel in subsets:
+            m = np.ones(t["sub"].size, bool) if sel is None else sel(t)
+            out[(v, sname)] = (float(t["dev_v_correct"][m].sum()), float(m.sum()), float(t["dev_v_rand"][m].sum()))
+    return out
+
+
+def _k_plan(c, R, obs_keys):
+    o = c.opts
+    obs = ("naive",) + tuple(x for x in o.get("observers", ()) if x != "naive" and x in obs_keys)
+    if o.get("others"):
+        plan = []
+        Rk = F11_R100 if int(R) == 100 else None
+        for pur, strides in F11_PURITY:
+            for st in strides:
+                for K in F11_KS:
+                    if Rk and (K not in Rk["K"] or st not in Rk["strides"] or pur not in Rk["purity"]):
+                        continue
+                    plan.append(("naive", K, st, pur))
+        return plan
+    return [(ob, K, 1, 1.0) for ob in obs for K in o.get("Ks", KS_SHORT)]
+
+
+def _rows_e1style(recs, cid, R):
+    """F1's vantage rows built as E1's report builds them (report.VANTAGES, analyze.metrics), so they compare with
+    archive/results/E1 row for row: per vantage over all its records, the device-level rate with its interval, chance,
+    and the area under the ROC curve of the calibrated confidence; then the label shuffle of each vantage. T, the
+    identities a guess is among, is the cell's real devices plus fillers. Every run is loaded at once (F1's tables are
+    small)."""
+    from . import analyze as AN
+    from . import report as RP
+    cfg = config(cid, R)
+    spec = dict(key=f"R{R:g}", R=float(R), T=float(cfg.real_devices + cfg.decoy_sources))
+    rng = np.random.default_rng(_seed("e1style", cid, R))
+    have = set(recs[0]["vantages"])
+    rows = []
+    for label, v, took in RP.VANTAGES:
+        if v not in have:
+            continue
+        r = AN.metrics(recs, v, spec, rng, t=RP._table(recs, v, took), name=label)
+        rows.append(dict(kind="e1", cell=cid, R=R, vantage=label, rate=r["dev_accuracy"], lo=r["dev_ci_lo"], hi=r["dev_ci_hi"],
+                         chance=r["dev_random"], auc=r.get("auc"), auc_lo=r.get("auc_lo"), auc_hi=r.get("auc_hi"),
+                         decisions=int(r["n"]), right=int(r["dev_n_correct"]), stable=bool(r["stable"]), runs=len(recs)))
+    for label, v, _ in RP.VANTAGES:
+        if label == "First hop, content" or v not in have:
+            continue
+        t = AN.stack(recs, v)
+        a, lo, hi = RP._acc(t["dev_s_correct"], t["run"], rng)
+        chance = float(t["dev_s_rand"].sum() / t["dev_s_rand"].size)
+        rows.append(dict(kind="shuffle", cell=cid, R=R, vantage=label.replace("First hop, credential", "First hop"), rate=a,
+                         lo=lo, hi=hi, chance=chance, decisions=int(t["sub"].size), passed=bool(lo <= chance <= hi), runs=len(recs)))
+    return rows
+
+
+def _cell_rows_stream(out, name):
+    """The table rows of one raw file, streamed: no more than one run's record is held at a time. Pass 1 keeps each run's
+    small parts (identities, batches, classifier scores, vantage sums) and its terms of the temperature fit; pass 2
+    decides each run's groups. Every sum and bootstrap then runs over the runs in run order, as the all-at-once path's,
+    so the rows are the same bit for bit. A run recorded twice (a resumed run) counts once, from its last record, as in
+    runner.load."""
+    from . import reporte as RE
+    from . import runner as RN
+    p = RN.raw_path(out, name)
+    if not p.exists():
+        return []
+    try:
+        return _stream_rows(p)
+    except _Damaged as e:
+        print(f"{name}: the raw file cannot be streamed ({e}); reading it whole", flush=True)
+        RE._V.clear()
+        return cell_rows(out, name, stream=False)
+
+
+def _stream_rows(p):
+    from . import reporte as RE
+    occ, light, vsums, terms, head = {}, {}, {}, {}, None
+    for r in _stream(p):
+        run = int(r["run"])
+        occ[run] = occ.get(run, 0) + 1
+        if head is None:
+            head = (r["cell"], r["R"], tuple(r.get("obs", {})))
+        cid, R = head[0], head[1]
+        c = REG[cid]
+        light[run] = dict(run=run, identities=r["identities"], batches=r["batches"], classifier=r.get("classifier"),
+                          sim_seconds=r["sim_seconds"], score_seconds=r["score_seconds"], peak_rss_gb=r.get("peak_rss_gb", math.nan))
+        if c.kind == "vantages":
+            vsums[run] = _vantage_sums(r)
+        elif c.kind == "krecord":
+            for ob in {pl[0] for pl in _k_plan(c, R, head[2])}:
+                if ob != "volume":
+                    terms.setdefault(ob, {})[run] = RE.temperature_terms(r, ob)
+        RE._V.clear()
+    if head is None:
+        return []
+    cid, R = head[0], head[1]
+    c = REG[cid]
+    runs = sorted(light)
+    lights = [light[k] for k in runs]
+    rows = []
+    if c.kind == "vantages":
+        names = sorted({v for k in runs for v, _ in vsums[k]})
+        for v in names:
+            for sname in [s_ for (v_, s_) in vsums[runs[0]] if v_ == v]:
+                num = [vsums[k][(v, sname)][0] for k in runs]
+                den = [vsums[k][(v, sname)][1] for k in runs]
+                ch = [vsums[k][(v, sname)][2] for k in runs]
+                rate, lo, hi = _boot(num, den, _seed("v", cid, R, v, sname))
+                right = int(sum(num))
+                rows.append(dict(kind="vantage", cell=cid, R=R, vantage=v, subset=sname, rate=rate, lo=lo, hi=hi,
+                                 chance=sum(ch) / max(sum(den), 1), decisions=int(sum(den)), right=right,
+                                 stable=right >= 50 and int(sum(den)) - right >= 50, runs=len(runs)))
+        from . import runner as RN
+        recs = sorted(RN.load(p.parent.parent, p.name[:-len(".pkl.gz")]), key=lambda r: r["run"])
+        rows += _rows_e1style(recs, cid, R)
+        del recs
+    elif c.kind == "krecord":
+        o = c.opts
+        cfg = config(cid, R)
+        plan = _k_plan(c, R, head[2])
+        temps = {ob: ({0: 1.0, 1: 1.0} if ob == "volume" else RE.temperatures_from([terms[ob][k] for k in runs]))
+                 for ob in {pl[0] for pl in plan}}
+        groups = [("all", None, None)]
+        if o.get("groups"):
+            groups += [(n, s_, cut) for n, (s_, cut) in _group_sets(lights).items()]
+        acc = {}
+        seen = {}
+        for r in _stream(p):
+            run = int(r["run"])
+            seen[run] = seen.get(run, 0) + 1
+            if seen[run] != occ[run]:              # an earlier record of a run recorded again: the last one counts
+                continue
+            for ob, K, st, pur in plan:
+                for gname, sets, cut in groups:
+                    dev = None if sets is None else (lambda r_, sets=sets: sets[r_["run"]])
+                    per = RE.evaluate([r], ob, K, stride=st, purity=pur, pair=bool(o.get("pair")), temps=temps[ob],
+                                      devices=dev, purity_seed=PURITY_SEED)
+                    acc.setdefault((ob, K, st, pur, gname), {})[run] = per[0]
+            RE._V.clear()
+        for ob, K, st, pur in plan:
+            for gname, sets, cut in groups:
+                per = [acc[(ob, K, st, pur, gname)][k] for k in runs]
+                for q in per:
+                    q["K"] = K
+                r_ = dict(kind="krecord", cell=cid, R=R, observer=ob, K=K, stride=st, purity=pur, group=gname,
+                          **RE.row(per, 1, pair=bool(o.get("pair")), seed=_seed("k", cid, R, ob, K, st, pur, gname)))
+                if r_["decisions"] == 0:
+                    r_["not_run"] = (f"no device had {K * st} records in its {cfg.measure_s / 3600:.1f}-hour window"
+                                     + (f" in group {gname}" if gname != "all" else ""))
+                if cut:
+                    r_["cut_points_per_hour"] = cut
+                rows.append(r_)
+        if o.get("classifier"):
+            for v in FC.VANTAGES:
+                for sub_ in ("all", "real devices"):
+                    pr = []
+                    for x_ in lights:
+                        x = x_["classifier"][v]
+                        m = np.ones(x["label"].size, bool) if sub_ == "all" else x["real"] == 1
+                        pr.append((x["score"][m], x["label"][m]))
+                    a, lo, hi = FC.auc_boot(pr, _seed("auc", cid, R, v, sub_))
+                    rows.append(dict(kind="auc", cell=cid, R=R, vantage=v, subset=sub_, auc=a, lo=lo, hi=hi, chance=0.5,
+                                     units=int(sum(p_[0].size for p_ in pr)), decoys=int(sum(int(p_[1].sum()) for p_ in pr)),
+                                     runs=len(runs)))
+    rows += _rows_traffic(lights, cid, R)
+    rows.append(dict(kind="cost", cell=cid, R=R, runs=len(runs), sim_seconds=float(np.mean([x["sim_seconds"] for x in lights])),
+                     score_seconds=float(np.mean([x["score_seconds"] for x in lights])),
+                     peak_rss_gb=float(max(x["peak_rss_gb"] for x in lights))))
     cfg = config(cid, R)
     for r in rows:
         r.setdefault("population", chance_note(cfg))
@@ -868,6 +1078,20 @@ def render(rows, dry):
             for r in v:
                 L.append(f"| `{r['cell']}` | {r['R']:g} | {r['vantage']} | {r['subset']} | {_pct(r['rate'], r['lo'], r['hi'])}"
                          f"{'' if r['stable'] else ', unstable'} | {_pct(r['chance'])} | {r['decisions']:,} |")
+        e = [r for r in rs if r["kind"] == "e1"]
+        if e:
+            L.append("\n| Cell | R | Vantage (as E1) | Device named | Chance | ROC area of confidence | Decisions |\n"
+                     "|---|---|---|---|---|---|---|")
+            for r in e:
+                auc = f"{r['auc']:.3f} [{r['auc_lo']:.3f}, {r['auc_hi']:.3f}]" if r.get("auc") is not None and np.isfinite(r["auc"]) else "n/a"
+                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['vantage']} | {_pct(r['rate'], r['lo'], r['hi'])}"
+                         f"{'' if r['stable'] else ', unstable'} | {_pct(r['chance'])} | {auc} | {r['decisions']:,} |")
+        sh = [r for r in rs if r["kind"] == "shuffle"]
+        if sh:
+            L.append("\n| Cell | R | Label shuffle | Device named | Chance | Inside |\n|---|---|---|---|---|---|")
+            for r in sh:
+                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['vantage']} | {_pct(r['rate'], r['lo'], r['hi'])} | {_pct(r['chance'])} | "
+                         f"{'yes' if r['passed'] else 'no'} |")
         k = [r for r in rs if r["kind"] == "krecord"]
         if k:
             L.append("\n| Cell | R | Observer | K | Stride | Purity | Group | Named | Chance | Decisions |\n"
