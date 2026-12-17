@@ -107,6 +107,75 @@ These are proposals. Each experiment's own prompt sets its runs per cell. The pr
 
 Limits found:
 
-- E1's two content-hold controls dominate F1. Their device holds average 2 hours, so a record's candidate band spans hours of packets. A run takes 5 to 10 minutes at R = 1. At R = 100 some runs pass 30 minutes. They were not run at R = 300. The F1 R = 300 line uses an estimate of about an hour per run for them.
-- F2 at R = 100 writes 137 MB of raw output per run, and its tables needed 6 GB for 2 runs. The cause is the capture-aware observer and the oracle with 6 partials over a 20-hour window. At 400 runs this does not fit, so it needs a change before F2's run.
+- E1's two content-hold controls dominate F1. Their device holds average 2 hours, so a record's candidate band spans hours of packets. A run takes 5 to 10 minutes at R = 1. At R = 100 some runs pass 30 minutes. They were not run at R = 300. Sam's decision: they run at R = 1 and 100 only (see below).
+- F2 at R = 100 writes 137 MB of raw output per run, and its tables needed 6 GB for 2 runs. The cause is the capture-aware observer and the oracle with 6 partials over a 20-hour window. Sam's decision: the tables stream (see below).
 - F6 with 501 identities peaks at 4.6 GB per worker, so it runs on at most 3 workers in 16 GB.
+
+## Sam's decisions after the stage report
+
+1. **F2 at R = 100: the tables stream.** Every table is built by reading its raw file run by run, twice (`sna/f.py`, `_cell_rows_stream`). No more than one run's record is in memory. Every sum and bootstrap runs in run order, so the rows equal those of the all-at-once build bit for bit. A test checks this on a small case of each table kind. On the smoke run's F2 R = 100 file, the streamed rows equal the earlier ones and the peak fell from 6.0 to 3.4 GB. Streaming takes about 1.6 times as long. Capture ids are stored as int32, which cuts the raw file by about a third. The capture-aware observer and the oracle stay.
+2. **E1's two content-hold controls** (`F1_ctl_first_relay_content`, `F1_ctl_first_relay_f`) run at R = 1 and R = 100 only. They are removed at R = 300 from the registry.
+3. **No archive tags or branches.** Everything lives on `main`, and the `archive/` folder is the archive. The C and E files were moved into `archive/` as Sam chose (`archive/ARCHIVE.md`).
+4. **Raw outputs** stay where they are: the gitignored `raw/` and `models/` folders of each round live under `results/<round>/` on the machine that ran it.
+
+## Open decisions (still pending)
+
+- Partial count. Default: fixed 6.
+- Partial drop point. Default: `later`.
+- Batch cut-off. Default: a record publishes at the first hour mark at or after its finalization.
+
+## Run schedule
+
+Hours are wall hours on this 4-core cloud container with 16 GB, from the smoke run's per-run costs. Each row adds up three parts:
+
+- **runs:** worker seconds over the workers;
+- **models:** built once, serially;
+- **tables:** streamed, one process at a time.
+
+Table hours are an upper bound for the small cells: the smoke run timed them at about 1 s for 2 runs, mostly process start-up. Peak memory is the larger of a run's and the table build's.
+
+| Experiment | R | Cells | Runs per cell | Hours: runs | Hours: tables | Hours: total | Peak memory | Workers |
+|---|---|---|---|---|---|---|---|---|
+| F1 | 1 | 7 | 100 | 7.4 | 0.2 | 7.6 | 1.3 GB | 4 |
+| F1 | 100 | 7 | 100 | 5.6 | 0.2 | 5.8 | 0.9 GB | 4 |
+| F1 | 300 | 5 | Sam picks: 18, 30, 50 or 100 | 1.9, 3.2, 5.3 or 10.7 | under 0.1 | 1.9 to 10.7 | 1.3 GB | 4 |
+| F2 | 1 | 2 | 400 | 0.1 | 0.5 | 0.8 | 1.0 GB | 4 |
+| F2 | 100 | 2 | 100 (20-hour window) | 0.2 | 13.9 | 14.1 | 6.0 GB | 4 |
+| F3 | 1 | 15 | 400 | 2.1 | 1.3 | 4.4 | 1.2 GB | 4 |
+| F3 | 100 | 15 | 400 | 3.5 | 3.4 | 6.9 | 0.4 GB | 4 |
+| F4 | 1 | 1 | 400 | 0.1 | 1.2 | 1.3 | 1.0 GB | 4 |
+| F4 | 100 | 1 | 400 | 0.1 | 0.3 | 0.3 | 0.3 GB | 4 |
+| F6 | 1 | 8 | 400 | 1.4 | 3.3 | 5.2 | 4.6 GB | 3 |
+| F6 | 100 (estimate only, not in the registry) | 8 | 400 | about 4 | about 3 | about 7 | 8 to 10 GB | 2 |
+| F7 | 1 | 6 | 400 | 0.3 | 0.5 | 0.8 | 1.0 GB | 4 |
+| F7 | 100 | 6 | 400 | 0.2 | 0.5 | 0.7 | 0.3 GB | 4 |
+| F9 | 1 | 1 | 400 | 0.1 | 0.1 | 0.2 | 1.1 GB | 4 |
+| F9 | 100 | 1 | 400 | 0.1 | 0.1 | 0.2 | 0.4 GB | 4 |
+| F10 | 100 | 2 | 400 | under 0.1 | 0.2 | 0.2 | 0.2 GB | 4 |
+| F11 | 1 | 1 | 400 | under 0.1 | 0.1 | 0.1 | 1.0 GB | 4 |
+| F11 | 100 | 1 | 400 | 0.2 | 0.2 | 0.4 | 0.6 GB | 4 |
+| F12 | 1 | 7 | 400 | 0.3 | 0.6 | 1.4 | 1.0 GB | 4 |
+| F12 | 100 | 7 | 400 | 0.2 | 1.0 | 1.2 | 0.4 GB | 4 |
+
+**Total.**
+
+- The registry, without F1 at R = 300: 51.6 hours.
+- With F1 at R = 300: 53.5 hours at 18 runs, 54.8 at 30, 56.9 at 50 and 62.3 at 100.
+- F6 at R = 100 would add about 7 hours if it is added.
+
+**F1 at R = 300.** The headline cells are main, the W0 bridge, mechanism-off W0, no holds and the credential-path control. Their worker seconds per run of all five come to 1,537. The passive observer's interval at R = 300 is expected to be about this wide:
+
+| Runs per cell | Hours | Expected interval width |
+|---|---|---|
+| 18 | 1.9 | ±0.23 points (0.45 wide) |
+| 30 | 3.2 | ±0.18 points (0.35 wide) |
+| 50 | 5.3 | ±0.14 points (0.27 wide) |
+| 100 | 10.7 | ±0.10 points (0.19 wide) |
+
+The widths assume a rate near 2% (the smoke run gave 2.07%) and about 846 scored records per run. E1 at R = 300 had an interval 0.18 points wide at 100 runs with a rate of 1.41%.
+
+**F2 at R = 100.** At 100 runs it holds about 9 GB of raw output. Its tables take about 6 minutes per run in one process, so they can run beside the next experiment's runs. Fewer runs cut both in proportion: 50 runs gives 7 hours of tables.
+
+**F6 at R = 100 (estimate only).** These are the same eight cells as at R = 1, with about 100 real devices and the fillers changed as at R = 1: 100, 200 and 500 fillers, and filler shares of 90%, 50% and 10%. The estimate scales F2's mechanism-off R = 100 cost (5 s a run at 206 identities over 20 hours, no capture observer) by the identities of each cell. It is not in the registry.
+
+**Suggested order.** F1 (R = 1 and 100, then R = 300), F4, F2 (its R = 100 tables run beside F3), F3, F11, F10, F6, F12, F7, F9. F5 is a design note.
