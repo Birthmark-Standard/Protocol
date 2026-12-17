@@ -1,0 +1,156 @@
+{
+ "F1_ctl_first_relay_content|R1": {
+  "runs": 30,
+  "sim_seconds": 1.7289110501607259,
+  "score_seconds": 680.5889601786931,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_ctl_first_relay_content__R1  7 s  peak memory 0.23 GB"
+ },
+ "F1_ctl_first_relay_content|R100": {
+  "runs": 5,
+  "sim_seconds": 0.7341716289520264,
+  "score_seconds": 2831.182412099838,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_ctl_first_relay_content__R100  2 s  peak memory 0.13 GB"
+ },
+ "F1_ctl_first_relay_cred|R1": {
+  "runs": 30,
+  "sim_seconds": 1.3232296228408813,
+  "score_seconds": 35.54486076037089,
+  "run_peak_rss_gb": 1.548804,
+  "tables": "f__F1_ctl_first_relay_cred__R1  6 s  peak memory 0.22 GB"
+ },
+ "F1_ctl_first_relay_cred|R100": {
+  "runs": 6,
+  "sim_seconds": 0.24498109022776285,
+  "score_seconds": 73.96504890918732,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_ctl_first_relay_cred__R100  2 s  peak memory 0.14 GB"
+ },
+ "F1_ctl_first_relay_cred|R300": {
+  "runs": 6,
+  "sim_seconds": 0.38080565134684247,
+  "score_seconds": 468.2488112449646,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_ctl_first_relay_cred__R300  3 s  peak memory 0.21 GB"
+ },
+ "F1_ctl_first_relay_f|R1": {
+  "runs": 30,
+  "sim_seconds": 1.612636152903239,
+  "score_seconds": 665.703551197052,
+  "run_peak_rss_gb": 1.548804,
+  "tables": "f__F1_ctl_first_relay_f__R1  7 s  peak memory 0.23 GB"
+ },
+ "F1_ctl_first_relay_f|R100": {
+  "runs": 5,
+  "sim_seconds": 0.7038273811340332,
+  "score_seconds": 2646.9635523796082,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_ctl_first_relay_f__R100  2 s  peak memory 0.13 GB"
+ },
+ "F1_ctl_no_holds|R1": {
+  "runs": 30,
+  "sim_seconds": 1.2540844519933065,
+  "score_seconds": 9.437165554364523,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_ctl_no_holds__R1  5 s  peak memory 0.22 GB"
+ },
+ "F1_ctl_no_holds|R100": {
+  "runs": 6,
+  "sim_seconds": 0.16614381472269693,
+  "score_seconds": 8.934631864229837,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_ctl_no_holds__R100  2 s  peak memory 0.13 GB"
+ },
+ "F1_ctl_no_holds|R300": {
+  "runs": 6,
+  "sim_seconds": 0.23053904374440512,
+  "score_seconds": 48.03399725755056,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_ctl_no_holds__R300  2 s  peak memory 0.20 GB"
+ },
+ "F1_main|R1": {
+  "runs": 30,
+  "sim_seconds": 1.659911839167277,
+  "score_seconds": 36.45059289932251,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_main__R1  6 s  peak memory 0.22 GB"
+ },
+ "F1_main|R100": {
+  "runs": 6,
+  "sim_seconds": 0.2695852915445964,
+  "score_seconds": 62.6845885515213,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_main__R100  2 s  peak memory 0.14 GB"
+ },
+ "F1_main|R300": {
+  "runs": 6,
+  "sim_seconds": 0.4015056292215983,
+  "score_seconds": 401.4020793437958,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_main__R300  3 s  peak memory 0.20 GB"
+ },
+ "F1_off_mixed|R1": {
+  "runs": 30,
+  "sim_seconds": 1.2881776014963786,
+  "score_seconds": 11.290609049797059,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_off_mixed__R1  9 s  peak memory 0.23 GB"
+ },
+ "F1_off_mixed|R100": {
+  "runs": 6,
+  "sim_seconds": 0.1921811898549398,
+  "score_seconds": 16.889588673909504,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_off_mixed__R100  3 s  peak memory 0.15 GB"
+ },
+ "F1_off_mixed|R300": {
+  "runs": 6,
+  "sim_seconds": 0.2196145455042521,
+  "score_seconds": 69.47962347666423,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_off_mixed__R300  5 s  peak memory 0.20 GB"
+ },
+ "F1_off_w0|R1": {
+  "runs": 30,
+  "sim_seconds": 1.2893561999003091,
+  "score_seconds": 11.819524614016215,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_off_w0__R1  9 s  peak memory 0.24 GB"
+ },
+ "F1_off_w0|R100": {
+  "runs": 6,
+  "sim_seconds": 0.15397743384043375,
+  "score_seconds": 13.564677039782206,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_off_w0__R100  3 s  peak memory 0.14 GB"
+ },
+ "F1_off_w0|R300": {
+  "runs": 6,
+  "sim_seconds": 0.22368057568868002,
+  "score_seconds": 93.76339383920033,
+  "run_peak_rss_gb": 3.434512,
+  "tables": "f__F1_off_w0__R300  6 s  peak memory 0.23 GB"
+ },
+ "F1_w0_bridge|R1": {
+  "runs": 30,
+  "sim_seconds": 1.5239201068878174,
+  "score_seconds": 31.46590138276418,
+  "run_peak_rss_gb": 1.552856,
+  "tables": "f__F1_w0_bridge__R1  7 s  peak memory 0.24 GB"
+ },
+ "F1_w0_bridge|R100": {
+  "runs": 6,
+  "sim_seconds": 0.23475130399068198,
+  "score_seconds": 56.43329564730326,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_w0_bridge__R100  2 s  peak memory 0.14 GB"
+ },
+ "F1_w0_bridge|R300": {
+  "runs": 6,
+  "sim_seconds": 0.4057867129643758,
+  "score_seconds": 437.4558555285136,
+  "run_peak_rss_gb": 3.798428,
+  "tables": "f__F1_w0_bridge__R300  3 s  peak memory 0.23 GB"
+ }
+}

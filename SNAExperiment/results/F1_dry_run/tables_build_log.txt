@@ -1,0 +1,23 @@
+Tables, one cell per process: seconds and peak memory.
+f__F1_ctl_first_relay_content__R1  7 s  peak memory 0.23 GB
+f__F1_ctl_first_relay_content__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_first_relay_cred__R1  6 s  peak memory 0.22 GB
+f__F1_ctl_first_relay_cred__R100  2 s  peak memory 0.14 GB
+f__F1_ctl_first_relay_cred__R300  3 s  peak memory 0.21 GB
+f__F1_ctl_first_relay_f__R1  7 s  peak memory 0.23 GB
+f__F1_ctl_first_relay_f__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_no_holds__R1  5 s  peak memory 0.22 GB
+f__F1_ctl_no_holds__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_no_holds__R300  2 s  peak memory 0.20 GB
+f__F1_main__R1  6 s  peak memory 0.22 GB
+f__F1_main__R100  2 s  peak memory 0.14 GB
+f__F1_main__R300  3 s  peak memory 0.20 GB
+f__F1_off_mixed__R1  9 s  peak memory 0.23 GB
+f__F1_off_mixed__R100  3 s  peak memory 0.15 GB
+f__F1_off_mixed__R300  5 s  peak memory 0.20 GB
+f__F1_off_w0__R1  9 s  peak memory 0.24 GB
+f__F1_off_w0__R100  3 s  peak memory 0.14 GB
+f__F1_off_w0__R300  6 s  peak memory 0.23 GB
+f__F1_w0_bridge__R1  7 s  peak memory 0.24 GB
+f__F1_w0_bridge__R100  2 s  peak memory 0.14 GB
+f__F1_w0_bridge__R300  3 s  peak memory 0.23 GB
