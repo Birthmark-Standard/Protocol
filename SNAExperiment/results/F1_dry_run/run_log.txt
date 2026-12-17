@@ -23,3 +23,56 @@ f: 156/240 runs, 115.6 min elapsed, ETA 62.3 min
 f: 168/240 runs, 121.2 min elapsed, ETA 51.9 min
 f: 180/240 runs, 129.5 min elapsed, ETA 43.2 min
 f: 192/240 runs, 142.1 min elapsed, ETA 35.5 min
+f: 204/240 runs, 150.7 min elapsed, ETA 26.6 min
+f: 216/240 runs, 159.2 min elapsed, ETA 17.7 min
+f: 228/240 runs, 164.7 min elapsed, ETA 8.7 min
+f: 240/240 runs, 200.1 min elapsed, ETA 0.0 min
+models (F, timing_98e000f75441c7c5): 20 s
+models (F, timing_d03428edb6f17bcc): 18 s
+models (F, timing_fb71ce22ec402c14): 17 s
+models (F, timing_aece02ad10418b3c): 14 s
+models (F, timing_3b1f09382d3e9aeb): 14 s
+models (F, timing_25291c6dffc16832): 17 s
+f: 84 runs on 4 workers
+f: 4/84 runs, 1.5 min elapsed, ETA 30.9 min
+f: 8/84 runs, 5.6 min elapsed, ETA 52.8 min
+f: 12/84 runs, 20.8 min elapsed, ETA 125.0 min
+f: 16/84 runs, 28.2 min elapsed, ETA 119.7 min
+f: 20/84 runs, 29.9 min elapsed, ETA 95.5 min
+f: 24/84 runs, 31.1 min elapsed, ETA 77.8 min
+f: 28/84 runs, 38.2 min elapsed, ETA 76.4 min
+f: 32/84 runs, 41.0 min elapsed, ETA 66.7 min
+f: 36/84 runs, 43.5 min elapsed, ETA 58.0 min
+f: 40/84 runs, 101.3 min elapsed, ETA 111.4 min
+f: 44/84 runs, 107.0 min elapsed, ETA 97.3 min
+f: 48/84 runs, 109.2 min elapsed, ETA 81.9 min
+f: 52/84 runs, 115.1 min elapsed, ETA 70.8 min
+f: 56/84 runs, 119.2 min elapsed, ETA 59.6 min
+f: 60/84 runs, 123.7 min elapsed, ETA 49.5 min
+f: 64/84 runs, 125.8 min elapsed, ETA 39.3 min
+f: 68/84 runs, 137.9 min elapsed, ETA 32.5 min
+f: 72/84 runs, 146.6 min elapsed, ETA 24.4 min
+f: 76/84 runs, 149.4 min elapsed, ETA 15.7 min
+f: 80/84 runs, 157.3 min elapsed, ETA 7.9 min
+f__F1_ctl_first_relay_content__R1  7 s  peak memory 0.23 GB
+f__F1_ctl_first_relay_content__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_first_relay_cred__R1  6 s  peak memory 0.22 GB
+f__F1_ctl_first_relay_cred__R100  2 s  peak memory 0.14 GB
+f__F1_ctl_first_relay_cred__R300  3 s  peak memory 0.21 GB
+f__F1_ctl_first_relay_f__R1  7 s  peak memory 0.23 GB
+f__F1_ctl_first_relay_f__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_no_holds__R1  5 s  peak memory 0.22 GB
+f__F1_ctl_no_holds__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_no_holds__R300  2 s  peak memory 0.20 GB
+f__F1_main__R1  6 s  peak memory 0.22 GB
+f__F1_main__R100  2 s  peak memory 0.14 GB
+f__F1_main__R300  3 s  peak memory 0.20 GB
+f__F1_off_mixed__R1  9 s  peak memory 0.23 GB
+f__F1_off_mixed__R100  3 s  peak memory 0.15 GB
+f__F1_off_mixed__R300  5 s  peak memory 0.20 GB
+f__F1_off_w0__R1  9 s  peak memory 0.24 GB
+f__F1_off_w0__R100  3 s  peak memory 0.14 GB
+f__F1_off_w0__R300  6 s  peak memory 0.23 GB
+f__F1_w0_bridge__R1  7 s  peak memory 0.24 GB
+f__F1_w0_bridge__R100  2 s  peak memory 0.14 GB
+f__F1_w0_bridge__R300  3 s  peak memory 0.23 GB
