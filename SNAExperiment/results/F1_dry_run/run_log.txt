@@ -1,0 +1,9 @@
+models (F, timing_912455df9553b195): 27 s
+models (F, timing_5bb22de5c264d8f5): 25 s
+models (F, timing_a2ee1e976b76ddce): 19 s
+models (F, timing_8e0d28d953172111): 19 s
+models (F, timing_c2d6902f862f8a4b): 19 s
+models (F, timing_67508dff9b0b2100): 19 s
+models (F, timing_2d271723ffdbe516): 24 s
+models (F, timing_a01e869cd03d7aea): 22 s
+f: 240 runs on 4 workers
