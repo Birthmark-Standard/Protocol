@@ -43,3 +43,8 @@ f: 24/84 runs, 31.1 min elapsed, ETA 77.8 min
 f: 28/84 runs, 38.2 min elapsed, ETA 76.4 min
 f: 32/84 runs, 41.0 min elapsed, ETA 66.7 min
 f: 36/84 runs, 43.5 min elapsed, ETA 58.0 min
+f: 40/84 runs, 101.3 min elapsed, ETA 111.4 min
+f: 44/84 runs, 107.0 min elapsed, ETA 97.3 min
+f: 48/84 runs, 109.2 min elapsed, ETA 81.9 min
+f: 52/84 runs, 115.1 min elapsed, ETA 70.8 min
+f: 56/84 runs, 119.2 min elapsed, ETA 59.6 min
