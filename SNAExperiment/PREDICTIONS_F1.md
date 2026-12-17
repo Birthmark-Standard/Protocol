@@ -837,3 +837,16 @@ The full-run counts are those of the schedule:
 - **The label shuffle sits below chance under the hourly batch.** A likely reason, not tested: chance counts the identities with a packet in the record's band. The shuffled pick follows the permuted label of the strongest source, so it is right about 1 in L times, where L is every identity. That is below 1 / (feasible identities) when not every identity is in the band. E1 had no batch.
 - **The two content-hold controls at R = 100** have single runs that pass an hour, so their cost is not predictable from the smoke run.
 
+
+## Addendum: supplementary rows for items 5 and 6, and item 1's reference
+
+This section was appended after the dry run. Items 5 and 6 were worded too broadly. Item 5 uses an absolute 2-point gap. Item 6 covers every cell, including controls that leak by design. The items stand as written and are judged as written.
+
+The full-run tables add two kinds of supplementary rows. They do not replace the judged rows.
+
+- **Item 5, relative boost.** For each cell and R, the best vantage's rate divided by the passive observer's. In E1's main run it was about 1.17: the content server, 5.05% against 4.30% at R = 1. In the dry run, `F1_main` at R = 1 gave 1.36: the content server, 9.26% against 6.83%.
+- **Item 6, split.** For each R, the stable rows with an ROC area above 0.60, counted separately for `F1_main` and for the control cells. In the dry run:
+  - `F1_main`: 0 of 8 at R = 1, 0 of 8 at R = 100, 1 of 8 at R = 300.
+  - Controls: 1 of 32 at R = 1, 9 of 28 at R = 100, 15 of 16 at R = 300.
+
+**Item 1's reference.** The passive observer's R = 1 clause uses `REFERENCE_R1`, 4.21% to 5.18% (C2's passive observer). E1's own interval at R = 1 is 3.86% to 4.74%. Both parts stay judged.

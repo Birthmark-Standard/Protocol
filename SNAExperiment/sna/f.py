@@ -891,14 +891,84 @@ def _rows_e1style(recs, cid, R):
         rows.append(dict(kind="e1", cell=cid, R=R, vantage=label, rate=r["dev_accuracy"], lo=r["dev_ci_lo"], hi=r["dev_ci_hi"],
                          chance=r["dev_random"], auc=r.get("auc"), auc_lo=r.get("auc_lo"), auc_hi=r.get("auc_hi"),
                          decisions=int(r["n"]), right=int(r["dev_n_correct"]), stable=bool(r["stable"]), runs=len(recs)))
+    rows += _shuffle_rows(recs, cid, R, rng, have)
+    rows += _e1_group_rows(recs, cid, R, spec, rng, have)
+    return rows
+
+
+SHUFFLE_CHECK = "bootstrap"    # how the label shuffle is judged: "bootstrap" (as E1) or "permutation" (FPLAN.md, A1)
+
+
+def _shuffle_rows(recs, cid, R, rng, have):
+    """The label shuffle of each vantage. bootstrap (the default, as E1's report): the shuffled rate under the one
+    permutation of each run, its interval resampling whole runs, against the mean of the per-record chance. permutation:
+    the observer's shuffled rate against its permutation distribution: the stored shuffle test's 200 permutations per run,
+    summed over runs, give the cell's rate under each permutation set; the comparator is its exact mean (per record with a
+    pick, one over the run's identities), and the shuffle passes when the rate lies inside the 2.5 to 97.5 percentiles.
+    No permutation draws are stored for the other vantages: they get the exact comparator and no pass or fail."""
+    from . import analyze as AN
+    from . import report as RP
+    rows = []
+    st = [r.get("shuffle_test") for r in recs]
     for label, v, _ in RP.VANTAGES:
         if label == "First hop, content" or v not in have:
             continue
         t = AN.stack(recs, v)
         a, lo, hi = RP._acc(t["dev_s_correct"], t["run"], rng)
         chance = float(t["dev_s_rand"].sum() / t["dev_s_rand"].size)
-        rows.append(dict(kind="shuffle", cell=cid, R=R, vantage=label.replace("First hop, credential", "First hop"), rate=a,
-                         lo=lo, hi=hi, chance=chance, decisions=int(t["sub"].size), passed=bool(lo <= chance <= hi), runs=len(recs)))
+        name = label.replace("First hop, credential", "First hop")
+        row = dict(kind="shuffle", cell=cid, R=R, vantage=name, rate=a, lo=lo, hi=hi, chance=chance,
+                   decisions=int(t["sub"].size), passed=bool(lo <= chance <= hi), runs=len(recs))
+        if SHUFFLE_CHECK == "permutation" and all(x is not None for x in st):
+            n = t["sub"].size
+            L = {int(r["run"]): float(s_["L"]) for r, s_ in zip(recs, st)}
+            if v == "observer":
+                ck = np.array([s_["correct_k"] for s_ in st], float)
+                nn = float(sum(s_["n"] for s_ in st))
+                perm = ck.sum(0) / nn
+                exact = float(sum(s_["exact_correct"] for s_ in st) / nn)
+                plo, phi = (float(x) for x in np.percentile(perm, [2.5, 97.5]))
+                row.update(check="permutation", chance=exact, lo=plo, hi=phi, passed=bool(plo <= a <= phi),
+                           permutations=int(ck.shape[1]))
+            else:
+                has = (t["dev_n_feas"] > 0).astype(float)
+                exact = float(sum(has[t["run"] == k].sum() / L[k] for k in L) / max(n, 1))
+                row.update(check="permutation (no draws stored: comparator only)", chance=exact, lo=float("nan"),
+                           hi=float("nan"), passed=None)
+        rows.append(row)
+    return rows
+
+
+def _e1_group_rows(recs, cid, R, spec, rng, have):
+    """F1 at R = 1: each vantage's rate by the real device's realized-rate tertile and by sessions, with the grouping
+    code of F2 (_group_sets). At R = 1 a run has one real device, so a group is a set of runs. At R = 100 and 300 the
+    vantage tables do not store each record's device label, so no groups are built there."""
+    from . import analyze as AN
+    from . import report as RP
+    if int(R) != 1 or not all("identities" in r for r in recs):
+        return []
+    lights = []
+    for r in recs:
+        idt = dict(r["identities"])
+        idt["label"] = idt["id"]                  # one real device a run: its own id stands for its tied label
+        lights.append(dict(run=r["run"], identities=idt))
+    rows = []
+    for gname, (sets, cut) in _group_sets(lights).items():
+        sub = [r for r in recs if sets[r["run"]]]
+        for label, v, took in RP.VANTAGES:
+            if v not in have:
+                continue
+            if not sub:
+                rows.append(dict(kind="e1_group", cell=cid, R=R, vantage=label, group=gname, runs=0, rate=float("nan"),
+                                 lo=float("nan"), hi=float("nan"), chance=float("nan"), decisions=0, right=0, stable=False,
+                                 cut_points_per_hour=cut))
+                continue
+            m = AN.metrics(sub, v, spec, rng, t=RP._table(sub, v, took), name=label)
+            rows.append(dict(kind="e1_group", cell=cid, R=R, vantage=label, group=gname, runs=len(sub),
+                             rate=m.get("dev_accuracy", float("nan")), lo=m.get("dev_ci_lo", float("nan")),
+                             hi=m.get("dev_ci_hi", float("nan")), chance=m.get("dev_random", float("nan")),
+                             decisions=int(m["n"]), right=int(m.get("dev_n_correct", 0)), stable=bool(m.get("stable", False)),
+                             cut_points_per_hour=cut))
     return rows
 
 
@@ -1021,35 +1091,63 @@ def _stream_rows(p):
     return rows
 
 
-def write_tables(out):
-    """The tables, one cell at a time, each in its own process; the time and peak memory of each are logged."""
+def write_tables(out, shuffle_check="bootstrap"):
+    """The tables, one cell at a time, each in its own process; the time and peak memory of each are logged. A shuffle
+    check other than the default writes its tables next to the default ones (suffix _shuffle_<check>), never over them."""
     out = Path(out)
-    rows_dir = out / "tables"
+    sfx = "" if shuffle_check == "bootstrap" else f"_shuffle_{shuffle_check}"
+    rows_dir = out / f"tables{sfx}"
     rows_dir.mkdir(parents=True, exist_ok=True)
     log = []
     names = sorted(p.name[:-len(".pkl.gz")] for p in (out / "raw").glob("f__*.pkl.gz"))
     for name in names:
         t = time.time()
-        res = subprocess.run([sys.executable, "-m", "sna.f", "rows", "--out", str(out), "--name", name],
+        res = subprocess.run([sys.executable, "-m", "sna.f", "rows", "--out", str(out), "--name", name,
+                              "--shuffle-check", shuffle_check],
                              cwd=str(ROOT), capture_output=True, text=True)
         if res.returncode != 0:
             raise SystemExit(f"tables of {name} failed:\n{res.stderr[-3000:]}")
         peak = res.stdout.strip().splitlines()[-1]
         log.append(f"{name}  {time.time() - t:.0f} s  {peak}")
         print(log[-1], flush=True)
-    (out / "tables_build_log.txt").write_text("Tables, one cell per process: seconds and peak memory.\n" + "\n".join(log) + "\n")
+    (out / f"tables_build_log{sfx}.txt").write_text("Tables, one cell per process: seconds and peak memory.\n" + "\n".join(log) + "\n")
     rows = []
     for name in names:
         p = rows_dir / f"{name}.json"
         if p.exists():
             rows += json.loads(p.read_text())
+    rows += f1_supplementary(rows)
     info = _info(out)
-    (out / "TABLES_F.json").write_text(json.dumps(rows, indent=1, default=str))
-    (out / "TABLES_F.md").write_text(render(rows, info.get("seed_set") == SEED_SETS[1]))
+    (out / f"TABLES_F{sfx}.json").write_text(json.dumps(rows, indent=1, default=str))
+    (out / f"TABLES_F{sfx}.md").write_text(render(rows, info.get("seed_set") == SEED_SETS[1]))
+    if sfx:
+        return
     build = {ln.split()[0]: ln for ln in log}
     (out / "costs.json").write_text(json.dumps({f"{r['cell']}|R{r['R']:g}": dict(
         runs=r["runs"], sim_seconds=r["sim_seconds"], score_seconds=r["score_seconds"], run_peak_rss_gb=r["peak_rss_gb"],
         tables=build.get(rec_name(r["cell"], r["R"]), "")) for r in rows if r["kind"] == "cost"}, indent=1))
+
+
+def f1_supplementary(rows):
+    """Supplementary F1 rows (PREDICTIONS_F1.md, the section on items 5 and 6). They do not replace the judged rows.
+    Item 5: per cell and R, the best vantage's rate divided by the passive observer's (E1's main run: about 1.17).
+    Item 6: per R, the stable rows with an ROC area above 0.60, counted for F1_main and for the control cells apart."""
+    e = [r for r in rows if r["kind"] == "e1" and REG[r["cell"]].exp == "F1"]
+    out = []
+    for cid, R in sorted({(r["cell"], r["R"]) for r in e}):
+        cr = {r["vantage"]: r for r in e if r["cell"] == cid and r["R"] == R}
+        pas = cr.get("Passive observer")
+        if pas is None or not pas["rate"]:
+            continue
+        best = max(cr.values(), key=lambda r: r["rate"])
+        out.append(dict(kind="f1_boost", cell=cid, R=R, best=best["vantage"], best_rate=best["rate"], passive=pas["rate"],
+                        ratio=best["rate"] / pas["rate"]))
+    for R in sorted({r["R"] for r in e}):
+        for part, sel in (("F1_main", lambda c: c == "F1_main"), ("controls", lambda c: c.startswith("F1_ctl_"))):
+            rr = [r for r in e if r["R"] == R and sel(r["cell"]) and r.get("auc") is not None and r["stable"]]
+            out.append(dict(kind="f1_auc_split", cell="F1_main" if part == "F1_main" else "F1_ctl_no_holds", part=part, R=R,
+                            measurable=len(rr), above=sum(1 for r in rr if r["auc"] > 0.60)))
+    return out
 
 
 def _pct(x, lo=None, hi=None):
@@ -1089,10 +1187,35 @@ def render(rows, dry):
                          f"{'' if r['stable'] else ', unstable'} | {_pct(r['chance'])} | {auc} | {r['decisions']:,} |")
         sh = [r for r in rs if r["kind"] == "shuffle"]
         if sh:
-            L.append("\n| Cell | R | Label shuffle | Device named | Chance | Inside |\n|---|---|---|---|---|---|")
+            perm = any(r.get("check") for r in sh)
+            if perm:
+                L.append("\nLabel shuffle judged against its permutation distribution: the observer's interval is the 2.5 to 97.5 "
+                         "percentiles of the cell's rate over 200 stored permutation sets, the comparator its exact mean.")
+            L.append("\n| Cell | R | Label shuffle | Device named | Interval | Comparator | Inside |\n|---|---|---|---|---|---|---|")
             for r in sh:
-                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['vantage']} | {_pct(r['rate'], r['lo'], r['hi'])} | {_pct(r['chance'])} | "
-                         f"{'yes' if r['passed'] else 'no'} |")
+                inside = "not judged" if r["passed"] is None else ("yes" if r["passed"] else "no")
+                ivl = f"[{_pct(r['lo'])}, {_pct(r['hi'])}]" if np.isfinite(r["lo"]) else "none"
+                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['vantage']} | {_pct(r['rate'])} | {ivl} | {_pct(r['chance'])} | {inside} |")
+        eg = [r for r in rs if r["kind"] == "e1_group"]
+        if eg:
+            L.append("\n| Cell | R | Group (real device) | Runs | Vantage | Device named | Chance | Decisions |\n"
+                     "|---|---|---|---|---|---|---|---|")
+            for r in eg:
+                val = "no runs" if not r["runs"] else _pct(r["rate"], r["lo"], r["hi"]) + ("" if r["stable"] else ", unstable")
+                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['group']} | {r['runs']} | {r['vantage']} | {val} | {_pct(r['chance'])} | "
+                         f"{r['decisions']:,} |")
+        fb = [r for r in rs if r["kind"] == "f1_boost"]
+        if fb:
+            L.append("\nSupplementary (item 5): the best vantage against the passive observer.\n\n"
+                     "| Cell | R | Best vantage | Its rate | Passive observer | Ratio |\n|---|---|---|---|---|---|")
+            for r in fb:
+                L.append(f"| `{r['cell']}` | {r['R']:g} | {r['best']} | {_pct(r['best_rate'])} | {_pct(r['passive'])} | {r['ratio']:.2f} |")
+        fa = [r for r in rs if r["kind"] == "f1_auc_split"]
+        if fa:
+            L.append("\nSupplementary (item 6): stable rows with an ROC area above 0.60.\n\n"
+                     "| R | Cells | Measurable rows | Above 0.60 |\n|---|---|---|---|")
+            for r in fa:
+                L.append(f"| {r['R']:g} | {r['part']} | {r['measurable']} | {r['above']} |")
         k = [r for r in rs if r["kind"] == "krecord"]
         if k:
             L.append("\n| Cell | R | Observer | K | Stride | Purity | Group | Named | Chance | Decisions |\n"
@@ -1151,19 +1274,24 @@ def main(argv=None):
     ap.add_argument("--tables", action="store_true", help="only rewrite the tables from the raw files")
     ap.add_argument("--no-tables", action="store_true", help="run without writing the tables (write them later with --tables)")
     ap.add_argument("--name", help="rows: the raw file")
+    ap.add_argument("--shuffle-check", default="bootstrap", choices=("bootstrap", "permutation"),
+                    help="how the label shuffle is judged (default: bootstrap, as E1)")
     a = ap.parse_args(argv)
     if a.command == "list":
         print(_list())
         return
     if a.command == "rows":
+        global SHUFFLE_CHECK
+        SHUFFLE_CHECK = a.shuffle_check
         rows = cell_rows(Path(a.out), a.name)
-        p = Path(a.out) / "tables" / f"{a.name}.json"
+        sfx = "" if a.shuffle_check == "bootstrap" else f"_shuffle_{a.shuffle_check}"
+        p = Path(a.out) / f"tables{sfx}" / f"{a.name}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(rows, indent=1, default=str))
         print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB")
         return
     if a.tables:
-        write_tables(Path(a.out))
+        write_tables(Path(a.out), a.shuffle_check)
         return
     Rs = tuple(int(x) if float(x).is_integer() else x for x in a.R) if a.R else None
     run(a.out, a.exp, a.cells, Rs, a.runs, a.workers, a.label, a.dry, a.quick_models, tables=not a.no_tables)
