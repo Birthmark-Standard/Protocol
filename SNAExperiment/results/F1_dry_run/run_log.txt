@@ -53,3 +53,8 @@ f: 64/84 runs, 125.8 min elapsed, ETA 39.3 min
 f: 68/84 runs, 137.9 min elapsed, ETA 32.5 min
 f: 72/84 runs, 146.6 min elapsed, ETA 24.4 min
 f: 76/84 runs, 149.4 min elapsed, ETA 15.7 min
+f: 80/84 runs, 157.3 min elapsed, ETA 7.9 min
+f__F1_ctl_first_relay_content__R1  7 s  peak memory 0.23 GB
+f__F1_ctl_first_relay_content__R100  2 s  peak memory 0.13 GB
+f__F1_ctl_first_relay_cred__R1  6 s  peak memory 0.22 GB
+f__F1_ctl_first_relay_cred__R100  2 s  peak memory 0.14 GB
