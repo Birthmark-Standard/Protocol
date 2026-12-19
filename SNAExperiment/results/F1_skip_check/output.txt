@@ -1,0 +1,38 @@
+F1_main, R = 1, passive observer. 400 runs per arm, scratch seeds 2,190,000,000 + run, paired by run.
+Intervals resample whole runs (4,000 draws). The paired difference resamples the same runs in both arms.
+
+| Group | Runs | Own decoys an hour (40-minute skip / no skip) | 40-minute skip | No skip | No skip minus 40-minute skip |
+|---|---|---|---|---|---|
+| all | 400 | 0.34 / 1.00 | 8.56% [4.38%, 13.83%] (6874 of 80339) | 8.54% [4.34%, 14.14%] (6858) | -0.02 [-0.19, +0.14] points |
+| tertile 1 (low) | 88 | 0.68 / 1.00 | 0.00% [0.00%, 0.00%] (0 of 3624) | 0.00% [0.00%, 0.00%] (0) | +0.00 [+0.00, +0.00] points |
+| tertile 2 | 157 | 0.37 / 1.00 | 0.12% [0.00%, 0.36%] (21 of 17901) | 0.12% [0.00%, 0.36%] (21) | +0.00 [+0.00, +0.00] points |
+| tertile 3 (high) | 155 | 0.12 / 1.00 | 11.65% [6.08%, 18.52%] (6853 of 58814) | 11.62% [6.10%, 18.66%] (6837) | -0.03 [-0.25, +0.20] points |
+| sessions | 84 | 0.33 / 1.00 | 20.26% [8.54%, 34.20%] (4219 of 20828) | 20.28% [8.68%, 33.88%] (4223) | +0.02 [-0.30, +0.34] points |
+| no sessions | 316 | 0.34 / 1.00 | 4.46% [1.73%, 7.53%] (2655 of 59511) | 4.43% [1.74%, 7.50%] (2635) | -0.03 [-0.23, +0.16] points |
+
+Chance: 0.99%.
+Runs with the same right count in both arms: 383 of 400.
+Runs with any right pick (40-minute skip): 50.
+
+Device records in the batch (the 50 runs with a right pick, 40-minute skip):
+
+| Bin | Batches | Device records | Right | Share of all right picks |
+|---|---|---|---|---|
+| 1 to 2 | 589 | 894 | 0.3% | 0.0% |
+| 3 to 5 | 806 | 3204 | 0.1% | 0.1% |
+| 6 to 9 | 685 | 4954 | 3.4% | 2.5% |
+| 10 to 14 | 451 | 5305 | 11.3% | 8.7% |
+| 15 to 24 | 398 | 7392 | 20.3% | 21.8% |
+| 25+ | 177 | 6786 | 67.8% | 67.0% |
+
+Device rank by submissions sent in the hour before the batch (the 50 runs with a right pick, 40-minute skip):
+
+| Bin | Batches | Device records | Right | Share of all right picks |
+|---|---|---|---|---|
+| 1 | 272 | 6469 | 75.7% | 71.2% |
+| 2 | 268 | 4761 | 28.3% | 19.6% |
+| 3 | 220 | 2965 | 9.2% | 4.0% |
+| 4 to 5 | 354 | 3878 | 5.7% | 3.2% |
+| 6 to 10 | 483 | 4066 | 1.9% | 1.1% |
+| 11+ | 1509 | 6396 | 1.0% | 0.9% |
+

@@ -264,3 +264,62 @@ Every `F1_main` row at R = 1 is above its range. The dry run's 30 runs at R = 1 
 - **Rule 1's skip window.** It removes the decoys of exactly the devices the observer names. F3's skip window arm (none against 40 minutes) tests this directly.
 - **Workers on this machine.** More workers did not mean proportionally more throughput, at R = 300 least of all. With the memory fix, the next run's costs will show peak memory per cell.
 - **PowerShell.** PowerShell 7 (`pwsh`) writes UTF-8 by default, so its logs diff as text.
+
+## Addendum: the skip window is not the cause
+
+This section was appended after the results above. The text above it is unchanged. It supersedes the note "Rule 1's skip window" under "Notes for the next experiments".
+
+**The question.** At R = 1 in the mixed population, busy devices get 2% decoy cover, because rule 1 skips the hour's decoy after a recent real submission. Does the skip window cause the busy devices to be named?
+
+**The check.** `check_f1_skip.py` runs the passive observer on `F1_main` at R = 1 in two arms on the same 400 runs:
+
+- **40-minute skip:** the F1 configuration.
+- **No skip:** every identity sends one decoy each hour.
+
+The details of the check:
+
+- **Seeds.** Scratch seeds, 2,190,000,000 + run id. They are neither the F evaluation seeds nor the F dry seeds. Both arms use the same seed for a run, so a run has the same population in both.
+- **Models.** Each arm has its own timing model on the F model seeds. The 40-minute arm's model is `F1_main`'s, hash `912455df9553b195`, as in the full run.
+- **Output.** `results/F1_skip_check/output.txt`.
+
+This is a diagnostic, not an F experiment. No predictions were written for it.
+
+**Result: removing the skip changes nothing.**
+
+| Group | Runs | Own decoys an hour (40-minute skip / no skip) | 40-minute skip | No skip | No skip minus 40-minute skip, paired |
+|---|---|---|---|---|---|
+| All | 400 | 0.34 / 1.00 | 8.56% [4.38%, 13.83%] | 8.54% [4.34%, 14.14%] | −0.02 [−0.19, +0.14] points |
+| Tertile 1 (low) | 88 | 0.68 / 1.00 | 0 of 3,624 | 0 | 0 |
+| Tertile 2 | 157 | 0.37 / 1.00 | 0.12% (21 of 17,901) | 0.12% (21) | 0 |
+| Tertile 3 (high) | 155 | 0.12 / 1.00 | 11.65% [6.08%, 18.52%] | 11.62% [6.10%, 18.66%] | −0.03 [−0.25, +0.20] points |
+| Sessions | 84 | 0.33 / 1.00 | 20.26% [8.54%, 34.20%] | 20.28% [8.68%, 33.88%] | +0.02 [−0.30, +0.34] points |
+| No sessions | 316 | 0.34 / 1.00 | 4.46% [1.73%, 7.53%] | 4.43% [1.74%, 7.50%] | −0.03 [−0.23, +0.16] points |
+
+Without the skip, busy devices send eight times as many decoys (1.00 an hour against 0.12). Their rate does not move. 383 of 400 runs have the same right count in both arms.
+
+**What names the device: its own volume in the hour before a batch.** These figures cover the 50 runs with any right pick (40-minute skip arm), batch by batch:
+
+| Device's rank by submissions sent in the hour before the batch | Device records | Right | Share of all right picks |
+|---|---|---|---|
+| 1 (the busiest identity) | 6,469 | 75.7% | 71.2% |
+| 2 | 4,761 | 28.3% | 19.6% |
+| 3 | 2,965 | 9.2% | 4.0% |
+| 4 to 5 | 3,878 | 5.7% | 3.2% |
+| 6 to 10 | 4,066 | 1.9% | 1.1% |
+| 11 or lower | 6,396 | 1.0% | 0.9% |
+
+| Device records in the batch | Device records | Right | Share of all right picks |
+|---|---|---|---|
+| 1 to 9 | 9,052 | 1.9% | 2.6% |
+| 10 to 14 | 5,305 | 11.3% | 8.7% |
+| 15 to 24 | 7,392 | 20.3% | 21.8% |
+| 25 or more | 6,786 | 67.8% | 67.0% |
+
+- When the device is the busiest sender among the 101 identities in the hour before a batch, the observer names it for 76% of that batch's records.
+- 97% of right picks fall in batches where the device has 10 or more records.
+
+**Why decoys at this rate cannot help.** A decoy is one more submission from the device itself. In an hour where the device sends 10 to 25 or more submissions, one decoy more or less does not change which identity sends the most. Each filler also gains at most one submission an hour. So the skip window only decides whether a busy device sends one extra submission. That cannot matter.
+
+**What this means for F3.** F3's `skip_none` arm asks the same question with the Forensic Attacker. `F3_d2` and `F3_d3` add 2 and 3 decoys an hour, still far below the 10 or more submissions of a busy hour. `PREDICTIONS_F3.md` will be written knowing this check, and it should say so.
+
+**The run-to-run spread, again.** On these 400 scratch runs the 40-minute arm gives 8.56%. The full run's 100 evaluation runs gave 18.39%. One scratch run alone, a device with sessions at 39.8 submissions an hour, holds 2,106 of the 6,874 right picks (31%). At R = 1 in the mixed population, the rate over all records depends on the few busiest devices drawn.
