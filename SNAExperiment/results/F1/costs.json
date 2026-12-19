@@ -1,0 +1,156 @@
+{
+ "F1_ctl_first_relay_content|R1": {
+  "runs": 100,
+  "sim_seconds": 3.1625682973861693,
+  "score_seconds": 2555.0004155421257,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_content__R1  75 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_content|R100": {
+  "runs": 10,
+  "sim_seconds": 0.9674991846084595,
+  "score_seconds": 9708.00088558197,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_content__R100  6 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_cred|R1": {
+  "runs": 100,
+  "sim_seconds": 2.4688433241844177,
+  "score_seconds": 118.39164748430252,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_cred__R1  69 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_cred|R100": {
+  "runs": 100,
+  "sim_seconds": 0.42871937990188597,
+  "score_seconds": 319.01392790079115,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_cred__R100  26 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_cred|R300": {
+  "runs": 100,
+  "sim_seconds": 0.8555785393714905,
+  "score_seconds": 3380.702638669014,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_cred__R300  87 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_f|R1": {
+  "runs": 100,
+  "sim_seconds": 3.040177195072174,
+  "score_seconds": 2520.6908782339096,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_f__R1  53 s  peak memory nan GB"
+ },
+ "F1_ctl_first_relay_f|R100": {
+  "runs": 10,
+  "sim_seconds": 0.878785514831543,
+  "score_seconds": 9336.507956671714,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_first_relay_f__R100  4 s  peak memory nan GB"
+ },
+ "F1_ctl_no_holds|R1": {
+  "runs": 100,
+  "sim_seconds": 2.362154107093811,
+  "score_seconds": 19.75611865758896,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_no_holds__R1  54 s  peak memory nan GB"
+ },
+ "F1_ctl_no_holds|R100": {
+  "runs": 100,
+  "sim_seconds": 0.28699456214904784,
+  "score_seconds": 57.15224182128906,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_no_holds__R100  22 s  peak memory nan GB"
+ },
+ "F1_ctl_no_holds|R300": {
+  "runs": 100,
+  "sim_seconds": 0.5254476022720337,
+  "score_seconds": 344.59840624809266,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_ctl_no_holds__R300  83 s  peak memory nan GB"
+ },
+ "F1_main|R1": {
+  "runs": 100,
+  "sim_seconds": 2.742101993560791,
+  "score_seconds": 115.49844826459885,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_main__R1  53 s  peak memory nan GB"
+ },
+ "F1_main|R100": {
+  "runs": 100,
+  "sim_seconds": 0.40911790609359744,
+  "score_seconds": 344.2147205710411,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_main__R100  21 s  peak memory nan GB"
+ },
+ "F1_main|R300": {
+  "runs": 100,
+  "sim_seconds": 0.829498245716095,
+  "score_seconds": 3298.2142407250403,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_main__R300  92 s  peak memory nan GB"
+ },
+ "F1_off_mixed|R1": {
+  "runs": 100,
+  "sim_seconds": 2.1457845640182494,
+  "score_seconds": 25.62090194940567,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_mixed__R1  100 s  peak memory nan GB"
+ },
+ "F1_off_mixed|R100": {
+  "runs": 100,
+  "sim_seconds": 0.21907315015792847,
+  "score_seconds": 75.29116984844208,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_mixed__R100  39 s  peak memory nan GB"
+ },
+ "F1_off_mixed|R300": {
+  "runs": 100,
+  "sim_seconds": 0.392156503200531,
+  "score_seconds": 564.7941773080826,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_mixed__R300  141 s  peak memory nan GB"
+ },
+ "F1_off_w0|R1": {
+  "runs": 100,
+  "sim_seconds": 2.0753173065185546,
+  "score_seconds": 22.732418417930603,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_w0__R1  64 s  peak memory nan GB"
+ },
+ "F1_off_w0|R100": {
+  "runs": 100,
+  "sim_seconds": 0.21571410894393922,
+  "score_seconds": 48.55325426340103,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_w0__R100  38 s  peak memory nan GB"
+ },
+ "F1_off_w0|R300": {
+  "runs": 100,
+  "sim_seconds": 0.3697800517082214,
+  "score_seconds": 370.14457019805906,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_off_w0__R300  124 s  peak memory nan GB"
+ },
+ "F1_w0_bridge|R1": {
+  "runs": 100,
+  "sim_seconds": 2.5039725208282473,
+  "score_seconds": 74.79925956487655,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_w0_bridge__R1  52 s  peak memory nan GB"
+ },
+ "F1_w0_bridge|R100": {
+  "runs": 100,
+  "sim_seconds": 0.3662109637260437,
+  "score_seconds": 211.93371823310852,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_w0_bridge__R100  23 s  peak memory nan GB"
+ },
+ "F1_w0_bridge|R300": {
+  "runs": 100,
+  "sim_seconds": 0.7090939593315124,
+  "score_seconds": 1840.7227596116065,
+  "run_peak_rss_gb": NaN,
+  "tables": "f__F1_w0_bridge__R300  83 s  peak memory nan GB"
+ }
+}
