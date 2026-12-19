@@ -1,0 +1,148 @@
+{
+ "jobs": {
+  "F1_main|R1": {
+   "hash": "1ae0eeb8e4580b60",
+   "runs": 100
+  },
+  "F1_w0_bridge|R1": {
+   "hash": "37dcd207b734b255",
+   "runs": 100
+  },
+  "F1_off_w0|R1": {
+   "hash": "620e59953f3f8ae4",
+   "runs": 100
+  },
+  "F1_off_mixed|R1": {
+   "hash": "ed34c145fc066ef4",
+   "runs": 100
+  },
+  "F1_ctl_no_holds|R1": {
+   "hash": "383b267f1df4d7b5",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_cred|R1": {
+   "hash": "88d73a02b720657e",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_content|R1": {
+   "hash": "77b33c098f5781e2",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_f|R1": {
+   "hash": "d9ed9d47aa136abc",
+   "runs": 100
+  },
+  "F1_main|R100": {
+   "hash": "60ec64a0615f7992",
+   "runs": 100
+  },
+  "F1_w0_bridge|R100": {
+   "hash": "9ea6dd4d195a5625",
+   "runs": 100
+  },
+  "F1_off_w0|R100": {
+   "hash": "7de75c55ae24f631",
+   "runs": 100
+  },
+  "F1_off_mixed|R100": {
+   "hash": "7b01843995ee28f7",
+   "runs": 100
+  },
+  "F1_ctl_no_holds|R100": {
+   "hash": "d4086f1cf84cd551",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_cred|R100": {
+   "hash": "203b96825f4d45d7",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_content|R100": {
+   "hash": "9272436dee98214f",
+   "runs": 10
+  },
+  "F1_ctl_first_relay_f|R100": {
+   "hash": "f4da29eb089d637c",
+   "runs": 10
+  },
+  "F1_main|R300": {
+   "hash": "8fbedb08ad79b18d",
+   "runs": 100
+  },
+  "F1_w0_bridge|R300": {
+   "hash": "86c65dd8c5f9cf1b",
+   "runs": 100
+  },
+  "F1_off_w0|R300": {
+   "hash": "4513a5abf4bbfcfe",
+   "runs": 100
+  },
+  "F1_off_mixed|R300": {
+   "hash": "dae1ba14c44bde89",
+   "runs": 100
+  },
+  "F1_ctl_no_holds|R300": {
+   "hash": "25c1fefa8d0cc456",
+   "runs": 100
+  },
+  "F1_ctl_first_relay_cred|R300": {
+   "hash": "4ccf50f43fe62032",
+   "runs": 100
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "F1 full run",
+ "code_commit": "9bf908bfeb78116cf0202b44350ec6681c93914a",
+ "seeds": {
+  "traffic": "sha256 of 'sna-f|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2100000000,
+   "capture": 2100100000,
+   "rate_fit": 2100200000,
+   "classifier": 2100300000,
+   "mis1": 2100400000,
+   "mis2": 2100500000,
+   "off": 2100600000
+  },
+  "tie": 21000000,
+  "shuffle": 21100000,
+  "others": 21200000,
+  "purity": 21300000,
+  "signs": 21400000,
+  "boot": 21500000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 4.496565282344818,
+  "runs": 1575.9421925822894
+ },
+ "model_seconds": {
+  "F1_main|R1": 22.728343725204468,
+  "F1_w0_bridge|R1": 19.603843688964844,
+  "F1_off_w0|R1": 18.703609704971313,
+  "F1_off_mixed|R1": 19.864598989486694,
+  "F1_ctl_no_holds|R1": 19.087774991989136,
+  "F1_ctl_first_relay_cred|R1": 20.601259469985962,
+  "F1_ctl_first_relay_content|R1": 22.207408666610718,
+  "F1_ctl_first_relay_f|R1": 19.346218824386597,
+  "F1_main|R100": 0.02008223533630371,
+  "F1_w0_bridge|R100": 0.011817216873168945,
+  "F1_off_w0|R100": 0.043271780014038086,
+  "F1_off_mixed|R100": 0.03888821601867676,
+  "F1_ctl_no_holds|R100": 0.0011639595031738281,
+  "F1_ctl_first_relay_cred|R100": 0.016069650650024414,
+  "F1_ctl_first_relay_content|R100": 0.07011699676513672,
+  "F1_ctl_first_relay_f|R100": 0.04461812973022461,
+  "F1_main|R300": 22.40125560760498,
+  "F1_w0_bridge|R300": 19.489710569381714,
+  "F1_off_w0|R300": 18.178313970565796,
+  "F1_off_mixed|R300": 20.295748710632324,
+  "F1_ctl_no_holds|R300": 14.847819089889526,
+  "F1_ctl_first_relay_cred|R300": 12.191855430603027
+ }
+}
