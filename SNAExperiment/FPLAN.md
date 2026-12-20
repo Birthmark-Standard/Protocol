@@ -233,4 +233,4 @@ No correction is added.
 
 ### Groups at R = 1
 
-The F1 tables at R = 1 now carry rates by the real device's realized-rate tertile and by sessions. They use F2's grouping code. A run has one real device, so a group is a set of runs. At R = 100 and 300 the vantage tables do not store each record's device label, so groups are not built there.
+The F1 tables at R = 1 now carry rates by the real device's realized-rate tertile and by sessions. They use F2's grouping code. A run has one real device, so a group is a set of runs. At R = 100 and 300 groups are not built there. The vantage tables store each record's device only under the run's tie-break relabeling (attacks.compute, `_relabel`). `sna/fgroups.py` rebuilds that map from its seed and builds the groups at R = 100 and 300 from the raw files.
