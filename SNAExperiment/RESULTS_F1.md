@@ -323,3 +323,167 @@ Without the skip, busy devices send eight times as many decoys (1.00 an hour aga
 **What this means for F3.** F3's `skip_none` arm asks the same question with the Forensic Attacker. `F3_d2` and `F3_d3` add 2 and 3 decoys an hour, still far below the 10 or more submissions of a busy hour. `PREDICTIONS_F3.md` will be written knowing this check, and it should say so.
 
 **The run-to-run spread, again.** On these 400 scratch runs the 40-minute arm gives 8.56%. The full run's 100 evaluation runs gave 18.39%. One scratch run alone, a device with sessions at 39.8 submissions an hour, holds 2,106 of the 6,874 right picks (31%). At R = 1 in the mixed population, the rate over all records depends on the few busiest devices drawn.
+
+## Addendum: groups at R = 100 and R = 300
+
+This section was appended after the results above. The text above it is unchanged.
+
+**The build.** `python -m sna.fgroups` read the raw files of the F1 full run, on the machine that ran it. It ran no simulation and reran no cell. Its outputs are in `results/F1/`:
+
+- `TABLES_F_groups_R100_R300.md` and `.json`;
+- `tables_groups_build_log.txt`.
+
+The definitions:
+
+- **At R = 1** a run has one real device, so the F1 tables group whole runs.
+- **At R = 100 and R = 300** a run has about 103 and 308 real devices. Each scored record goes to its own device's group.
+- **Rate tertiles:** cut points over the cell's real devices, pooled over all 100 runs, by realized rate. They use `sna/f.py`'s own grouping code (`_group_sets`).
+- **Realized rate:** a device's captures over its run's horizon, in an hour. At R = 100 and 300 the horizon is 4.39 hours (the 1-hour window with its warm-up and cool-down), so realized rates come in steps of 0.23 an hour, and many devices tie. The tertiles and deciles are therefore uneven in size. For example, `F1_main` at R = 100 has 3,820, 3,280 and 3,200 devices in its three tertiles, and one decile of `F1_off_mixed` is empty at each R.
+- **Sessions:** the device's own flag.
+- **Interval:** 95%, resampling whole runs. The bootstrap seeds are new, so the intervals of the whole-cell rows differ slightly from `TABLES_F.md`. The counts are the same.
+
+**Stage A.** The raw files hold everything the groups need, for every cell at every R:
+
+- each real device's captures, horizon and sessions flag (`identities`);
+- the device behind every scored record (`vantages[...]['dev']`).
+
+That device is stored relabeled through the run's tie-break permutation (`attacks.compute`, `_relabel`). The permutation is not stored. The build rebuilt it from its seed and the run's identities, and checked it on every run:
+
+- every decoded record is a real device;
+- no device has more scored records than it posted.
+
+**Checks.** All passed:
+
+- **Sum check, 112 of 112.** In every cell at R = 100 and 300, at every vantage, the three tertiles add up to the cell's right decisions and records. The cell's counts equal those of `TABLES_F.json`.
+- **R = 1 check, 288 of 288.** At R = 1 the build gives exactly the counts of the F1 tables' own group rows.
+
+| Cell | R | Passive observer: tertiles, record-weighted | `TABLES_F.json` |
+|---|---|---|---|
+| `F1_main` | 100 | 2,387 of 33,014 = 7.23% | 7.23% (2,387 of 33,014) |
+| `F1_off_mixed` | 100 | 2,585 of 31,708 = 8.15% | 8.15% (2,585 of 31,708) |
+| `F1_main` | 300 | 3,131 of 100,041 = 3.13% | 3.13% (3,131 of 100,041) |
+| `F1_off_mixed` | 300 | 5,359 of 100,215 = 5.35% | 5.35% (5,359 of 100,215) |
+
+### Passive observer
+
+| Cell | R | Group | Devices | Records | Right | Rate | Chance | Share of records | Share of right |
+|---|---|---|---|---|---|---|---|---|---|
+| `F1_main` | 100 | all | 10,300 | 33,014 | 2,387 | 7.23% [5.42%, 9.10%] | 0.49% | 100% | 100% |
+| `F1_main` | 100 | tertile 1 (low) | 3,820 | 2,362 | 0 | 0.00%, unstable | 0.49% | 7.15% | 0.00% |
+| `F1_main` | 100 | tertile 2 | 3,280 | 6,633 | 8 | 0.12% [0.00%, 0.37%], unstable | 0.49% | 20.09% | 0.34% |
+| `F1_main` | 100 | tertile 3 (high) | 3,200 | 24,019 | 2,379 | 9.90% [7.55%, 12.37%] | 0.49% | 72.75% | 99.66% |
+| `F1_main` | 100 | sessions | 2,057 | 9,703 | 1,917 | 19.76% [14.46%, 25.11%] | 0.49% | 29.39% | 80.31% |
+| `F1_main` | 100 | no sessions | 8,243 | 23,311 | 470 | 2.02% [0.91%, 3.22%] | 0.49% | 70.61% | 19.69% |
+| `F1_off_mixed` | 100 | all | 10,300 | 31,708 | 2,585 | 8.15% [5.91%, 11.17%] | 0.69% | 100% | 100% |
+| `F1_off_mixed` | 100 | tertile 1 (low) | 4,429 | 2,798 | 0 | 0.00%, unstable | 0.78% | 8.82% | 0.00% |
+| `F1_off_mixed` | 100 | tertile 2 | 2,702 | 5,710 | 2 | 0.04% [0.00%, 0.09%], unstable | 0.73% | 18.01% | 0.08% |
+| `F1_off_mixed` | 100 | tertile 3 (high) | 3,169 | 23,200 | 2,583 | 11.13% [8.16%, 15.32%] | 0.67% | 73.17% | 99.92% |
+| `F1_off_mixed` | 100 | sessions | 2,057 | 8,779 | 1,828 | 20.82% [14.12%, 29.35%] | 0.69% | 27.69% | 70.72% |
+| `F1_off_mixed` | 100 | no sessions | 8,243 | 22,929 | 757 | 3.30% [2.21%, 4.46%] | 0.69% | 72.31% | 29.28% |
+| `F1_main` | 300 | all | 30,800 | 100,041 | 3,131 | 3.13% [2.47%, 3.84%] | 0.24% | 100% | 100% |
+| `F1_main` | 300 | tertile 1 (low) | 10,515 | 6,554 | 0 | 0.00%, unstable | 0.24% | 6.55% | 0.00% |
+| `F1_main` | 300 | tertile 2 | 10,028 | 20,169 | 0 | 0.00%, unstable | 0.24% | 20.16% | 0.00% |
+| `F1_main` | 300 | tertile 3 (high) | 10,257 | 73,318 | 3,131 | 4.27% [3.38%, 5.24%] | 0.24% | 73.29% | 100.00% |
+| `F1_main` | 300 | sessions | 6,195 | 25,736 | 2,367 | 9.20% [6.73%, 11.65%] | 0.24% | 25.73% | 75.60% |
+| `F1_main` | 300 | no sessions | 24,605 | 74,305 | 764 | 1.03% [0.61%, 1.49%] | 0.24% | 74.27% | 24.40% |
+| `F1_off_mixed` | 300 | all | 30,800 | 100,215 | 5,359 | 5.35% [4.43%, 6.58%] | 0.33% | 100% | 100% |
+| `F1_off_mixed` | 300 | tertile 1 (low) | 12,433 | 7,955 | 0 | 0.00%, unstable | 0.37% | 7.94% | 0.00% |
+| `F1_off_mixed` | 300 | tertile 2 | 9,205 | 21,115 | 8 | 0.04% [0.00%, 0.08%], unstable | 0.35% | 21.07% | 0.15% |
+| `F1_off_mixed` | 300 | tertile 3 (high) | 9,162 | 71,145 | 5,351 | 7.52% [6.21%, 9.27%] | 0.33% | 70.99% | 99.85% |
+| `F1_off_mixed` | 300 | sessions | 6,195 | 26,733 | 4,380 | 16.38% [13.23%, 20.46%] | 0.34% | 26.68% | 81.73% |
+| `F1_off_mixed` | 300 | no sessions | 24,605 | 73,482 | 979 | 1.33% [0.95%, 1.77%] | 0.33% | 73.32% | 18.27% |
+
+### Content server
+
+| Cell | R | Group | Records | Right | Rate | Chance | Share of records | Share of right |
+|---|---|---|---|---|---|---|---|---|
+| `F1_main` | 100 | all | 66,028 | 5,693 | 8.62% [6.97%, 10.29%] | 0.54% | 100% | 100% |
+| `F1_main` | 100 | tertile 1 (low) | 4,724 | 4 | 0.08% [0.00%, 0.26%], unstable | 0.56% | 7.15% | 0.07% |
+| `F1_main` | 100 | tertile 2 | 13,266 | 28 | 0.21% [0.04%, 0.46%], unstable | 0.55% | 20.09% | 0.49% |
+| `F1_main` | 100 | tertile 3 (high) | 48,038 | 5,661 | 11.78% [9.49%, 14.25%] | 0.54% | 72.75% | 99.44% |
+| `F1_main` | 100 | sessions | 19,406 | 4,557 | 23.48% [18.57%, 28.25%] | 0.54% | 29.39% | 80.05% |
+| `F1_main` | 100 | no sessions | 46,622 | 1,136 | 2.44% [1.49%, 3.55%] | 0.54% | 70.61% | 19.95% |
+| `F1_off_mixed` | 100 | all | 63,416 | 5,340 | 8.42% [6.24%, 11.40%] | 0.71% | 100% | 100% |
+| `F1_off_mixed` | 100 | tertile 1 (low) | 5,596 | 2 | 0.04% [0.00%, 0.09%], unstable | 0.81% | 8.82% | 0.04% |
+| `F1_off_mixed` | 100 | tertile 2 | 11,420 | 16 | 0.14% [0.03%, 0.28%], unstable | 0.75% | 18.01% | 0.30% |
+| `F1_off_mixed` | 100 | tertile 3 (high) | 46,400 | 5,322 | 11.47% [8.54%, 15.36%] | 0.69% | 73.17% | 99.66% |
+| `F1_off_mixed` | 100 | sessions | 17,558 | 3,729 | 21.24% [14.45%, 29.84%] | 0.71% | 27.69% | 69.83% |
+| `F1_off_mixed` | 100 | no sessions | 45,858 | 1,611 | 3.51% [2.42%, 4.67%] | 0.71% | 72.31% | 30.17% |
+| `F1_main` | 300 | all | 200,082 | 8,453 | 4.22% [3.60%, 4.92%] | 0.27% | 100% | 100% |
+| `F1_main` | 300 | tertile 1 (low) | 13,108 | 0 | 0.00%, unstable | 0.28% | 6.55% | 0.00% |
+| `F1_main` | 300 | tertile 2 | 40,338 | 41 | 0.10% [0.04%, 0.18%], unstable | 0.27% | 20.16% | 0.49% |
+| `F1_main` | 300 | tertile 3 (high) | 146,636 | 8,412 | 5.74% [4.89%, 6.70%] | 0.27% | 73.29% | 99.51% |
+| `F1_main` | 300 | sessions | 51,472 | 6,630 | 12.88% [10.65%, 15.16%] | 0.27% | 25.73% | 78.43% |
+| `F1_main` | 300 | no sessions | 148,610 | 1,823 | 1.23% [0.89%, 1.62%] | 0.27% | 74.27% | 21.57% |
+| `F1_off_mixed` | 300 | all | 200,430 | 11,104 | 5.54% [4.63%, 6.71%] | 0.35% | 100% | 100% |
+| `F1_off_mixed` | 300 | tertile 1 (low) | 15,910 | 7 | 0.04% [0.00%, 0.12%], unstable | 0.39% | 7.94% | 0.06% |
+| `F1_off_mixed` | 300 | tertile 2 | 42,230 | 31 | 0.07% [0.03%, 0.13%], unstable | 0.36% | 21.07% | 0.28% |
+| `F1_off_mixed` | 300 | tertile 3 (high) | 142,290 | 11,066 | 7.78% [6.54%, 9.60%] | 0.34% | 70.99% | 99.66% |
+| `F1_off_mixed` | 300 | sessions | 53,466 | 8,943 | 16.73% [13.49%, 20.52%] | 0.35% | 26.68% | 80.54% |
+| `F1_off_mixed` | 300 | no sessions | 146,964 | 2,161 | 1.47% [1.12%, 1.89%] | 0.35% | 73.32% | 19.46% |
+
+### The high tertile's shares
+
+| Cell | R | Share of records | Share of right, passive observer | Share of right, content server |
+|---|---|---|---|---|
+| `F1_main` | 100 | 72.75% | 99.66% | 99.44% |
+| `F1_off_mixed` | 100 | 73.17% | 99.92% | 99.66% |
+| `F1_main` | 300 | 73.29% | 100.00% | 99.51% |
+| `F1_off_mixed` | 300 | 70.99% | 99.85% | 99.66% |
+
+The high tertile holds about 73% of the records. Its rate is therefore close to the cell's: 9.90% against 7.23% and 4.27% against 3.13% in `F1_main`.
+
+### Finer groups (passive observer)
+
+| Cell | R | Top 1% by realized rate | Top 5% | The other 95% | Top decile | Share of right, top 5% |
+|---|---|---|---|---|---|---|
+| `F1_main` | 100 | 48.78% [38.24%, 58.61%] | 23.55% [17.95%, 28.84%] | 0.73% [0.33%, 1.23%] | 16.94% [12.97%, 20.96%] | 92.75% |
+| `F1_off_mixed` | 100 | 52.73% [41.32%, 64.60%] | 26.41% [19.96%, 34.30%] | 0.69% [0.39%, 1.05%] | 19.20% [14.24%, 25.92%] | 93.97% |
+| `F1_main` | 300 | 26.80% [20.72%, 32.79%] | 11.81% [9.24%, 14.50%] | 0.16% [0.06%, 0.29%] | 8.01% [6.32%, 9.76%] | 96.17% |
+| `F1_off_mixed` | 300 | 40.26% [33.91%, 47.84%] | 18.75% [15.68%, 22.82%] | 0.36% [0.23%, 0.53%] | 13.07% [10.85%, 15.90%] | 95.04% |
+
+The top 1% is above 20 captures an hour in the run's horizon (cut points 20.06 at R = 100 and 20.51 at R = 300 in `F1_main`). The top 5% is above about 10 an hour.
+
+**Tertile by sessions** (passive observer, `F1_main`):
+
+| R | High tertile, sessions | High tertile, no sessions | Every other group |
+|---|---|---|---|
+| 100 | 23.50% [17.20%, 29.72%], 79.97% of right | 2.96% [1.44%, 4.71%], 19.69% of right | 8 right of 8,995 records |
+| 300 | 11.40% [8.37%, 14.37%], 75.60% of right | 1.45% [0.84%, 2.12%], 24.40% of right | 0 right of 26,723 records |
+
+### Concentration over devices (passive observer)
+
+| Cell | R | Real devices | Devices named at least once | Share of right held by the top 1% of devices |
+|---|---|---|---|---|
+| `F1_main` | 100 | 10,300 | 80 | 100% |
+| `F1_off_mixed` | 100 | 10,300 | 185 | 93.50% |
+| `F1_main` | 300 | 30,800 | 120 | 100% |
+| `F1_off_mixed` | 300 | 30,800 | 316 | 99.85% |
+
+The top 1% of devices is ranked by right decisions. In `F1_main`, every right decision at R = 100 falls on 80 of the 10,300 devices, and at R = 300 on 120 of 30,800.
+
+### Mechanism on minus off, by group
+
+This compares `F1_main` with `F1_off_mixed` for the passive observer. The difference is paired by run id: both cells use the same evaluation seed for a run id. Each cell keeps its own cut points.
+
+| R | All | High tertile | Sessions | No sessions | Top 5% | Top 1% |
+|---|---|---|---|---|---|---|
+| 100 | −0.92 [−3.74, +1.65] | −1.23 [−5.16, +2.22] | −1.07 [−10.31, +7.06] | −1.29 [−2.36, −0.21] | −2.85 [−10.62, +4.70] | −3.95 [−17.71, +10.10] |
+| 300 | −2.22 [−3.41, −1.09] | −3.25 [−5.03, −1.78] | −7.19 [−11.41, −3.04] | −0.30 [−0.65, +0.04] | −6.93 [−10.97, −3.00] | −13.46 [−21.90, −5.32] |
+
+The values are points, mechanism on minus mechanism off.
+
+### Decoy cover by tertile (`F1_main`)
+
+| R | Tertile | Real records an hour | Decoy records an hour | Decoy share |
+|---|---|---|---|---|
+| 100 | low | 0.61 | 0.69 | 53.26% |
+| 100 | middle | 2.04 | 0.31 | 13.11% |
+| 100 | high | 7.20 | 0.08 | 1.16% |
+| 300 | low | 0.63 | 0.69 | 52.05% |
+| 300 | middle | 2.03 | 0.31 | 13.05% |
+| 300 | high | 7.21 | 0.08 | 1.14% |
+
+### What the raw files cannot give
+
+The raw files keep each record's device and outcome. They do not keep its publish time, or the packets each identity sent each hour. So the batch-by-batch volume rank of `check_f1_skip.py` cannot be built at R = 100 and 300 from them.
