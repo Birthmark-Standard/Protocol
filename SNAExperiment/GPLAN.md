@@ -151,7 +151,37 @@ With 5,000 phones offline 20% of the time and a 12-hour batch, K = 50 gives 1.2%
 
 The cost is time to publication: about 6 more hours on average for a 12-hour batch, and about 12 for a 24-hour batch.
 
-**A possible middle way, untested.** Keep the hourly batch as the default, and let the user mark a photo for delayed publication. The delay has to happen after the phone has sent the photo, at C or the content servers. A delay on the phone does not help, because the phone is still online when it sends.
+**Letting users choose the delay.** Tested in the same model: 206 phones, 2,400 decisions per cell, and an attacker that knows which photos were delayed. "Delayed" means published at the next 12-hour mark. All other photos publish hourly.
+
+| K linked photos | Offline 5%, K = 1 | Offline 5%, K = 50 | Offline 20%, K = 1 | Offline 20%, K = 50 |
+|---|---|---|---|---|
+| All hourly | 1.6% | 29.9% | 2.3% | 66.0% |
+| **All delayed** | **0.8%** | **2.7%** | **0.6%** | **6.6%** |
+| 9 in 10 delayed | - | 5.5% | - | 20.1% |
+| Half delayed | - | 17.3% | - | 50.7% |
+| All delayed, a random wait of 0 to 12 hours | 0.9% | 3.0% | 0.8% | 7.8% |
+| All delayed, a random wait of 0 to 24 hours | 0.4% | 1.4% | 0.7% | 2.5% |
+
+- **The delay works as well for one user as for everyone,** if that user delays every photo that can be linked to them.
+- **It should be a setting, not a choice per photo.** The hourly photos set the exposure. Forgetting 1 photo in 10 gives back part of the protection.
+- **A single photo needs it least.** One photo with no known link to others is close to chance under the hourly batch.
+
+**Who holds the photo matters.** If the content servers hold it, a compromised content server still sees when it arrived. A content server handles about 1 photo in 10.
+
+| All delayed 12 hours, compromised content server | Offline 5%, K = 50 | Offline 20%, K = 50 |
+|---|---|---|
+| The content servers hold the photo | 20.8% | 47.2% |
+| **The relays hold it to the 12-hour mark** | **2.8%** | **6.9%** |
+
+The same applies to the hourly batch: a compromised content server raises K = 50 from 29.9% to 45.9% with phones offline 5% of the time, and relays that hold to the hour take it back to 30.1%.
+
+**Proposed form:**
+
+- a setting on the phone, for the whole phone or for one project. Off by default;
+- the second relay holds the content packets to the 12-hour mark. The instruction sits in the layer that only the second relay reads. That relay sees neither the phone's address nor the content;
+- credentials still go to the validator at once, so it sees no difference between phones. C holds the submission after the verdict and contacts the gatekeepers at the mark.
+
+Not tested: whether C or a relay can work out who uses the setting, and how the content servers' 30-minute quorum limit behaves at a 12-hour mark.
 
 ## The experiments
 
@@ -164,7 +194,7 @@ The cost is time to publication: about 6 more hours on average for a 12-hour bat
 
 G2 and G3 are the most likely to break the design.
 
-- **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with registry batches of 1, 6, 12 and 24 hours and the offline pattern from the phone test.
+- **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with the delay setting on and off, a compromised content server, and the offline pattern from the phone test.
 - **G3.** The whole mechanism rests on filler being unrecognizable.
 
 ### Where the F questions go
@@ -207,6 +237,7 @@ Every new option is off by default. With every option off, the code reproduces t
 | H2 | Filler on the full path: both relays, then C and the content servers |
 | H3 | Filler credentials: checked by the validator, dropped by C before the gatekeepers. Filler content dropped at the quorum timeout |
 | H4 | Skipped all-filler bundles, and offline gaps per phone |
+| H4a | Relays that hold content packets to a mark (1 or 12 hours), C holding after the verdict, and the delay setting per phone |
 | H5 | An observer that sees every link |
 | H6 | Attackers that learn each phone's skipped bundles and gaps |
 | H7 | The caught and right rates, and the activity groups, in the tables at every R |
@@ -243,4 +274,4 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Partials and rule 1 under the bundle | Off |
 | Pass bar | The three points above |
 | Offline gaps | A stated assumption until the phone test gives data |
-| Registry batch | 12 hours protects a user with many linked records. 1 hour does not. Sam weighs that against time to publication. A choice per photo is untested |
+| Registry batch | Hourly for everyone, plus a setting that delays a phone's or project's photos to a 12-hour mark. Held by the relays, not the content servers |
