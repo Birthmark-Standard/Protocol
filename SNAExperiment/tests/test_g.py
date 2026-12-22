@@ -1,10 +1,13 @@
 """Checks of the G series (GPLAN.md): the fixed bundle, the filler path, the release marks, the scorer and the registry."""
+import math
+
 import numpy as np
 import pytest
 
 from sna import attacks as AT
 from sna import f as F
 from sna import g as G
+from sna import gclass as GC
 from sna import gscore as GS
 from sna import params as P
 from sna import sim as S
@@ -326,3 +329,90 @@ def test_run_and_tables(tmp_path):
     rec = RN.load(out, "g__G1_bundle_mixed__R10")[0]
     assert {"dev", "us", "batch", "t0", "dep", "pub_dev", "v"} <= set(rec)
     assert np.isclose(rec["us"] % 3600, 0).all()
+
+
+# --------------------------------------------------------------------------- the filler test and the pass bar
+def test_trees_learn_a_label_and_a_count():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(20_000, 4))
+    y = (rng.random(20_000) < 1 / (1 + np.exp(-2 * (X[:, 0] * X[:, 1] > 0) + 1))).astype(float)      # an interaction only
+    z = GC.Trees().fit(X[:10_000], y[:10_000]).score(X[10_000:])
+    a, b = GC.concordance(z, y[10_000:].astype(int), np.zeros(10_000, int))
+    assert a / b > 0.7
+    n = rng.poisson(np.exp(X[:, 2]))
+    e = np.exp(GC.Trees(count=True).fit(X[:10_000], n[:10_000]).score(X[10_000:]))
+    assert abs(e.mean() / n[10_000:].mean() - 1) < 0.1 and np.corrcoef(e, n[10_000:])[0, 1] > 0.6
+
+
+def test_concordance_is_the_roc_area_within_strata():
+    s, y = np.array([1.0, 2, 3, 10, 11, 12]), np.array([0, 1, 1, 1, 0, 0])
+    assert GC.concordance(s, y, np.zeros(6, int)) == (3.0, 9.0)
+    assert GC.concordance(s, y, np.array([0, 0, 0, 1, 1, 1])) == (2.0, 4.0)
+    assert GC.concordance(np.zeros(6), y, np.zeros(6, int)) == (4.5, 9.0)
+
+
+@pytest.fixture(scope="module")
+def filler():
+    cfg = _cfg(R=30, hours=4.0).with_(warmup_len=12_000.0)
+    m, lag = AT.build_models(G.model_config(cfg), seed0=70, runs=1), GS.reg_lag(G.model_config(cfg), [71])
+    out = {}
+    for k in ("", "split", "order"):
+        M = GC.train(cfg, [72, 73, 74, 75], lag, k)
+        acc, caught = {}, {}
+        for i in range(3):
+            run = GC.plant(S.simulate(cfg, 80 + i), k, np.random.default_rng(i))
+            v = GC.Views(run, lag)
+            r, guess = GC.judge(run, v, M)
+            d = GS.decide(run, GC.named(run, v, guess, m), np.random.default_rng(i))
+            for p in r:
+                for lv, ab in r[p].items():
+                    acc[(p, lv)] = acc.get((p, lv), 0) + np.array(ab)
+            for x in d["v"]:
+                t = GS.tally(d, x)
+                caught[x] = caught.get(x, 0) + np.array([t[1].sum(), t[0].sum()])
+        out[k] = ({q: a / b for q, (a, b) in acc.items()}, {q: a / b for q, (a, b) in caught.items()})
+    return out
+
+
+def test_filler_test_finds_nothing_in_the_design(filler):
+    auc, caught = filler[""]
+    assert set(p for p, _ in auc) == set(GC.PARTIES) and set(p for p, lv in auc if lv == "bundle") == set(GC.SEES_PHONE)
+    for (p, lv), a in auc.items():
+        assert abs(a - 0.5) < 0.1, (p, lv, a)                             # three short runs: a whole bundle is one draw
+    assert all(c < 0.12 for c in caught.values())
+
+
+def test_filler_test_finds_planted_mistakes(filler):
+    auc, caught = filler["split"]
+    assert all(a > 0.95 for (p, lv), a in auc.items() if lv == "packet")
+    assert auc[("network", "bundle")] > 0.95 and auc[("validator", "bundle")] > 0.95
+    assert caught["filler_network"] > 1.5 * filler[""][1]["filler_network"]                 # and it names phones with it
+    auc, _ = filler["order"]
+    assert auc[("network", "packet")] > 0.75                              # it knows which packets are real
+    assert abs(auc[("network", "bundle")] - 0.5) < 0.12                   # but not how many: order alone gives no count
+
+
+def test_planting_leaves_the_run_alone():
+    run = S.simulate(_cfg(R=10), 3)
+    before = {k: v.copy() for k, v in run.events.items()}
+    for k in GC.PLANTS:
+        p = GC.plant(run, k, np.random.default_rng(0))
+        assert any(not np.array_equal(p.events[c], before[c]) for c in before)
+    assert all(np.array_equal(run.events[c], before[c]) for c in before)
+
+
+def test_pass_bar():
+    g = 1 / 103
+    assert G.verdict(0.0, 0.03, 500, g)[0] == "pass"
+    assert G.verdict(0.06, 0.09, 500, g)[0] == "fail"
+    assert G.verdict(0.03, 0.09, 500, g)[0] == "undecided"
+    assert G.verdict(0.0, 0.0, 20, g)[0] == "undecided"                   # no right pick in 20 tries proves little
+    assert G.verdict(0.0, 0.0, 200, g)[0] == "pass"
+    assert G.verdict(math.nan, math.nan, 0, g)[0] == "no data"
+
+
+def test_filler_cell_runs_end_to_end(tmp_path):
+    out = tmp_path / "g"
+    G.run(out, cells=["G3_plant_split"], Rs=(100,), runs=2, workers=2, dry=True, quick_models=True)
+    md = (out / "tables" / "g.md").read_text()
+    assert "Is this packet real?" in md and "Validator with the classifier" in md and "Pass bar" in md and "nan" not in md.lower()

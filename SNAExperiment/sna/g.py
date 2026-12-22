@@ -38,6 +38,7 @@ from . import attacks as AT
 from . import eexp as EE
 from . import experiment as EX
 from . import f as F
+from . import gclass as GC
 from . import gscore as GS
 from . import params as P
 from . import sim as S
@@ -45,14 +46,17 @@ from . import sim as S
 EVAL_TAG = "sna-g"
 MODEL_SEED0 = 2_200_000_000
 DRY_SEED0 = 2_250_000_000
-SLOT = dict(timing=0, reg_lag=100_000, weights=200_000)
+SLOT = dict(timing=0, reg_lag=100_000, weights=200_000, filler=300_000)
 PICK_SEED, BOOT_SEED = 22_000_000, 22_100_000
 SEED_SETS = F.SEED_SETS
 D = F.D
 RUNS = 200
 TOP1, TOP5 = 20.058881242808678, 10.257382453708983      # captures an hour: the F1 groups' cut points at R = 100
-QUICK = dict(timing=2, reg_lag=1, weights=2)
-MODEL_N = dict(reg_lag=3, weights=20)
+QUICK = dict(timing=2, reg_lag=1, weights=2, filler=2)
+MODEL_N = dict(reg_lag=3, weights=20, filler=8)
+# The pass bar (GPLAN.md): one limit for every attacker, on the records of the top 1% of devices: this many times a plain
+# guess. Pass: the whole interval is below it. Fail: the whole interval is above it. Otherwise undecided: more runs.
+PASS_FACTOR = 5.0
 
 # --------------------------------------------------------------------------- the G defaults
 # The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
@@ -124,6 +128,13 @@ CELLS = (
         ("off5_no_mark", "offline 5%, without the hourly mark", dict(OFF5, **NO_MARK)),
         ("off5_delay", "offline 5%, delay setting on", dict(OFF5, **DELAY)),
         ("off20_delay", "offline 20%, delay setting on", dict(OFF20, **DELAY)))),
+    # G3: the filler test. A classifier per party (gclass.py), on the design and with planted mistakes it has to find
+    Cell("G3", "filler", (100, 300), opts=dict(vantages=("observer", "validator"), classify=""), note="filler test, the locked design"),
+    Cell("G3", "filler_no_mark", (100,), kw=NO_MARK, opts=dict(vantages=("observer", "validator"), classify=""), runs=100,
+         note="filler test, without the hourly mark"),
+    *(Cell("G3", f"plant_{k}", (100,), opts=dict(vantages=("observer", "validator"), classify=k), runs=50, note=f"filler test, planted mistake: {n}")
+      for k, n in (("split", "filler fully recognizable by size"), ("size", "filler sizes from the lower 90% of the range"),
+                   ("order", "real packets first in every bundle"), ("hold", "the first relay holds filler 10 s longer"))),
     # G3: the match rate when a share of the filler is recognized
     *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), note=f"{int(100 * q)}% of filler recognized")
       for q in (0.0, 0.1, 0.5, 1.0)),
@@ -147,8 +158,7 @@ CELLS = (
 )
 REG = {c.id: c for c in CELLS}
 EXPERIMENTS = ("G1", "G2", "G3", "G4")
-NOT_BUILT = {"G3": "the classifier that tries to tell filler from real packets at each vantage",
-             "G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
+NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
 # =========================================================================== seeds and configurations
@@ -222,7 +232,7 @@ def models(out, cid, R):
     h = F._hash(mc.hash_dict())
     m = _load(out, f"timing_{h}{sfx}", lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=QUICK["timing"] if q else None))
     lag = wt = None
-    if "every_link" in c.opts["vantages"]:
+    if "every_link" in c.opts["vantages"] or "classify" in c.opts:
         n = (QUICK if q else MODEL_N)["reg_lag"]
         lag = _load(out, f"reglag_{h}{sfx}", lambda: GS.reg_lag(mc, [MODEL_SEED0 + SLOT["reg_lag"] + k for k in range(n)]))
     if cfg.bundle_slots > 0 and (cfg.bundle_skip > 0 or cfg.offline_share > 0):
@@ -231,6 +241,18 @@ def models(out, cid, R):
         wt = _load(out, f"weights_{F._hash(wc.hash_dict())}{sfx}",
                    lambda: GS.bundle_weights(wc, [MODEL_SEED0 + SLOT["weights"] + k for k in range(n)]))
     return m, lag, wt
+
+
+def filler_model(out, cid, R):
+    """The classifiers of the filler test for one cell at one R; None for the other cells."""
+    c, cfg = REG[cid], config(cid, R)
+    if "classify" not in c.opts:
+        return None
+    q = quick(out)
+    n, kind = (QUICK if q else MODEL_N)["filler"], c.opts["classify"]
+    lag = models(out, cid, R)[1]
+    return _load(out, f"filler_{kind or 'none'}_{F._hash(cfg.hash_dict())}_{n}",
+                 lambda: GC.train(cfg, [MODEL_SEED0 + SLOT["filler"] + k for k in range(n)], lag, kind))
 
 
 # =========================================================================== one run
@@ -262,11 +284,20 @@ def traffic_stats(run):
                 peak_open=None if run.bundles is None else int(run.bundles["real"].max(initial=0)))
 
 
-def score_run(run, c, m, lag, wt, seed):
+def score_run(run, c, m, lag, wt, seed, filler=None):
     """The decisions of one run, and the attacker with K linked records where the cell asks for it."""
     o = c.opts
+    auc = None
+    if filler is not None:
+        run = GC.plant(run, o["classify"], np.random.default_rng(seed + [4]))
     sc = GS.scores(run, m, o["vantages"], o.get("filler_known", 0.0), np.random.default_rng(seed + [1]), wt, lag)
+    if filler is not None:
+        views = GC.Views(run, lag)
+        auc, guess = GC.judge(run, views, filler)
+        sc.update({k: v for k, v in GC.named(run, views, guess, m).items() if k != "_ev"})
     rec = GS.decide(run, sc, np.random.default_rng(seed + [2]))
+    if auc is not None:
+        rec["filler"] = auc
     if "every_link" in sc:
         rec["trace"] = trace_quality(run, sc["_el"])
     if o.get("Ks"):
@@ -293,7 +324,8 @@ def work(out, cid, R, run_id):
     t_sim = time.time() - t
     t = time.time()
     rec = dict(run=run_id, cell=cid, R=R, sim_seconds=t_sim, traffic=traffic_stats(run))
-    rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, list(REG).index(cid), int(R), int(run_id)]))
+    rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, list(REG).index(cid), int(R), int(run_id)],
+                         filler_model(out, cid, R)))
     rec["score_seconds"] = time.time() - t
     rec["peak_rss_gb"] = F.peak_rss_gb()
     return [(rec_name(cid, R), rec)]
@@ -314,6 +346,7 @@ def _models_job(a):
     out, cid, R = a
     t = time.time()
     models(out, cid, R)
+    filler_model(out, cid, R)
     return f"{cid}|R{R:g}", time.time() - t
 
 
@@ -369,6 +402,17 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
 
 
 # =========================================================================== tables
+def verdict(lo, hi, clusters, guess):
+    """The pass bar for one interval. A device named for a batch is right or wrong on all its records there, so clusters (the
+    device and batch pairs scored) is the real sample. With few right picks, resampling runs gives an interval that is too
+    short (zero right picks give none at all), so its upper end is at least the exact binomial one for zero right picks."""
+    if clusters <= 0 or not math.isfinite(hi):
+        return "no data", math.nan
+    hi = max(hi, 1.0 - 0.025 ** (1.0 / clusters))
+    limit = PASS_FACTOR * guess
+    return ("pass" if hi < limit else "fail" if lo > limit else "undecided"), hi
+
+
 GROUPS = (("all", lambda r: np.ones(r.size, bool)), ("top 1%", lambda r: r > TOP1), ("top 5%", lambda r: r > TOP5),
           ("other 95%", lambda r: r <= TOP5))
 
@@ -393,6 +437,7 @@ def cell_rows(recs, cid, R):
     nr = recs[0]["traffic"]["captures"].size
     rate = [r["traffic"]["captures"] / r["traffic"]["hours"] for r in recs]
     seed = [BOOT_SEED, list(REG).index(cid), int(R)]
+    pairs = [np.bincount(np.unique(np.stack([r["dev"], r["batch"]], 1), axis=0)[:, 0].astype(np.int64), minlength=nr)[:nr] for r in recs]
     for iv, v in enumerate(recs[0]["v"]):
         T = [GS.tally(r, v) for r in recs]
         for ig, (g, sel) in enumerate(GROUPS):
@@ -401,9 +446,15 @@ def cell_rows(recs, cid, R):
             rec_, caught, named, hit = (col(k) for k in range(4))
             x = _ratio(caught, rec_, seed + [iv, ig, 0])
             y = _ratio(hit, named, seed + [iv, ig, 1])
+            word, top = verdict(x[1], x[2], int(sum(p[q].sum() for p, q in zip(pairs, m))), 1.0 / n_id)
             rows.append(dict(base, kind="rate", vantage=v, group=g, devices=int(sum(q.sum() for q in m)), records=int(sum(rec_)),
                              caught=x[0], caught_lo=x[1], caught_hi=x[2], n_caught=int(sum(caught)), right=y[0], right_lo=y[1],
-                             right_hi=y[2], named=int(sum(named)), guess=1.0 / n_id))
+                             right_hi=y[2], named=int(sum(named)), guess=1.0 / n_id,
+                             verdict=word, bar_hi=top, limit=PASS_FACTOR / n_id))
+    for ip, p in enumerate(recs[0].get("filler", {})):
+        for il, level in enumerate(recs[0]["filler"][p]):
+            x = _ratio(*zip(*(r["filler"][p][level] for r in recs)), seed + [90 + ip, il])
+            rows.append(dict(base, kind="filler", party=p, level=level, auc=x[0], auc_lo=x[1], auc_hi=x[2]))
     if "linked" in recs[0]:
         for iv, v in enumerate(recs[0]["linked"]):
             for K in recs[0]["linked"][v]:
@@ -467,7 +518,12 @@ def _p(x, lo=None, hi=None):
 
 V_LABEL = dict(observer="Passive observer", observer_informed="Passive observer, knows the gaps", every_link="Observer of every link",
                first_hop="First hop", cred_processor="Credential processor", gatekeeper="Gatekeeper", combined="Combined",
-               content_server="Content server", validator="Validator", validator_informed="Validator, knows the gaps")
+               content_server="Content server", validator="Validator", validator_informed="Validator, knows the gaps",
+               filler_network="Passive observer with the classifier", filler_every_link="Observer of every link with the classifier",
+               filler_first_relay="First relay with the classifier", filler_combined="One node, every role, with the classifier",
+               filler_validator="Validator with the classifier")
+P_LABEL = dict(network="Outside observer", every_link="Observer of every link", first_relay="First relay", second_relay="Second relay",
+               validator="Validator", content_server="Content server, on arrival", combined="One node, every role")
 
 
 def render(rows, info):
@@ -481,13 +537,22 @@ def render(rows, info):
         L += [f"## {cid}, R = {R:g}", "", f"{REG[cid].note}. {i['real_devices']} real devices, {i['identities'] - i['real_devices']} system "
               f"decoys, {i['runs']} runs, {i['records']:,} records. A plain guess: {_p(1 / i['identities'])}.", ""]
         q = {(r["vantage"], r["group"]): r for r in X if r["kind"] == "rate"}
-        L += ["| Vantage | Top 1%, caught | Top 1%, right | Top 5%, caught | Other 95%, caught | All, caught | All, right |", "|---|---|---|---|---|---|---|"]
+        L += [f"Pass bar for the top 1%: {_p(PASS_FACTOR / i['identities'])}, {PASS_FACTOR:g} times a plain guess. It applies to the mixed "
+              "population at R = 100 and 300.", ""]
+        L += ["| Vantage | Pass bar | Top 1%, caught | Top 1%, right | Top 5%, caught | Other 95%, caught | All, caught | All, right |", "|---|---|---|---|---|---|---|---|"]
         for v in dict.fromkeys(k[0] for k in q):
             a = {g: q[(v, g)] for g, _ in GROUPS}
             ct = lambda g: _p(a[g]["caught"], a[g]["caught_lo"], a[g]["caught_hi"])        # noqa: E731, B023
             rt = lambda g: _p(a[g]["right"], a[g]["right_lo"], a[g]["right_hi"])           # noqa: E731, B023
-            L.append(f"| {V_LABEL.get(v, v)} | {ct('top 1%')} | {rt('top 1%')} | {ct('top 5%')} | {ct('other 95%')} | {ct('all')} | {rt('all')} |")
+            L.append(f"| {V_LABEL.get(v, v)} | {a['top 1%']['verdict']} | {ct('top 1%')} | {rt('top 1%')} | {ct('top 5%')} | {ct('other 95%')} | {ct('all')} | {rt('all')} |")
         L.append("")
+        A = {(r["party"], r["level"]): r for r in X if r["kind"] == "filler"}
+        if A:
+            L += ["Telling filler from real packets: the area under the ROC curve within a clock hour. 0.5 is a coin, 1 is always right.", "",
+                  "| Party | Is this packet real? | Does this bundle hold a real submission? |", "|---|---|---|"]
+            au = lambda r: "-" if r is None else f"{r['auc']:.3f} [{r['auc_lo']:.3f}, {r['auc_hi']:.3f}]"          # noqa: E731
+            L += [f"| {P_LABEL[p]} | {au(A.get((p, 'packet')))} | {au(A.get((p, 'bundle')))} |" for p in dict.fromkeys(k[0] for k in A)]
+            L.append("")
         K = [r for r in X if r["kind"] == "linked" and r["group"] == "all"]
         if K:
             ks = sorted({r["K"] for r in K})

@@ -72,7 +72,7 @@ These checks used scratch seeds and the full build. They are exploratory, like t
 
 - **The bundle does its job.** At R = 100 the passive observer names the top 1% on 1.0% [0.0, 3.1] of their records, against 61.5% [48.2, 74.4] under the F mechanism. A plain guess is 0.97%.
 - **The test can detect a failure.** With filler recognizable to all, the same observer reaches 51.5% [40.1, 62.0]. The F mechanism figure comes from 40 runs, the others from 100.
-- **Leak 1: a compromised content server.** It names about three to four times as many records as a guess, at every R. For the top 1% at R = 100 it reaches 5.5% [3.2, 8.5], which is above the proposed pass bar of five times a guess. This is without the mark.
+- **Leak 1: a compromised content server.** It names about three to four times as many records as a guess, at every R. For the top 1% at R = 100 it reaches 5.5% [3.2, 8.5], which is above the pass bar of five times a guess. This is without the mark.
 - **Leak 2: an observer of every link, in small crowds.** C contacts the gatekeepers only for real submissions, so the number of real submissions in a bundle can be partly traced back. For the top 5% this gives 76.1% at R = 10 and 18.5% at R = 30. At R = 100 it is 2.9% [1.4, 4.5].
 
 **The fix for both: one mark an hour.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. Everything sent in the hour before then leaves together, so neither arrival times nor C's sends point back to a bundle. The phone writes the mark into the layers that the second relay and C read. It picks the first mark at least 15 minutes ahead. The mechanism is the one of the delay setting, with an hourly mark for everyone.
@@ -360,13 +360,20 @@ G2 and G3 are the most likely to break the design.
 
 The cut points for the groups come from each device's captures, not from its sent packets. Under the bundle, sent packets no longer show activity.
 
-## Proposed pass bar
+## The pass bar
 
-Sam sets the final bar before `PREDICTIONS_G1.md` is written. Proposed, for the bundle in the mixed population at R = 100 and 300:
+Agreed with Sam. The pass bar is the limit, written down before a full run, that says which results count as the design holding. It changes nothing in the design.
 
-1. The passive observer's caught rate for the top 1% is at most twice a plain guess, or its interval includes that value.
-2. No insider vantage names the top 1% more than five times as often as a plain guess.
-3. The positive control (filler recognizable to all) is above both, with intervals apart. If it is not, the test cannot detect a failure.
+- **The score.** Of the records of the busiest 1% of devices, the share that an attacker attributes to the right device.
+- **The limit.** One limit for every attacker: five times a plain guess. That is 4.9% with 103 devices and 1.6% with 308.
+- **Pass.** The whole 95% interval is below the limit.
+- **Fail.** The whole interval is above it.
+- **Undecided.** The interval crosses it. More runs are needed.
+- **The control.** With filler recognizable to all, the attackers must fail this bar. If they do not, the test cannot detect a failure and no pass counts.
+
+It applies to the mixed population at R = 100 and 300, with one record at a time. The tables print the verdict for every attacker. With few right picks, the interval from resampling runs is too short, so its upper end is never taken below the exact one for zero right picks.
+
+**Not covered.** Records known to share a device need a limit of their own. It is not set yet.
 
 ## Build items
 
