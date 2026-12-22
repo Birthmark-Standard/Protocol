@@ -412,6 +412,7 @@ In the table, `results/C*/` means `archive/results/C1/` and `archive/results/C2/
 | `archive/RESULTS_C1.md` to `archive/RESULTS_C6.md`, `archive/RESULTS_E1.md` to `archive/RESULTS_E5.md` | every finding; the E files also give the cause of each miss |
 | `archive/PREDICTIONS_C1.md` to `archive/PREDICTIONS_C6.md` | the predictions, written and committed before the run; each of C3 to C6 lists its changes before the run |
 | `archive/PREDICTIONS_E1.md` to `archive/PREDICTIONS_E5.md` | the predictions of E1 to E5, from their dry runs |
+| `results/G1_dry_run/` | the dry run of G1 on dry-run seeds: tables, `run_info.json`, `run_log.txt` and the output of `judge_g1.py` |
 | `archive/results/E1_dry_run/` to `archive/results/E5_dry_run/` | the dry runs of E1 to E5 on model seeds |
 | `archive/results/E1/` to `archive/results/E5/` | the tables, `run_info.json`, `run_log.txt`, `versions_before_run.txt` and `COMPARISON.md` (each item against its predicted range); E1 also `timing.json`, `summary.json`, `controls/` and `figures/`, the figures drawn after the run from `summary.json` and `timing.json` |
 | `archive/results/examine_e.txt` | the output of `examine_e.py` |

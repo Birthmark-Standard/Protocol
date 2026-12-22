@@ -156,3 +156,58 @@ These were not fixed by Sam.
 - **1.5 times a guess** as "near" in item 4, and **2 misses of 28** in item 1.
 - **The observer of every link** is left out of the cells without the bundle. There the passive observer already does as well (8.7% against 8.5%, and 10.3% against 10.3%, in 40 scratch runs at R = 100), and it would take most of the run time.
 - **The pass bar applies at R = 100 and 300 only.** At R = 10 and 30 the tables print a verdict too, but no item rests on it.
+
+
+## Addendum: the dry run
+
+This section was appended after the dry run and before any run on evaluation seeds. The items above stand as written. The full run judges them.
+
+**The run.** 40 runs per cell on the dry-run seeds, all 14 cells, R = 10, 30, 100 and 300. It took 6 minutes for the models and 62 minutes for the runs on 4 workers. The tables are in `results/G1_dry_run/tables/`. The output of `judge_g1.py` is in `results/G1_dry_run/judge_g1.txt`.
+
+| Item | Dry run | Note |
+|---|---|---|
+| 1. Agrees with F1 | Fails | 5 of 28 comparisons miss, 2 are allowed. Traced to chance, see below |
+| 2. Bundle passes the bar | Undecided | No attacker fails. 40 runs are too few for all 16 verdicts |
+| 3. Control fails the bar | Holds | 46% to 53% at R = 100, 27% to 29% at R = 300 |
+| 4. Near a plain guess | Holds | 0.59 to 1.48 times a guess. The highest is the passive observer at R = 100 |
+| 5. No insider does better | Holds | |
+| 6. Beats the F mechanism | Holds | Top 1%, R = 100: 2.14% against 56.92%. R = 300: 0.00% against 35.15% |
+| 7. The mark closes both leaks | Holds | |
+| 8. Ten devices | Fails | 12.89% [9.84, 16.06]. The lower end had to be above 10%. With system decoys 0.74%, as predicted |
+| 9. The cost | Holds | 88.8 and 87.8 minutes, 1.33 MB a day, 960 checks a day |
+
+### Item 1: the scorer is right, the 40 runs were unusual
+
+The five misses are the passive observer, the first hop, the credential processor, the gatekeeper and the combined attacker, all in `G1_none_w0_decoys` at R = 300. They use nearly the same evidence, so they count as about one miss.
+
+Three things could cause it: the new scorer, the longer warm-up and cool-down that G1 uses, or chance. Each was tested for the passive observer.
+
+| Runs | Scorer | Rate |
+|---|---|---|
+| The dry run's own 40 | New | 1.575% [1.47, 1.67] |
+| The same 40 | F1's | 1.575% [1.48, 1.67] |
+| 300 fresh runs, G1's warm-up | New | 1.370% [1.33, 1.41] |
+| 300 fresh runs, F1's warm-up | New | 1.386% [1.34, 1.43] |
+| F1's full run, 100 runs | F1's | 1.334% [1.27, 1.41] |
+
+The two scorers give the same rate on the same runs. The warm-up makes no difference. On fresh runs the rate agrees with F1. Nothing in the code was changed. The fresh runs use scratch seeds that no G run uses.
+
+### Item 8: too few runs
+
+The observer of every link is above a guess here too, but the interval is 6 points wide with 40 runs. With 400 runs it will be about 2 points wide. A true rate near 13% then clears the rule.
+
+### Item 2: how many runs it needs
+
+A scratch sample of `G1_bundle_mixed` at R = 100 with 400 runs was scored in the same way. It is not a result. All eight attackers passed. Seven upper ends were at or below 3.50%. The credential processor's was 4.17%, against a limit of 4.85%.
+
+Resampling those runs shows how often at least one attacker would stay undecided:
+
+| Runs of this cell | At least one undecided | Any false fail |
+|---|---|---|
+| 400 | about 25% to 29% | none in 400 trials |
+| 700 | about 12% | not counted |
+| 1,000 | about 4% | not counted |
+
+R = 300 has three times the devices in each run, so 400 runs there hold about as many devices of the top 1% as 1,000 to 1,200 runs at R = 100.
+
+**Proposed, for Sam to decide before the full run:** 1,000 runs for `G1_bundle_mixed` at R = 100, and 400 for every other cell. It adds about 13 minutes. The number is fixed before the run starts, so it does not depend on the outcome.

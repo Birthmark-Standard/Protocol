@@ -442,7 +442,7 @@ Every new option is off by default. With every option off, the code reproduces t
 
 The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that works out who uses the delay setting.
 
-**Memory.** The largest G2 cell (R = 300, 7 days) needed about 11 GB for one run and 45 seconds before the scoring was made leaner. It is to be measured again. No G1 run used more than 1.1 GB.
+**Memory.** The largest G2 cell (R = 300, 7 days) needed about 11 GB for one run and 45 seconds before the scoring was made leaner. It is to be measured again. In the G1 dry run no worker used more than 1.3 GB.
 
 `python -m sna.g list` prints every cell. The checks are in `tests/test_g.py`.
 
@@ -450,7 +450,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
-3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 9 to 10 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written. Next, Sam reviews it and sets the number of runs.
+3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Next, Sam decides on 1,000 runs for one cell and starts the full run.
 4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.

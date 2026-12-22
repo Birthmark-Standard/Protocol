@@ -6,3 +6,61 @@ models (F, g_timing_da84843128210250): 25 s
 models (F, g_reglag_da84843128210250): 2 s
 models (F, g_timing_5be89710cb34adb6): 25 s
 models (F, g_reglag_5be89710cb34adb6): 3 s
+models (F, g_timing_2f103f24f2ef47c4): 28 s
+models (F, g_timing_ae286dfe820bbe35): 27 s
+models (F, g_timing_855b96886932409f): 24 s
+models (F, g_timing_8aea2a7981ec8ed7): 25 s
+models (F, g_timing_1d12451876c8a783): 20 s
+models (F, g_timing_bbdccc5a93a140e4): 22 s
+models (F, g_timing_e1a6138aaa869aab): 21 s
+models (F, g_timing_18dc828982a6457c): 22 s
+models (F, g_timing_cc6adf45cc780264): 23 s
+models (F, g_reglag_cc6adf45cc780264): 2 s
+models (F, g_timing_a787f5f51f055b1d): 24 s
+models (F, g_reglag_a787f5f51f055b1d): 3 s
+g: 2240 runs on 4 workers
+g: 50/2240 runs, 1.5 min elapsed, ETA 64.0 min
+g: 100/2240 runs, 2.9 min elapsed, ETA 62.2 min
+g: 150/2240 runs, 4.4 min elapsed, ETA 61.5 min
+g: 200/2240 runs, 5.8 min elapsed, ETA 59.4 min
+g: 250/2240 runs, 7.2 min elapsed, ETA 56.9 min
+g: 300/2240 runs, 8.6 min elapsed, ETA 55.5 min
+g: 350/2240 runs, 10.0 min elapsed, ETA 54.2 min
+g: 400/2240 runs, 11.5 min elapsed, ETA 52.9 min
+g: 450/2240 runs, 12.6 min elapsed, ETA 50.2 min
+g: 500/2240 runs, 14.0 min elapsed, ETA 48.8 min
+g: 550/2240 runs, 15.5 min elapsed, ETA 47.6 min
+g: 600/2240 runs, 17.0 min elapsed, ETA 46.4 min
+g: 650/2240 runs, 18.8 min elapsed, ETA 45.9 min
+g: 700/2240 runs, 20.4 min elapsed, ETA 44.8 min
+g: 750/2240 runs, 21.7 min elapsed, ETA 43.1 min
+g: 800/2240 runs, 23.1 min elapsed, ETA 41.6 min
+g: 850/2240 runs, 24.6 min elapsed, ETA 40.2 min
+g: 900/2240 runs, 25.9 min elapsed, ETA 38.5 min
+g: 950/2240 runs, 27.0 min elapsed, ETA 36.7 min
+g: 1000/2240 runs, 28.3 min elapsed, ETA 35.1 min
+g: 1050/2240 runs, 29.6 min elapsed, ETA 33.5 min
+g: 1100/2240 runs, 31.0 min elapsed, ETA 32.1 min
+g: 1150/2240 runs, 32.5 min elapsed, ETA 30.8 min
+g: 1200/2240 runs, 33.9 min elapsed, ETA 29.4 min
+g: 1250/2240 runs, 35.3 min elapsed, ETA 27.9 min
+g: 1300/2240 runs, 36.5 min elapsed, ETA 26.4 min
+g: 1350/2240 runs, 38.0 min elapsed, ETA 25.1 min
+g: 1400/2240 runs, 39.4 min elapsed, ETA 23.6 min
+g: 1450/2240 runs, 40.6 min elapsed, ETA 22.1 min
+g: 1500/2240 runs, 42.2 min elapsed, ETA 20.8 min
+g: 1550/2240 runs, 43.6 min elapsed, ETA 19.4 min
+g: 1600/2240 runs, 45.1 min elapsed, ETA 18.0 min
+g: 1650/2240 runs, 46.5 min elapsed, ETA 16.6 min
+g: 1700/2240 runs, 48.0 min elapsed, ETA 15.2 min
+g: 1750/2240 runs, 49.7 min elapsed, ETA 13.9 min
+g: 1800/2240 runs, 50.9 min elapsed, ETA 12.4 min
+g: 1850/2240 runs, 51.9 min elapsed, ETA 10.9 min
+g: 1900/2240 runs, 53.0 min elapsed, ETA 9.5 min
+g: 1950/2240 runs, 54.4 min elapsed, ETA 8.1 min
+g: 2000/2240 runs, 55.9 min elapsed, ETA 6.7 min
+g: 2050/2240 runs, 57.4 min elapsed, ETA 5.3 min
+g: 2100/2240 runs, 58.8 min elapsed, ETA 3.9 min
+g: 2150/2240 runs, 60.1 min elapsed, ETA 2.5 min
+g: 2200/2240 runs, 61.4 min elapsed, ETA 1.1 min
+g: 2240/2240 runs, 62.3 min elapsed, ETA 0.0 min
