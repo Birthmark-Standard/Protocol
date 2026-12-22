@@ -159,6 +159,33 @@ class Config:
     batch_min_wait_s: float = 0.0      # a record posts at the first posting boundary at least this long after intake
     clock_random_start: bool = False   # the daily factor's clock: time zero is a whole hour of the day drawn per run
                                        #   (default: time zero is 00:00); clock hours stay on the hour
+    # options of the G series (GPLAN.md); every default leaves the run as before
+    bundle_slots: int = 0              # the fixed bundle: every identity sends this many submissions (3 packets each) every
+                                       #   bundle_s, filler where it has no capture waiting; 0 = no bundle
+    bundle_s: float = 1800.0           # the bundle's interval; each identity has its own random start offset within it
+    bundle_fill: bool = True           # False: the empty places stay empty (the timing models, and the no-filler arm)
+    bundle_skip: float = 0.0           # share of all-filler bundles that are not sent
+    offline_share: float = 0.0         # mean share of time an identity is offline (its own share: exponential, at most 0.9)
+    offline_mean_s: float = 7200.0     # mean length of an outage; captures wait for the first bundle after it
+    release_every_s: float = 0.0       # > 0: the second relays hold content packets, and C holds after the verdict, to a mark
+                                       #   that the device writes in both layers: the first one at least release_lead_s after
+                                       #   the bundle left, on marks this far apart
+    release_phase_s: float = 0.0       # the marks' offset from the clock's hours
+    release_lead_s: float = 1800.0     # see release_every_s
+    delay_share: float = 0.0           # share of identities with the delay setting on: their marks are delay_every_s apart
+    delay_every_s: float = 12 * 3600.0 # see delay_share
+
+    @property
+    def bundle_wait_s(self) -> float:
+        """The wait for a bundle added to the default warm-up and cool-down: up to one interval, and three more for a
+        queue. A longer queue or an outage can exceed it."""
+        return 4.0 * self.bundle_s if self.bundle_slots > 0 else 0.0
+
+    @property
+    def release_wait_s(self) -> float:
+        """The longest wait for a release mark."""
+        every = max(self.release_every_s, self.delay_every_s if self.delay_share > 0 else 0.0)
+        return every + self.release_lead_s if every > 0 else 0.0
 
     @property
     def max_delay_s(self) -> float:
@@ -169,7 +196,8 @@ class Config:
         cred = (cap(self.dev_cred_mean) + relays + cap(self.c_hold_mean) + cap(self.v_hold_mean) + 3 * cap(self.fanout_mean)
                 + cap(self.gk_mean) + BUNDLE_S * (INCLUSION_MAX if self.gk_inclusion else 1) + BOARD_PUSH_S)
         content = cap(max(self.dev_content_mean, dev_i)) + relays + cap(self.cs_mean)
-        return max(cred, content) + (cap(self.pm_mean) if self.post_match else 0.0) + self.reg_bundle_s + self.reg_post_s + 60.0
+        return max(cred, content) + (cap(self.pm_mean) if self.post_match else 0.0) + self.reg_bundle_s + self.reg_post_s + 60.0 \
+            + self.release_wait_s
 
     @property
     def address_layer(self) -> bool:
@@ -179,12 +207,13 @@ class Config:
     @property
     def warmup_s(self) -> float:
         """Scoring starts once traffic in flight is steady."""
-        return self.warmup_len if self.warmup_len >= 0 else self.max_delay_s
+        return self.warmup_len if self.warmup_len >= 0 else self.max_delay_s + self.bundle_wait_s
 
     @property
     def horizon_s(self) -> float:
         """Transactions keep arriving through the cool-down: their packets are candidates for the window's late records."""
-        return self.warmup_s + self.measure_s + (self.cooldown_len if self.cooldown_len >= 0 else self.max_delay_s)
+        return self.warmup_s + self.measure_s + (self.cooldown_len if self.cooldown_len >= 0
+                                                else self.max_delay_s + self.bundle_wait_s)
 
     @property
     def real_devices(self) -> int:
@@ -228,4 +257,6 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "resub_wait_s", "mark_node", "addr_share", "addr_share_decoy", "addr_pool", "addr_pool_decoy", "addr_mode",
               "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate",
               "rule1_skip_window", "partial_count", "partial_random", "partial_drop", "diurnal_amp", "filler_workload",
-              "batch_min_wait_s", "clock_random_start")
+              "batch_min_wait_s", "clock_random_start",
+              "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "offline_share", "offline_mean_s", "release_every_s",
+              "release_phase_s", "release_lead_s", "delay_share", "delay_every_s")

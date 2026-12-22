@@ -81,6 +81,7 @@ class Run:
     addresses: dict = None  # under the address layer: each identity's pool of addresses (truth only)
     population: dict = None  # under the joint W1 and W2 draw: each identity's multiplier and session status (truth only)
     partial_fwd: np.ndarray = None  # partial_drop "later": (first-hop event, forwarded event) rows of the partial packets
+    bundles: dict = None    # under the fixed bundle: every identity's bundles (see _bundle; truth only)
 
 
 class World:
@@ -115,6 +116,7 @@ class World:
         # packets under partial_drop "later"
         self.rng_pfwd = np.random.default_rng(ss.spawn(1)[0])
         self.partial_fwd = None
+        self.bundles, self.delayed = {}, {}
         # the clock time of time zero (s after 00:00): a whole hour drawn per run under clock_random_start, else 0
         self.clock0 = 3600.0 * int(np.random.default_rng([int(seed), 0xC10C]).integers(0, 24)) if cfg.clock_random_start else 0.0
         if cfg.post_phase_zero:                  # batches on the clock's hours (time zero is 00:00); the draw is still taken
@@ -209,11 +211,12 @@ def cross_path_overlap(roles):
     return out
 
 
-def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mean, d_access=None, d_first=None):
+def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mean, d_access=None, d_first=None, release=None):
     """Device (or decoy source) -> addressed hop -> random hop -> destination. The device holds on a
     fresh clock phase for this channel with its own mean; each relay hop holds on its node clock, with
     the mean of its hop position (first or second). Nothing here depends on the path: a relay cannot
-    tell a credential packet from a content packet."""
+    tell a credential packet from a content packet. release, if given, is the time before which the second relay does
+    not start its hold (the mark in the layer that relay reads)."""
     n = t0.shape[0]
     dep = LT.hold(r, t0, None, device_mean) + _proc(r, n)
     arr = dep + lat_src[np.arange(n), first] + _jit(r, n)
@@ -224,7 +227,8 @@ def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mea
     arrs = [arr]
     cur = first
     for hop, (nxt, leg, mean) in enumerate(((second, legs[1], w.cfg.relay1_mean), (dest, legs[2], w.cfg.relay2_mean))):
-        rel = LT.hold(r, arr, w.phase[cur], mean) + _proc(r, n)
+        ready = np.maximum(arr, release) if (hop == 1 and release is not None) else arr
+        rel = LT.hold(r, ready, w.phase[cur], mean) + _proc(r, n)
         if hop == 0 and d_first is not None:     # a first-relay mark: the relay holds the packet longer
             rel = rel + d_first
         arr = rel + w.lat_int[cur, nxt] + _jit(r, n)
@@ -405,11 +409,102 @@ def _diurnal(w, rate, n_src):
     return t, rg.integers(0, n, t.size).astype(np.int64)
 
 
+def _bundle(w, t0, src, n_src, decoy):
+    """The fixed bundle (GPLAN.md). Every identity sends one bundle of bundle_slots submissions every bundle_s, from a
+    random offset of its own. A capture waits for the identity's next bundle, first in, first out, at most bundle_slots in
+    each; the empty places are filler submissions. offline_share: an identity sends nothing during an outage, and what
+    waits goes in the first bundles after it. bundle_skip: each bundle without a capture is left out with this chance.
+
+    Drawn on a stream of its own, so the captures are the same with and without the bundle. Returns (t0, dep, src, filler,
+    table): the captures in their order, then the filler; dep, when each submission leaves; table, every identity's bundle
+    times, which were sent, and the captures in each. Nothing leaves after the horizon: captures still waiting then are not
+    sent and have no row, because a bundle without its filler would give its phone away. The table counts them (waiting),
+    and every capture (captures)."""
+    cfg, H, n = w.cfg, w.cfg.horizon_s, max(n_src, 1)
+    if n_src <= 0:
+        z = np.zeros((0, 0))
+        return t0, t0.copy(), src, np.zeros(t0.size, bool), dict(T=z, sent=z.astype(bool), real=z.astype(np.int64),
+                                                                                     captures=np.zeros(0, np.int64), waiting=np.zeros(0, np.int64))
+    rg = np.random.default_rng([int(w.seed), 0xB0D, int(decoy)])
+    step, cap = cfg.bundle_s, int(cfg.bundle_slots)
+    ph = rg.uniform(0, step, n)
+    K = int(np.ceil(H / step))
+    T = ph[:, None] + step * np.arange(K)[None, :]
+    inside = T < H
+    up = np.ones((n, K), bool)
+    if cfg.offline_share > 0:
+        share = np.minimum(cfg.offline_share * rg.exponential(1.0, n), 0.9)
+        for i in range(n):
+            mean_on = cfg.offline_mean_s * (1 - share[i]) / max(share[i], 1e-9)
+            x, down = 0.0, rg.random() < share[i]
+            while x < H:
+                e = x + rg.exponential(cfg.offline_mean_s if down else mean_on)
+                if down:
+                    up[i, (T[i] >= x) & (T[i] < e)] = False
+                x, down = e, not down
+    k_of = np.empty(t0.size, np.int64)
+    by = np.lexsort((t0, src))
+    st = np.searchsorted(src[by], np.arange(n + 1))
+    first = np.floor((t0 - ph[src]) / step).astype(np.int64) + 1             # the first bundle after the capture
+    for i in range(n):
+        q = by[st[i]:st[i + 1]]
+        if q.size == 0:
+            continue
+        nxt = np.append(np.where(up[i], np.arange(K), K), K)                 # the next bundle that is sent, at or after k
+        nxt = np.minimum.accumulate(nxt[::-1])[::-1]
+        cur, used = -1, 0
+        for j in q:
+            f = max(int(first[j]), 0)
+            f = int(nxt[f]) if f < K else f
+            if f > cur:
+                cur, used = f, 0
+            elif used >= cap:
+                cur, used = cur + 1, 0
+                cur = int(nxt[cur]) if cur < K else cur
+            used += 1
+            k_of[j] = cur
+    dep = ph[src] + step * k_of
+    real = np.zeros((n, K), np.int64)
+    m = dep < H
+    captures, waiting = np.bincount(src, minlength=n), np.bincount(src[~m], minlength=n)
+    t0, dep, src, k_of = t0[m], dep[m], src[m], k_of[m]
+    np.add.at(real, (src, k_of), 1)
+    sent = up & inside
+    if cfg.bundle_skip > 0:
+        sent &= (real > 0) | (rg.random((n, K)) >= cfg.bundle_skip)
+    tab = dict(T=T, sent=sent, real=real, captures=captures, waiting=waiting)
+    if not cfg.bundle_fill:
+        return t0, dep, src, np.zeros(t0.size, bool), tab
+    i, k = np.nonzero(sent & (real < cap))
+    r = cap - real[i, k]
+    tf = np.repeat(T[i, k], r)
+    return (np.r_[t0, tf], np.r_[dep, tf], np.r_[src, np.repeat(i, r)].astype(np.int64),
+            np.r_[np.zeros(t0.size, bool), np.ones(tf.size, bool)], tab)
+
+
+def _release_marks(w, dep, src, n_src, decoy):
+    """The release mark of each submission (release_every_s, and delay_every_s for the identities with the delay setting):
+    the first mark at least release_lead_s after the submission left; -inf where there is none. None without marks."""
+    cfg = w.cfg
+    if cfg.release_every_s <= 0 and cfg.delay_share <= 0:
+        return None
+    every = np.full(dep.size, float(cfg.release_every_s))
+    if cfg.delay_share > 0:
+        rg = np.random.default_rng([int(w.seed), 0xDE1A, int(decoy)])
+        on = rg.random(max(n_src, 1)) < cfg.delay_share
+        w.delayed[bool(decoy)] = on
+        every = np.where(on[src], float(cfg.delay_every_s), every)
+    e = np.where(every > 0, every, 1.0)
+    mark = cfg.release_phase_s + e * np.ceil((dep + cfg.release_lead_s - cfg.release_phase_s) / e)
+    return np.where(every > 0, mark, -np.inf)
+
+
 def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None, src=None, lat=None, gen=0):
     """One stream of transactions (real devices, or the decoy infrastructure's identities) up to
     the horizon. Both streams run the same code; the decoy flag is truth only. t0, src and lat (one row
     of first-hop latencies per transaction) are given for edits and resubmissions."""
     cfg, H = w.cfg, w.cfg.horizon_s
+    dep0 = filler = None                         # under the fixed bundle: when each submission leaves, and which are filler
     if t0 is None:
         kind = "W0" if (cfg.workload == "Wmis" and decoy) else ("W2" if cfg.workload == "Wmis" else cfg.workload)
         if cfg.workload == "W3mis":
@@ -432,6 +527,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
             t0, src = _workload(w, rate, n_src, decoy, kind, joint)
             src = src0 + src
             S = t0.shape[0]
+        if cfg.bundle_slots > 0:
+            t0, dep0, k_src, filler, w.bundles[bool(decoy)] = _bundle(w, t0, src - src0, n_src, decoy)
+            src, S = src0 + k_src, t0.shape[0]
         lat_src = r.uniform(*P.LAT_EXT_MS, size=(max(n_src, 1), P.N_NODES)) / 1000
         w.lat_tab[src0] = lat_src
         lat = lat_src[src - src0]
@@ -442,10 +540,13 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
 
     mk = _marks(w, S, src, decoy, gen)
     wire = src if w.addresses is None else _capture_addresses(w, t0, src)    # the source address on the wire
-    (_, _, arr_c), ev_cred = _chain(w, r, t0, wire, lat, A, B, C, (CRED1, CRED2, CRED3), sub, cfg.dev_cred_mean, *mk["d"][0])
-    (_, _, arr_f), ev_ca = _chain(w, r, t0, wire, lat, D, E, F, (CA1, CA2, CA3), sub, cfg.dev_content_mean, *mk["d"][1])
+    out0 = t0 if dep0 is None else dep0
+    mark = _release_marks(w, out0, src - src0, n_src, decoy) if gen == 0 else None
+    (_, _, arr_c), ev_cred = _chain(w, r, out0, wire, lat, A, B, C, (CRED1, CRED2, CRED3), sub, cfg.dev_cred_mean, *mk["d"][0])
+    (_, _, arr_f), ev_ca = _chain(w, r, out0, wire, lat, D, E, F, (CA1, CA2, CA3), sub, cfg.dev_content_mean, *mk["d"][1],
+                                    release=mark)
     dev_i = cfg.dev_content_mean if cfg.dev_content_i_mean < 0 else cfg.dev_content_i_mean
-    (_, _, arr_i), ev_cb = _chain(w, r, t0, wire, lat, G, Hh, I, (CB1, CB2, CB3), sub, dev_i, *mk["d"][2])
+    (_, _, arr_i), ev_cb = _chain(w, r, out0, wire, lat, G, Hh, I, (CB1, CB2, CB3), sub, dev_i, *mk["d"][2], release=mark)
 
     # C -> V -> C: C holds on its node clock, then sends CV-1; V processes, holds on its own clock,
     # and replies (APPROVED with sigma_V; the reply is padded in the relay class either way)
@@ -475,7 +576,8 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
     ev_gk = np.empty((S, 3), np.int64)
     order = r.permuted(np.tile(np.arange(3), (S, 1)), axis=1)      # order[:, i]: the i-th leg to leave
     tick = np.empty((S, 3))
-    t_draw = cv2_a
+    t_draw = cv2_a if mark is None else np.maximum(cv2_a, mark)     # C holds the submission to its mark after the verdict
+    go = None if filler is None else ~filler                         # C drops filler after the verdict: no fan-out
     for i in range(3):
         # a draw that succeeded sits exactly on a tick; the offset keeps the next draw off that tick
         t_draw = LT.hold(r, t_draw + (1e-6 if i else 0.0), w.phase[C], cfg.fanout_mean)
@@ -484,7 +586,12 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         g = int(w.gk_set[j])
         rel = tick[:, j] + _proc(r, S)
         arr = rel + w.lat_int[C, g] + _jit(r, S)
-        ev_gk[:, j] = w.ev.add(rel, arr, C, g, w.size(r, "GK", S), P.RT_APPDATA, K_BIRTHMARK, GK1 + j, sub)
+        gsize = w.size(r, "GK", S)
+        if go is None:
+            ev_gk[:, j] = w.ev.add(rel, arr, C, g, gsize, P.RT_APPDATA, K_BIRTHMARK, GK1 + j, sub)
+        else:
+            ev_gk[:, j] = -1
+            ev_gk[go, j] = w.ev.add(rel[go], arr[go], C[go], g, gsize[go], P.RT_APPDATA, K_BIRTHMARK, GK1 + j, sub[go])
         gk_send[:, j], gk_arr[:, j] = rel, arr
         # verify sigma_V and sigma_C, hold on the gatekeeper's own hold clock
         chk = arr + r.uniform(*P.GATEKEEPER_PROC_MS, S) / 1000
@@ -501,6 +608,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
             # every ready posting departs at the next boundary
             rel_gk = ph + P.BUNDLE_S * np.ceil((rel_gk - ph) / P.BUNDLE_S)
         posts[:, j] = rel_gk + _proc(r, S)
+    if filler is not None:                         # no posting, so the content servers see no quorum and drop it at the timeout
+        for x in (gk_send, gk_arr, gk_rel, posts):
+            x[filler] = np.inf
     quorum = np.sort(posts, axis=1)[:, 1]          # second of three boards
 
     # content servers: hold on the node clock; confirm once the hold has released and the board
@@ -540,6 +650,10 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         out[name] = (hold, det, post, ok, ready, known)
 
     extra = {}
+    if filler is not None:
+        extra["dep"], extra["filler"] = dep0, filler
+    if mark is not None:
+        extra["release"] = mark
     if w.addresses is not None:
         extra["addr"] = wire
     if cfg.overlap:
@@ -672,6 +786,8 @@ def _gossip(w: World, origin, t_origin, sub, origin_leg, stream=0):
 
 def gen_birthmark(w: World):
     cfg = w.cfg
+    if cfg.bundle_slots > 0 and (cfg.rule1 or cfg.partial_ratio > 0 or cfg.partial_count > 0 or cfg.edit_share > 0 or cfg.mark_actor):
+        raise ValueError("the fixed bundle replaces rule 1 and the partial packets, and is not built with edits or active marks")
     grow = 1.0 + cfg.edits_per_capture           # edits are transactions too: captures slow so the volume holds
     real = gen_transactions(w, w.rng_real, cfg.real_rate / grow, cfg.real_devices, 0, 0, decoy=False)
     S_r = real["t0"].shape[0]
@@ -720,11 +836,13 @@ def gen_birthmark(w: World):
 
 
 def real_capture(s):
-    """True for the transactions that are a real device's own captures: not from the decoy population and not a rule 1
-    decoy (a device's rule 1 decoys carry the device's source id, so the source id alone does not tell them apart)."""
+    """True for the transactions that are a real device's own captures: not from the decoy population, not a bundle's
+    filler, and not a rule 1 decoy (a device's rule 1 decoys carry the device's source id, so the source id alone does not tell them apart)."""
     m = ~s["decoy"]
     if "self_decoy" in s:
         m = m & ~s["self_decoy"]
+    if "filler" in s:
+        m = m & ~s["filler"]
     return m
 
 
@@ -935,6 +1053,23 @@ def _register(w, subs, lo, hi, split, gen):
 
 
 # --------------------------------------------------------------------------- run
+def _bundle_table(w):
+    """Every identity's bundles, real devices then decoy identities: ids, and per identity and bundle the time T, whether
+    it was sent, and the captures in it (real); captures and waiting: per identity, all captures and those not sent by the
+    horizon; delayed: the identities with the delay setting on. None without the bundle."""
+    if not w.bundles:
+        return None
+    r, d = w.bundles[False], w.bundles[True]
+    k = max(r["T"].shape[1], d["T"].shape[1])
+    ids = np.r_[np.arange(r["T"].shape[0]), 100_000 + np.arange(d["T"].shape[0])].astype(np.int64)
+    out = dict(ids=ids, **{q: np.concatenate([r[q].reshape(-1, k), d[q].reshape(-1, k)]) for q in ("T", "sent", "real")},
+               **{q: np.r_[r[q], d[q]] for q in ("captures", "waiting")})
+    if w.delayed:
+        out["delayed"] = np.r_[w.delayed.get(False, np.zeros(0, bool))[:r["T"].shape[0]],
+                               w.delayed.get(True, np.zeros(0, bool))[:d["T"].shape[0]]]
+    return out
+
+
 def simulate(cfg: P.Config, seed: int) -> Run:
     w = World(cfg, seed)
     subs = gen_birthmark(w)
@@ -952,7 +1087,8 @@ def simulate(cfg: P.Config, seed: int) -> Run:
     return Run(cfg=cfg, events=events, subs=subs, phase=w.phase, gk_phase=w.gk_phase, gk_set=w.gk_set,
                bundle_phase=w.bundle_phase, push_phase=w.push_phase, reg_phase=w.reg_phase,
                post_phase=w.post_phase, horizon=cfg.horizon_s,
-               addresses=None if w.addresses is None else w.addresses["pool"], population=pop, partial_fwd=pfwd)
+               addresses=None if w.addresses is None else w.addresses["pool"], population=pop, partial_fwd=pfwd,
+               bundles=_bundle_table(w))
 
 
 def batch_offsets(run, sub=None):

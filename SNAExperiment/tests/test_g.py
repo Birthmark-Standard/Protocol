@@ -1,0 +1,298 @@
+"""Checks of the G series (GPLAN.md): the fixed bundle, the filler path, the release marks, the scorer and the registry."""
+import numpy as np
+import pytest
+
+from sna import attacks as AT
+from sna import f as F
+from sna import g as G
+from sna import gscore as GS
+from sna import params as P
+from sna import sim as S
+
+from test_e import BEFORE, _fingerprint
+
+D = F.D
+DEFAULTS = dict(bundle_slots=0, bundle_s=1800.0, bundle_fill=True, bundle_skip=0.0, offline_share=0.0, offline_mean_s=7200.0,
+                release_every_s=0.0, release_phase_s=0.0, release_lead_s=1800.0, delay_share=0.0, delay_every_s=43200.0)
+
+
+def _cfg(R=30, hours=2.0, **kw):
+    return P.Config(real_rate=R / D, decoy_rate=0.0, measure_s=hours * 3600, warmup_len=9000.0, cooldown_len=12000.0,
+                    **dict(G.G_DEFAULT, **kw))
+
+
+# --------------------------------------------------------------------------- defaults, hash, seeds
+@pytest.mark.parametrize("key", [(1, "W0"), (100, "W0"), (1, "W2mis"), (1, "W3")])
+def test_written_out_g_defaults_give_the_e_runs_bit_for_bit(key):
+    R, w = key
+    cfg = P.Config(real_rate=R / D, decoy_rate=100 / D, measure_s=2 * 3600, warmup_len=2616.75, cooldown_len=2616.75, workload=w,
+                   **DEFAULTS)
+    assert _fingerprint(S.simulate(cfg, 3)) == BEFORE[key]
+
+
+def test_new_fields_leave_every_old_hash_alone():
+    base = P.Config().hash_dict()
+    assert P.Config(**DEFAULTS).hash_dict() == base
+    assert all(f in P.NEW_FIELDS for f in DEFAULTS)
+    assert P.Config(bundle_slots=20).hash_dict() == dict(base, bundle_slots=20)
+    assert P.Config().max_delay_s == P.Config(bundle_slots=20).max_delay_s
+
+
+def test_seeds_are_the_series_own():
+    assert G.eval_seed(100, 0) != F.eval_seed(100, 0)
+    assert G.dry_seed(300, 7) == 2_250_300_007
+    assert G.eval_seed(100, 0) == G.eval_seed(100, 0) and 0 <= G.eval_seed(10, 5) < 2 ** 63
+
+
+# --------------------------------------------------------------------------- the bundle
+def test_every_phone_sends_60_packets_every_half_hour():
+    cfg = _cfg()
+    run = S.simulate(cfg, 11)
+    ev, b = run.events, run.bundles
+    assert b["sent"][b["T"] < cfg.horizon_s].all()
+    m = (ev["src"] == S.EXT) & (ev["t_send"] < cfg.horizon_s)
+    dev = ev["ext_src"][m]
+    k = np.round((ev["t_send"][m] - b["T"][dev, 0]) / 1800).astype(int)
+    n = np.zeros(b["T"].shape, int)
+    np.add.at(n, (dev, k), 1)
+    assert (n[b["T"] < cfg.horizon_s] == 60).all()
+    assert np.allclose(np.diff(b["T"], axis=1), 1800) and np.unique(b["T"][:, 0]).size == cfg.real_devices
+
+
+def test_queue_is_first_in_first_out_and_holds_twenty_a_bundle():
+    run = S.simulate(_cfg(R=10, hours=12.0, bundle_slots=4), 5)           # a small bundle, so queues form
+    s, b = run.subs, run.bundles
+    own = S.real_capture(s)
+    assert b["real"].max() == 4 and (s["dep"][own] > s["t0"][own]).all()
+    waited = 0
+    for d in range(10):
+        q = np.nonzero(own & (s["src"] == d))[0]
+        q = q[np.argsort(s["t0"][q])]
+        assert (np.diff(s["dep"][q]) >= 0).all()
+        step = np.floor((s["t0"][q] - b["T"][d, 0]) / 1800) + 1
+        k = np.round((s["dep"][q] - b["T"][d, 0]) / 1800)
+        assert (k >= step).all()
+        for i in np.nonzero(k > step)[0]:                                # it waited only because the bundle before was full
+            assert (k == k[i] - 1).sum() == 4
+            waited += 1
+    assert waited > 0
+
+
+def test_the_bundle_changes_no_capture():
+    a, b = S.simulate(_cfg(bundle_slots=0), 4), S.simulate(_cfg(), 4)
+    own = S.real_capture(b.subs)
+    sent = np.isin(a.subs["t0"], b.subs["t0"][own])
+    assert np.array_equal(a.subs["t0"][sent], b.subs["t0"][own]) and np.array_equal(a.subs["src"][sent], b.subs["src"][own])
+    assert (~sent).sum() == b.bundles["waiting"].sum() and a.subs["t0"][~sent].min() > b.cfg.horizon_s - 1800
+    assert np.array_equal(np.bincount(a.subs["src"], minlength=30), b.bundles["captures"])
+    assert (b.subs["dep"] < b.cfg.horizon_s).all()                        # no bundle leaves without its filler at the end
+
+
+def test_filler_takes_the_whole_path_and_is_never_published():
+    run = S.simulate(_cfg(), 6)
+    s, ev = run.subs, run.events
+    f = s["filler"]
+    assert f.mean() > 0.5
+    legs = lambda m: np.bincount(ev["leg"][(ev["kind"] == S.K_BIRTHMARK) & (ev["leg"] <= S.CV2) & m[ev["sub"]]], minlength=12)[1:12]  # noqa: E731
+    assert (legs(f) == f.sum()).all() and (legs(~f) == (~f).sum()).all()  # nine path legs, CV-1 and CV-2
+    late = np.isin(ev["leg"], (S.GK1, S.GK2, S.GK3, S.REG_F, S.REG_I, S.REG_RELAY))
+    assert not f[ev["sub"][late]].any()                                   # no gatekeeper packet, no registry frame
+    assert not np.isfinite(s["posted"][f]).any() and not s["ok_f"][f].any() and not s["ok_i"][f].any()
+    assert np.isfinite(s["posted"][~f]).all()
+    assert not S.real_capture(s)[f].any()
+
+
+def test_filler_and_real_packets_look_alike_until_c():
+    """Same sizes, same first hops, same holds at both relays, same validator turn-round."""
+    from scipy.stats import ks_2samp
+    run = S.simulate(_cfg(R=100, hours=6.0), 8)
+    s, ev = run.subs, run.events
+    own = ~s["filler"]
+    for x in (ev["size"][s["ev_cred"][:, 0]], s["A"], ev["t_send"][s["ev_cred"][:, 1]] - ev["t_arr"][s["ev_cred"][:, 0]],
+              ev["t_send"][s["ev_ca"][:, 2]] - ev["t_arr"][s["ev_ca"][:, 1]], s["cv2_a"] - s["arr_c"]):
+        assert ks_2samp(x[own], x[~own]).pvalue > 1e-3
+
+
+def test_validator_sees_twenty_credentials_from_every_phone():
+    cfg = _cfg()
+    run = S.simulate(cfg, 9)
+    s = run.subs
+    k = np.round((s["dep"] - run.bundles["T"][s["src"], 0]) / 1800).astype(int)
+    n = np.zeros(run.bundles["T"].shape, int)
+    m = s["dep"] < cfg.horizon_s
+    np.add.at(n, (s["src"][m], k[m]), 1)
+    assert (n[run.bundles["T"] < cfg.horizon_s] == 20).all() and (s["ev_cv2"] >= 0).all()
+
+
+def test_skipped_and_offline_bundles():
+    run = S.simulate(_cfg(R=100, hours=12.0, bundle_skip=1.0), 3)
+    b = run.bundles
+    m = b["T"] < run.cfg.horizon_s
+    assert (b["sent"][m] == (b["real"][m] > 0)).all()
+    run = S.simulate(_cfg(R=300, hours=24.0, offline_share=0.2), 3)
+    b, s = run.bundles, run.subs
+    m = b["T"] < run.cfg.horizon_s
+    assert 0.1 < 1 - b["sent"][m].mean() < 0.3
+    assert (b["real"][~b["sent"]] == 0).all()                             # nothing leaves while offline
+    own = S.real_capture(s) & (s["dep"] < run.cfg.horizon_s)
+    assert b["sent"][s["src"][own], np.round((s["dep"][own] - b["T"][s["src"][own], 0]) / 1800).astype(int)].all()
+
+
+def test_no_system_decoys_and_real_devices_only():
+    run = S.simulate(_cfg(R=10), 1)
+    assert run.bundles["ids"].size == 10 and (run.subs["src"] < 10).all() and not run.subs["decoy"].any()
+
+
+def test_bundle_refuses_the_mechanisms_it_replaces():
+    for kw in (dict(rule1=True), dict(partial_count=6), dict(edit_share=0.1)):
+        with pytest.raises(ValueError):
+            S.simulate(_cfg(R=10, **kw), 1)
+
+
+# --------------------------------------------------------------------------- release marks and the delay setting
+def test_relays_and_c_hold_to_the_mark():
+    run = S.simulate(_cfg(**G.RELAY_HOLD), 2)
+    s, ev = run.subs, run.events
+    mark = s["release"]
+    assert np.allclose((mark - 1800) % 3600, 0) and (mark - s["dep"] >= 1800 - 1e-6).all() and (mark - s["dep"] <= 5400 + 1e-6).all()
+    for k in ("ev_ca", "ev_cb"):
+        assert (ev["t_send"][s[k][:, 2]] > mark).all()                    # content leaves the second relay after the mark
+    own = ~s["filler"]
+    assert (s["gk_send"][own] > mark[own][:, None]).all()                 # C contacts the gatekeepers after it
+    assert (ev["t_send"][s["ev_cred"][:, 2]] < mark).mean() > 0.95        # credentials are not held
+    assert np.isfinite(s["posted"][own]).all()                            # and nothing is lost to the quorum timeout
+
+
+def test_delay_setting_per_phone():
+    run = S.simulate(_cfg(R=100, delay_share=0.5, release_phase_s=1800.0).with_(cooldown_len=60_000.0), 2)
+    s, on = run.subs, run.bundles["delayed"]
+    own = S.real_capture(s)
+    held = on[s["src"]]
+    assert 0.3 < on.mean() < 0.7
+    assert np.isneginf(s["release"][~held]).all() and np.allclose((s["release"][held] - 1800) % 43200, 0)
+    u = s["posted"][own & held & (s["dep"] < 60_000)]
+    assert np.isfinite(u).all() and np.unique(np.round(u / 3600) % 12).size <= 2
+    v = np.r_[s["cv2_a"] - s["dep"]]                                      # the validator's reply does not show the setting
+    assert abs(v[held].mean() - v[~held].mean()) < 5
+
+
+# --------------------------------------------------------------------------- the scorer
+@pytest.fixture(scope="module")
+def small():
+    """One small run per arm, with models from few runs: enough to compare two ways of scoring it."""
+    out = {}
+    for arm in ("bundle", "fmech"):
+        cfg = P.Config(real_rate=10 / D, decoy_rate=10 / D, measure_s=2 * 3600, warmup_len=9000.0, cooldown_len=12000.0,
+                       **dict(F.POP, **G.ARMS[arm]))
+        mc = G.model_config(cfg)
+        out[arm] = cfg, AT.build_models(mc, seed0=77, runs=2), GS.reg_lag(mc, [80])
+    return out
+
+
+@pytest.mark.parametrize("arm", ["bundle", "fmech"])
+def test_scorer_makes_the_decisions_of_attacks_compute(small, arm):
+    cfg, m, _ = small[arm]
+    run = S.simulate(cfg, 31)
+    d = GS.decide(run, GS.scores(run, m), np.random.default_rng(0))
+    T = AT.compute(run, m, np.random.default_rng(1), vantages=GS.F1_VANTAGES)
+    assert set(d["v"]) == set(GS.F1_VANTAGES)
+    for v in GS.F1_VANTAGES:
+        recs, caught, _, _ = GS.tally(d, v)
+        t = T[v]
+        dev = run.subs["src"][t["sub"]]
+        pos = np.searchsorted(d["ids"], dev)
+        assert recs.sum() == dev.size
+        a, b = caught.sum(), t["dev_v_correct"].sum()                     # equal but for exact ties
+        assert abs(a - b) <= max(3, 0.02 * recs.sum()), (v, a, b)
+        assert np.abs(caught - np.bincount(pos, weights=t["dev_v_correct"], minlength=recs.size)).sum() <= max(6, 0.04 * recs.sum()), v
+
+
+def test_positive_control_and_plain_guess(small):
+    cfg, m, _ = small["bundle"]
+    c = cfg.with_(decoy_rate=0.0, measure_s=12 * 3600)
+    hit = {q: [0, 0] for q in (0.0, 1.0)}
+    for k in range(20):
+        run = S.simulate(c, 500 + k)
+        for q in hit:
+            r, x, _, _ = GS.tally(GS.decide(run, GS.scores(run, m, ("observer",), q, np.random.default_rng(k)), np.random.default_rng(k)), "observer")
+            hit[q][0] += x.sum()
+            hit[q][1] += r.sum()
+    off, on = (hit[q][0] / hit[q][1] for q in (0.0, 1.0))                 # ten phones: a guess is 10%
+    assert off < 0.15 and on > 1.5 * off
+
+
+def test_right_and_caught_by_hand():
+    d = dict(ids=np.array([0, 1, 2]), us=np.array([10.0, 20.0]), dev=np.array([0, 0, 1, 1]), batch=np.array([0, 0, 0, 1]),
+             pub_dev=np.array([0, 0, 1, 1, 2]), pub_batch=np.array([0, 0, 0, 1, 1]),
+             v=dict(observer=dict(pick=np.array([[0, 2]]), node=np.array([-1]))))
+    recs, caught, named, hit = GS.tally(d, "observer")
+    assert recs.tolist() == [2, 2, 0] and caught.tolist() == [2, 0, 0]
+    assert named.tolist() == [3, 0, 2] and hit.tolist() == [2, 0, 1]
+
+
+def test_every_link_accounts_for_every_submission(small):
+    """Per real submission it expects three gatekeeper packets and two registry frames, and finds more captures where there
+    are more."""
+    cfg, m, lag = small["bundle"]
+    for kw in ({}, G.RELAY_HOLD):
+        c = cfg.with_(decoy_rate=0.0, measure_s=8 * 3600.0, **kw)
+        r = []
+        for k in range(3):
+            run = S.simulate(c, 40 + k)
+            el = GS.EveryLink(run, GS.Evidence(run), lag)
+            el.fit()
+            size = np.asarray(el.R.sum(1)).ravel()[(el.t > 3000) & (el.t < c.horizon_s - 9000)]
+            assert 3.5 < np.median(size) <= 5.01
+            assert (el.lam <= 20 + 1e-9).all() and (el.lam >= 0).all()
+            r.append(G.trace_quality(run, el))
+        if not kw:
+            assert np.mean(r) > 0.3
+
+
+def test_linked_records_and_informed_weights():
+    cfg = _cfg(R=30, hours=24.0, offline_share=0.2).with_(warmup_len=20_000.0, cooldown_len=20_000.0)
+    m = AT.build_models(G.model_config(cfg), seed0=90, runs=1)
+    wt = GS.bundle_weights(cfg.with_(bundle_fill=False), [91, 92])
+    run = S.simulate(cfg, 93)
+    f = GS.bundle_features(run)
+    assert ((f >= 0) == run.bundles["sent"]).all() and wt.size > f.max()
+    sc = GS.scores(run, m, ("observer", "validator", "content_server"), wt=wt)
+    assert {"observer_informed", "validator_informed"} <= set(sc)
+    L = GS.linked(run, sc, ["observer", "observer_informed", "content_server"], (1, 5), np.random.default_rng(0))
+    for v in L:
+        n1, h1, d1, _ = L[v][1]
+        n5, h5, d5, _ = L[v][5]
+        assert n1 >= n5 > 0 and h5 <= n5
+        cnt = np.bincount(sc["_ev"].true, minlength=sc["_ev"].n_id)
+        assert (cnt[d5] >= 5).all()
+
+
+# --------------------------------------------------------------------------- the registry of cells
+def test_registry():
+    assert len(G.REG) == len(G.CELLS)
+    for cid, R in G.select():
+        cfg = G.config(cid, R)
+        assert cfg.horizon_s > cfg.measure_s and cfg.real_devices == round(R / D * 1200)
+        assert (cfg.decoy_sources == 0) == (not G.REG[cid].decoys)
+        assert cfg.reg_post_s == (P.REG_POST_S if G.REG[cid].arm == "none" else 3600.0)
+    on = G.config("G1_bundle_mixed", 100)
+    assert on.bundle_slots == 20 and on.bundle_s == 1800 and not on.rule1 and on.partial_count == -1 and on.decoy_rate == 0
+    for R in G.G1_R:                                                      # every G1 arm on the same clock, so captures pair up
+        assert len({G.config(c.id, R).horizon_s for c in G.CELLS if c.exp == "G1" and c.name != "relay_hold"}) == 1
+
+
+def test_run_and_tables(tmp_path):
+    out = tmp_path / "g"
+    G.run(out, cells=["G1_bundle_mixed", "G1_control"], Rs=(10,), runs=2, workers=2, dry=True, quick_models=True)
+    import json
+    rows = json.loads((out / "tables" / "g.json").read_text())
+    v = {r["vantage"] for r in rows if r["kind"] == "rate" and r["cell"] == "G1_bundle_mixed"}
+    assert v == set(G.ALL_V)
+    md = (out / "tables" / "g.md").read_text()
+    assert "G1_control, R = 10" in md and "dry run" in md and "nan" not in md.lower()
+    c = next(r for r in rows if r["kind"] == "cost" and r["cell"] == "G1_bundle_mixed" and r["group"] == "all")
+    assert abs(c["checks_day"] - 960) < 60 and 1.1 < c["mb_day"] < 1.5
+    from sna import runner as RN
+    rec = RN.load(out, "g__G1_bundle_mixed__R10")[0]
+    assert {"dev", "us", "batch", "t0", "dep", "pub_dev", "v"} <= set(rec)
+    assert np.isclose(rec["us"] % 3600, 0).all()
