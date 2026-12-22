@@ -59,7 +59,7 @@ These tests are exploratory. They used scratch seeds, had no written predictions
 
 Under the bundle, 32% of the top 1%'s submissions queue past their first bundle. For the other 95% it is 0.02%.
 
-## Two problems to solve first
+## Three problems to solve first
 
 ### 1. The validator still sees volume: fix found in a scratch test
 
@@ -116,6 +116,43 @@ Under the bundle this gap matters more, because the three packets of a submissio
 
 G needs an observer that sees every link.
 
+### 3. Offline gaps add up over days: fix found in a scratch test
+
+A phone that is offline sends no bundle. An attacker that knows K records share a device can rule out phones whose gaps do not fit. Records also cluster just after a phone reconnects.
+
+**The attacker.** It sees which bundles every phone sent, for a week, and names the phone that best explains all K publication times.
+
+- The validator can do this if it is compromised for that week. Its stored log is not enough, because the log holds dates only.
+- An outside observer can do it only while it can follow the phone. A change of IP address breaks the trail.
+
+**The test.** A direct model of bundles and publication times, not the full simulator. It uses the F population's activity law and publication delays measured in the simulator. The offline pattern is an assumption: outages of 2 hours on average, with a different offline share for each phone. 206 phones, 7 days, 2,400 decisions per cell. Chance is 0.5%.
+
+| Case | K = 1 | K = 10 | K = 20 | K = 50 |
+|---|---|---|---|---|
+| No mechanism, real sends visible | 2.6% | 37.3% | 61.3% | 85.1% |
+| Bundle, phones always on | 0.3% | 0.5% | 0.4% | 0.6% |
+| Bundle, offline 1% of the time | 0.8% | 2.6% | 4.2% | 9.5% |
+| Bundle, offline 5% | 1.8% | 7.9% | 15.8% | 30.7% |
+| Bundle, offline 20% | 2.8% | 25.7% | 43.7% | 67.0% |
+| Bundle, half of the all-filler bundles skipped | 1.0% | 5.4% | 12.1% | 33.1% |
+
+A larger crowd helps, but not enough alone. With 5,000 phones offline 5% of the time, K = 50 still gives 16.7%.
+
+**The fix: publish less often.** When the registry batch covers more hours, most phones have sent something in every batch, so gaps rule out few of them.
+
+| Registry batch | Offline 5%, K = 20 | Offline 5%, K = 50 | Offline 20%, K = 20 | Offline 20%, K = 50 |
+|---|---|---|---|---|
+| Every hour (now) | 15.8% | 30.7% | 43.7% | 67.0% |
+| Every 6 hours | 4.1% | 6.9% | 10.6% | 21.2% |
+| Every 12 hours | 1.8% | 2.8% | 3.4% | 7.5% |
+| Every 24 hours | 1.1% | 1.1% | 1.6% | 2.6% |
+
+With 5,000 phones offline 20% of the time and a 12-hour batch, K = 50 gives 1.2%.
+
+The cost is time to publication: about 6 more hours on average for a 12-hour batch, and about 12 for a 24-hour batch.
+
+**A possible middle way, untested.** Keep the hourly batch as the default, and let the user mark a photo for delayed publication. The delay has to happen after the phone has sent the photo, at C or the content servers. A delay on the phone does not help, because the phone is still online when it sends.
+
 ## The experiments
 
 | ID | Question | R | Main cells |
@@ -127,7 +164,7 @@ G needs an observer that sees every link.
 
 G2 and G3 are the most likely to break the design.
 
-- **G2.** A phone that is off sends nothing. An attacker can compare those gaps with the gaps in a set of linked records. The scratch tests covered hours, not days.
+- **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with registry batches of 1, 6, 12 and 24 hours and the offline pattern from the phone test.
 - **G3.** The whole mechanism rests on filler being unrecognizable.
 
 ### Where the F questions go
@@ -183,7 +220,7 @@ Every new option is off by default. With every option off, the code reproduces t
 3. **Design checks on scratch seeds.** Each one can change the design:
    - filler credentials against the validator: done in scratch, repeat on the build;
    - the observer that sees every link, including what C sends on;
-   - offline gaps over 7 days;
+   - offline gaps over 7 days: done in scratch with an assumed offline pattern, repeat with data from the phone test;
    - recognizing filler at the relays and at the content servers.
 4. **Lock the design.** Write down the final bundle and the pass bar. No design change after this point without a new series of predictions.
 5. **Build the rest**, then a smoke run for the cost of each experiment. No run hours are given here, because nothing has been timed on the full build.
@@ -206,3 +243,4 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Partials and rule 1 under the bundle | Off |
 | Pass bar | The three points above |
 | Offline gaps | A stated assumption until the phone test gives data |
+| Registry batch | 12 hours protects a user with many linked records. 1 hour does not. Sam weighs that against time to publication. A choice per photo is untested |
