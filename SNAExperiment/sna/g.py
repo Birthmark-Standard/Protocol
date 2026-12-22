@@ -2,8 +2,9 @@
 
 The mechanism under test is the fixed bundle. Every device sends 60 packets (20 submissions of 3 packets) every 30 minutes
 from a random offset of its own. Captures wait for the next bundle, first in, first out. The empty places are filler, which
-runs the whole path to C, F and I, is checked by the validator, and is then dropped by C. The device's own holds, the
-partial packets and rule 1 are off. The hourly registry batch stays. There are no system decoys by default.
+runs the whole path to C, F and I, is checked by the validator, and is then dropped by C. The second relays hold content
+packets, and C holds after the verdict, to one mark an hour (MARK). The device's own holds, the partial packets and rule 1
+are off. The hourly registry batch stays. There are no system decoys by default.
 
 Arms. bundle: G_DEFAULT. fmech: the F mechanism (partials, rule 1, hourly batch). none: no mechanism. Every arm of a cell at
 one R runs on the same seeds and the same windows, so real devices take the same captures in each.
@@ -54,16 +55,16 @@ QUICK = dict(timing=2, reg_lag=1, weights=2)
 MODEL_N = dict(reg_lag=3, weights=20)
 
 # --------------------------------------------------------------------------- the G defaults
+# The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
+# first mark at least 15 minutes ahead, which leaves time for the verdict; 25 minutes are left to reach the next batch.
+MARK = dict(release_every_s=3600.0, release_phase_s=2100.0, release_lead_s=900.0)
+NO_MARK = dict(release_every_s=0.0)
 BUNDLE = dict(F.MECH_OFF, reg_post_s=3600.0, post_phase_zero=True, bundle_slots=20, bundle_s=1800.0, dev_cred_mean=0.0,
-              dev_content_mean=0.0, dev_content_i_mean=-1.0)
+              dev_content_mean=0.0, dev_content_i_mean=-1.0, **MARK)
 G_DEFAULT = dict(F.POP, **BUNDLE)
 ARMS = dict(bundle=BUNDLE, fmech=F.MECH, none=F.MECH_OFF)
 POPS = dict(mixed=F.POP, w0=F.W0_LAW)
-# The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
-# first mark at least 15 minutes ahead, which leaves time for the verdict; 25 minutes are left to reach the next batch.
-MARK = dict(release_phase_s=2100.0, release_lead_s=900.0)
-RELAY_HOLD = dict(MARK, release_every_s=3600.0)
-DELAY = dict(MARK, delay_share=1.0, delay_every_s=12 * 3600.0)
+DELAY = dict(delay_share=1.0, delay_every_s=12 * 3600.0)               # on the same clock: 35 minutes past the hour
 ALL_V = GS.F1_VANTAGES + ("every_link",)
 KS = (1, 2, 5, 10, 20, 50)
 DAY = 86400.0
@@ -103,12 +104,11 @@ CELLS = (
            note=f"{arm}, {pop} population, {'with' if dec else 'no'} system decoys")
       for arm in ARMS for pop in POPS for dec in (False, True)),
     Cell("G1", "control", G1_R, opts=dict(vantages=ALL_V, filler_known=1.0), note="positive control: everyone recognizes filler"),
-    Cell("G1", "relay_hold", G1_R, kw=RELAY_HOLD, opts=dict(vantages=ALL_V),
-         note="the relays hold content, and C the verdict, to one mark an hour"),
+    Cell("G1", "no_mark", G1_R, kw=NO_MARK, opts=dict(vantages=ALL_V), note="bundle without the hourly mark"),
     # G2: K records known to share a device, over days
     *(_g2(n, d, note, **kw) for d in (1, 7) for n, note, kw in (
         ("on", "always on", {}), ("off5", "offline 5% of the time", OFF5), ("off20", "offline 20% of the time", OFF20),
-        ("off5_hold", "offline 5%, relays hold to the hour", dict(OFF5, **RELAY_HOLD)),
+        ("off5_no_mark", "offline 5%, without the hourly mark", dict(OFF5, **NO_MARK)),
         ("off5_delay", "offline 5%, delay setting on", dict(OFF5, **DELAY)),
         ("off20_delay", "offline 20%, delay setting on", dict(OFF20, **DELAY)))),
     # G3: the match rate when a share of the filler is recognized
@@ -162,7 +162,7 @@ def config(cid, R):
     kw.update(ARMS[c.arm])
     kw.update(c.kw)
     probe = P.Config(**{k: v for k, v in kw.items()})
-    wait = probe.release_wait_s
+    wait = max(probe.release_wait_s, P.Config(**BUNDLE).release_wait_s)      # also in the arms without a mark
     batch = 3600.0 - P.REG_POST_S                                   # the hourly batch, in every arm
     measure = c.opts.get("window") or EX.window_s(R, D, EE.E_PARAMS["window"])
     bundle = max(1800.0, probe.bundle_s)

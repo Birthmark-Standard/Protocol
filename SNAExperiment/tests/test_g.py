@@ -151,7 +151,7 @@ def test_bundle_refuses_the_mechanisms_it_replaces():
 
 # --------------------------------------------------------------------------- release marks and the delay setting
 def test_relays_and_c_hold_to_the_mark():
-    run = S.simulate(_cfg(**G.RELAY_HOLD), 2)
+    run = S.simulate(_cfg(), 2)
     s, ev = run.subs, run.events
     mark = s["release"]
     lead = run.cfg.release_lead_s
@@ -167,12 +167,14 @@ def test_relays_and_c_hold_to_the_mark():
 
 
 def test_delay_setting_per_phone():
-    run = S.simulate(_cfg(R=100, delay_share=0.5, release_phase_s=1800.0).with_(cooldown_len=60_000.0), 2)
+    run = S.simulate(_cfg(R=100, delay_share=0.5).with_(cooldown_len=60_000.0), 2)
     s, on = run.subs, run.bundles["delayed"]
     own = S.real_capture(s)
     held = on[s["src"]]
     assert 0.3 < on.mean() < 0.7
-    assert np.isneginf(s["release"][~held]).all() and np.allclose((s["release"][held] - 1800) % 43200, 0)
+    ph = run.cfg.release_phase_s
+    assert np.allclose((s["release"] - ph) % 3600, 0) and np.allclose((s["release"][held] - ph) % 43200, 0)
+    assert not np.allclose((s["release"][~held] - ph) % 43200, 0)         # the others keep the hourly mark
     u = s["posted"][own & held & (s["dep"] < 60_000)]
     assert np.isfinite(u).all() and np.unique(np.round(u / 3600) % 12).size <= 2
     v = np.r_[s["cv2_a"] - s["dep"]]                                      # the validator's reply does not show the setting
@@ -237,7 +239,7 @@ def test_every_link_accounts_for_every_submission(small):
     """Per real submission it expects three gatekeeper packets and two registry frames, and finds more captures where there
     are more."""
     cfg, m, lag = small["bundle"]
-    for kw in ({}, G.RELAY_HOLD):
+    for kw in (G.NO_MARK, {}):
         c = cfg.with_(decoy_rate=0.0, measure_s=8 * 3600.0, **kw)
         r = []
         for k in range(3):
@@ -248,7 +250,7 @@ def test_every_link_accounts_for_every_submission(small):
             assert 3.5 < np.median(size) <= 5.01
             assert (el.lam <= 20 + 1e-9).all() and (el.lam >= 0).all()
             r.append(G.trace_quality(run, el))
-        if not kw:
+        if kw:                                                            # without the mark it can trace them
             assert np.mean(r) > 0.3
 
 
@@ -279,9 +281,11 @@ def test_registry():
         assert (cfg.decoy_sources == 0) == (not G.REG[cid].decoys)
         assert cfg.reg_post_s == (P.REG_POST_S if G.REG[cid].arm == "none" else 3600.0)
     on = G.config("G1_bundle_mixed", 100)
+    assert on.release_every_s == 3600 and on.release_phase_s == 2100 and on.release_lead_s == 900
+    assert G.config("G1_no_mark", 100) == on.with_(release_every_s=0.0)   # the comparison differs in the mark only
     assert on.bundle_slots == 20 and on.bundle_s == 1800 and not on.rule1 and on.partial_count == -1 and on.decoy_rate == 0
     for R in G.G1_R:                                                      # every G1 arm on the same clock, so captures pair up
-        assert len({G.config(c.id, R).horizon_s for c in G.CELLS if c.exp == "G1" and c.name != "relay_hold"}) == 1
+        assert len({G.config(c.id, R).horizon_s for c in G.CELLS if c.exp == "G1"}) == 1
 
 
 def test_run_and_tables(tmp_path):

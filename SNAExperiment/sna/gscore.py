@@ -316,7 +316,8 @@ def decide(run, sc, rng):
 
 def tally(d, v):
     """Per identity, for one vantage: records (each counted once per compromised node), records caught, records
-    attributed to it, and how many of those are its own."""
+    attributed to it, and how many of those are its own. A content server is scored on the real devices' records it holds,
+    so its last two counts leave out system decoys' records."""
     n = d["ids"].size
     x = d["v"][v]
     dev, batch = d["dev"], d["batch"].astype(np.int64)

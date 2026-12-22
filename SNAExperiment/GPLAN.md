@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks that one addition closes: the hourly mark, under "Checks on the build". It is built as an option and is off until Sam decides. No evaluation seed has been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. No evaluation seed has been run.
 
 This file holds the plan. It holds no predictions. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -27,25 +27,26 @@ Locked with it:
 - **Start offset.** Each phone has its own random start offset within the 30 minutes.
 - **Submissions.** The three packets of a submission go in the same bundle, to three different first relays. The device's own holds are removed, because the wait for the bundle replaces them.
 - **Filler credentials.** Every bundle carries 20 credentials that the validator checks. Filler takes the full path. C drops it after the verdict. The content servers drop it at their 30-minute quorum timeout. Only C can read the mark that says "filler".
+- **Hourly mark.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. The phone writes the mark into the layers that the second relay and C read, and picks the first mark at least 15 minutes ahead. Added after the checks on the build.
 - **Old mechanism.** Partials and rule 1 are off. The hourly registry batch stays.
 - **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 12-hour mark. The second relay holds the content packets and C holds the verdict.
-- **System decoys.** None by default. They stay as an option for launch.
+- **System decoys.** None by default. They stay as an option for launch, while fewer than about 30 phones are active.
 
 ## Checks on the build
 
 These checks used scratch seeds and the full build. They are exploratory, like the scratch tests below. No number here may be reported as a result.
 
-**The question.** Does the locked bundle hold against every vantage, including an observer that sees every link and a compromised content server? No system decoys. Records of all devices, as the share named ("caught"):
+**The question.** Does the bundle hold against every vantage, including an observer that sees every link and a compromised content server? No system decoys. Records of all devices, as the share named ("caught"):
 
 *All devices*
 
 | Vantage | R = 10 | R = 30 | R = 100 | R = 300 |
 |---|---|---|---|---|
 | A plain guess | 10.0% | 3.2% | 0.97% | 0.32% |
-| Passive observer, locked bundle | 9.8% [7.8, 12.0] | 3.9% [2.8, 5.1] | 0.9% [0.7, 1.2] | 0.4% [0.2, 0.6] |
-| Observer of every link, locked bundle | 25.1% [22.3, 28.4] | 6.8% [5.0, 9.3] | 1.4% [1.0, 1.7] | 0.5% [0.3, 0.8] |
-| Content server, locked bundle | 29.0% [27.6, 30.4] | 10.6% [9.8, 11.6] | 3.6% [3.3, 3.9] | 1.3% [1.1, 1.6] |
-| Validator, locked bundle | 10.5% [9.6, 11.4] | 3.7% [3.1, 4.4] | 1.1% [0.9, 1.3] | 0.5% [0.2, 1.2] |
+| Passive observer, without the mark | 9.8% [7.8, 12.0] | 3.9% [2.8, 5.1] | 0.9% [0.7, 1.2] | 0.4% [0.2, 0.6] |
+| Observer of every link, without the mark | 25.1% [22.3, 28.4] | 6.8% [5.0, 9.3] | 1.4% [1.0, 1.7] | 0.5% [0.3, 0.8] |
+| Content server, without the mark | 29.0% [27.6, 30.4] | 10.6% [9.8, 11.6] | 3.6% [3.3, 3.9] | 1.3% [1.1, 1.6] |
+| Validator, without the mark | 10.5% [9.6, 11.4] | 3.7% [3.1, 4.4] | 1.1% [0.9, 1.3] | 0.5% [0.2, 1.2] |
 | Passive observer, with the hourly mark | 10.6% [8.9, 12.5] | 3.3% [2.7, 4.1] | 0.8% [0.6, 1.0] | 0.4% [0.2, 0.5] |
 | Observer of every link, with the hourly mark | 15.0% [12.4, 17.6] | 3.1% [2.5, 3.8] | 0.8% [0.7, 1.0] | 0.2% [0.1, 0.4] |
 | Content server, with the hourly mark | 11.0% [9.6, 12.5] | 3.1% [2.7, 3.5] | 0.8% [0.7, 1.0] | 0.4% [0.3, 0.5] |
@@ -56,10 +57,10 @@ These checks used scratch seeds and the full build. They are exploratory, like t
 | Vantage | R = 10 | R = 30 | R = 100 | R = 300 |
 |---|---|---|---|---|
 | A plain guess | 10.0% | 3.2% | 0.97% | 0.32% |
-| Passive observer, locked bundle | 14.6% [3.3, 29.4] | 7.9% [2.3, 14.0] | 0.8% [0.1, 1.7] | 0.0% [0.0, 0.0] |
-| Observer of every link, locked bundle | 76.1% [61.1, 88.8] | 18.5% [9.1, 31.6] | 2.9% [1.4, 4.5] | 0.0% [0.0, 0.0] |
-| Content server, locked bundle | 31.6% [23.4, 40.5] | 11.8% [8.2, 15.9] | 4.3% [3.2, 5.6] | 1.3% [0.5, 2.7] |
-| Validator, locked bundle | 11.6% [7.8, 15.0] | 5.8% [2.5, 9.5] | 1.3% [0.7, 2.2] | 1.2% [0.0, 3.9] |
+| Passive observer, without the mark | 14.6% [3.3, 29.4] | 7.9% [2.3, 14.0] | 0.8% [0.1, 1.7] | 0.0% [0.0, 0.0] |
+| Observer of every link, without the mark | 76.1% [61.1, 88.8] | 18.5% [9.1, 31.6] | 2.9% [1.4, 4.5] | 0.0% [0.0, 0.0] |
+| Content server, without the mark | 31.6% [23.4, 40.5] | 11.8% [8.2, 15.9] | 4.3% [3.2, 5.6] | 1.3% [0.5, 2.7] |
+| Validator, without the mark | 11.6% [7.8, 15.0] | 5.8% [2.5, 9.5] | 1.3% [0.7, 2.2] | 1.2% [0.0, 3.9] |
 | Passive observer, with the hourly mark | 5.8% [0.0, 16.4] | 2.7% [0.0, 6.3] | 0.3% [0.0, 0.9] | 0.0% [0.0, 0.0] |
 | Observer of every link, with the hourly mark | 35.5% [18.1, 54.6] | 1.2% [0.0, 3.1] | 0.2% [0.0, 0.6] | 0.0% [0.0, 0.0] |
 | Content server, with the hourly mark | 12.1% [5.5, 19.6] | 3.0% [1.4, 4.9] | 0.5% [0.1, 0.9] | 0.0% [0.0, 0.0] |
@@ -71,16 +72,17 @@ These checks used scratch seeds and the full build. They are exploratory, like t
 
 - **The bundle does its job.** At R = 100 the passive observer names the top 1% on 1.0% [0.0, 3.1] of their records, against 61.5% [48.2, 74.4] under the F mechanism. A plain guess is 0.97%.
 - **The test can detect a failure.** With filler recognizable to all, the same observer reaches 51.5% [40.1, 62.0]. The F mechanism figure comes from 40 runs, the others from 100.
-- **Leak 1: a compromised content server.** It names about three to four times as many records as a guess, at every R. For the top 1% at R = 100 it reaches 5.5% [3.2, 8.5], which is above the proposed pass bar of five times a guess.
+- **Leak 1: a compromised content server.** It names about three to four times as many records as a guess, at every R. For the top 1% at R = 100 it reaches 5.5% [3.2, 8.5], which is above the proposed pass bar of five times a guess. This is without the mark.
 - **Leak 2: an observer of every link, in small crowds.** C contacts the gatekeepers only for real submissions, so the number of real submissions in a bundle can be partly traced back. For the top 5% this gives 76.1% at R = 10 and 18.5% at R = 30. At R = 100 it is 2.9% [1.4, 4.5].
 
-**The fix for both: one mark an hour.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. Everything sent in the hour before then leaves together, so neither arrival times nor C's sends point back to a bundle. The phone writes the mark into the layers that the second relay and C read. It picks the first mark at least 15 minutes ahead. The mechanism is the one already locked for the delay setting, with an hourly mark for everyone.
+**The fix for both: one mark an hour.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. Everything sent in the hour before then leaves together, so neither arrival times nor C's sends point back to a bundle. The phone writes the mark into the layers that the second relay and C read. It picks the first mark at least 15 minutes ahead. The mechanism is the one of the delay setting, with an hourly mark for everyone.
 
-- **Effect.** Every vantage is at a plain guess at R = 30, 100 and 300. At R = 10 one leak is left: the observer of every link names the top 5% on 35.5% [18.1, 54.6] of their records, and all devices on 15.0% [12.4, 17.6]. The likely reason: with 10 phones, the number of records in a batch says a lot about who was busy. Launch decoys should close it. Decoys and the mark together are not tested yet.
+- **Effect.** Every vantage is at a plain guess at R = 30, 100 and 300. At R = 10 one leak is left: the observer of every link names the top 5% on 35.5% [18.1, 54.6] of their records, and all devices on 15.0% [12.4, 17.6]. The likely reason: with 10 phones, the number of records in a batch says a lot about who was busy. Launch decoys close it: with 103 system decoys and the mark, the same observer names the top 5% on 0.0% [0.0, 0.0] and all devices on 0.4% [0.1, 1.0], against a guess of 0.91% (60 runs).
 - **Cost.** Mean time from capture to publication goes from 61 to about 87 minutes. No extra packets. No records lost.
+- **The control still works with the mark.** With filler recognizable to all, the passive observer names the top 1% on 52.0% [38.0, 63.7] at R = 100 (60 runs).
 - **Checked timings.** A later mark misses the next batch: at :40, 3.6% of records miss it, and at :45, 26%.
 
-**System decoys do not replace it.** With 103 system decoys and no mark, the observer of every link falls to 1.2% [0.2, 2.5] at R = 10 and 0.7% [0.3, 1.2] at R = 30, near a guess. The content server is still at about three to four times a guess.
+**System decoys alone do not replace the mark.** With 103 system decoys and no mark, the observer of every link falls to 1.2% [0.2, 2.5] at R = 10 and 0.7% [0.3, 1.2] at R = 30, near a guess. The content server is still at about three to four times a guess.
 
 ## What the scratch tests showed
 
@@ -274,7 +276,7 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 
 | ID | Question | R | Main cells |
 |---|---|---|---|
-| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
+| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
 | G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
 | G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G4 | Which size and schedule, at what cost? | 100 | 30, 60 and 90 packets. Every 15, 30 and 60 minutes. 0, 20, 50 and 100% of all-filler bundles skipped. Data per phone, validator load, time to publication and queue length |
@@ -342,7 +344,7 @@ Not built: the G3 classifier that tries to tell filler from real packets, and an
 ## Order of work
 
 1. **Design locked and built.** Done.
-2. **Sam decides on the hourly mark** and the other open points below.
+2. **Sam decides** the open points below.
 3. **The G3 classifier**, and a smoke run for the cost of each experiment.
 4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
 
@@ -356,7 +358,6 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 
 | Decision | Recommendation |
 |---|---|
-| The hourly mark for everyone | Adopt it. It closes both leaks found on the build, for about 26 more minutes to publication |
 | Pass bar | The three points above. They are set against a plain guess, because the guess rate changes when system decoys are removed |
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
