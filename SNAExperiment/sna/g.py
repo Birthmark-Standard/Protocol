@@ -115,7 +115,9 @@ def _g2(name, days, note, **kw):
 OFF5, OFF20 = dict(offline_share=0.05), dict(offline_share=0.20)
 CELLS = (
     # G1: every vantage, one record at a time
-    *(Cell("G1", f"{arm}_{pop}" + ("_decoys" if dec else ""), G1_R, arm, pop, dec, opts=dict(vantages=ALL_V),
+    # (every_link in the bundle arms only: without the bundle the outside observer already does as well, and it is costly)
+    *(Cell("G1", f"{arm}_{pop}" + ("_decoys" if dec else ""), G1_R, arm, pop, dec,
+           opts=dict(vantages=ALL_V if arm == "bundle" else GS.F1_VANTAGES),
            note=f"{arm}, {pop} population, {'with' if dec else 'no'} system decoys")
       for arm in ARMS for pop in POPS for dec in (False, True)),
     Cell("G1", "control", G1_R, opts=dict(vantages=ALL_V, filler_known=1.0), note="positive control: everyone recognizes filler"),

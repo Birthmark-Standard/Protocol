@@ -167,17 +167,17 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
         Ls = np.empty((r_.size, ev.n_id), np.float32)
         ratio = {}
         sup = pdf["g"].support
-        for b in range(B):                                           # only the groups that can explain the batch
-            rb = np.nonzero(ev.batch[r_] == b)[0]
-            lo, hi = np.searchsorted(ev.t, us[b] - sup[1]), np.searchsorted(ev.t, us[b] - sup[0], "right")
+        qs = csq.support
+        for z in range(r_.size):                                     # only the groups that can explain this record
+            u = us[ev.batch[r_[z]]]
+            lo = np.searchsorted(ev.t, max(u - sup[1], a[z] - qs[1] - 1e-6))
+            hi = max(np.searchsorted(ev.t, min(u - sup[0], a[z] - qs[0] + 1e-6), "right"), lo)
             tg = ev.t[lo:hi]
-            yy = np.broadcast_to(us[b] - tg, (rb.size, tg.size))
-            x = a[rb][:, None] - tg[None, :]
-            W = _exp(lambda v, x=x: cs(x, v) + csq(x), yy)
-            Ls[rb] = ev.by_dev(W * ev.n[lo:hi], lo, hi)
+            x = a[z] - tg
+            w_ = _exp(lambda v, x=x: cs(x, v) + csq(x), u - tg)
+            Ls[z] = np.log(np.maximum(np.bincount(ev.dev[lo:hi], weights=w_ * ev.n[lo:hi], minlength=ev.n_id), FLOOR))
             if "combined" in vantages:
-                for z, w_ in zip(rb, W):
-                    ratio[int(z)] = (lo, hi, w_)
+                ratio[z] = (lo, hi, w_.astype(np.float32))
         out["content_server"] = (Ls, nd)
         out["_cs"] = r_
         for X in range(P.N_NODES):
@@ -216,7 +216,9 @@ def _nodes(run, ev, pdf, us, G, node_v, out, cs_rows, ratio):
     acc = {v: [] for v in node_v}
     nod = {v: [] for v in node_v}
     known_partial = c.get("partial")
-    comb_rows, comb_node = [], []
+    comb_rows = []
+    k0 = int(np.searchsorted(ev.t, us.min() - g.support[1])) if B else 0       # the groups that can explain any batch
+    k1 = int(np.searchsorted(ev.t, us.max() - g.support[0], "right")) if B else 0
     for X in range(P.N_NODES):
         isgk = bool(np.isin(X, run.gk_set))
         role = "gatekeeper" if isgk else "cred_processor"
@@ -246,8 +248,10 @@ def _nodes(run, ev, pdf, us, G, node_v, out, cs_rows, ratio):
         else:
             e = np.sort(m_all[(s["C"] == X) & np.isfinite(m_all)])
             mix = AT._MixtureV(ev.t, e, np.ones(e.size), pdf["c"], pdf["c_q"], g, pi=pi)
-        lm = mix.block(us, 0, ev.t.size) if ev.t.size else np.zeros((B, 0))
-        M = np.where(np.isfinite(lm), np.exp(np.where(np.isfinite(lm), lm, 0.0)), 0.0)
+        M = np.zeros((B, ev.t.size))
+        if k1 > k0:
+            lm = mix.block(us, k0, k1)
+            M[:, k0:k1] = np.where(np.isfinite(lm), np.exp(np.where(np.isfinite(lm), lm, 0.0)), 0.0)
         if role in node_v:
             acc[role].append(ev.by_dev(M * ev.n))
             nod[role].append(np.full(B, X))
@@ -264,7 +268,8 @@ def _nodes(run, ev, pdf, us, G, node_v, out, cs_rows, ratio):
                     lo, hi, w_ = ratio[int(z)]
                     g_ = G[b, lo:hi]
                     with np.errstate(divide="ignore", invalid="ignore"):
-                        Lc[y] = ev.by_dev((w_ * np.where(g_ > 0, R[b, lo:hi] / g_, 0.0))[None], lo, hi)[0]
+                        w_ = w_ * np.where(g_ > 0, R[b, lo:hi] / g_, 0.0)
+                    Lc[y] = np.log(np.maximum(np.bincount(ev.dev[lo:hi], weights=w_, minlength=ev.n_id), FLOOR))
                 comb_rows.append((rows, Lc))
     for v in node_v:
         if acc[v]:
@@ -467,13 +472,11 @@ class EveryLink:
         w2 = w1 + L(f2) + 2
         wc = w2 + L(fc) + L(fv) + 4
         self.W = wg = wc + 3 * L(ff) + 3
-        k0 = np.stack([tick(self.t, np.full(J, x)) for x in range(N)], 1) if J else np.zeros((0, N), np.int64)
-        # first hop: where the bundle's packets arrive, per packet
         c = self.ev.c
         X = c["node"][:, 0]
-        a = tick(run.events["t_arr"][c["ev"]], X) - k0[self.row, X]
-        m0 = np.zeros((J, N, w1), np.float32)
-        np.add.at(m0, (self.row, X, np.clip(a, 0, w1 - 1)), 1.0 / self.n[self.row])
+        ta = tick(run.events["t_arr"][c["ev"]], X)                               # where and when each packet arrives
+        by_row = np.argsort(self.row, kind="stable")
+        row_at = np.searchsorted(self.row[by_row], np.arange(J + 1))
 
         def leave(m, f, n, W, k0):
             """Mass waiting at a node from tick l on -> mass leaving at each tick, over the packets that left (n: per node
@@ -496,7 +499,6 @@ class EveryLink:
             tot = n.sum(2)
             out = np.zeros((m.shape[0], N, W), np.float32)
             lat = run_lat(run)
-            ln = m.shape[2]
             for x in range(N):
                 part = (n[x] / np.maximum(tot[x], 1)[:, None]).T                  # y, absolute tick
                 # the tick interval of y in which a packet that left x at tick l arrives, for every y at once
@@ -525,7 +527,7 @@ class EveryLink:
                                 out[j0 + r, y, lo:hi] += v[r, lo - s_ - a:hi - s_ - a]
             return out
 
-        def wait(m):
+        def wait(m, k0, km):
             """A hold to the bundle's release mark: arrivals before it start their lottery at the mark. From here on, ticks are
             counted from the mark (km), so the windows stay short."""
             out = np.zeros_like(m)
@@ -541,37 +543,22 @@ class EveryLink:
                         if v + 1 < m.shape[2]:
                             out[r, x, 1:m.shape[2] - v] = m[r, x, v + 1:]
             return out
-        km = k0
-        if rel:
-            mk = cfg.release_phase_s + cfg.release_every_s * np.ceil((self.t - 0.01 + cfg.release_lead_s - cfg.release_phase_s) / cfg.release_every_s)
-            km = np.stack([np.floor((mk - ph[x]) / T).astype(np.int64) for x in range(N)], 1).reshape(J, N)
-        m1 = spread(leave(m0, f1, n2.sum(2), w1, k0), n2, w2, k0)                        # at the second relay
-        cred = spread(leave(m1, f2, n3.sum(2), w2, k0), n3, wg, k0)                      # at the destination
-        cont = cred if not rel else spread(leave(wait(m1), f2, n3.sum(2), w2, km), n3, wg, km)
         # credentials: C -> validator -> C
         cv1 = np.nonzero(leg == S.CV1)[0]
         cv2 = np.nonzero(leg == S.CV2)[0]
         nc = np.zeros((N, A), np.float32)
         np.add.at(nc, (ev["src"][cv1], np.clip(tick(ev["t_send"][cv1], ev["src"][cv1]), 0, A - 1)), 1)
-        x1 = leave(cred, fc, nc, wg, k0)
         # the validator's clock runs at a fixed offset from C's: a release at its j-th tick after CV-1 falls in C's tick
         # interval j - 1 after the one CV-1 left in (but for the latency, well under a tick)
         nv = np.zeros((N, A), np.float32)
         np.add.at(nv, (ev["dst"][cv2], np.clip(tick(ev["t_arr"][cv2], ev["dst"][cv2]), 0, A - 1)), 1)
         fv_ = np.array([1.0]) if fv is None else fv[1:]
-        x2 = leave(x1, fv_, nv, wg, k0)
-        if rel:
-            x2 = wait(x2)
         h = ff if ff is not None else np.array([0.0, 1.0])
         three = np.zeros(3 * h.size)
         acc = np.array([1.0])
         for _ in range(3):                                                       # C's three sends, one after the other
             acc = np.convolve(acc, h)
             three[:acc.size] += acc
-        rg = np.stack([_conv(x2[:, x], three, wg) for x in range(N)], 1) if J else np.zeros((0, N, wg))
-        ab = km[:, :, None] + np.arange(wg)[None, None, :]
-        jj, xx, ll = np.nonzero((rg > 1e-6) & (ab >= 0) & (ab < A))
-        Rg = sparse.csr_matrix((rg[jj, xx, ll], (jj, xx * A + ab[jj, xx, ll])), shape=(J, N * A))
         gk = np.nonzero(np.isin(leg, (S.GK1, S.GK2, S.GK3)))[0]
         Ng = np.bincount(ev["src"][gk].astype(np.int64) * A + np.clip(tick(ev["t_send"][gk], ev["src"][gk]), 0, A - 1), minlength=N * A).astype(float)
         # content: arrival at a content server -> its registry frame, on the shared registry schedule
@@ -587,30 +574,59 @@ class EveryLink:
         Nr = np.bincount(ev["src"][fr].astype(np.int64) * Bn + bidx(ev["t_send"][fr]), minlength=N * Bn).astype(float)
         hd, ed = np.histogram(lag, bins=np.arange(0, lag.max() + T, T))
         hd = hd / hd.sum()
-        parts = []
+        Qs = []
         for x in range(N):
-            ta = ph[x] + T * (np.arange(A) + 0.5)
-            yb = sp + slot * np.arange(Bn)[None, :] - ta[:, None]                # lag from the arrival to each slot
+            yb = sp + slot * np.arange(Bn)[None, :] - (ph[x] + T * (np.arange(A) + 0.5))[:, None]     # lag from the arrival to each slot
             Q = hd[np.clip(np.floor(yb / T), 0, hd.size - 1).astype(np.int64)] * ((yb >= 0) & (yb < hd.size * T))
             Q = Q / np.maximum(Q.sum(1, keepdims=True), 1e-12)
-            Q = Q.astype(np.float32)
-            Rx = np.zeros((J, Bn), np.float32)
-            order = np.argsort(km[:, x], kind="stable")                          # rows close in time: only their ticks count
-            for j0 in range(0, J, 128):
-                r_ = order[j0:j0 + 128]
-                k_ = km[r_, x]
-                lo, hi = int(k_[0]), min(int(k_[-1]) + wg, A)
-                at = max(lo, 0)                                                  # a bundle can leave before the first full tick
-                if hi <= at:
-                    continue
-                M = np.zeros((r_.size, int(k_[-1]) + wg - lo), np.float32)
-                M[np.arange(r_.size)[:, None], (k_ - lo)[:, None] + np.arange(wg)[None, :]] = cont[r_, x]
-                c0, c1 = np.nonzero(Q[at:hi].any(0))[0][[0, -1]] if Q[at:hi].any() else (0, 0)
-                Rx[r_, c0:c1 + 1] = M[:, at - lo:hi - lo] @ Q[at:hi, c0:c1 + 1]
-            parts.append(2.0 * Rx)
-        Rr = np.concatenate(parts, 1) if J else np.zeros((0, N * Bn))
-        Rr[Rr < 1e-6] = 0
-        self.R = sparse.hstack([Rg, sparse.csr_matrix(Rr)]).tocsr()
+            Qs.append(Q.astype(np.float32))
+        n2t, n3t = n2.sum(2), n3.sum(2)
+
+        def rows(j0, j1):
+            """The response of bundles j0 to j1."""
+            t, J = self.t[j0:j1], j1 - j0
+            k0 = np.stack([tick(t, np.full(J, x)) for x in range(N)], 1)
+            pk = by_row[row_at[j0]:row_at[j1]]
+            r = self.row[pk] - j0
+            m0 = np.zeros((J, N, w1), np.float32)
+            np.add.at(m0, (r, X[pk], np.clip(ta[pk] - k0[r, X[pk]], 0, w1 - 1)), 1.0 / self.n[self.row[pk]])
+            km = k0
+            if rel:
+                mk = cfg.release_phase_s + cfg.release_every_s * np.ceil((t - 0.01 + cfg.release_lead_s - cfg.release_phase_s) / cfg.release_every_s)
+                km = np.stack([np.floor((mk - ph[x]) / T).astype(np.int64) for x in range(N)], 1).reshape(J, N)
+            m1 = spread(leave(m0, f1, n2t, w1, k0), n2, w2, k0)                  # at the second relay
+            cred = spread(leave(m1, f2, n3t, w2, k0), n3, wg, k0)                # at the destination
+            cont = cred if not rel else spread(leave(wait(m1, k0, km), f2, n3t, w2, km), n3, wg, km)
+            x2 = leave(leave(cred, fc, nc, wg, k0), fv_, nv, wg, k0)
+            if rel:
+                x2 = wait(x2, k0, km)
+            rg = np.stack([_conv(x2[:, x], three, wg) for x in range(N)], 1)
+            ab = km[:, :, None] + np.arange(wg)[None, None, :]
+            jj, xx, ll = np.nonzero((rg > 1e-6) & (ab >= 0) & (ab < A))
+            Rg = sparse.csr_matrix((rg[jj, xx, ll], (jj, xx * A + ab[jj, xx, ll])), shape=(J, N * A))
+            parts = []
+            for x in range(N):
+                Q = Qs[x]
+                Rx = np.zeros((J, Bn), np.float32)
+                order = np.argsort(km[:, x], kind="stable")                      # rows close in time: only their ticks count
+                for i0 in range(0, J, 128):
+                    r_ = order[i0:i0 + 128]
+                    k_ = km[r_, x]
+                    lo, hi = int(k_[0]), min(int(k_[-1]) + wg, A)
+                    at = max(lo, 0)                                              # a bundle can leave before the first full tick
+                    if hi <= at:
+                        continue
+                    M = np.zeros((r_.size, int(k_[-1]) + wg - lo), np.float32)
+                    M[np.arange(r_.size)[:, None], (k_ - lo)[:, None] + np.arange(wg)[None, :]] = cont[r_, x]
+                    c0, c1 = np.nonzero(Q[at:hi].any(0))[0][[0, -1]] if Q[at:hi].any() else (0, 0)
+                    Rx[r_, c0:c1 + 1] = M[:, at - lo:hi - lo] @ Q[at:hi, c0:c1 + 1]
+                parts.append(2.0 * Rx)
+            Rr = np.concatenate(parts, 1)
+            Rr[Rr < 1e-6] = 0
+            return sparse.hstack([Rg, sparse.csr_matrix(Rr)]).tocsr()
+        # a slice of the bundles at a time, so that memory does not grow with the run
+        out = [rows(j0, min(j0 + 1024, J)) for j0 in range(0, J, 1024)]
+        self.R = sparse.vstack(out).tocsr() if out else sparse.csr_matrix((0, N * A + N * Bn))
         self.Nobs = np.r_[Ng, Nr]
 
     # ---------------------------------------------------------------- the fit
