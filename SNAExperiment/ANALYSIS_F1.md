@@ -160,7 +160,7 @@ The ROC area of the calibrated confidence, passive observer:
 | `F1_w0_bridge` | 0.608 | 0.512 | 0.519 |
 | `F1_off_w0` | 0.570 | 0.515 | 0.538 |
 
-In the mixed population at R = 100 and 300, the attacker's confidence separates right picks from wrong ones (0.64 to 0.70). In W0 it does not (0.51 to 0.54).
+In the mixed population at R = 100 and 300, the attacker's confidence ranks right picks above wrong ones, weakly (0.64 to 0.70; 1.0 would separate them fully). In W0 it does not (0.51 to 0.54).
 
 ### 10. R = 1 in the mixed population is unstable
 
@@ -220,9 +220,18 @@ Evidence: findings 2 and 7. F4 (the Decoy-Classifier) is the place to test wheth
 
 Evidence: finding 8.
 
-**F. The attacker knows when it is right about busy devices.** In the mixed population at R = 100 and 300, confidence ranks right picks above wrong ones (ROC area 0.64 to 0.70). An attacker can therefore pick out the records it has probably attributed, and these are the busiest devices' records.
+**F. Confidence helps the attacker a little. It does not let it single out its hits.** In the mixed population at R = 100 and 300, confidence ranks right picks above wrong ones (ROC area 0.64 to 0.70). That is a weak ranking.
 
-Evidence: finding 9, with finding 3. `PREDICTIONS_F1.md` item 6 predicted 0.60 or lower, and it failed in `F1_main` at R = 100 and 300.
+Two rates must be kept apart:
+
+- **Caught.** The share of a device's own records that are attributed to it. For the top 1% in `F1_main` at R = 100 this is 48.78%.
+- **Right.** Of all records attributed to a device, the share that are really its own. The attacker names one device for a whole batch, and most records in the batch belong to others. In scratch runs outside F1, this was about 6% for the top 1% with system decoys, and about 9% without them.
+
+So a record attributed to a busy device is usually not that device's. F1's tables do not report the second rate. The G series reports both.
+
+*Corrected. An earlier version of this point said that an attacker can pick out the records it has probably attributed. The evidence does not support that.*
+
+Evidence: finding 9, with finding 3, and the scratch runs named above. `PREDICTIONS_F1.md` item 6 predicted 0.60 or lower, and it failed in `F1_main` at R = 100 and 300.
 
 **G. What this means for the paper's claims.**
 

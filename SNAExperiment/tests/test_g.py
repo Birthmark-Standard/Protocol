@@ -154,12 +154,15 @@ def test_relays_and_c_hold_to_the_mark():
     run = S.simulate(_cfg(**G.RELAY_HOLD), 2)
     s, ev = run.subs, run.events
     mark = s["release"]
-    assert np.allclose((mark - 1800) % 3600, 0) and (mark - s["dep"] >= 1800 - 1e-6).all() and (mark - s["dep"] <= 5400 + 1e-6).all()
+    lead = run.cfg.release_lead_s
+    assert np.allclose((mark - run.cfg.release_phase_s) % 3600, 0)
+    assert (mark - s["dep"] >= lead - 1e-6).all() and (mark - s["dep"] <= lead + 3600 + 1e-6).all()
     for k in ("ev_ca", "ev_cb"):
         assert (ev["t_send"][s[k][:, 2]] > mark).all()                    # content leaves the second relay after the mark
     own = ~s["filler"]
     assert (s["gk_send"][own] > mark[own][:, None]).all()                 # C contacts the gatekeepers after it
     assert (ev["t_send"][s["ev_cred"][:, 2]] < mark).mean() > 0.95        # credentials are not held
+    assert (s["posted"][own] - mark[own] < 3600).mean() > 0.99            # published in the batch after the mark
     assert np.isfinite(s["posted"][own]).all()                            # and nothing is lost to the quorum timeout
 
 

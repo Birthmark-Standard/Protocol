@@ -59,8 +59,11 @@ BUNDLE = dict(F.MECH_OFF, reg_post_s=3600.0, post_phase_zero=True, bundle_slots=
 G_DEFAULT = dict(F.POP, **BUNDLE)
 ARMS = dict(bundle=BUNDLE, fmech=F.MECH, none=F.MECH_OFF)
 POPS = dict(mixed=F.POP, w0=F.W0_LAW)
-RELAY_HOLD = dict(release_every_s=3600.0, release_phase_s=1800.0)      # content leaves the second relays at half past
-DELAY = dict(delay_share=1.0, delay_every_s=12 * 3600.0, release_phase_s=1800.0)
+# The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
+# first mark at least 15 minutes ahead, which leaves time for the verdict; 25 minutes are left to reach the next batch.
+MARK = dict(release_phase_s=2100.0, release_lead_s=900.0)
+RELAY_HOLD = dict(MARK, release_every_s=3600.0)
+DELAY = dict(MARK, delay_share=1.0, delay_every_s=12 * 3600.0)
 ALL_V = GS.F1_VANTAGES + ("every_link",)
 KS = (1, 2, 5, 10, 20, 50)
 DAY = 86400.0
