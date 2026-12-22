@@ -132,7 +132,7 @@ At 60 minutes, about 1% of captures were still queued when the run ended and are
 - **30 packets every 15 minutes costs the same data as the locked bundle** and publishes in about 50 minutes. The busiest devices queue longer than with 60 packets.
 - **60 minutes halves the data**, and the top 1% of devices wait more than three hours at R = 300.
 
-**Reading for the design.** Start with the locked schedule. Shorten the marks and batches as the number of active phones grows. The delay setting still protects linked photos at any scale. G4 and G2 measure this in full, and more values of R would show where each step is safe.
+**Reading for the design.** Start with the locked schedule. Shorten the marks and batches as the number of active phones grows. The delay setting stays the stronger protection for linked photos. It is not yet tested together with the faster schedules. G4 and G2 measure this in full, and more values of R would show where each step is safe.
 
 ## What the scratch tests showed
 
