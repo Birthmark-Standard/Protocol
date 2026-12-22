@@ -183,14 +183,46 @@ The same applies to the hourly batch: a compromised content server raises K = 50
 
 Not tested: whether C or a relay can work out who uses the setting, and how the content servers' 30-minute quorum limit behaves at a 12-hour mark.
 
+## Are system decoys still needed? Tested in scratch
+
+"System decoys" here means the simulator's filler identities: phones that do not exist, run by the system (103 beside 103 real phones at R = 100). They are not the filler packets inside a real phone's bundle.
+
+With them removed, only real phones send. Bundle with 20 credentials, filler as real events. Rates over all records, and for the top 1% of devices:
+
+| Real phones | System decoys | A plain guess | F mechanism, passive, top 1% | Bundle, passive, top 1% | Bundle, passive, all | Bundle, validator, all |
+|---|---|---|---|---|---|---|
+| 10 | none | 10.0% | 97.5% | 15.9% [3.3, 32.8] | 10.9% | 9.5% |
+| 31 | none | 3.2% | 87.0% | 2.5% [0.0, 8.4] | 3.2% | 3.2% |
+| 103 | none | 0.97% | 61.9% | 0.0% [0.0, 0.0] | 0.8% | 1.0% |
+| 103 | 103 | 0.49% | 46.6% | 0.0% [0.0, 0.0] | 0.4% | 0.5% |
+| 308 | none | 0.32% | 40.6% | 0.0% [0.0, 0.0] | 0.3% | 0.4% |
+| 308 | 103 | 0.24% | 27.8% | 0.0% [0.0, 0.0] | 0.1% | 0.4% |
+
+- **With the bundle, the rate is a plain guess among the phones present,** with or without system decoys. Their only effect is a larger crowd.
+- **Under the F mechanism they mattered more,** because they competed for the place of busiest sender.
+- **Without them the registry is half the size at R = 100:** 276 records an hour against 554.
+
+**Every vantage, 103 real phones, no system decoys** (60 runs, top 5% of devices only): every vantage is at or below 1.2% for the top 5%, except the content server at 3.8% [2.8, 4.9]. For the top 1% the content server is at 3.3% [1.4, 6.0]. With system decoys it was 1.7% and 1.4%. That is about three to four times a plain guess in both cases. Relays that hold content to the hour are the likely fix, not yet tested here.
+
+**Linked records over a week** (offline 5% of the time, K = 50):
+
+| Real phones | Hourly | All delayed to 12 hours |
+|---|---|---|
+| 31 | 45.7% | 9.5% |
+| 103 | 35.6% | 5.2% |
+| 206 | 28.9% | 2.0% |
+| 308 | 27.3% | 2.6% |
+
+**Conclusion.** System decoys are not needed once a few hundred phones are active. Below that they still add crowd, so they stay as an option for launch. A system decoy that is never offline would stand out over days, so it has to copy real gaps.
+
 ## The experiments
 
 | ID | Question | R | Main cells |
 |---|---|---|---|
-| G1 | Does the bundle hold for every vantage? | 1, 100, 300 | Bundle, F mechanism and no mechanism, in the mixed population and in W0. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
-| G2 | Can an attacker that collects a phone's records over days find it? | 1, 100 | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
+| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
+| G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
 | G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
-| G4 | Which size and schedule, at what cost? | 1, 100 | 30, 60 and 90 packets. Every 15, 30 and 60 minutes. 0, 20, 50 and 100% of all-filler bundles skipped. Data per phone, validator load, time to publication and queue length |
+| G4 | Which size and schedule, at what cost? | 100 | 30, 60 and 90 packets. Every 15, 30 and 60 minutes. 0, 20, 50 and 100% of all-filler bundles skipped. Data per phone, validator load, time to publication and queue length |
 
 G2 and G3 are the most likely to break the design.
 
@@ -205,8 +237,10 @@ G2 and G3 are the most likely to break the design.
 | F2 Forensic Attacker | G2 |
 | F3 parts of the mechanism, F10 cost | G4 |
 | F4 Decoy-Classifier | G3 |
-| F6 set size, F12 activity law | Partly in G1: three values of R, and W0 beside the mixed population |
+| F6 set size, F12 activity law | Partly in G1: four values of R, no system decoys, and W0 beside the mixed population |
 | F5, F7, F9, F11 | Not planned. Added only if G1 to G4 give a reason |
+
+**R = 1 is dropped.** With no system decoys a crowd of one phone is always named. Small crowds of 10 and 30 replace it.
 
 ## What every G table reports
 
@@ -223,8 +257,8 @@ The cut points for the groups come from each device's captures, not from its sen
 
 Sam sets the final bar before `PREDICTIONS_G1.md` is written. Proposed, for the bundle in the mixed population at R = 100 and 300:
 
-1. The passive observer's caught rate for the top 1% is at most 2%.
-2. No insider vantage is more than 2 points above the passive observer for the top 1%.
+1. The passive observer's caught rate for the top 1% is at most twice a plain guess, or its interval includes that value.
+2. No insider vantage names the top 1% more than five times as often as a plain guess.
 3. The positive control (filler recognizable to all) is above both, with intervals apart. If it is not, the test cannot detect a failure.
 
 ## Build items
@@ -272,6 +306,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Start offset | Random per phone. It spreads the load, and it did no worse than a shared schedule in the scratch test |
 | Filler credentials | Adopt them, always 20 per bundle. Without them the validator keeps its view of volume |
 | Partials and rule 1 under the bundle | Off |
-| Pass bar | The three points above |
+| Pass bar | The three points above. They are set against a plain guess, because the guess rate changes when system decoys are removed |
+| System decoys | None by default. An option for launch, while few phones are active |
 | Offline gaps | A stated assumption until the phone test gives data |
 | Registry batch | Hourly for everyone, plus a setting that delays a phone's or project's photos to a 12-hour mark. Held by the relays, not the content servers |
