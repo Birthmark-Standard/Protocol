@@ -84,6 +84,56 @@ These checks used scratch seeds and the full build. They are exploratory, like t
 
 **System decoys alone do not replace the mark.** With 103 system decoys and no mark, the observer of every link falls to 1.2% [0.2, 2.5] at R = 10 and 0.7% [0.3, 1.2] at R = 30, near a guess. The content server is still at about three to four times a guess.
 
+## The interval and scale: a first look
+
+Sam asked for bundles every 15, 30 and 60 minutes at R = 100 and R = 300 (103 and 308 phones), to see how the latency can change as the system grows. G4 now holds these cells. The numbers below come from scratch seeds. They are exploratory. No number here may be reported as a result.
+
+Three clocks set the latency: the bundle, the mark and the registry batch. Each interval is run in two forms: only the bundles change, or the marks and batches follow the bundles. At 60 minutes the two are the same. A bundle has 60 packets unless the row says otherwise.
+
+**Minutes from capture to publication** (40 runs at R = 100, 16 at R = 300)
+
+| Schedule | MB a day per phone | R = 100: mean / 95% | R = 300: mean / 95% | Top 1% of devices, mean: R = 100 / R = 300 |
+|---|---|---|---|---|
+| 15 min | 2.66 | 48 / 64 | 49 / 65 | 50 / 56 |
+| 15 min, 30 packets | 1.33 | 50 / 66 | 53 / 70 | 69 / 103 |
+| 30 min | 1.33 | 71 / 93 | 74 / 97 | 88 / 126 |
+| 15 min, marks and batches hourly | 2.66 | 77 / 106 | 78 / 107 | 80 / 85 |
+| 30 min, marks and batches hourly (locked) | 1.33 | 87 / 119 | 89 / 124 | 104 / 140 |
+| 60 min | 0.67 | 108 / 165 | 111 / 179 | 192 / 230 |
+
+At 60 minutes, about 1% of captures were still queued when the run ended and are left out, so its true times are slightly longer.
+
+**One photo at a time: records named, all devices** (35 runs at R = 100, 14 or 15 at R = 300)
+
+| Schedule | R = 100, passive | R = 100, content server | R = 300, passive | R = 300, content server |
+|---|---|---|---|---|
+| A plain guess | 0.97% | 0.97% | 0.32% | 0.32% |
+| 15 min | 1.2% [0.5, 2.6] | 0.9% [0.7, 1.3] | 0.4% [0.2, 0.6] | 0.3% [0.3, 0.4] |
+| 15 min, 30 packets | 1.4% [0.6, 2.8] | 0.9% [0.7, 1.4] | 0.4% [0.2, 0.6] | 0.4% [0.3, 0.6] |
+| 30 min | 0.9% [0.6, 1.2] | 0.9% [0.7, 1.1] | 0.3% [0.2, 0.5] | 0.3% [0.2, 0.5] |
+| 15 min, marks and batches hourly | 0.9% [0.6, 1.4] | 0.9% [0.6, 1.2] | 0.3% [0.2, 0.5] | 0.2% [0.1, 0.4] |
+| 30 min, marks and batches hourly (locked) | 0.8% [0.6, 1.0] | 0.8% [0.7, 1.0] | 0.5% [0.2, 0.7] | 0.4% [0.2, 0.5] |
+| 60 min | 1.2% [0.8, 1.6] | 1.1% [0.8, 1.4] | 0.4% [0.2, 0.5] | 0.4% [0.2, 0.5] |
+
+**Photos known to share a phone, one day, phones offline 5% of the time, an outside observer that knows each phone's gaps** (24 runs)
+
+| Marks and batches | R = 100, K = 20 | R = 300, K = 20 | R = 100, K = 50 | R = 300, K = 50 |
+|---|---|---|---|---|
+| Every hour (locked) | 17.3% [15.8, 18.8] | 10.8% [9.9, 11.7] | 22.7% [20.1, 25.3] | 14.2% [12.9, 15.4] |
+| Every 30 min | 22.9% [21.2, 24.5] | 16.6% [15.5, 17.6] | 29.6% [26.5, 32.9] | 21.7% [19.8, 23.4] |
+| Every 15 min | 22.4% [20.8, 24.1] | 16.8% [15.7, 17.9] | 29.1% [26.5, 31.8] | 22.5% [20.8, 24.3] |
+
+**What it shows**
+
+- **The schedule sets the latency. The number of phones does not.** The mean is within 3 minutes between R = 100 and R = 300 in every row.
+- **Changing the bundles alone saves little.** From 30 to 15 minutes it saves about 10 minutes. When the marks and batches follow, 15 minutes brings the mean from about 87 to about 48.
+- **For one photo, every schedule is near a plain guess at both scales.** One figure is open: the top 1% at R = 100 with 15-minute batches is 6.1% [0.0, 22.5]. It rests on 28 devices and needs the full run.
+- **For linked photos, faster publication costs protection, and a larger crowd pays for it.** At K = 20, 308 phones on the 15-minute schedule are named about as often as 103 phones on the hourly one.
+- **30 packets every 15 minutes costs the same data as the locked bundle** and publishes in about 50 minutes. The busiest devices queue longer than with 60 packets.
+- **60 minutes halves the data**, and the top 1% of devices wait more than three hours at R = 300.
+
+**Reading for the design.** Start with the locked schedule. Shorten the marks and batches as the number of active phones grows. The delay setting still protects linked photos at any scale. G4 and G2 measure this in full, and more values of R would show where each step is safe.
+
 ## What the scratch tests showed
 
 These tests are exploratory. They used scratch seeds, had no written predictions, and ran a shortcut version of the bundle at R = 100 only. Their code is not in the repository. No number in this section may be reported as a result.
