@@ -496,19 +496,33 @@ class EveryLink:
             tot = n.sum(2)
             out = np.zeros((m.shape[0], N, W), np.float32)
             lat = run_lat(run)
+            ln = m.shape[2]
             for x in range(N):
-                ab = np.clip(k0[:, x][:, None] + np.arange(m.shape[2])[None, :], 0, A - 1)
-                share = n[x][ab] / np.maximum(tot[x][ab], 1)[:, :, None]          # J, l, y
-                for y in range(N):
-                    if y == x:
-                        continue
-                    # the tick interval of y in which a packet that left x at tick l arrives
-                    sh = np.floor((ph[x] + T * k0[:, x] + lat[x, y] - ph[y]) / T).astype(np.int64) - k0[:, y]
-                    v = m[:, x] * share[:, :, y]
-                    for s_ in np.unique(sh):
-                        r = sh == s_
-                        lo, hi = max(0, s_), min(W, m.shape[2] + s_)
-                        out[r, y, lo:hi] += v[r][:, lo - s_:hi - s_]
+                part = (n[x] / np.maximum(tot[x], 1)[:, None]).T                  # y, absolute tick
+                # the tick interval of y in which a packet that left x at tick l arrives, for every y at once
+                shs = np.floor((ph[x] + T * k0[:, x][:, None] + lat[x][None, :] - ph[None, :]) / T).astype(np.int64) - k0
+                live = np.nonzero(m[:, x].any(0))[0]
+                if not live.size:
+                    continue
+                a, b = int(live[0]), int(live[-1]) + 1                            # the ticks that hold any mass
+                for j0 in range(0, m.shape[0], 128):                             # small blocks: they fit in the cache
+                    q = slice(j0, j0 + 128)
+                    ab = np.clip(k0[q, x][:, None] + np.arange(a, b)[None, :], 0, A - 1)
+                    mx = m[q, x, a:b]
+                    for y in range(N):
+                        if y == x:
+                            continue
+                        sh = shs[q, y]
+                        v = mx * part[y][ab]
+                        first = int(sh[0])
+                        same = (sh == first).all()
+                        for s_ in ((first,) if same else np.unique(sh)):
+                            lo, hi = max(0, a + s_), min(W, b + s_)
+                            if same:
+                                out[q, y, lo:hi] += v[:, lo - s_ - a:hi - s_ - a]
+                            else:
+                                r = np.nonzero(sh == s_)[0]
+                                out[j0 + r, y, lo:hi] += v[r, lo - s_ - a:hi - s_ - a]
             return out
 
         def wait(m):
@@ -556,7 +570,7 @@ class EveryLink:
             three[:acc.size] += acc
         rg = np.stack([_conv(x2[:, x], three, wg) for x in range(N)], 1) if J else np.zeros((0, N, wg))
         ab = km[:, :, None] + np.arange(wg)[None, None, :]
-        jj, xx, ll = np.nonzero((rg > 1e-6) & (ab < A))
+        jj, xx, ll = np.nonzero((rg > 1e-6) & (ab >= 0) & (ab < A))
         Rg = sparse.csr_matrix((rg[jj, xx, ll], (jj, xx * A + ab[jj, xx, ll])), shape=(J, N * A))
         gk = np.nonzero(np.isin(leg, (S.GK1, S.GK2, S.GK3)))[0]
         Ng = np.bincount(ev["src"][gk].astype(np.int64) * A + np.clip(tick(ev["t_send"][gk], ev["src"][gk]), 0, A - 1), minlength=N * A).astype(float)
@@ -575,16 +589,25 @@ class EveryLink:
         hd = hd / hd.sum()
         parts = []
         for x in range(N):
-            M = np.zeros((J, A), np.float32)
-            ab = km[:, x][:, None] + np.arange(wg)[None, :]
-            ok = ab < A
-            r_, l_ = np.nonzero(ok)
-            M[r_, ab[r_, l_]] = cont[r_, x, l_]
             ta = ph[x] + T * (np.arange(A) + 0.5)
             yb = sp + slot * np.arange(Bn)[None, :] - ta[:, None]                # lag from the arrival to each slot
             Q = hd[np.clip(np.floor(yb / T), 0, hd.size - 1).astype(np.int64)] * ((yb >= 0) & (yb < hd.size * T))
             Q = Q / np.maximum(Q.sum(1, keepdims=True), 1e-12)
-            parts.append(2.0 * (M @ Q.astype(np.float32)))
+            Q = Q.astype(np.float32)
+            Rx = np.zeros((J, Bn), np.float32)
+            order = np.argsort(km[:, x], kind="stable")                          # rows close in time: only their ticks count
+            for j0 in range(0, J, 128):
+                r_ = order[j0:j0 + 128]
+                k_ = km[r_, x]
+                lo, hi = int(k_[0]), min(int(k_[-1]) + wg, A)
+                at = max(lo, 0)                                                  # a bundle can leave before the first full tick
+                if hi <= at:
+                    continue
+                M = np.zeros((r_.size, int(k_[-1]) + wg - lo), np.float32)
+                M[np.arange(r_.size)[:, None], (k_ - lo)[:, None] + np.arange(wg)[None, :]] = cont[r_, x]
+                c0, c1 = np.nonzero(Q[at:hi].any(0))[0][[0, -1]] if Q[at:hi].any() else (0, 0)
+                Rx[r_, c0:c1 + 1] = M[:, at - lo:hi - lo] @ Q[at:hi, c0:c1 + 1]
+            parts.append(2.0 * Rx)
         Rr = np.concatenate(parts, 1) if J else np.zeros((0, N * Bn))
         Rr[Rr < 1e-6] = 0
         self.R = sparse.hstack([Rg, sparse.csr_matrix(Rr)]).tocsr()

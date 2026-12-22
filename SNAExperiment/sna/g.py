@@ -64,6 +64,17 @@ BUNDLE = dict(F.MECH_OFF, reg_post_s=3600.0, post_phase_zero=True, bundle_slots=
 G_DEFAULT = dict(F.POP, **BUNDLE)
 ARMS = dict(bundle=BUNDLE, fmech=F.MECH, none=F.MECH_OFF)
 POPS = dict(mixed=F.POP, w0=F.W0_LAW)
+def schedule(minutes, submissions=20, whole=True):
+    """A bundle of this many submissions every so many minutes. whole: the marks and the registry batches come as often as
+    the bundles, each mark 25 minutes before a batch as in MARK. With 15 minutes there is also a batch 10 minutes after each
+    mark, and the records that are ready by then publish in it. Otherwise both stay hourly."""
+    s = 60.0 * minutes
+    kw = dict(bundle_slots=submissions, bundle_s=s)
+    if whole:
+        kw.update(reg_post_s=s, release_every_s=s, release_phase_s=(-1500.0) % s)
+    return kw
+
+
 DELAY = dict(delay_share=1.0, delay_every_s=12 * 3600.0)               # on the same clock: 35 minutes past the hour
 ALL_V = GS.F1_VANTAGES + ("every_link",)
 KS = (1, 2, 5, 10, 20, 50)
@@ -108,6 +119,8 @@ CELLS = (
     # G2: K records known to share a device, over days
     *(_g2(n, d, note, **kw) for d in (1, 7) for n, note, kw in (
         ("on", "always on", {}), ("off5", "offline 5% of the time", OFF5), ("off20", "offline 20% of the time", OFF20),
+        ("off5_all15", "offline 5%, bundles, marks and batches every 15 minutes", dict(OFF5, **schedule(15))),
+        ("off5_all30", "offline 5%, bundles, marks and batches every 30 minutes", dict(OFF5, **schedule(30))),
         ("off5_no_mark", "offline 5%, without the hourly mark", dict(OFF5, **NO_MARK)),
         ("off5_delay", "offline 5%, delay setting on", dict(OFF5, **DELAY)),
         ("off20_delay", "offline 20%, delay setting on", dict(OFF20, **DELAY)))),
@@ -115,8 +128,20 @@ CELLS = (
     *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), note=f"{int(100 * q)}% of filler recognized")
       for q in (0.0, 0.1, 0.5, 1.0)),
     # G4: size, schedule and cost
-    *(Cell("G4", f"p{3 * n}_m{int(m)}", (100,), kw=dict(bundle_slots=n, bundle_s=60.0 * m), opts=dict(vantages=("observer", "validator", "every_link")),
-           note=f"{3 * n} packets every {int(m)} minutes") for n in (10, 20, 30) for m in (15, 30, 60)),
+    # the interval: 15, 30 and 60 minutes at R = 100 and 300. "bundle": only the bundles change, marks and batches stay
+    # hourly. "all": the marks and batches follow. At 60 minutes the two are the same
+    *(Cell("G4", f"bundle{m}", (100, 300), kw=schedule(m, whole=False), opts=dict(vantages=ALL_V),
+           note=f"60 packets every {m} minutes, marks and batches hourly") for m in (15, 30, 60)),
+    *(Cell("G4", f"all{m}", (100, 300), kw=schedule(m), opts=dict(vantages=ALL_V),
+           note=f"60 packets every {m} minutes, marks and batches every {m} minutes") for m in (15, 30)),
+    # the same 40 places an hour at every interval, so the same data as the locked bundle
+    Cell("G4", "all15_p30", (100, 300), kw=schedule(15, 10), opts=dict(vantages=ALL_V),
+         note="30 packets every 15 minutes, marks and batches every 15 minutes"),
+    Cell("G4", "bundle60_p120", (100, 300), kw=schedule(60, 40, False), opts=dict(vantages=ALL_V),
+         note="120 packets every 60 minutes, marks and batches hourly"),
+    # the size at the locked interval
+    *(Cell("G4", f"p{3 * n}", (100,), kw=schedule(30, n, False), opts=dict(vantages=("observer", "validator", "every_link")),
+           note=f"{3 * n} packets every 30 minutes, marks and batches hourly") for n in (10, 30)),
     *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(bundle_skip=q), opts=dict(vantages=("observer", "validator")),
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
 )
@@ -165,7 +190,7 @@ def config(cid, R):
     wait = max(probe.release_wait_s, P.Config(**BUNDLE).release_wait_s)      # also in the arms without a mark
     batch = 3600.0 - P.REG_POST_S                                   # the hourly batch, in every arm
     measure = c.opts.get("window") or EX.window_s(R, D, EE.E_PARAMS["window"])
-    bundle = max(1800.0, probe.bundle_s)
+    bundle = max(3600.0 if c.exp == "G4" else 1800.0, probe.bundle_s)        # G4's cells pair up across intervals
     gaps = 2 * probe.offline_mean_s if probe.offline_share > 0 else 0.0
     return P.Config(real_rate=R / D, decoy_rate=EX.DECOYS / D if c.decoys else 0.0, measure_s=measure,
                     warmup_len=EE.E_PARAMS["warmup"] + batch + bundle + wait + gaps,
@@ -397,8 +422,11 @@ def cell_rows(recs, cid, R):
         t = lambda k: float(sum(r["traffic"][k][q].sum() for r, q in zip(recs, m)))      # noqa: E731, B023
         dh = float(sum(q.sum() * r["traffic"]["hours"] for r, q in zip(recs, m)))
         n = max(t("records"), 1e-9)
+        # per record: capture to publication (real devices come first in ids, so dev indexes the group)
+        lat = np.concatenate([(r["us"][r["batch"]] - r["t0"])[q[r["dev"]]] for r, q in zip(recs, m)]) / 60
+        med, p95 = np.percentile(lat, [50, 95]) if lat.size else (math.nan, math.nan)
         if dh > 0:
-            rows.append(dict(base, kind="cost", group=g, devices=int(sum(q.sum() for q in m)), captures_h=t("captures") / dh,
+            rows.append(dict(base, kind="cost", publish_median=float(med), publish_p95=float(p95), group=g, devices=int(sum(q.sum() for q in m)), captures_h=t("captures") / dh,
                              mb_day=24 * t("bytes") / dh / 1e6, packets_day=24 * t("packets") / dh, checks_day=24 * t("checks") / dh,
                              publish_min=t("publish_s") / n / 60, wait_min=t("wait_s") / n / 60, queued=t("queued") / n))
     tr = [r["trace"] for r in recs if r.get("trace") is not None]
@@ -468,10 +496,10 @@ def render(rows, info):
                 z = {r["K"]: r for r in K if r["vantage"] == v}
                 L.append(f"| {V_LABEL.get(v, v)} | " + " | ".join(_p(z[k]["caught"], z[k]["caught_lo"], z[k]["caught_hi"]) for k in ks) + " |")
             L.append("")
-        L += ["| Group | Devices | Captures an hour | MB a day | Validator checks a day | Capture to publication, min | Wait for the bundle, min | Queued past the first bundle |",
+        L += ["| Group | Devices | Captures an hour | MB a day | Validator checks a day | Capture to publication, min: mean / median / 95% | Wait for the bundle, min | Queued past the first bundle |",
               "|---|---|---|---|---|---|---|---|"]
         for r in (r for r in X if r["kind"] == "cost"):
-            L.append(f"| {r['group']} | {r['devices']} | {r['captures_h']:.2f} | {r['mb_day']:.2f} | {r['checks_day']:.0f} | {r['publish_min']:.0f} | "
+            L.append(f"| {r['group']} | {r['devices']} | {r['captures_h']:.2f} | {r['mb_day']:.2f} | {r['checks_day']:.0f} | {r['publish_min']:.0f} / {r['publish_median']:.0f} / {r['publish_p95']:.0f} | "
                      f"{r['wait_min']:.0f} | {_p(r['queued'])} |")
         L += ["", f"Per run: {i['sim_s']:.1f} s to simulate, {i['score_s']:.1f} s to score, {i['peak_gb']:.2f} GB peak. Records not published: "
               f"{i['unpublished']}. Published after the end of the traffic: {i['after_end']}."

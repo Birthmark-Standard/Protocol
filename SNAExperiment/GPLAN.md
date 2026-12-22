@@ -279,7 +279,7 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 | G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
 | G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
 | G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
-| G4 | Which size and schedule, at what cost? | 100 | 30, 60 and 90 packets. Every 15, 30 and 60 minutes. 0, 20, 50 and 100% of all-filler bundles skipped. Data per phone, validator load, time to publication and queue length |
+| G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
 
 G2 and G3 are the most likely to break the design.
 

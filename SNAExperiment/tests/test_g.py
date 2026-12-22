@@ -279,13 +279,35 @@ def test_registry():
         cfg = G.config(cid, R)
         assert cfg.horizon_s > cfg.measure_s and cfg.real_devices == round(R / D * 1200)
         assert (cfg.decoy_sources == 0) == (not G.REG[cid].decoys)
-        assert cfg.reg_post_s == (P.REG_POST_S if G.REG[cid].arm == "none" else 3600.0)
+        assert cfg.reg_post_s == (P.REG_POST_S if G.REG[cid].arm == "none" else G.REG[cid].kw.get("reg_post_s", 3600.0))
     on = G.config("G1_bundle_mixed", 100)
     assert on.release_every_s == 3600 and on.release_phase_s == 2100 and on.release_lead_s == 900
     assert G.config("G1_no_mark", 100) == on.with_(release_every_s=0.0)   # the comparison differs in the mark only
     assert on.bundle_slots == 20 and on.bundle_s == 1800 and not on.rule1 and on.partial_count == -1 and on.decoy_rate == 0
     for R in G.G1_R:                                                      # every G1 arm on the same clock, so captures pair up
         assert len({G.config(c.id, R).horizon_s for c in G.CELLS if c.exp == "G1"}) == 1
+
+
+def test_interval_cells():
+    """15, 30 and 60 minutes at R = 100 and 300: the same captures in every cell, and the records in the batches
+    right after their mark."""
+    names = ("bundle15", "bundle30", "bundle60", "all15", "all30", "all15_p30", "bundle60_p120")
+    for R in (100, 300):
+        assert len({G.config(f"G4_{n}", R).horizon_s for n in names}) == 1
+    wait = {}
+    for n in names:
+        cfg = G.config(f"G4_{n}", 100)
+        assert (cfg.release_phase_s + 1500) % cfg.reg_post_s == 0
+        run = S.simulate(cfg, 12)
+        s = run.subs
+        own = S.real_capture(s)
+        scored = own & (s["t0"] >= cfg.warmup_s) & (s["t0"] < cfg.warmup_s + cfg.measure_s)
+        assert np.isfinite(s["posted"][own]).all()
+        after = np.round((s["posted"][own] - s["release"][own]) / 60)      # minutes from the mark to the batch
+        assert np.isin(after, (10, 25) if cfg.reg_post_s == 900 else (25,)).mean() > 0.97
+        wait[n] = (s["posted"][scored] - s["t0"][scored]).mean() / 60
+        assert run.bundles["real"].max() <= cfg.bundle_slots
+    assert wait["all15"] < wait["all30"] < wait["bundle30"] < wait["bundle60"] and wait["bundle15"] < wait["bundle30"]
 
 
 def test_run_and_tables(tmp_path):
@@ -298,6 +320,7 @@ def test_run_and_tables(tmp_path):
     md = (out / "tables" / "g.md").read_text()
     assert "G1_control, R = 10" in md and "dry run" in md and "nan" not in md.lower()
     c = next(r for r in rows if r["kind"] == "cost" and r["cell"] == "G1_bundle_mixed" and r["group"] == "all")
+    assert c["publish_median"] < c["publish_p95"] and abs(c["publish_median"] - c["publish_min"]) < 20
     assert abs(c["checks_day"] - 960) < 60 and 1.1 < c["mb_day"] < 1.5
     from sna import runner as RN
     rec = RN.load(out, "g__G1_bundle_mixed__R10")[0]
