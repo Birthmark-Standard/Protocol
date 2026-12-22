@@ -25,7 +25,7 @@ Assumed in the scratch test. Sam confirms or changes each one:
 - Each phone has its own random start offset within the 30 minutes.
 - The three packets of a submission go in the same bundle, to three different first relays. The device's own holds are removed, because the wait for the bundle replaces them.
 - Partials and rule 1 are off. The hourly registry batch stays.
-- First relays forward filler as they forward any packet. Filler is dropped after the first relay.
+- Relays forward filler as they forward any packet. In the first scratch test filler stopped after the first relay. With filler credentials it goes all the way to its destination.
 
 ## What the scratch tests showed
 
@@ -61,28 +61,58 @@ Under the bundle, 32% of the top 1%'s submissions queue past their first bundle.
 
 ## Two problems to solve first
 
-### 1. The validator still sees volume
+### 1. The validator still sees volume: fix found in a scratch test
 
-The validator learns the device behind every credential it checks. Filler never reaches it, so it counts each phone's real submissions. The bundle changes nothing for it.
+The validator learns the device behind every credential it checks. If filler never reaches it, it counts each phone's real submissions, and the bundle changes nothing for it. The passive observer would fall to chance and the validator would stay at about 43% for the top 1%. The claim that one compromised component does no better than a passive observer would fail.
 
-This matters more than it did in F1. There, no insider vantage was apart from the passive observer in the mixed population. With the bundle, the passive observer falls to chance and the validator stays at about 43% for the top 1%. The claim that one compromised component does no better than a passive observer would fail.
+**The fix: filler credentials.** Every bundle carries 20 credentials that the validator checks, real or filler. Filler takes the same path as a real submission:
 
-**Proposed fix: filler credentials.** Every bundle carries 20 credential packets that the validator checks, real or filler. The validator sees 20 from every phone in every bundle. The credential processor C drops the filler ones after the validator's reply.
+- its three packets go through both relays to C and to the two content servers;
+- C sends the credential to the validator and gets a verdict;
+- C then drops it. It sends nothing to the gatekeepers, so nothing is published;
+- the content servers drop it on their own, because no board quorum arrives within 30 minutes.
 
-- C learns which credentials are filler. C does not learn the device.
-- Nothing is published for filler, so the registry does not grow.
-- The validator's load becomes 960 checks per phone per day.
+The mark that says "filler" sits in the part of the credential packet that only C can read. C learns which credentials are filler and does not learn the device.
 
-This fix is untested. It also has to be checked against the protocol paper: how filler credentials use device tokens, and how C recognizes filler without anyone else learning it.
+**Scratch result, validator** (R = 100, 200 runs, 204 devices in the top 1%, filler simulated as real events):
+
+| Credentials per bundle | Top 1% named | All devices named |
+|---|---|---|
+| Real ones only | 40.77% [35.26, 46.66] | 5.55% |
+| Topped up to 5, validator knows the rule | 40.77% [35.26, 46.66] | 5.51% |
+| Topped up to 10, validator knows the rule | 40.46% [35.00, 46.33] | 5.36% |
+| **Always 20** | **0.26% [0.00, 0.86]** | **0.55%** |
+| 20, half of the all-filler bundles skipped, validator has learned who skips | 2.49% [0.80, 4.65] | 1.06% |
+| 20, no all-filler bundles, validator has learned who skips | 5.20% [2.45, 8.40] | 1.70% |
+
+A smaller top-up does not work, because the busiest devices go above it.
+
+**Scratch result, every vantage** (60 runs, records of the top 5% of devices only, bundle with 20 credentials):
+
+| Vantage | Top 1% named | Top 5% named |
+|---|---|---|
+| Passive observer | 0.0% [0.0, 0.0] | 0.8% [0.0, 2.2] |
+| First hop | 0.0% [0.0, 0.0] | 0.6% [0.0, 1.6] |
+| Credential processor | 0.0% [0.0, 0.0] | 0.5% [0.0, 1.4] |
+| Validator | 1.2% [0.0, 4.0] | 0.9% [0.0, 2.1] |
+| Gatekeeper | 0.0% [0.0, 0.0] | 0.5% [0.0, 1.4] |
+| Content server | 1.4% [0.4, 2.5] | 1.7% [1.1, 2.5] |
+| Combined | 0.1% [0.0, 0.2] | 0.6% [0.1, 1.4] |
+
+**Effects on the protocol:**
+
+- **Tokens.** No pool runs out. The device computes each token itself, from the date and a daily count.
+- **Validator load.** 960 checks per phone per day, against about 75 real submissions for an average phone in the simulated population. The daily header window has to cover all 960.
+- **Transaction log.** The log keeps an entry per accepted transaction for up to three years. It grows about 13 times. In return it no longer shows how many pictures a phone took on a date: every phone has the same count.
+- **Claims.** A filler token must carry a claim that looks real to the validator.
+
+These four points need a check against the protocol papers before the build.
 
 ### 2. The passive observer in the simulator is narrower than the paper's
 
 The simulated passive observer sees packets leaving phones and the registry's records. It does not follow packets from relay to relay. The paper's privacy adversary monitors the whole network (Protocol paper, Section 4.1).
 
-Under the bundle this gap matters more, for two reasons:
-
-- the three packets of a submission leave together, not minutes apart;
-- filler stops at the second relay, while a real packet goes on.
+Under the bundle this gap matters more, because the three packets of a submission leave together, not minutes apart. Filler credentials help here: filler now takes the full path, so it no longer stops earlier than a real packet. The first visible difference is after C, which contacts the gatekeepers only for real submissions.
 
 G needs an observer that sees every link.
 
@@ -137,8 +167,8 @@ Every new option is off by default. With every option off, the code reproduces t
 | Item | What |
 |---|---|
 | H1 | Bundle in the simulator: size, interval, start offset, queue. Filler as real events, so every vantage sees it |
-| H2 | Filler forwarding and drop point, as `partial_drop` "later" does for partials |
-| H3 | Filler credentials: checked by the validator, dropped by C |
+| H2 | Filler on the full path: both relays, then C and the content servers |
+| H3 | Filler credentials: checked by the validator, dropped by C before the gatekeepers. Filler content dropped at the quorum timeout |
 | H4 | Skipped all-filler bundles, and offline gaps per phone |
 | H5 | An observer that sees every link |
 | H6 | Attackers that learn each phone's skipped bundles and gaps |
@@ -151,10 +181,10 @@ Every new option is off by default. With every option off, the code reproduces t
 1. **Sam's decisions** on the open points below.
 2. **Build** H1 to H3, H5 and H7.
 3. **Design checks on scratch seeds.** Each one can change the design:
-   - filler credentials against the validator;
-   - the observer that sees every link;
+   - filler credentials against the validator: done in scratch, repeat on the build;
+   - the observer that sees every link, including what C sends on;
    - offline gaps over 7 days;
-   - recognizing filler at the second relay and at C.
+   - recognizing filler at the relays and at the content servers.
 4. **Lock the design.** Write down the final bundle and the pass bar. No design change after this point without a new series of predictions.
 5. **Build the rest**, then a smoke run for the cost of each experiment. No run hours are given here, because nothing has been timed on the full build.
 6. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4.
@@ -172,7 +202,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Start offset | Random per phone. It spreads the load, and it did no worse than a shared schedule in the scratch test |
-| Filler credentials | Test them. Without them or another fix, the validator keeps its view of volume |
+| Filler credentials | Adopt them, always 20 per bundle. Without them the validator keeps its view of volume |
 | Partials and rule 1 under the bundle | Off |
 | Pass bar | The three points above |
 | Offline gaps | A stated assumption until the phone test gives data |
