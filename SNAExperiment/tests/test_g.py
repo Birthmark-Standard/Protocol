@@ -81,6 +81,15 @@ def test_queue_is_first_in_first_out_and_holds_twenty_a_bundle():
     assert waited > 0
 
 
+def test_scored_captures_without_a_bundle_count_as_not_published():
+    cfg = _cfg(R=30, hours=6.0, bundle_slots=1).with_(cooldown_len=0.0)    # one place a bundle, and no time to catch up
+    run = S.simulate(cfg, 4)
+    t = S.simulate(cfg.with_(bundle_slots=0), 4).subs["t0"]
+    want = ((t >= cfg.warmup_s) & (t < cfg.warmup_s + cfg.measure_s)).sum()
+    r = G.traffic_stats(run)
+    assert run.bundles["late"].sum() > 0 and r["records"].sum() + r["unpublished"] == want
+
+
 def test_the_bundle_changes_no_capture():
     a, b = S.simulate(_cfg(bundle_slots=0), 4), S.simulate(_cfg(), 4)
     own = S.real_capture(b.subs)
@@ -416,3 +425,43 @@ def test_filler_cell_runs_end_to_end(tmp_path):
     G.run(out, cells=["G3_plant_split"], Rs=(100,), runs=2, workers=2, dry=True, quick_models=True)
     md = (out / "tables" / "g.md").read_text()
     assert "Is this packet real?" in md and "Validator with the classifier" in md and "Pass bar" in md and "nan" not in md.lower()
+
+
+def test_judge_reads_every_item():
+    """judge_g1.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g1 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, group="all"):
+            g = 1 / ({10: 10, 30: 31, 100: 103, 300: 308}[R] + (103 if cell.endswith("decoys") else 0))
+            k = {"control": 8.0, "fmech_mixed": 8.0}.get(cell, 1.0)
+            if cell == "no_mark":
+                k = 3.0 if v in ("content_server", "every_link") else 1.0
+            if cell == "bundle_mixed" and R == 10 and v == "every_link":
+                k = 1.5
+            k = self.change.get((cell, R, v, group), k)
+            x = k * g
+            word = "fail" if 0.8 * k > 5 else "pass" if 1.2 * k < 5 else "undecided"
+            return dict(caught=x, caught_lo=0.8 * x, caught_hi=1.2 * x, guess=g, verdict=word, bar_hi=1.2 * x, limit=5 * g)
+
+        def f1_rate(self, cell, R, v):
+            r = self.rate("none_w0_decoys", R, v)
+            return dict(rate=r["caught"], lo=r["caught_lo"], hi=r["caught_hi"])
+
+        def cost(self, cell, R, group="all"):
+            return dict(publish_min=87.0 if group == "all" else 104.0, mb_day=1.33, checks_day=960.0)
+
+        def run(self, cell, R):
+            return dict(unpublished=self.change.get("lost", 0), records=10_000)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 10)}
+    broken = {2: (("bundle_mixed", 100, "validator", "top 1%"), 9.0), 3: (("control", 300, "observer", "top 1%"), 1.0),
+              4: (("bundle_w0", 30, "gatekeeper", "all"), 1.6), 7: (("no_mark", 30, "every_link", "all"), 1.1),
+              8: (("bundle_mixed_decoys", 10, "every_link", "all"), 2.5), 9: ("lost", 11)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("bundle_mixed", 300, "validator", "top 1%"), 4.5)]))[2] == "UNDECIDED"

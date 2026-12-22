@@ -116,12 +116,12 @@ OFF5, OFF20 = dict(offline_share=0.05), dict(offline_share=0.20)
 CELLS = (
     # G1: every vantage, one record at a time
     # (every_link in the bundle arms only: without the bundle the outside observer already does as well, and it is costly)
-    *(Cell("G1", f"{arm}_{pop}" + ("_decoys" if dec else ""), G1_R, arm, pop, dec,
+    *(Cell("G1", f"{arm}_{pop}" + ("_decoys" if dec else ""), G1_R, arm, pop, dec, runs=400,
            opts=dict(vantages=ALL_V if arm == "bundle" else GS.F1_VANTAGES),
            note=f"{arm}, {pop} population, {'with' if dec else 'no'} system decoys")
       for arm in ARMS for pop in POPS for dec in (False, True)),
-    Cell("G1", "control", G1_R, opts=dict(vantages=ALL_V, filler_known=1.0), note="positive control: everyone recognizes filler"),
-    Cell("G1", "no_mark", G1_R, kw=NO_MARK, opts=dict(vantages=ALL_V), note="bundle without the hourly mark"),
+    Cell("G1", "control", G1_R, runs=400, opts=dict(vantages=ALL_V, filler_known=1.0), note="positive control: everyone recognizes filler"),
+    Cell("G1", "no_mark", G1_R, runs=400, kw=NO_MARK, opts=dict(vantages=ALL_V), note="bundle without the hourly mark"),
     # G2: K records known to share a device, over days
     *(_g2(n, d, note, **kw) for d in (1, 7) for n, note, kw in (
         ("on", "always on", {}), ("off5", "offline 5% of the time", OFF5), ("off20", "offline 20% of the time", OFF20),
@@ -274,14 +274,14 @@ def traffic_stats(run):
     scored = scored[AT.scored_mask(run, scored)]
     dev = s["src"][sub]
     dep = s["dep"] if "dep" in s else s["t0"]
-    # captures of the scored window that had no bundle by the end of the run: never published
-    lost = 0 if run.bundles is None else int(run.bundles["waiting"][:nr].sum())
+    # captures of the scored window that had no bundle by the end of the run: they have no row, and count as not published
+    lost = 0 if run.bundles is None else int(run.bundles["late"][:nr].sum())
     late = (dep[sub] - s["t0"][sub]) > cfg.bundle_s if cfg.bundle_slots > 0 else np.zeros(sub.size, bool)
     bc = lambda d, w=None: np.bincount(d, weights=w, minlength=nr)[:nr]                  # noqa: E731
     return dict(hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
                 bytes=bc(ev["ext_src"][ext], ev["size"][ext].astype(float)), checks=bc(s["src"][s["src"] < nr]),
                 records=bc(dev), publish_s=bc(dev, s["posted"][sub] - s["t0"][sub]), wait_s=bc(dev, dep[sub] - s["t0"][sub]),
-                queued=bc(dev, late.astype(float)), unpublished=int(scored.size - sub.size), waiting=lost,
+                queued=bc(dev, late.astype(float)), unpublished=int(scored.size - sub.size) + lost,
                 after_end=int((s["posted"][sub] > cfg.horizon_s).sum()),       # no packet that late can explain them anyway
                 peak_open=None if run.bundles is None else int(run.bundles["real"].max(initial=0)))
 

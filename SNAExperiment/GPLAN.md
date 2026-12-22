@@ -4,7 +4,7 @@ The G series tests a new device mechanism: the fixed bundle. Every phone sends t
 
 **Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. No evaluation seed has been run.
 
-This file holds the plan. It holds no predictions. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
+This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
 ## Why a new series
 
@@ -374,7 +374,7 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 
 | ID | Question | R | Main cells |
 |---|---|---|---|
-| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages, plus the observer that sees every link. Positive control: filler recognizable to all |
+| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages. The bundle cells also have the observer that sees every link. Positive control: filler recognizable to all |
 | G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
 | G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
@@ -442,7 +442,7 @@ Every new option is off by default. With every option off, the code reproduces t
 
 The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that works out who uses the delay setting.
 
-**Memory.** The largest G2 cell (R = 300, 7 days) needs about 11 GB for one run, and 45 seconds. Run it with one worker. G1 runs at R = 100 take 3 to 18 seconds each and at most 2 GB.
+**Memory.** The largest G2 cell (R = 300, 7 days) needed about 11 GB for one run and 45 seconds before the scoring was made leaner. It is to be measured again. No G1 run used more than 1.1 GB.
 
 `python -m sna.g list` prints every cell. The checks are in `tests/test_g.py`.
 
@@ -450,7 +450,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
-3. **The G3 classifier.** Done. Next, a smoke run for the cost of each experiment.
+3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 9 to 10 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written. Next, Sam reviews it and sets the number of runs.
 4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.

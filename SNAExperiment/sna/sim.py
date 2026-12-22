@@ -424,7 +424,8 @@ def _bundle(w, t0, src, n_src, decoy):
     if n_src <= 0:
         z = np.zeros((0, 0))
         return t0, t0.copy(), src, np.zeros(t0.size, bool), dict(T=z, sent=z.astype(bool), real=z.astype(np.int64),
-                                                                                     captures=np.zeros(0, np.int64), waiting=np.zeros(0, np.int64))
+                                                                                     captures=np.zeros(0, np.int64), waiting=np.zeros(0, np.int64),
+                                                                                     late=np.zeros(0, np.int64))
     rg = np.random.default_rng([int(w.seed), 0xB0D, int(decoy)])
     step, cap = cfg.bundle_s, int(cfg.bundle_slots)
     ph = rg.uniform(0, step, n)
@@ -467,12 +468,14 @@ def _bundle(w, t0, src, n_src, decoy):
     real = np.zeros((n, K), np.int64)
     m = dep < H
     captures, waiting = np.bincount(src, minlength=n), np.bincount(src[~m], minlength=n)
+    scored = (t0 >= cfg.warmup_s) & (t0 < cfg.warmup_s + cfg.measure_s)
+    late = np.bincount(src[~m & scored], minlength=n)
     t0, dep, src, k_of = t0[m], dep[m], src[m], k_of[m]
     np.add.at(real, (src, k_of), 1)
     sent = up & inside
     if cfg.bundle_skip > 0:
         sent &= (real > 0) | (rg.random((n, K)) >= cfg.bundle_skip)
-    tab = dict(T=T, sent=sent, real=real, captures=captures, waiting=waiting)
+    tab = dict(T=T, sent=sent, real=real, captures=captures, waiting=waiting, late=late)
     if not cfg.bundle_fill:
         return t0, dep, src, np.zeros(t0.size, bool), tab
     i, k = np.nonzero(sent & (real < cap))
@@ -1055,15 +1058,15 @@ def _register(w, subs, lo, hi, split, gen):
 # --------------------------------------------------------------------------- run
 def _bundle_table(w):
     """Every identity's bundles, real devices then decoy identities: ids, and per identity and bundle the time T, whether
-    it was sent, and the captures in it (real); captures and waiting: per identity, all captures and those not sent by the
-    horizon; delayed: the identities with the delay setting on. None without the bundle."""
+    it was sent, and the captures in it (real); captures, waiting and late: per identity, all captures, those not sent by the
+    horizon, and those of the scored window among them; delayed: the identities with the delay setting on. None without the bundle."""
     if not w.bundles:
         return None
     r, d = w.bundles[False], w.bundles[True]
     k = max(r["T"].shape[1], d["T"].shape[1])
     ids = np.r_[np.arange(r["T"].shape[0]), 100_000 + np.arange(d["T"].shape[0])].astype(np.int64)
     out = dict(ids=ids, **{q: np.concatenate([r[q].reshape(-1, k), d[q].reshape(-1, k)]) for q in ("T", "sent", "real")},
-               **{q: np.r_[r[q], d[q]] for q in ("captures", "waiting")})
+               **{q: np.r_[r[q], d[q]] for q in ("captures", "waiting", "late")})
     if w.delayed:
         out["delayed"] = np.r_[w.delayed.get(False, np.zeros(0, bool))[:r["T"].shape[0]],
                                w.delayed.get(True, np.zeros(0, bool))[:d["T"].shape[0]]]
