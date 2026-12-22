@@ -211,3 +211,7 @@ Resampling those runs shows how often at least one attacker would stay undecided
 R = 300 has three times the devices in each run, so 400 runs there hold about as many devices of the top 1% as 1,000 to 1,200 runs at R = 100.
 
 **Proposed, for Sam to decide before the full run:** 1,000 runs for `G1_bundle_mixed` at R = 100, and 400 for every other cell. It adds about 13 minutes. The number is fixed before the run starts, so it does not depend on the outcome.
+
+### Decision: 1,000 runs for the deciding cell
+
+Sam decided this after the dry run and before any result of the full run was seen. `G1_bundle_mixed` at R = 100 gets 1,000 runs. Every other cell gets 400. The full run is judged once, after all of these runs are finished. The items and the rules of `judge_g1.py` do not change.
