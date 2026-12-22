@@ -134,6 +134,54 @@ At 60 minutes, about 1% of captures were still queued when the run ended and are
 
 **Reading for the design.** Start with the locked schedule. Shorten the marks and batches as the number of active phones grows. The delay setting stays the stronger protection for linked photos. It is not yet tested together with the faster schedules. G4 and G2 measure this in full, and more values of R would show where each step is safe.
 
+## The filler test: a first look
+
+The whole mechanism rests on one thing: nobody but C can tell filler from real packets, and C does not see the phone. `sna/gclass.py` tests it. These checks used scratch seeds. They are exploratory. No number here may be reported as a result.
+
+**How it works.** For each party, a classifier is trained on labeled traffic with everything that party can see: sizes, timing, holds, order, load, and for the observer of every link its trace. It answers two questions.
+
+- *Packet:* is this packet real?
+- *Bundle:* does this phone's bundle hold any real submission? This is the question that matters, because it is what names a busy phone.
+
+The score is the area under the ROC curve within a clock hour. 0.5 is a coin. 1.0 is always right.
+
+**The locked design**
+
+| Party | Packet, R = 100 | Bundle, R = 100 | Packet, R = 300 | Bundle, R = 300 |
+|---|---|---|---|---|
+| Outside observer | 0.500 [0.498, 0.502] | 0.494 [0.486, 0.502] | 0.501 [0.499, 0.503] | 0.501 [0.496, 0.508] |
+| Observer of every link | 0.500 [0.498, 0.502] | 0.497 [0.487, 0.506] | 0.501 [0.499, 0.503] | 0.506 [0.498, 0.513] |
+| First relay | 0.499 [0.493, 0.505] | 0.504 [0.498, 0.510] | 0.501 [0.496, 0.506] | 0.492 [0.486, 0.497] |
+| Second relay | 0.501 [0.494, 0.509] | - | 0.502 [0.496, 0.507] | - |
+| Validator | 0.501 [0.498, 0.504] | 0.495 [0.489, 0.502] | 0.498 [0.495, 0.501] | 0.497 [0.491, 0.504] |
+| Content server, on arrival | 0.500 [0.498, 0.502] | - | 0.500 [0.498, 0.502] | - |
+| One node, every role | 0.499 [0.493, 0.505] | 0.506 [0.503, 0.509] | 0.501 [0.497, 0.505] | 0.502 [0.498, 0.506] |
+
+40 runs at R = 100, 16 at R = 300. Every party is within 0.01 of a coin. A few intervals miss 0.5 by a hair, on both sides, as expected among this many.
+
+- **Against the pass bar.** At R = 100 every attacker with its classifier passes. At R = 300 no record of the top 1% was named, but 16 runs are too few for the bar, so the verdict is undecided.
+- **Without the hourly mark** the observer of every link reaches 0.536 [0.526, 0.546] for bundles, and one node with every role 0.519 [0.516, 0.522]. The mark removes both.
+
+**Planted mistakes.** The same test on filler with a deliberate flaw (R = 100, 16 runs each). They show that the test finds a difference, and what an app must not do.
+
+| Mistake | Best packet score | Best bundle score | Top 1% named by the best attacker |
+|---|---|---|---|
+| Filler fully recognizable by size | 1.000 [1.000, 1.000] | 0.994 [0.993, 0.995] | 34.0% [19.0, 53.1] |
+| Filler sizes from the lower 90% of the range | 0.643 [0.638, 0.647] | 0.616 [0.598, 0.632] | 26.9% [6.0, 43.6] |
+| The first relay holds filler 10 seconds longer | 0.600 [0.592, 0.607] | 0.529 [0.523, 0.535] | 5.1% [0.0, 14.5] |
+| Real packets always leave first in the bundle | 0.898 [0.891, 0.907] | 0.502 [0.493, 0.511] | 2.0% [0.0, 7.8] |
+
+- **A small size difference is enough to break the design.** Filler that never uses the top tenth of the size range fails the pass bar.
+- **Order alone does no harm here.** It shows which packets come first, not how many are real. Combined with another flaw it could.
+
+**What this test cannot show.** In the simulator, filler and real packets come from the same code, so the test shows that the design does not give filler away. It cannot show that an app gets it right. Requirements for the app and the servers:
+
+1. Filler and real packets draw their size from the same range with the same law.
+2. The packets of a bundle are shuffled, and all are built before the first one leaves. The time to build a real packet must not show.
+3. Relays, the validator and the content servers run the same code on both, with the same holds.
+4. Errors, retries and logs treat both alike until C's verdict.
+5. The same test runs on captured traffic from the phone test.
+
 ## What the scratch tests showed
 
 These tests are exploratory. They used scratch seeds, had no written predictions, and ran a shortcut version of the bundle at R = 100 only. Their code is not in the repository. No number in this section may be reported as a result.
@@ -392,7 +440,7 @@ Every new option is off by default. With every option off, the code reproduces t
 | H8 | Stored with each scored record: its true device and its publication time. F1's raw files held the device only in relabeled form, and not the time | Built |
 | H9 | G seeds: evaluation from SHA-256 of `sna-g\|R=<R>\|run=<run id>`. Models from 2,200,000,000. Dry runs from 2,250,000,000 + 1000 R + run id | Built |
 
-Not built: the G3 classifier that tries to tell filler from real packets, and an attacker that works out who uses the delay setting.
+The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that works out who uses the delay setting.
 
 **Memory.** The largest G2 cell (R = 300, 7 days) needs about 11 GB for one run, and 45 seconds. Run it with one worker. G1 runs at R = 100 take 3 to 18 seconds each and at most 2 GB.
 
@@ -402,7 +450,7 @@ Not built: the G3 classifier that tries to tell filler from real packets, and an
 
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
-3. **The G3 classifier**, and a smoke run for the cost of each experiment.
+3. **The G3 classifier.** Done. Next, a smoke run for the cost of each experiment.
 4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
@@ -415,7 +463,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 
 | Decision | Recommendation |
 |---|---|
-| Pass bar | The three points above. They are set against a plain guess, because the guess rate changes when system decoys are removed |
+| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md` |
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data |
