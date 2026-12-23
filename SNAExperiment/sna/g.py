@@ -167,11 +167,15 @@ CELLS = (
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
     # G5: unlinked filler. Filler packets do all that real ones do, but their hashes never match, so no record can form and
     # nobody, C included, knows them. On G1's traffic and windows, so each cell pairs with the G1 cell without "unlinked"
-    *(Cell("G5", "unlinked" + a + d, G1_R, kw=dict(UNLINKED, **k), decoys=bool(d), runs={10: 400, 30: 400, 100: 1000, 300: 400},
-           opts=dict(vantages=ALL_V), note=f"unlinked filler{n}, {'with' if d else 'no'} system decoys")
-      for a, k, n in (("", {}, ""), ("_no_mark", NO_MARK, ", without the hourly mark")) for d in ("_decoys", "")),
+    Cell("G5", "unlinked_decoys", G1_R, kw=UNLINKED, decoys=True, runs=400, opts=dict(vantages=ALL_V), note="unlinked filler, with system decoys"),
+    Cell("G5", "unlinked", G1_R, kw=UNLINKED, runs={10: 400, 30: 400, 100: 1000, 300: 400}, opts=dict(vantages=ALL_V),
+         note="unlinked filler, no system decoys"),
+    Cell("G5", "unlinked_no_mark_decoys", (100,), kw=dict(UNLINKED, **NO_MARK), decoys=True, runs=100, opts=dict(vantages=ALL_V),
+         note="unlinked filler, without the hourly mark, with system decoys"),
+    Cell("G5", "unlinked_no_mark", G1_R, kw=dict(UNLINKED, **NO_MARK), runs=400, opts=dict(vantages=ALL_V),
+         note="unlinked filler, without the hourly mark, no system decoys"),
     Cell("G5", "unlinked_filler_decoys", (100, 300), kw=UNLINKED, decoys=True, opts=dict(vantages=("observer", "validator"), classify=""),
-         runs=400, note="unlinked filler, the filler test, with system decoys"),
+         runs={100: 400, 300: 100}, note="unlinked filler, the filler test, with system decoys"),
     # G2, one more: the observer of every link on G2_off5_1d's design. Ten times the cost of the others, so at one R only
     Cell("G2", "off5_every_link_1d", (100,), kw=OFF5, opts=dict(_L, vantages=("observer", "every_link"), window=DAY), runs=40,
          note="offline 5% of the time, with the observer of every link, 1 day"),
@@ -301,6 +305,7 @@ def traffic_stats(run):
     if cfg.bundle_slots > 0 and cfg.offline_share > 0:                         # the share of its bundles each device missed
         b = run.bundles
         out["missed"] = 1.0 - (b["sent"].sum(1) / np.maximum((b["T"] < cfg.horizon_s).sum(1), 1))[:nr]
+    out["gk_checks"] = np.bincount(s["src"][s["src"] < nr], weights=np.isfinite(s["gk_send"][s["src"] < nr, 0]).astype(float), minlength=nr)[:nr]
     return dict(out, hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
                 bytes=bc(ev["ext_src"][ext], ev["size"][ext].astype(float)), checks=bc(s["src"][s["src"] < nr]),
                 records=bc(dev), publish_s=bc(dev, s["posted"][sub] - s["t0"][sub]), wait_s=bc(dev, dep[sub] - s["t0"][sub]),
@@ -368,7 +373,7 @@ def need_gb(cid, R):
     cfg = config(cid, R)
     phones = cfg.real_devices + cfg.decoy_sources
     per_day = 48 * 20 if cfg.bundle_slots == 0 else DAY / cfg.bundle_s * cfg.bundle_slots
-    return 1.5 + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
+    return 1.5 + (0.0 if cfg.filler_linked else 1.6 * phones / 308) + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
 
 
 def machine_gb():
@@ -558,6 +563,7 @@ def cell_rows(recs, cid, R):
         med, p95 = np.percentile(lat, [50, 95]) if lat.size else (math.nan, math.nan)
         if dh > 0:
             rows.append(dict(base, kind="cost", publish_median=float(med), publish_p95=float(p95), group=g, devices=int(sum(q.sum() for q in m)), captures_h=t("captures") / dh,
+                             gk_day=24 * t("gk_checks") / dh if "gk_checks" in recs[0]["traffic"] else math.nan,
                              mb_day=24 * t("bytes") / dh / 1e6, packets_day=24 * t("packets") / dh, checks_day=24 * t("checks") / dh,
                              publish_min=t("publish_s") / n / 60, wait_min=t("wait_s") / n / 60, queued=t("queued") / n))
     tr = [r["trace"] for r in recs if r.get("trace") is not None]
