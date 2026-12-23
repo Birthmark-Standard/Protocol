@@ -95,12 +95,15 @@ class Cell:
     decoys: bool = False                       # system decoys (103 identities)
     kw: dict = field(default_factory=dict)     # options on top of the arm and the population
     opts: dict = field(default_factory=dict)   # vantages, filler_known, Ks, window (s)
-    runs: int = RUNS
+    runs: int | dict = RUNS                    # per R where it is a dict
     note: str = ""
 
     @property
     def id(self):
         return f"{self.exp}_{self.name}"
+
+    def runs_at(self, R):
+        return self.runs[R] if isinstance(self.runs, dict) else self.runs
 
 
 G1_R = (10, 30, 100, 300)
@@ -131,14 +134,14 @@ CELLS = (
         ("off5_delay", "offline 5%, delay setting on", dict(OFF5, **DELAY)),
         ("off20_delay", "offline 20%, delay setting on", dict(OFF20, **DELAY)))),
     # G3: the filler test. A classifier per party (gclass.py), on the design and with planted mistakes it has to find
-    Cell("G3", "filler", (100, 300), opts=dict(vantages=("observer", "validator"), classify=""), note="filler test, the locked design"),
-    Cell("G3", "filler_no_mark", (100,), kw=NO_MARK, opts=dict(vantages=("observer", "validator"), classify=""), runs=100,
+    Cell("G3", "filler", (100, 300), opts=dict(vantages=("observer", "validator"), classify=""), runs={100: 1000, 300: 400}, note="filler test, the locked design"),
+    Cell("G3", "filler_no_mark", (100,), kw=NO_MARK, opts=dict(vantages=("observer", "validator"), classify=""), runs=400,
          note="filler test, without the hourly mark"),
-    *(Cell("G3", f"plant_{k}", (100,), opts=dict(vantages=("observer", "validator"), classify=k), runs=50, note=f"filler test, planted mistake: {n}")
+    *(Cell("G3", f"plant_{k}", (100,), opts=dict(vantages=("observer", "validator"), classify=k), runs=1000 if k == "order" else 400, note=f"filler test, planted mistake: {n}")
       for k, n in (("split", "filler fully recognizable by size"), ("size", "filler sizes from the lower 90% of the range"),
                    ("order", "real packets first in every bundle"), ("hold", "the first relay holds filler 10 s longer"))),
     # G3: the match rate when a share of the filler is recognized
-    *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), note=f"{int(100 * q)}% of filler recognized")
+    *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), runs=400, note=f"{int(100 * q)}% of filler recognized")
       for q in (0.0, 0.1, 0.5, 1.0)),
     # G4: size, schedule and cost
     # the interval: 15, 30 and 60 minutes at R = 100 and 300. "bundle": only the bundles change, marks and batches stay
@@ -372,7 +375,7 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
         key, h = f"{cid}|R{R:g}", job_hash(cid, R)
         if key in jobs and jobs[key]["hash"] != h:
             raise SystemExit(f"{out} holds runs of {key} made under other settings. Use a new folder.")
-        n_of[(cid, R)] = runs if runs is not None else REG[cid].runs
+        n_of[(cid, R)] = runs if runs is not None else REG[cid].runs_at(R)
         jobs[key] = dict(hash=h, runs=max(n_of[(cid, R)], jobs.get(key, {}).get("runs", 0)))
     info.update(seed_set=seed_set, quick_models=bool(quick_models))
     if dry:
@@ -576,7 +579,7 @@ def render(rows, info):
 
 def _list():
     L = ["| Cell | R | Runs | Note |", "|---|---|---|---|"]
-    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {c.runs} | {c.note} |" for c in CELLS]
+    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {', '.join(str(n) for n in dict.fromkeys(c.runs_at(R) for R in c.Rs))} | {c.note} |" for c in CELLS]
     L += [f"| not built | | | {k}: {v} |" for k, v in NOT_BUILT.items()]
     return "\n".join(L)
 

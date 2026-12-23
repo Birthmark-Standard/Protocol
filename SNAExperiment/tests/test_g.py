@@ -465,3 +465,48 @@ def test_judge_reads_every_item():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     assert v(Fake([(("bundle_mixed", 300, "validator", "top 1%"), 4.5)]))[2] == "UNDECIDED"
+
+
+def test_judge_g3_reads_every_item():
+    """judge_g3.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g3 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def auc(self, cell, R, party, level):
+            a = 0.5
+            if cell.startswith("plant_") and level == "packet":
+                a = J.FOUND[cell[6:]].get(party, 0.48) + 0.02
+            elif cell == "plant_split":
+                a = 0.96
+            elif party == "combined" and level == "bundle":
+                a = 0.53 if cell == "filler_no_mark" else 0.508
+            elif cell == "filler_no_mark":
+                a = 0.54
+            a = self.change.get((cell, R, party, level), a)
+            return dict(auc=a, auc_lo=a - 0.003, auc_hi=a + 0.003)
+
+        def rate(self, cell, R, v, group="all"):
+            p = v.replace("filler_", "")
+            k = {"known50": 20.0, "plant_hold": 1.4}.get(cell, 1.0)
+            if p in J.BREAKS.get(cell[6:], ()) or (cell, v) == ("known10", "validator"):
+                k = 20.0
+            k = self.change.get((cell, R, v, group), k)
+            g = {100: 1 / 103, 300: 1 / 308}[R]
+            word = "fail" if 0.8 * k > 5 else "pass" if 1.2 * k < 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.8 * k * g, caught_hi=1.2 * k * g, guess=g, verdict=word, bar_hi=1.2 * k * g, limit=5 * g)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 12)}
+    broken = {1: (("filler", 300, "second_relay", "packet"), 0.52), 2: (("filler", 100, "validator", "bundle"), 0.52),
+              3: (("filler", 300, "combined", "bundle"), 0.53), 4: (("filler", 300, "filler_validator", "top 1%"), 9.0),
+              5: (("filler", 100, "filler_network", "all"), 1.6), 6: (("plant_size", 100, "content_server", "packet"), 0.54),
+              7: (("plant_size", 100, "filler_validator", "top 1%"), 2.0), 8: (("plant_order", 100, "network", "bundle"), 0.53),
+              9: (("plant_hold", 100, "filler_first_relay", "all"), 1.1), 10: (("filler_no_mark", 100, "every_link", "bundle"), 0.502),
+              11: (("known10", 100, "validator", "top 1%"), 2.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    for n, x in {2: (("filler", 300, "first_relay", "bundle"), 0.508), 4: (("filler", 100, "filler_network", "top 1%"), 4.5)}.items():
+        assert v(Fake([x]))[n] == "UNDECIDED"
