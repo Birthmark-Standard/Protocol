@@ -1,0 +1,253 @@
+{
+ "jobs": {
+  "G1_bundle_mixed|R10": {
+   "hash": "e06320112fb5d635",
+   "runs": 400
+  },
+  "G1_bundle_mixed|R30": {
+   "hash": "cccf390501c09181",
+   "runs": 400
+  },
+  "G1_bundle_mixed|R100": {
+   "hash": "d4532c15076c006f",
+   "runs": 1000
+  },
+  "G1_bundle_mixed|R300": {
+   "hash": "97c83157abdbb08f",
+   "runs": 400
+  },
+  "G1_bundle_mixed_decoys|R10": {
+   "hash": "064a76650445090a",
+   "runs": 400
+  },
+  "G1_bundle_mixed_decoys|R30": {
+   "hash": "c386b7fb8cca2fac",
+   "runs": 400
+  },
+  "G1_bundle_mixed_decoys|R100": {
+   "hash": "4d246536a49a8875",
+   "runs": 400
+  },
+  "G1_bundle_mixed_decoys|R300": {
+   "hash": "164d61e4e702c6eb",
+   "runs": 400
+  },
+  "G1_bundle_w0|R10": {
+   "hash": "2bcd3f1173a3d602",
+   "runs": 400
+  },
+  "G1_bundle_w0|R30": {
+   "hash": "cd22771c41d5e0e9",
+   "runs": 400
+  },
+  "G1_bundle_w0|R100": {
+   "hash": "c319fc339b91a239",
+   "runs": 400
+  },
+  "G1_bundle_w0|R300": {
+   "hash": "e901d87f19b1f612",
+   "runs": 400
+  },
+  "G1_bundle_w0_decoys|R10": {
+   "hash": "da521a020c07066d",
+   "runs": 400
+  },
+  "G1_bundle_w0_decoys|R30": {
+   "hash": "89bc1ef37829d584",
+   "runs": 400
+  },
+  "G1_bundle_w0_decoys|R100": {
+   "hash": "11a6b9738c4a9b75",
+   "runs": 400
+  },
+  "G1_bundle_w0_decoys|R300": {
+   "hash": "7b8b828735fdbf84",
+   "runs": 400
+  },
+  "G1_fmech_mixed|R10": {
+   "hash": "29be602aeb56aea1",
+   "runs": 400
+  },
+  "G1_fmech_mixed|R30": {
+   "hash": "76e0a43062d2e833",
+   "runs": 400
+  },
+  "G1_fmech_mixed|R100": {
+   "hash": "e4c90c9b2978a896",
+   "runs": 400
+  },
+  "G1_fmech_mixed|R300": {
+   "hash": "a5b42f73767c2cf5",
+   "runs": 400
+  },
+  "G1_fmech_mixed_decoys|R10": {
+   "hash": "97c5ecdcde4e4354",
+   "runs": 400
+  },
+  "G1_fmech_mixed_decoys|R30": {
+   "hash": "b9e8d8ff2fb03822",
+   "runs": 400
+  },
+  "G1_fmech_mixed_decoys|R100": {
+   "hash": "d062f8eaa7472708",
+   "runs": 400
+  },
+  "G1_fmech_mixed_decoys|R300": {
+   "hash": "a699437dfd343e60",
+   "runs": 400
+  },
+  "G1_fmech_w0|R10": {
+   "hash": "1f75edecf9f5db73",
+   "runs": 400
+  },
+  "G1_fmech_w0|R30": {
+   "hash": "6053f24679052b70",
+   "runs": 400
+  },
+  "G1_fmech_w0|R100": {
+   "hash": "6a21a1a9d81e035d",
+   "runs": 400
+  },
+  "G1_fmech_w0|R300": {
+   "hash": "18cc57d0102df8c7",
+   "runs": 400
+  },
+  "G1_fmech_w0_decoys|R10": {
+   "hash": "0aec6032f6e8e1ee",
+   "runs": 400
+  },
+  "G1_fmech_w0_decoys|R30": {
+   "hash": "f28e6a99709675cb",
+   "runs": 400
+  },
+  "G1_fmech_w0_decoys|R100": {
+   "hash": "63d59ac894a943a7",
+   "runs": 400
+  },
+  "G1_fmech_w0_decoys|R300": {
+   "hash": "df4d4da5b0c691e9",
+   "runs": 400
+  },
+  "G1_none_mixed|R10": {
+   "hash": "ec8ff3d76ef2a7f1",
+   "runs": 400
+  },
+  "G1_none_mixed|R30": {
+   "hash": "7dedc49637f8d5e2",
+   "runs": 400
+  },
+  "G1_none_mixed|R100": {
+   "hash": "44a82bc8b5b69270",
+   "runs": 400
+  },
+  "G1_none_mixed|R300": {
+   "hash": "4c6c811b8358cad7",
+   "runs": 400
+  },
+  "G1_none_mixed_decoys|R10": {
+   "hash": "177b01dd55a3e60a",
+   "runs": 400
+  },
+  "G1_none_mixed_decoys|R30": {
+   "hash": "9ead3018f58567c3",
+   "runs": 400
+  },
+  "G1_none_mixed_decoys|R100": {
+   "hash": "1c08f0b1439d2e89",
+   "runs": 400
+  },
+  "G1_none_mixed_decoys|R300": {
+   "hash": "466bcf9ebd39ac3c",
+   "runs": 400
+  },
+  "G1_none_w0|R10": {
+   "hash": "f7b3275c04bc1631",
+   "runs": 400
+  },
+  "G1_none_w0|R30": {
+   "hash": "789148e0d577d720",
+   "runs": 400
+  },
+  "G1_none_w0|R100": {
+   "hash": "1f224a4dc352c1bd",
+   "runs": 400
+  },
+  "G1_none_w0|R300": {
+   "hash": "746ff6308ac73634",
+   "runs": 400
+  },
+  "G1_none_w0_decoys|R10": {
+   "hash": "d0c345060a795793",
+   "runs": 400
+  },
+  "G1_none_w0_decoys|R30": {
+   "hash": "a8569774570932be",
+   "runs": 400
+  },
+  "G1_none_w0_decoys|R100": {
+   "hash": "e5777e8406f2fe6d",
+   "runs": 400
+  },
+  "G1_none_w0_decoys|R300": {
+   "hash": "eb50c0d6c1e8eb86",
+   "runs": 400
+  },
+  "G1_control|R10": {
+   "hash": "3cb977a5dab72f36",
+   "runs": 400
+  },
+  "G1_control|R30": {
+   "hash": "45f06b28ed2b3bae",
+   "runs": 400
+  },
+  "G1_control|R100": {
+   "hash": "c96dd2c708ade359",
+   "runs": 400
+  },
+  "G1_control|R300": {
+   "hash": "aad45b18c3b1fe84",
+   "runs": 400
+  },
+  "G1_no_mark|R10": {
+   "hash": "c4c9dac5c7af95f6",
+   "runs": 400
+  },
+  "G1_no_mark|R30": {
+   "hash": "a19d45bd10d4f5e0",
+   "runs": 400
+  },
+  "G1_no_mark|R100": {
+   "hash": "40bad27670e167af",
+   "runs": 400
+  },
+  "G1_no_mark|R300": {
+   "hash": "6633bb5b774e8813",
+   "runs": 400
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G1 full run",
+ "code_commit": "2a23d9d61115d4bcc83c40793801e72ca6f3d300",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 4.763238481680553,
+  "runs": 247.6931304693222
+ }
+}
