@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3, G2 and G4 have not been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 and G4 have not been run.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -179,7 +179,7 @@ The score is the area under the ROC curve within a clock hour. 0.5 is a coin. 1.
 1. Filler and real packets draw their size from the same range with the same law.
 2. The packets of a bundle are shuffled, and all are built before the first one leaves. The time to build a real packet must not show.
 3. Relays, the validator and the content servers run the same code on both, with the same holds.
-4. Errors, retries and logs treat both alike until C's verdict.
+4. Errors, retries and logs treat both alike until C's verdict. Target from G3: under 3% of the filler recognizable to anyone. The design passes at 7% and fails at 10% (`RESULTS_G3.md`).
 5. The same test runs on captured traffic from the phone test.
 
 ## What the scratch tests showed
@@ -451,7 +451,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3, G2, G4. `PREDICTIONS_G3.md` is written and approved, and the dry run is done. Next, Sam starts the full run of G3. It takes about 1 to 1.5 hours on Sam's machine. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2, G4. Next, Sam sets the limit for linked records, and then the predictions of G2 are written. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
@@ -463,7 +463,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 
 | Decision | Recommendation |
 |---|---|
-| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md` |
+| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md`. Proposed: with the delay setting on, an attacker that knows up to 50 photos share a phone names it at most 1 time in 10. The hourly default is reported without a limit |
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data |
