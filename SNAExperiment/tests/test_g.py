@@ -1,4 +1,5 @@
 """Checks of the G series (GPLAN.md): the fixed bundle, the filler path, the release marks, the scorer and the registry."""
+import json
 import math
 
 import numpy as np
@@ -510,3 +511,19 @@ def test_judge_g3_reads_every_item():
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     for n, x in {2: (("filler", 300, "first_relay", "bundle"), 0.508), 4: (("filler", 100, "filler_network", "top 1%"), 4.5)}.items():
         assert v(Fake([x]))[n] == "UNDECIDED"
+
+
+def test_linked_limit_and_groups(tmp_path):
+    """The limit for linked records: 1 in 10, with the delay setting on only; and the groups by missed bundles."""
+    assert G.link_verdict(0.0, 0.0, 20)[0] == "undecided"                 # no right guess on 20 devices proves little
+    assert G.link_verdict(0.0, 0.0, 200)[0] == "pass" and G.link_verdict(0.02, 0.05, 500)[0] == "pass"
+    assert G.link_verdict(0.08, 0.12, 500)[0] == "undecided" and G.link_verdict(0.12, 0.2, 500)[0] == "fail"
+    assert G.link_verdict(math.nan, math.nan, 0)[0] == "no data"
+    out = tmp_path / "g"
+    G.run(out, cells=["G2_off5_1d", "G2_off5_delay_1d"], Rs=(30,), runs=2, workers=2, dry=True, quick_models=True)
+    rows = [r for r in json.loads((out / "tables" / "g.json").read_text()) if r["kind"] == "linked"]
+    on = [r for r in rows if "delay" in r["cell"]]
+    assert on and all(r["limit"] == 0.10 and r["verdict"] for r in on) and all(r["verdict"] is None for r in rows if r not in on)
+    one = {r["group"]: r["devices"] for r in on if r["vantage"] == "observer" and r["K"] == 1}
+    assert one["all"] == sum(n for g, n in one.items() if g.startswith("missed")) == one["top 5%"] + one["other 95%"]
+    assert any(r["vantage"] == "every_link" for r in rows) and "The limit is 10.00%" in (out / "tables" / "g.md").read_text()

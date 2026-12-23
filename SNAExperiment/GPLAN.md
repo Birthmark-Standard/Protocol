@@ -421,7 +421,14 @@ Agreed with Sam. The pass bar is the limit, written down before a full run, that
 
 It applies to the mixed population at R = 100 and 300, with one record at a time. The tables print the verdict for every attacker. With few right picks, the interval from resampling runs is too short, so its upper end is never taken below the exact one for zero right picks.
 
-**Not covered.** Records known to share a device need a limit of their own. It is not set yet.
+### The limit for linked records
+
+Agreed with Sam. If an attacker knows that several photos come from one phone, its evidence adds up. This has its own limit.
+
+- **The score.** The attacker knows that K photos share a phone, and names one phone for all of them. The share of such guesses that are right, over all phones with at least K photos.
+- **The limit.** At most 1 in 10, for up to 50 linked photos, **with the delay setting on**. It holds for every attacker, for a day and for a week of watching.
+- **The hourly default** is reported without a limit. The delay setting is the protection for linked photos.
+- **Pass, fail and undecided** work as above, with the whole 95% interval.
 
 ## Build items
 
@@ -451,7 +458,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2, G4. Next, Sam sets the limit for linked records, and then the predictions of G2 are written. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2, G4. Sam set the limit for linked records. The predictions of G2 are next. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
@@ -463,7 +470,6 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 
 | Decision | Recommendation |
 |---|---|
-| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md`. Proposed: with the delay setting on, an attacker that knows up to 50 photos share a phone names it at most 1 time in 10. The hourly default is reported without a limit |
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data |

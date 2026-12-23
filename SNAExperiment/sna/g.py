@@ -57,6 +57,9 @@ MODEL_N = dict(reg_lag=3, weights=20, filler=8)
 # The pass bar (GPLAN.md): one limit for every attacker, on the records of the top 1% of devices: this many times a plain
 # guess. Pass: the whole interval is below it. Fail: the whole interval is above it. Otherwise undecided: more runs.
 PASS_FACTOR = 5.0
+# The limit for records known to share a device (GPLAN.md), with the delay setting on: up to 50 of them name the device at most
+# 1 time in 10. The hourly default is reported without a limit.
+LINK_LIMIT = 0.10
 
 # --------------------------------------------------------------------------- the G defaults
 # The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
@@ -108,10 +111,12 @@ class Cell:
 
 G1_R = (10, 30, 100, 300)
 _L = dict(vantages=("observer", "validator", "content_server"), Ks=KS)
+_LE = dict(_L, vantages=_L["vantages"] + ("every_link",))
 
 
 def _g2(name, days, note, **kw):
-    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_L, window=days * DAY), runs=100 if days == 1 else 30,
+    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_LE if (name, days) == ("off5", 1) else _L, window=days * DAY),
+                runs=100 if days == 1 else 30,
                 note=f"{note}, {days} day{'s' if days > 1 else ''}")
 
 
@@ -281,7 +286,11 @@ def traffic_stats(run):
     lost = 0 if run.bundles is None else int(run.bundles["late"][:nr].sum())
     late = (dep[sub] - s["t0"][sub]) > cfg.bundle_s if cfg.bundle_slots > 0 else np.zeros(sub.size, bool)
     bc = lambda d, w=None: np.bincount(d, weights=w, minlength=nr)[:nr]                  # noqa: E731
-    return dict(hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
+    out = {}
+    if cfg.bundle_slots > 0 and cfg.offline_share > 0:                         # the share of its bundles each device missed
+        b = run.bundles
+        out["missed"] = 1.0 - (b["sent"].sum(1) / np.maximum((b["T"] < cfg.horizon_s).sum(1), 1))[:nr]
+    return dict(out, hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
                 bytes=bc(ev["ext_src"][ext], ev["size"][ext].astype(float)), checks=bc(s["src"][s["src"] < nr]),
                 records=bc(dev), publish_s=bc(dev, s["posted"][sub] - s["t0"][sub]), wait_s=bc(dev, dep[sub] - s["t0"][sub]),
                 queued=bc(dev, late.astype(float)), unpublished=int(scored.size - sub.size) + lost,
@@ -418,8 +427,17 @@ def verdict(lo, hi, clusters, guess):
     return ("pass" if hi < limit else "fail" if lo > limit else "undecided"), hi
 
 
+def link_verdict(lo, hi, devices):
+    """The limit for linked records, for one interval. devices: the devices scored, the real sample, as in verdict()."""
+    if devices <= 0 or not math.isfinite(hi):
+        return "no data", math.nan
+    hi = max(hi, 1.0 - 0.025 ** (1.0 / devices))
+    return ("pass" if hi < LINK_LIMIT else "fail" if lo > LINK_LIMIT else "undecided"), hi
+
+
 GROUPS = (("all", lambda r: np.ones(r.size, bool)), ("top 1%", lambda r: r > TOP1), ("top 5%", lambda r: r > TOP5),
           ("other 95%", lambda r: r <= TOP5))
+MISSED = (("missed under 2%", lambda m: m < 0.02), ("missed 2% to 10%", lambda m: (m >= 0.02) & (m <= 0.10)), ("missed over 10%", lambda m: m > 0.10))
 
 
 def _ratio(num, den, seed, B=2000):
@@ -461,18 +479,23 @@ def cell_rows(recs, cid, R):
             x = _ratio(*zip(*(r["filler"][p][level] for r in recs)), seed + [90 + ip, il])
             rows.append(dict(base, kind="filler", party=p, level=level, auc=x[0], auc_lo=x[1], auc_hi=x[2]))
     if "linked" in recs[0]:
+        missed = [r["traffic"].get("missed") for r in recs]
+        by = [(g, sel, rate) for g, sel in GROUPS] + ([(g, sel, missed) for g, sel in MISSED] if missed[0] is not None else [])
+        delay = config(cid, R).delay_share > 0
         for iv, v in enumerate(recs[0]["linked"]):
             for K in recs[0]["linked"][v]:
-                for ig, (g, sel) in enumerate(GROUPS):
-                    num, den = [], []
-                    for r, x in zip(recs, rate):
+                for ig, (g, sel, by_) in enumerate(by):
+                    num, den, dev = [], [], 0
+                    for r, x in zip(recs, by_):
                         _, _, d, h = r["linked"][v][K]
                         q = sel(x)[d]
                         num.append(h[q].sum())
                         den.append(q.sum())
+                        dev += np.unique(d[q]).size
                     x = _ratio(num, den, seed + [50 + iv, ig, K])
-                    rows.append(dict(base, kind="linked", vantage=v, K=K, group=g, decisions=int(sum(den)), caught=x[0],
-                                     caught_lo=x[1], caught_hi=x[2], guess=1.0 / n_id))
+                    word, top = link_verdict(x[1], x[2], dev) if delay else (None, x[2])
+                    rows.append(dict(base, kind="linked", vantage=v, K=K, group=g, decisions=int(sum(den)), devices=int(dev), caught=x[0],
+                                     caught_lo=x[1], caught_hi=x[2], guess=1.0 / n_id, verdict=word, bar_hi=top, limit=LINK_LIMIT if delay else None))
     for g, sel in GROUPS:
         m = [sel(x) for x in rate]
         t = lambda k: float(sum(r["traffic"][k][q].sum() for r, q in zip(recs, m)))      # noqa: E731, B023
@@ -558,10 +581,10 @@ def render(rows, info):
             au = lambda r: "-" if r is None else f"{r['auc']:.3f} [{r['auc_lo']:.3f}, {r['auc_hi']:.3f}]"          # noqa: E731
             L += [f"| {P_LABEL[p]} | {au(A.get((p, 'packet')))} | {au(A.get((p, 'bundle')))} |" for p in dict.fromkeys(k[0] for k in A)]
             L.append("")
-        K = [r for r in X if r["kind"] == "linked" and r["group"] == "all"]
-        if K:
+        for g in dict.fromkeys(r["group"] for r in X if r["kind"] == "linked"):
+            K = [r for r in X if r["kind"] == "linked" and r["group"] == g]
             ks = sorted({r["K"] for r in K})
-            L += ["Records known to share a device:", "", "| Vantage | " + " | ".join(f"K = {k}" for k in ks) + " |", "|---" * (len(ks) + 1) + "|"]
+            L += [f"Records known to share a device. Devices: {g}." + (f" The limit is {_p(LINK_LIMIT)}." if K[0]["limit"] else ""), "", "| Vantage | " + " | ".join(f"K = {k}" for k in ks) + " |", "|---" * (len(ks) + 1) + "|"]
             for v in dict.fromkeys(r["vantage"] for r in K):
                 z = {r["K"]: r for r in K if r["vantage"] == v}
                 L.append(f"| {V_LABEL.get(v, v)} | " + " | ".join(_p(z[k]["caught"], z[k]["caught_lo"], z[k]["caught_hi"]) for k in ks) + " |")
