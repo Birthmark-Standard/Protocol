@@ -526,7 +526,7 @@ def test_linked_limit_and_groups(tmp_path):
     assert on and all(r["limit"] == 0.10 and r["verdict"] for r in on) and all(r["verdict"] is None for r in rows if r not in on)
     one = {r["group"]: r["devices"] for r in on if r["vantage"] == "observer" and r["K"] == 1}
     assert one["all"] == sum(n for g, n in one.items() if g.startswith("missed")) == one["top 5%"] + one["other 95%"]
-    assert any(r["vantage"] == "every_link" for r in rows) and "The limit is 10.00%" in (out / "tables" / "g.md").read_text()
+    assert "The limit is 10.00%" in (out / "tables" / "g.md").read_text()
 
 
 def test_unlinked_filler():
@@ -560,3 +560,51 @@ def test_unlinked_filler_blinds_c(small):
     assert len(v.units("combined")["extra"]) == 2 and len(linked.units("combined")["extra"]) == 4
     assert G.config("G5_unlinked_decoys", 100) == G.config("G1_bundle_mixed_decoys", 100).with_(filler_linked=False)
     assert G.model_config(G.config("G5_unlinked", 30)) == G.model_config(G.config("G1_bundle_mixed", 30))
+
+
+def test_large_runs_get_fewer_workers():
+    sel = G.select(["G1", "G2", "G3"])
+    assert G.worker_groups(sel, 20, None) == [(20, sel)]
+    by = {x: n for n, group in G.worker_groups(sel, 20, 54.0) for x in group}
+    assert set(by) == set(sel) and all(n * G.need_gb(*x) <= 54.0 or n == 1 for x, n in by.items())
+    assert by[("G1_bundle_mixed", 100)] == 20 and by[("G2_off5_7d", 300)] <= 5 and by[("G2_off5_all15_7d", 300)] <= 3
+    assert G.need_gb("G2_off5_7d", 300) >= 12 and G.need_gb("G2_off5_7d", 100) >= 4.2
+    assert G.machine_gb() > 1
+
+
+def test_judge_g2_reads_every_item():
+    """judge_g2.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g2 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, K, group="all"):
+            g = {30: 1 / 31, 100: 1 / 103, 300: 1 / 308}[R]
+            if cell.startswith("on"):
+                x = g
+            elif "delay" in cell:
+                x = {"missed under 2%": 0.002, "missed over 10%": 0.2}.get(group, 0.04)
+            elif group != "all":
+                x = 0.02 if "under" in group else 0.9
+            elif "no_mark" in cell or "all" in cell:
+                x = 0.9
+            else:
+                x = {30: 0.6, 100: 0.4, 300: 0.25}[R] * (1.0 if v in J.KNOW else 0.5)
+            x = self.change.get((cell, R, v, K, group), x)
+            word = "pass" if 1.1 * x < 0.1 else "fail" if 0.9 * x > 0.1 else "undecided"
+            return dict(caught=x, caught_lo=0.9 * x, caught_hi=1.1 * x, bar_hi=1.1 * x, guess=g, verdict=word)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 13)}
+    ob = "observer_informed"
+    broken = {1: (("on_7d", 300, "validator", 50, "all"), 0.01), 3: (("off5_delay_7d", 100, "content_server", 5, "all"), 0.2),
+              4: (("off5_delay_1d", 30, "observer", 50, "all"), 0.2), 5: (("off20_delay_7d", 300, "validator", 1, "all"), 0.2),
+              6: (("off20_7d", 300, "validator_informed", 50, "all"), 0.04), 7: (("off5_1d", 300, "observer", 50, "all"), 0.25),
+              8: (("off5_1d", 30, ob, 20, "all"), 0.4), 9: (("off5_all30_7d", 300, ob, 20, "all"), 0.25),
+              10: (("off5_no_mark_1d", 100, "content_server", 20, "all"), 0.2), 11: (("off5_7d", 100, ob, 50, "missed over 10%"), 0.4),
+              12: (("off5_every_link_1d", 100, "every_link", 50, "all"), 0.8)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("off5_delay_7d", 100, "observer", 50, "all"), 0.095)]))[3] == "UNDECIDED"

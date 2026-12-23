@@ -112,11 +112,10 @@ class Cell:
 
 G1_R = (10, 30, 100, 300)
 _L = dict(vantages=("observer", "validator", "content_server"), Ks=KS)
-_LE = dict(_L, vantages=_L["vantages"] + ("every_link",))
 
 
 def _g2(name, days, note, **kw):
-    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_LE if (name, days) == ("off5", 1) else _L, window=days * DAY),
+    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_L, window=days * DAY),
                 runs=100 if days == 1 else 30,
                 note=f"{note}, {days} day{'s' if days > 1 else ''}")
 
@@ -173,6 +172,9 @@ CELLS = (
       for a, k, n in (("", {}, ""), ("_no_mark", NO_MARK, ", without the hourly mark")) for d in ("_decoys", "")),
     Cell("G5", "unlinked_filler_decoys", (100, 300), kw=UNLINKED, decoys=True, opts=dict(vantages=("observer", "validator"), classify=""),
          runs=400, note="unlinked filler, the filler test, with system decoys"),
+    # G2, one more: the observer of every link on G2_off5_1d's design. Ten times the cost of the others, so at one R only
+    Cell("G2", "off5_every_link_1d", (100,), kw=OFF5, opts=dict(_L, vantages=("observer", "every_link"), window=DAY), runs=40,
+         note="offline 5% of the time, with the observer of every link, 1 day"),
 )
 REG = {c.id: c for c in CELLS}
 EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5")
@@ -360,6 +362,43 @@ def select(exps=None, cells=None, Rs=None):
             if (not exps or c.exp in exps) and (not cells or c.id in cells) and (not Rs or R in Rs)]
 
 
+def need_gb(cid, R):
+    """Memory one run needs, in GB, a little on the high side: measured at 12 GB for 308 phones over 7 days of the locked bundle,
+    and in proportion to the phones and the days (less than in proportion to a bundle's packets)."""
+    cfg = config(cid, R)
+    phones = cfg.real_devices + cfg.decoy_sources
+    per_day = 48 * 20 if cfg.bundle_slots == 0 else DAY / cfg.bundle_s * cfg.bundle_slots
+    return 1.5 + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
+
+
+def machine_gb():
+    """The machine's memory in GB; None where it cannot be read."""
+    try:
+        import os
+        if os.name == "nt":
+            import ctypes
+
+            class MS(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [
+                    (k, ctypes.c_ulonglong) for k in ("total", "avail", "tp", "ap", "tv", "av", "ext")]
+            m = MS()
+            m.dwLength = ctypes.sizeof(MS)
+            return m.total / 1e9 if ctypes.WinDLL("kernel32").GlobalMemoryStatusEx(ctypes.byref(m)) else None
+        return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9
+    except Exception:
+        return None
+
+
+def worker_groups(sel, workers, memory):
+    """[(workers, [(cell, R)])]: the cells that can run side by side, by how many workers fit in memory (GB), small cells first."""
+    out = {}
+    for x in sel:
+        n = workers if memory is None else max(1, min(workers, int(memory / need_gb(*x))))
+        n = n if n == workers else next(k for k in (12, 8, 5, 4, 3, 2, 1) if k <= n)          # few groups: less idle time at their ends
+        out.setdefault(n, []).append(x)
+    return sorted(out.items(), reverse=True)
+
+
 def job_hash(cid, R):
     c = REG[cid]
     return F._hash(dict(job="g", cell=[cid, R, config(cid, R).hash_dict(), c.opts], slots=SLOT, n=MODEL_N))
@@ -373,7 +412,7 @@ def _models_job(a):
     return f"{cid}|R{R:g}", time.time() - t
 
 
-def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True):
+def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True, memory=None):
     from . import runner as RN
     from . import stronger as ST
     out = Path(out)
@@ -412,9 +451,13 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
         _models_job(a)
     t1 = time.time()
     done = {x: RN.done_runs(out, rec_name(*x)) for x in sel}
-    todo = [(str(out), cid, R, k) for k in range(max(n_of.values())) for cid, R in sel
-            if k < n_of[(cid, R)] and k not in done[(cid, R)]]
-    RN.execute(todo, work, out, workers, label="g")
+    gb = memory if memory is not None else 0.8 * total if (total := machine_gb()) else None
+    for nw, group in worker_groups([x for x in sel if set(range(n_of[x])) - done[x]], RN.resolve_workers(workers), gb):
+        todo = [(str(out), cid, R, k) for k in range(max(n_of[x] for x in group)) for cid, R in group
+                if k < n_of[(cid, R)] and k not in done[(cid, R)]]
+        if gb:
+            print(f"g: {len(group)} cells that need up to {max(need_gb(*x) for x in group):.1f} GB a run", flush=True)
+        RN.execute(todo, work, out, nw, label="g")
     info = json.loads(p.read_text())
     el = info.setdefault("elapsed_min", {})
     el["models"] = el.get("models", 0.0) + (t1 - t0) / 60
@@ -625,6 +668,8 @@ def main(argv=None):
     ap.add_argument("--R", type=float, nargs="+")
     ap.add_argument("--runs", type=int, default=None, help="runs per cell (default: the cell's own number)")
     ap.add_argument("--workers", default="auto")
+    ap.add_argument("--memory", type=float, default=None, help="GB the workers may use together (default: 80%% of the machine's); "
+                    "cells with large runs get fewer workers")
     ap.add_argument("--label", default=None)
     ap.add_argument("--dry", action="store_true", help="a dry run on model seeds, labelled as one")
     ap.add_argument("--quick-models", action="store_true", help="models on fewer model runs (smoke runs only)")
@@ -639,7 +684,7 @@ def main(argv=None):
         write_tables(a.out)
         return
     Rs = tuple(int(x) if float(x).is_integer() else x for x in a.R) if a.R else None
-    run(a.out, a.exp, a.cells, Rs, a.runs, a.workers, a.label, a.dry, a.quick_models, tables=not a.no_tables)
+    run(a.out, a.exp, a.cells, Rs, a.runs, a.workers, a.label, a.dry, a.quick_models, tables=not a.no_tables, memory=a.memory)
 
 
 if __name__ == "__main__":
