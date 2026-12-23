@@ -1,0 +1,469 @@
+# G series plan
+
+The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
+
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. No evaluation seed has been run.
+
+This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
+
+## Why a new series
+
+F1 measured the F mechanism (partials, rule 1 and the hourly batch). In the mixed population at R = 100, the passive observer named the top 1% of devices on 48.78% of their records and the other 95% on 0.73% (`RESULTS_F1.md`, `ANALYSIS_F1.md`). The cause is volume. The observer names the busiest sender in the hour before a batch.
+
+The bundle removes that signal at the phone. It replaces partials and rule 1, so F2 to F12 as planned would measure a mechanism that is no longer proposed.
+
+## The bundle
+
+Set by Sam:
+
+- **Size.** 60 packets: 20 submissions of 3 packets each.
+- **Schedule.** One bundle every 30 minutes.
+- **Filler.** Empty places are filled with filler packets. With no pictures, the bundle is all filler.
+- **Queue.** Up to 40 submissions an hour go out without queuing. The rest wait for the next bundle, first in, first out.
+- **Addresses.** Nothing forces a change of IP address.
+
+Locked with it:
+
+- **Start offset.** Each phone has its own random start offset within the 30 minutes.
+- **Submissions.** The three packets of a submission go in the same bundle, to three different first relays. The device's own holds are removed, because the wait for the bundle replaces them.
+- **Filler credentials.** Every bundle carries 20 credentials that the validator checks. Filler takes the full path. C drops it after the verdict. The content servers drop it at their 30-minute quorum timeout. Only C can read the mark that says "filler".
+- **Hourly mark.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. The phone writes the mark into the layers that the second relay and C read, and picks the first mark at least 15 minutes ahead. Added after the checks on the build.
+- **Old mechanism.** Partials and rule 1 are off. The hourly registry batch stays.
+- **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 12-hour mark. The second relay holds the content packets and C holds the verdict.
+- **System decoys.** None by default. They stay as an option for launch, while fewer than about 30 phones are active.
+
+## Checks on the build
+
+These checks used scratch seeds and the full build. They are exploratory, like the scratch tests below. No number here may be reported as a result.
+
+**The question.** Does the bundle hold against every vantage, including an observer that sees every link and a compromised content server? No system decoys. Records of all devices, as the share named ("caught"):
+
+*All devices*
+
+| Vantage | R = 10 | R = 30 | R = 100 | R = 300 |
+|---|---|---|---|---|
+| A plain guess | 10.0% | 3.2% | 0.97% | 0.32% |
+| Passive observer, without the mark | 9.8% [7.8, 12.0] | 3.9% [2.8, 5.1] | 0.9% [0.7, 1.2] | 0.4% [0.2, 0.6] |
+| Observer of every link, without the mark | 25.1% [22.3, 28.4] | 6.8% [5.0, 9.3] | 1.4% [1.0, 1.7] | 0.5% [0.3, 0.8] |
+| Content server, without the mark | 29.0% [27.6, 30.4] | 10.6% [9.8, 11.6] | 3.6% [3.3, 3.9] | 1.3% [1.1, 1.6] |
+| Validator, without the mark | 10.5% [9.6, 11.4] | 3.7% [3.1, 4.4] | 1.1% [0.9, 1.3] | 0.5% [0.2, 1.2] |
+| Passive observer, with the hourly mark | 10.6% [8.9, 12.5] | 3.3% [2.7, 4.1] | 0.8% [0.6, 1.0] | 0.4% [0.2, 0.5] |
+| Observer of every link, with the hourly mark | 15.0% [12.4, 17.6] | 3.1% [2.5, 3.8] | 0.8% [0.7, 1.0] | 0.2% [0.1, 0.4] |
+| Content server, with the hourly mark | 11.0% [9.6, 12.5] | 3.1% [2.7, 3.5] | 0.8% [0.7, 1.0] | 0.4% [0.3, 0.5] |
+| Validator, with the hourly mark | 10.9% [9.9, 12.0] | 3.6% [3.1, 4.2] | 1.1% [0.9, 1.3] | 0.3% [0.1, 0.4] |
+
+*Top 5% of devices*
+
+| Vantage | R = 10 | R = 30 | R = 100 | R = 300 |
+|---|---|---|---|---|
+| A plain guess | 10.0% | 3.2% | 0.97% | 0.32% |
+| Passive observer, without the mark | 14.6% [3.3, 29.4] | 7.9% [2.3, 14.0] | 0.8% [0.1, 1.7] | 0.0% [0.0, 0.0] |
+| Observer of every link, without the mark | 76.1% [61.1, 88.8] | 18.5% [9.1, 31.6] | 2.9% [1.4, 4.5] | 0.0% [0.0, 0.0] |
+| Content server, without the mark | 31.6% [23.4, 40.5] | 11.8% [8.2, 15.9] | 4.3% [3.2, 5.6] | 1.3% [0.5, 2.7] |
+| Validator, without the mark | 11.6% [7.8, 15.0] | 5.8% [2.5, 9.5] | 1.3% [0.7, 2.2] | 1.2% [0.0, 3.9] |
+| Passive observer, with the hourly mark | 5.8% [0.0, 16.4] | 2.7% [0.0, 6.3] | 0.3% [0.0, 0.9] | 0.0% [0.0, 0.0] |
+| Observer of every link, with the hourly mark | 35.5% [18.1, 54.6] | 1.2% [0.0, 3.1] | 0.2% [0.0, 0.6] | 0.0% [0.0, 0.0] |
+| Content server, with the hourly mark | 12.1% [5.5, 19.6] | 3.0% [1.4, 4.9] | 0.5% [0.1, 0.9] | 0.0% [0.0, 0.0] |
+| Validator, with the hourly mark | 13.4% [8.2, 18.2] | 4.6% [1.9, 7.8] | 0.8% [0.3, 1.6] | 0.0% [0.0, 0.1] |
+
+100 runs per cell, 16 at R = 300. The first hop, the credential processor, the gatekeeper and the combined view stay near the passive observer in every cell.
+
+**What it shows**
+
+- **The bundle does its job.** At R = 100 the passive observer names the top 1% on 1.0% [0.0, 3.1] of their records, against 61.5% [48.2, 74.4] under the F mechanism. A plain guess is 0.97%.
+- **The test can detect a failure.** With filler recognizable to all, the same observer reaches 51.5% [40.1, 62.0]. The F mechanism figure comes from 40 runs, the others from 100.
+- **Leak 1: a compromised content server.** It names about three to four times as many records as a guess, at every R. For the top 1% at R = 100 it reaches 5.5% [3.2, 8.5], which is above the pass bar of five times a guess. This is without the mark.
+- **Leak 2: an observer of every link, in small crowds.** C contacts the gatekeepers only for real submissions, so the number of real submissions in a bundle can be partly traced back. For the top 5% this gives 76.1% at R = 10 and 18.5% at R = 30. At R = 100 it is 2.9% [1.4, 4.5].
+
+**The fix for both: one mark an hour.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. Everything sent in the hour before then leaves together, so neither arrival times nor C's sends point back to a bundle. The phone writes the mark into the layers that the second relay and C read. It picks the first mark at least 15 minutes ahead. The mechanism is the one of the delay setting, with an hourly mark for everyone.
+
+- **Effect.** Every vantage is at a plain guess at R = 30, 100 and 300. At R = 10 one leak is left: the observer of every link names the top 5% on 35.5% [18.1, 54.6] of their records, and all devices on 15.0% [12.4, 17.6]. The likely reason: with 10 phones, the number of records in a batch says a lot about who was busy. Launch decoys close it: with 103 system decoys and the mark, the same observer names the top 5% on 0.0% [0.0, 0.0] and all devices on 0.4% [0.1, 1.0], against a guess of 0.91% (60 runs).
+- **Cost.** Mean time from capture to publication goes from 61 to about 87 minutes. No extra packets. No records lost.
+- **The control still works with the mark.** With filler recognizable to all, the passive observer names the top 1% on 52.0% [38.0, 63.7] at R = 100 (60 runs).
+- **Checked timings.** A later mark misses the next batch: at :40, 3.6% of records miss it, and at :45, 26%.
+
+**System decoys alone do not replace the mark.** With 103 system decoys and no mark, the observer of every link falls to 1.2% [0.2, 2.5] at R = 10 and 0.7% [0.3, 1.2] at R = 30, near a guess. The content server is still at about three to four times a guess.
+
+## The interval and scale: a first look
+
+Sam asked for bundles every 15, 30 and 60 minutes at R = 100 and R = 300 (103 and 308 phones), to see how the latency can change as the system grows. G4 now holds these cells. The numbers below come from scratch seeds. They are exploratory. No number here may be reported as a result.
+
+Three clocks set the latency: the bundle, the mark and the registry batch. Each interval is run in two forms: only the bundles change, or the marks and batches follow the bundles. At 60 minutes the two are the same. A bundle has 60 packets unless the row says otherwise.
+
+**Minutes from capture to publication** (40 runs at R = 100, 16 at R = 300)
+
+| Schedule | MB a day per phone | R = 100: mean / 95% | R = 300: mean / 95% | Top 1% of devices, mean: R = 100 / R = 300 |
+|---|---|---|---|---|
+| 15 min | 2.66 | 48 / 64 | 49 / 65 | 50 / 56 |
+| 15 min, 30 packets | 1.33 | 50 / 66 | 53 / 70 | 69 / 103 |
+| 30 min | 1.33 | 71 / 93 | 74 / 97 | 88 / 126 |
+| 15 min, marks and batches hourly | 2.66 | 77 / 106 | 78 / 107 | 80 / 85 |
+| 30 min, marks and batches hourly (locked) | 1.33 | 87 / 119 | 89 / 124 | 104 / 140 |
+| 60 min | 0.67 | 108 / 165 | 111 / 179 | 192 / 230 |
+
+At 60 minutes, about 1% of captures were still queued when the run ended and are left out, so its true times are slightly longer.
+
+**One photo at a time: records named, all devices** (35 runs at R = 100, 14 or 15 at R = 300)
+
+| Schedule | R = 100, passive | R = 100, content server | R = 300, passive | R = 300, content server |
+|---|---|---|---|---|
+| A plain guess | 0.97% | 0.97% | 0.32% | 0.32% |
+| 15 min | 1.2% [0.5, 2.6] | 0.9% [0.7, 1.3] | 0.4% [0.2, 0.6] | 0.3% [0.3, 0.4] |
+| 15 min, 30 packets | 1.4% [0.6, 2.8] | 0.9% [0.7, 1.4] | 0.4% [0.2, 0.6] | 0.4% [0.3, 0.6] |
+| 30 min | 0.9% [0.6, 1.2] | 0.9% [0.7, 1.1] | 0.3% [0.2, 0.5] | 0.3% [0.2, 0.5] |
+| 15 min, marks and batches hourly | 0.9% [0.6, 1.4] | 0.9% [0.6, 1.2] | 0.3% [0.2, 0.5] | 0.2% [0.1, 0.4] |
+| 30 min, marks and batches hourly (locked) | 0.8% [0.6, 1.0] | 0.8% [0.7, 1.0] | 0.5% [0.2, 0.7] | 0.4% [0.2, 0.5] |
+| 60 min | 1.2% [0.8, 1.6] | 1.1% [0.8, 1.4] | 0.4% [0.2, 0.5] | 0.4% [0.2, 0.5] |
+
+**Photos known to share a phone, one day, phones offline 5% of the time, an outside observer that knows each phone's gaps** (24 runs)
+
+| Marks and batches | R = 100, K = 20 | R = 300, K = 20 | R = 100, K = 50 | R = 300, K = 50 |
+|---|---|---|---|---|
+| Every hour (locked) | 17.3% [15.8, 18.8] | 10.8% [9.9, 11.7] | 22.7% [20.1, 25.3] | 14.2% [12.9, 15.4] |
+| Every 30 min | 22.9% [21.2, 24.5] | 16.6% [15.5, 17.6] | 29.6% [26.5, 32.9] | 21.7% [19.8, 23.4] |
+| Every 15 min | 22.4% [20.8, 24.1] | 16.8% [15.7, 17.9] | 29.1% [26.5, 31.8] | 22.5% [20.8, 24.3] |
+
+**What it shows**
+
+- **The schedule sets the latency. The number of phones does not.** The mean is within 3 minutes between R = 100 and R = 300 in every row.
+- **Changing the bundles alone saves little.** From 30 to 15 minutes it saves about 10 minutes. When the marks and batches follow, 15 minutes brings the mean from about 87 to about 48.
+- **For one photo, every schedule is near a plain guess at both scales.** One figure is open: the top 1% at R = 100 with 15-minute batches is 6.1% [0.0, 22.5]. It rests on 28 devices and needs the full run.
+- **For linked photos, faster publication costs protection, and a larger crowd pays for it.** At K = 20, 308 phones on the 15-minute schedule are named about as often as 103 phones on the hourly one.
+- **30 packets every 15 minutes costs the same data as the locked bundle** and publishes in about 50 minutes. The busiest devices queue longer than with 60 packets.
+- **60 minutes halves the data**, and the top 1% of devices wait more than three hours at R = 300.
+
+**Reading for the design.** Start with the locked schedule. Shorten the marks and batches as the number of active phones grows. The delay setting stays the stronger protection for linked photos. It is not yet tested together with the faster schedules. G4 and G2 measure this in full, and more values of R would show where each step is safe.
+
+## The filler test: a first look
+
+The whole mechanism rests on one thing: nobody but C can tell filler from real packets, and C does not see the phone. `sna/gclass.py` tests it. These checks used scratch seeds. They are exploratory. No number here may be reported as a result.
+
+**How it works.** For each party, a classifier is trained on labeled traffic with everything that party can see: sizes, timing, holds, order, load, and for the observer of every link its trace. It answers two questions.
+
+- *Packet:* is this packet real?
+- *Bundle:* does this phone's bundle hold any real submission? This is the question that matters, because it is what names a busy phone.
+
+The score is the area under the ROC curve within a clock hour. 0.5 is a coin. 1.0 is always right.
+
+**The locked design**
+
+| Party | Packet, R = 100 | Bundle, R = 100 | Packet, R = 300 | Bundle, R = 300 |
+|---|---|---|---|---|
+| Outside observer | 0.500 [0.498, 0.502] | 0.494 [0.486, 0.502] | 0.501 [0.499, 0.503] | 0.501 [0.496, 0.508] |
+| Observer of every link | 0.500 [0.498, 0.502] | 0.497 [0.487, 0.506] | 0.501 [0.499, 0.503] | 0.506 [0.498, 0.513] |
+| First relay | 0.499 [0.493, 0.505] | 0.504 [0.498, 0.510] | 0.501 [0.496, 0.506] | 0.492 [0.486, 0.497] |
+| Second relay | 0.501 [0.494, 0.509] | - | 0.502 [0.496, 0.507] | - |
+| Validator | 0.501 [0.498, 0.504] | 0.495 [0.489, 0.502] | 0.498 [0.495, 0.501] | 0.497 [0.491, 0.504] |
+| Content server, on arrival | 0.500 [0.498, 0.502] | - | 0.500 [0.498, 0.502] | - |
+| One node, every role | 0.499 [0.493, 0.505] | 0.506 [0.503, 0.509] | 0.501 [0.497, 0.505] | 0.502 [0.498, 0.506] |
+
+40 runs at R = 100, 16 at R = 300. Every party is within 0.01 of a coin. A few intervals miss 0.5 by a hair, on both sides, as expected among this many.
+
+- **Against the pass bar.** At R = 100 every attacker with its classifier passes. At R = 300 no record of the top 1% was named, but 16 runs are too few for the bar, so the verdict is undecided.
+- **Without the hourly mark** the observer of every link reaches 0.536 [0.526, 0.546] for bundles, and one node with every role 0.519 [0.516, 0.522]. The mark removes both.
+
+**Planted mistakes.** The same test on filler with a deliberate flaw (R = 100, 16 runs each). They show that the test finds a difference, and what an app must not do.
+
+| Mistake | Best packet score | Best bundle score | Top 1% named by the best attacker |
+|---|---|---|---|
+| Filler fully recognizable by size | 1.000 [1.000, 1.000] | 0.994 [0.993, 0.995] | 34.0% [19.0, 53.1] |
+| Filler sizes from the lower 90% of the range | 0.643 [0.638, 0.647] | 0.616 [0.598, 0.632] | 26.9% [6.0, 43.6] |
+| The first relay holds filler 10 seconds longer | 0.600 [0.592, 0.607] | 0.529 [0.523, 0.535] | 5.1% [0.0, 14.5] |
+| Real packets always leave first in the bundle | 0.898 [0.891, 0.907] | 0.502 [0.493, 0.511] | 2.0% [0.0, 7.8] |
+
+- **A small size difference is enough to break the design.** Filler that never uses the top tenth of the size range fails the pass bar.
+- **Order alone does no harm here.** It shows which packets come first, not how many are real. Combined with another flaw it could.
+
+**What this test cannot show.** In the simulator, filler and real packets come from the same code, so the test shows that the design does not give filler away. It cannot show that an app gets it right. Requirements for the app and the servers:
+
+1. Filler and real packets draw their size from the same range with the same law.
+2. The packets of a bundle are shuffled, and all are built before the first one leaves. The time to build a real packet must not show.
+3. Relays, the validator and the content servers run the same code on both, with the same holds.
+4. Errors, retries and logs treat both alike until C's verdict.
+5. The same test runs on captured traffic from the phone test.
+
+## What the scratch tests showed
+
+These tests are exploratory. They used scratch seeds, had no written predictions, and ran a shortcut version of the bundle at R = 100 only. Their code is not in the repository. No number in this section may be reported as a result.
+
+**Outside observer** (300 runs, 302 devices in the top 1%). Chance is about 0.5%.
+
+| Case | Top 1% named | All devices named |
+|---|---|---|
+| F mechanism | 42.14% [35.67, 48.59] | 6.36% |
+| Bundle, every bundle sent | 0.06% [0.00, 0.20] | 0.46% |
+| Half of the all-filler bundles skipped, observer has learned who skips | 1.44% [0.32, 2.82] | 1.04% |
+| No all-filler bundles, observer has learned who skips | 2.97% [1.23, 5.01] | 1.43% |
+| One relay can recognize filler | 16.50% [12.31, 20.91] | 3.16% |
+| Everyone can recognize filler | 27.86% [23.22, 32.70] | 4.29% |
+
+**Validator** (100 runs, 91 devices in the top 1%).
+
+| Case | Top 1% named | All devices named |
+|---|---|---|
+| F mechanism | 45.63% [34.89, 56.67] | 6.45% |
+| Bundle | 43.46% [34.42, 52.94] | 5.33% |
+
+**Cost.**
+
+| | F mechanism | Bundle |
+|---|---|---|
+| Data per phone | about 0.35 MB a day | about 1.3 MB a day |
+| Mean time from capture to publication, all devices | 48 minutes | 61 minutes |
+| The same, top 1% | 49 minutes | 72 minutes |
+
+Under the bundle, 32% of the top 1%'s submissions queue past their first bundle. For the other 95% it is 0.02%.
+
+## Three problems to solve first
+
+### 1. The validator still sees volume: fix found in a scratch test
+
+The validator learns the device behind every credential it checks. If filler never reaches it, it counts each phone's real submissions, and the bundle changes nothing for it. The passive observer would fall to chance and the validator would stay at about 43% for the top 1%. The claim that one compromised component does no better than a passive observer would fail.
+
+**The fix: filler credentials.** Every bundle carries 20 credentials that the validator checks, real or filler. Filler takes the same path as a real submission:
+
+- its three packets go through both relays to C and to the two content servers;
+- C sends the credential to the validator and gets a verdict;
+- C then drops it. It sends nothing to the gatekeepers, so nothing is published;
+- the content servers drop it on their own, because no board quorum arrives within 30 minutes.
+
+The mark that says "filler" sits in the part of the credential packet that only C can read. C learns which credentials are filler and does not learn the device.
+
+**Scratch result, validator** (R = 100, 200 runs, 204 devices in the top 1%, filler simulated as real events):
+
+| Credentials per bundle | Top 1% named | All devices named |
+|---|---|---|
+| Real ones only | 40.77% [35.26, 46.66] | 5.55% |
+| Topped up to 5, validator knows the rule | 40.77% [35.26, 46.66] | 5.51% |
+| Topped up to 10, validator knows the rule | 40.46% [35.00, 46.33] | 5.36% |
+| **Always 20** | **0.26% [0.00, 0.86]** | **0.55%** |
+| 20, half of the all-filler bundles skipped, validator has learned who skips | 2.49% [0.80, 4.65] | 1.06% |
+| 20, no all-filler bundles, validator has learned who skips | 5.20% [2.45, 8.40] | 1.70% |
+
+A smaller top-up does not work, because the busiest devices go above it.
+
+**Scratch result, every vantage** (60 runs, records of the top 5% of devices only, bundle with 20 credentials):
+
+| Vantage | Top 1% named | Top 5% named |
+|---|---|---|
+| Passive observer | 0.0% [0.0, 0.0] | 0.8% [0.0, 2.2] |
+| First hop | 0.0% [0.0, 0.0] | 0.6% [0.0, 1.6] |
+| Credential processor | 0.0% [0.0, 0.0] | 0.5% [0.0, 1.4] |
+| Validator | 1.2% [0.0, 4.0] | 0.9% [0.0, 2.1] |
+| Gatekeeper | 0.0% [0.0, 0.0] | 0.5% [0.0, 1.4] |
+| Content server | 1.4% [0.4, 2.5] | 1.7% [1.1, 2.5] |
+| Combined | 0.1% [0.0, 0.2] | 0.6% [0.1, 1.4] |
+
+**Effects on the protocol:**
+
+- **Tokens.** No pool runs out. The device computes each token itself, from the date and a daily count.
+- **Validator load.** 960 checks per phone per day, against about 75 real submissions for an average phone in the simulated population. The daily header window has to cover all 960.
+- **Transaction log.** The log keeps an entry per accepted transaction for up to three years. It grows about 13 times. In return it no longer shows how many pictures a phone took on a date: every phone has the same count.
+- **Claims.** A filler token must carry a claim that looks real to the validator.
+
+These four points still need a check against the protocol papers.
+
+### 2. The passive observer in the simulator is narrower than the paper's
+
+The simulated passive observer sees packets leaving phones and the registry's records. It does not follow packets from relay to relay. The paper's privacy adversary monitors the whole network (Protocol paper, Section 4.1).
+
+Under the bundle this gap matters more, because the three packets of a submission leave together, not minutes apart. Filler credentials help here: filler now takes the full path, so it no longer stops earlier than a real packet. The first visible difference is after C, which contacts the gatekeepers only for real submissions.
+
+G needs an observer that sees every link. It is now built (H5). See "Checks on the build".
+
+### 3. Offline gaps add up over days: fix found in a scratch test
+
+A phone that is offline sends no bundle. An attacker that knows K records share a device can rule out phones whose gaps do not fit. Records also cluster just after a phone reconnects.
+
+**The attacker.** It sees which bundles every phone sent, for a week, and names the phone that best explains all K publication times.
+
+- The validator can do this if it is compromised for that week. Its stored log is not enough, because the log holds dates only.
+- An outside observer can do it only while it can follow the phone. A change of IP address breaks the trail.
+
+**The test.** A direct model of bundles and publication times, not the full simulator. It uses the F population's activity law and publication delays measured in the simulator. The offline pattern is an assumption: outages of 2 hours on average, with a different offline share for each phone. 206 phones, 7 days, 2,400 decisions per cell. Chance is 0.5%.
+
+| Case | K = 1 | K = 10 | K = 20 | K = 50 |
+|---|---|---|---|---|
+| No mechanism, real sends visible | 2.6% | 37.3% | 61.3% | 85.1% |
+| Bundle, phones always on | 0.3% | 0.5% | 0.4% | 0.6% |
+| Bundle, offline 1% of the time | 0.8% | 2.6% | 4.2% | 9.5% |
+| Bundle, offline 5% | 1.8% | 7.9% | 15.8% | 30.7% |
+| Bundle, offline 20% | 2.8% | 25.7% | 43.7% | 67.0% |
+| Bundle, half of the all-filler bundles skipped | 1.0% | 5.4% | 12.1% | 33.1% |
+
+A larger crowd helps, but not enough alone. With 5,000 phones offline 5% of the time, K = 50 still gives 16.7%.
+
+**The fix: publish less often.** When the registry batch covers more hours, most phones have sent something in every batch, so gaps rule out few of them.
+
+| Registry batch | Offline 5%, K = 20 | Offline 5%, K = 50 | Offline 20%, K = 20 | Offline 20%, K = 50 |
+|---|---|---|---|---|
+| Every hour (now) | 15.8% | 30.7% | 43.7% | 67.0% |
+| Every 6 hours | 4.1% | 6.9% | 10.6% | 21.2% |
+| Every 12 hours | 1.8% | 2.8% | 3.4% | 7.5% |
+| Every 24 hours | 1.1% | 1.1% | 1.6% | 2.6% |
+
+With 5,000 phones offline 20% of the time and a 12-hour batch, K = 50 gives 1.2%.
+
+The cost is time to publication: about 6 more hours on average for a 12-hour batch, and about 12 for a 24-hour batch.
+
+**Letting users choose the delay.** Tested in the same model: 206 phones, 2,400 decisions per cell, and an attacker that knows which photos were delayed. "Delayed" means published at the next 12-hour mark. All other photos publish hourly.
+
+| K linked photos | Offline 5%, K = 1 | Offline 5%, K = 50 | Offline 20%, K = 1 | Offline 20%, K = 50 |
+|---|---|---|---|---|
+| All hourly | 1.6% | 29.9% | 2.3% | 66.0% |
+| **All delayed** | **0.8%** | **2.7%** | **0.6%** | **6.6%** |
+| 9 in 10 delayed | - | 5.5% | - | 20.1% |
+| Half delayed | - | 17.3% | - | 50.7% |
+| All delayed, a random wait of 0 to 12 hours | 0.9% | 3.0% | 0.8% | 7.8% |
+| All delayed, a random wait of 0 to 24 hours | 0.4% | 1.4% | 0.7% | 2.5% |
+
+- **The delay works as well for one user as for everyone,** if that user delays every photo that can be linked to them.
+- **It should be a setting, not a choice per photo.** The hourly photos set the exposure. Forgetting 1 photo in 10 gives back part of the protection.
+- **A single photo needs it least.** One photo with no known link to others is close to chance under the hourly batch.
+
+**Who holds the photo matters.** If the content servers hold it, a compromised content server still sees when it arrived. A content server handles about 1 photo in 10.
+
+| All delayed 12 hours, compromised content server | Offline 5%, K = 50 | Offline 20%, K = 50 |
+|---|---|---|
+| The content servers hold the photo | 20.8% | 47.2% |
+| **The relays hold it to the 12-hour mark** | **2.8%** | **6.9%** |
+
+The same applies to the hourly batch: a compromised content server raises K = 50 from 29.9% to 45.9% with phones offline 5% of the time, and relays that hold to the hour take it back to 30.1%.
+
+**Proposed form:**
+
+- a setting on the phone, for the whole phone or for one project. Off by default;
+- the second relay holds the content packets to the 12-hour mark. The instruction sits in the layer that only the second relay reads. That relay sees neither the phone's address nor the content;
+- credentials still go to the validator at once, so it sees no difference between phones. C holds the submission after the verdict and contacts the gatekeepers at the mark.
+
+The build confirms that the 30-minute quorum limit loses no records at a 12-hour mark. Not tested: whether C or a relay can work out who uses the setting.
+
+## Are system decoys still needed? Tested in scratch
+
+"System decoys" here means the simulator's filler identities: phones that do not exist, run by the system (103 beside 103 real phones at R = 100). They are not the filler packets inside a real phone's bundle.
+
+With them removed, only real phones send. Bundle with 20 credentials, filler as real events. Rates over all records, and for the top 1% of devices:
+
+| Real phones | System decoys | A plain guess | F mechanism, passive, top 1% | Bundle, passive, top 1% | Bundle, passive, all | Bundle, validator, all |
+|---|---|---|---|---|---|---|
+| 10 | none | 10.0% | 97.5% | 15.9% [3.3, 32.8] | 10.9% | 9.5% |
+| 31 | none | 3.2% | 87.0% | 2.5% [0.0, 8.4] | 3.2% | 3.2% |
+| 103 | none | 0.97% | 61.9% | 0.0% [0.0, 0.0] | 0.8% | 1.0% |
+| 103 | 103 | 0.49% | 46.6% | 0.0% [0.0, 0.0] | 0.4% | 0.5% |
+| 308 | none | 0.32% | 40.6% | 0.0% [0.0, 0.0] | 0.3% | 0.4% |
+| 308 | 103 | 0.24% | 27.8% | 0.0% [0.0, 0.0] | 0.1% | 0.4% |
+
+- **With the bundle, the rate is a plain guess among the phones present,** with or without system decoys. Their only effect is a larger crowd.
+- **Under the F mechanism they mattered more,** because they competed for the place of busiest sender.
+- **Without them the registry is half the size at R = 100:** 276 records an hour against 554.
+
+**Every vantage, 103 real phones, no system decoys** (60 runs, top 5% of devices only): every vantage is at or below 1.2% for the top 5%, except the content server at 3.8% [2.8, 4.9]. For the top 1% the content server is at 3.3% [1.4, 6.0]. With system decoys it was 1.7% and 1.4%. That is about three to four times a plain guess in both cases. Relays that hold content to the hour are the likely fix, not yet tested here.
+
+**Linked records over a week** (offline 5% of the time, K = 50):
+
+| Real phones | Hourly | All delayed to 12 hours |
+|---|---|---|
+| 31 | 45.7% | 9.5% |
+| 103 | 35.6% | 5.2% |
+| 206 | 28.9% | 2.0% |
+| 308 | 27.3% | 2.6% |
+
+**Conclusion.** System decoys are not needed once a few hundred phones are active. Below that they still add crowd, so they stay as an option for launch. A system decoy that is never offline would stand out over days, so it has to copy real gaps.
+
+## The experiments
+
+| ID | Question | R | Main cells |
+|---|---|---|---|
+| G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages. The bundle cells also have the observer that sees every link. Positive control: filler recognizable to all |
+| G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
+| G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
+| G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
+
+G2 and G3 are the most likely to break the design.
+
+- **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with the delay setting on and off, a compromised content server, and the offline pattern from the phone test.
+- **G3.** The whole mechanism rests on filler being unrecognizable.
+
+### Where the F questions go
+
+| F experiment | In G |
+|---|---|
+| F1 | Kept as the measured baseline. The F mechanism is also run in G1 on G seeds, so the comparison is paired |
+| F2 Forensic Attacker | G2 |
+| F3 parts of the mechanism, F10 cost | G4 |
+| F4 Decoy-Classifier | G3 |
+| F6 set size, F12 activity law | Partly in G1: four values of R, no system decoys, and W0 beside the mixed population |
+| F5, F7, F9, F11 | Not planned. Added only if G1 to G4 give a reason |
+
+**R = 1 is dropped.** With no system decoys a crowd of one phone is always named. Small crowds of 10 and 30 replace it.
+
+## What every G table reports
+
+- **Two rates, side by side.**
+  - *Caught:* the share of a device's records that are named correctly. This is the match rate of F1.
+  - *Right:* when the attacker names a device, the share of those records that are really its own. In the scratch tests this was about 6% for the top 1% under the F mechanism, where the caught rate was about 43%.
+- **Activity groups.** The top 1%, the top 5% and the other 95% beside every whole-cell rate, at every R.
+- **Chance** beside every rate.
+- **The best insider against the passive observer**, with intervals, in every cell.
+
+The cut points for the groups come from each device's captures, not from its sent packets. Under the bundle, sent packets no longer show activity.
+
+## The pass bar
+
+Agreed with Sam. The pass bar is the limit, written down before a full run, that says which results count as the design holding. It changes nothing in the design.
+
+- **The score.** Of the records of the busiest 1% of devices, the share that an attacker attributes to the right device.
+- **The limit.** One limit for every attacker: five times a plain guess. That is 4.9% with 103 devices and 1.6% with 308.
+- **Pass.** The whole 95% interval is below the limit.
+- **Fail.** The whole interval is above it.
+- **Undecided.** The interval crosses it. More runs are needed.
+- **The control.** With filler recognizable to all, the attackers must fail this bar. If they do not, the test cannot detect a failure and no pass counts.
+
+It applies to the mixed population at R = 100 and 300, with one record at a time. The tables print the verdict for every attacker. With few right picks, the interval from resampling runs is too short, so its upper end is never taken below the exact one for zero right picks.
+
+**Not covered.** Records known to share a device need a limit of their own. It is not set yet.
+
+## Build items
+
+Every new option is off by default. With every option off, the code reproduces the C, E and F decisions bit for bit, and the existing tests keep passing.
+
+| Item | What | State |
+|---|---|---|
+| H1 | Bundle in the simulator: size, interval, start offset, queue. Filler as real events, so every vantage sees it | Built |
+| H2 | Filler on the full path: both relays, then C and the content servers | Built |
+| H3 | Filler credentials: checked by the validator, dropped by C before the gatekeepers. Filler content dropped at the quorum timeout | Built |
+| H4 | Skipped all-filler bundles, and offline gaps per phone | Built |
+| H4a | Relays that hold content packets to a mark, C holding after the verdict, and the delay setting per phone | Built |
+| H5 | An observer that sees every link | Built, except with the delay setting on |
+| H6 | Attackers that learn each phone's skipped bundles and gaps | Built for the passive observer and the validator |
+| H7 | The caught and right rates, and the activity groups, in the tables at every R | Built |
+| H8 | Stored with each scored record: its true device and its publication time. F1's raw files held the device only in relabeled form, and not the time | Built |
+| H9 | G seeds: evaluation from SHA-256 of `sna-g\|R=<R>\|run=<run id>`. Models from 2,200,000,000. Dry runs from 2,250,000,000 + 1000 R + run id | Built |
+
+The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that works out who uses the delay setting.
+
+**Memory.** The largest G2 cell (R = 300, 7 days) needed about 11 GB for one run and 45 seconds before the scoring was made leaner. It is to be measured again. In the G1 dry run no worker used more than 1.3 GB.
+
+`python -m sna.g list` prints every cell. The checks are in `tests/test_g.py`.
+
+## Order of work
+
+1. **Design locked and built.** Done.
+2. **Sam decides** the open points below.
+3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. Next, Sam starts the full run.
+4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
+
+If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
+
+### Outside the simulator: a phone test
+
+The simulator cannot show whether a phone's operating system lets an app send every 30 minutes in the background. iPhones and Android phones both limit background work. A small test app on a few phones, logging how many bundles leave on time, gives the real rate of skipped and late bundles. G4 and G2 should use that rate. This test can start now and does not wait for the build.
+
+## Open decisions for Sam
+
+| Decision | Recommendation |
+|---|---|
+| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md` |
+| Stop the F series after F1 | Yes |
+| What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
+| Offline gaps | A stated assumption until the phone test gives data |
