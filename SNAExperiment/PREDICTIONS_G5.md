@@ -148,3 +148,8 @@ These were not fixed by Sam.
 - **Every filler submission still goes to three different first relays,** as a real one does. Otherwise a first relay could tell filler by its route.
 - **The cells without system decoys** are added for the comparison with G1's main cell.
 - **The cells without the hourly mark** are added to see whether unlinked filler makes the mark unnecessary.
+
+
+## Addendum: approved, without a dry run
+
+Sam approved the predictions and the run numbers, and decided to skip the dry run, before any G5 run on evaluation seeds. The items and the rules of `judge_g5.py` stand as written.

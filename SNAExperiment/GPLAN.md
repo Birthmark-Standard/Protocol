@@ -408,7 +408,7 @@ System decoys stay as they are: their submissions are linked and do make records
 - **C's sends to the gatekeepers are constant.** The observer of every link used them to trace photos. At R = 10 that is the one leak G1 found.
 - **The gatekeepers carry the filler too.** Each phone adds 960 checks a day at each gatekeeper, in place of one per photo.
 
-The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. `PREDICTIONS_G5.md` is written. Next, Sam reviews it. The full run takes about 5 to 6 hours.
+The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. `PREDICTIONS_G5.md` is approved, without a dry run. Sam starts the full run after G2. It takes about 5 to 6 hours.
 
 ### Where the F questions go
 
