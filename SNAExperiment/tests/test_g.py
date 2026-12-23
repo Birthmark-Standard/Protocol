@@ -527,3 +527,36 @@ def test_linked_limit_and_groups(tmp_path):
     one = {r["group"]: r["devices"] for r in on if r["vantage"] == "observer" and r["K"] == 1}
     assert one["all"] == sum(n for g, n in one.items() if g.startswith("missed")) == one["top 5%"] + one["other 95%"]
     assert any(r["vantage"] == "every_link" for r in rows) and "The limit is 10.00%" in (out / "tables" / "g.md").read_text()
+
+
+def test_unlinked_filler():
+    """Unlinked filler does all that real packets do and makes no record; what leaves the phones, and what publishes when, is
+    as in the design with linked filler."""
+    for kw in ({}, dict(decoy_rate=10 / D)):
+        a = S.simulate(_cfg(R=30).with_(**kw), 5)
+        b = S.simulate(_cfg(R=30, filler_linked=False).with_(**kw), 5)
+        s, u = a.subs, b.subs
+        f = u["filler"]
+        assert np.array_equal(s["posted"], u["posted"], equal_nan=True) and not np.isfinite(u["posted"][f]).any()
+        assert np.array_equal(a.events["t_send"][a.events["src"] == S.EXT], b.events["t_send"][b.events["src"] == S.EXT])
+        assert np.isfinite(u["gk_send"]).all() and np.isfinite(u["posts"]).all()      # all of it reaches the gatekeepers' boards
+        assert not np.isfinite(s["gk_send"][f]).any()                                 # and in the design none of it does
+        assert not u["ok_f"][f].any() and not u["ok_i"][f].any()                      # the content servers drop it
+        w = u["gk_send"].mean(1) - np.maximum(u["cv2_a"], u["release"])
+        assert abs(w[f].mean() - w[~f].mean()) < 6                                    # C treats both alike
+
+
+def test_unlinked_filler_blinds_c(small):
+    """C's sends tell the observer of every link nothing any more, and one node with every role learns nothing as C."""
+    cfg, m, lag = small["bundle"]
+    c = cfg.with_(decoy_rate=0.0, measure_s=6 * 3600.0, filler_linked=False)
+    run = S.simulate(c, 44)
+    el = GS.EveryLink(run, GS.Evidence(run), lag)
+    el.fit()
+    size = np.asarray(el.R.sum(1)).ravel()[(el.t > 3000) & (el.t < c.horizon_s - 9000)]
+    assert 1.0 < np.median(size) <= 2.01                                  # two registry frames, no gatekeeper packets
+    v = GC.Views(run, lag)
+    linked = GC.Views(S.simulate(c.with_(filler_linked=True), 44), lag)
+    assert len(v.units("combined")["extra"]) == 2 and len(linked.units("combined")["extra"]) == 4
+    assert G.config("G5_unlinked_decoys", 100) == G.config("G1_bundle_mixed_decoys", 100).with_(filler_linked=False)
+    assert G.model_config(G.config("G5_unlinked", 30)) == G.model_config(G.config("G1_bundle_mixed", 30))

@@ -82,6 +82,7 @@ def schedule(minutes, submissions=20, whole=True):
     return kw
 
 
+UNLINKED = dict(filler_linked=False)
 DELAY = dict(delay_share=1.0, delay_every_s=12 * 3600.0)               # on the same clock: 35 minutes past the hour
 ALL_V = GS.F1_VANTAGES + ("every_link",)
 KS = (1, 2, 5, 10, 20, 50)
@@ -165,9 +166,16 @@ CELLS = (
            note=f"{3 * n} packets every 30 minutes, marks and batches hourly") for n in (10, 30)),
     *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(bundle_skip=q), opts=dict(vantages=("observer", "validator")),
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
+    # G5: unlinked filler. Filler packets do all that real ones do, but their hashes never match, so no record can form and
+    # nobody, C included, knows them. On G1's traffic and windows, so each cell pairs with the G1 cell without "unlinked"
+    *(Cell("G5", "unlinked" + a + d, G1_R, kw=dict(UNLINKED, **k), decoys=bool(d), runs={10: 400, 30: 400, 100: 1000, 300: 400},
+           opts=dict(vantages=ALL_V), note=f"unlinked filler{n}, {'with' if d else 'no'} system decoys")
+      for a, k, n in (("", {}, ""), ("_no_mark", NO_MARK, ", without the hourly mark")) for d in ("_decoys", "")),
+    Cell("G5", "unlinked_filler_decoys", (100, 300), kw=UNLINKED, decoys=True, opts=dict(vantages=("observer", "validator"), classify=""),
+         runs=400, note="unlinked filler, the filler test, with system decoys"),
 )
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -222,7 +230,8 @@ def model_config(cfg):
     """What the timing models are built under: the cell's holds, schedule and mechanism, no decoys, no filler (it changes
     no real packet's timing), phones always on (an outage changes when a bundle leaves, not what happens after), at a
     volume high enough for samples."""
-    kw = dict(decoy_rate=0.0, real_rate=max(cfg.real_rate, 0.2), measure_s=F.MODEL_HOURS * 3600, offline_share=0.0, bundle_skip=0.0)
+    kw = dict(decoy_rate=0.0, real_rate=max(cfg.real_rate, 0.2), measure_s=F.MODEL_HOURS * 3600, offline_share=0.0, bundle_skip=0.0,
+              filler_linked=True)
     if cfg.bundle_slots > 0:
         kw["bundle_fill"] = False
     if cfg.delay_share > 0:
@@ -602,7 +611,7 @@ def render(rows, info):
 
 def _list():
     L = ["| Cell | R | Runs | Note |", "|---|---|---|---|"]
-    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {', '.join(str(n) for n in dict.fromkeys(c.runs_at(R) for R in c.Rs))} | {c.note} |" for c in CELLS]
+    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {', '.join(str(c.runs_at(R)) for R in c.Rs) if isinstance(c.runs, dict) else c.runs} | {c.note} |" for c in CELLS]
     L += [f"| not built | | | {k}: {v} |" for k, v in NOT_BUILT.items()]
     return "\n".join(L)
 

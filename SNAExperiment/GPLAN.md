@@ -379,10 +379,36 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 | G3 | Can any party tell filler from real packets? | 100, and the locked design at 300 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
 
+| G5 | Does unlinked filler do as well as the filler that C can read? | 10, 30, 100, 300 | The locked bundle with unlinked filler, with and without system decoys, with and without the hourly mark. Every vantage. The filler test at R = 100 and 300. Each cell runs on G1's traffic, so it pairs with a G1 cell |
+
 G2 and G3 are the most likely to break the design.
 
 - **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with the delay setting on and off, a compromised content server, and the offline pattern from the phone test.
 - **G3.** The whole mechanism rests on filler being unrecognizable.
+
+### G5: unlinked filler
+
+Asked for by Sam. A filler packet does everything that a real packet does, but the three packets of a filler submission carry hashes that do not match. The architecture joins a credential to its content only by that hash. So no filler can form a record.
+
+| Step | Filler now | Unlinked filler |
+|---|---|---|
+| Phone, both relays, validator | Same as real | Same as real |
+| C | Reads a "filler" mark and drops it after the verdict | Cannot tell it. Signs it and sends it to the three gatekeepers |
+| Gatekeepers and match boards | Never see it | Check and post it, as any other |
+| Content servers | No quorum, dropped after 30 minutes | No matching hash, dropped after 30 minutes |
+| Registry | No record | No record |
+
+System decoys stay as they are: their submissions are linked and do make records.
+
+**What cannot change.** What leaves the phones, what the validator sees, and which records publish when are the same, packet for packet. So the outside observer, the first hop, the validator and the content servers do as in G1.
+
+**What can change.**
+
+- **C learns nothing.** A compromised C no longer sees which submissions are real. The mark that says "filler" is gone, and with it the need to trust C with it.
+- **C's sends to the gatekeepers are constant.** The observer of every link used them to trace photos. At R = 10 that is the one leak G1 found.
+- **The gatekeepers carry the filler too.** Each phone adds 960 checks a day at each gatekeeper, in place of one per photo.
+
+The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`.
 
 ### Where the F questions go
 
