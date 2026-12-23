@@ -1,0 +1,10 @@
+20,600 phone-days. Photos a day: median 48, 90% 154, 99% 391, 99.9% 775, most 1377
+Phones with more than 40 photos in their busiest hour: 3.44%
+Phones with more than 960 photos a day (40 an hour, all day): 0.029%
+Minutes from photo to publication. top: the 1% of phones with the most photos that day
+60 packets / 30 min (locked)  mean  90.7  95% 121.6  99% 250.8 | top mean 149.7  95% 452.9 | photos over 3 h 1.58%  over 12 h 0.10% | phones that ever queue 4.55%  with a photo over 3 h 0.67%
+90 / 30                       mean  86.4  95% 118.5  99% 129.7 | top mean 100.1  95% 185.4 | photos over 3 h 0.40%  over 12 h 0.00% | phones that ever queue 2.29%  with a photo over 3 h 0.22%
+120 / 30                      mean  85.7  95% 117.6  99% 126.0 | top mean  91.7  95% 136.9 | photos over 3 h 0.15%  over 12 h 0.00% | phones that ever queue 1.23%  with a photo over 3 h 0.08%
+60 / 15                       mean  78.1  95% 106.3  99% 112.6 | top mean  85.1  95% 134.2 | photos over 3 h 0.15%  over 12 h 0.00% | phones that ever queue 2.05%  with a photo over 3 h 0.08%
+30 / 15                       mean  83.3  95% 109.6  99% 245.3 | top mean 143.8  95% 449.3 | photos over 3 h 1.52%  over 12 h 0.10% | phones that ever queue 6.79%  with a photo over 3 h 0.63%
+120 / 60                      mean 105.2  95% 146.3  99% 261.4 | top mean 162.8  95% 465.1 | photos over 3 h 1.75%  over 12 h 0.11% | phones that ever queue 2.64%  with a photo over 3 h 0.90%

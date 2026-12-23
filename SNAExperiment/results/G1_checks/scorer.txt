@@ -1,0 +1,8 @@
+observer  dry run    new scorer    40 runs  1.575% [1.473, 1.671]
+observer  dry run    F1's scorer   40 runs  1.575% [1.475, 1.667]
+observer  G1 warm-up new scorer   300 runs  1.370% [1.327, 1.414]
+observer  F1 warm-up new scorer   300 runs  1.386% [1.340, 1.434]
+validator dry run    new scorer    40 runs  1.531% [1.399, 1.659]
+validator dry run    F1's scorer   40 runs  1.526% [1.396, 1.658]
+validator G1 warm-up new scorer   300 runs  1.424% [1.376, 1.470]
+validator F1 warm-up new scorer   300 runs  1.453% [1.408, 1.499]

@@ -1,0 +1,5 @@
+480 runs, 19 with a photo that the normal run would leave unpublished: 1053 photos of 19 phones, in 44 pairs of phone and batch
+observer        named 0 of 1053
+validator       named 0 of 1053
+gatekeeper      named 0 of 3159
+content_server  named 0 of 2106
