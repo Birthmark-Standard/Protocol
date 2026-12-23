@@ -608,3 +608,41 @@ def test_judge_g2_reads_every_item():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     assert v(Fake([(("off5_delay_7d", 100, "observer", 50, "all"), 0.095)]))[3] == "UNDECIDED"
+
+
+def test_judge_g5_reads_every_item():
+    """judge_g5.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g5 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, group="all"):
+            g = 1 / ({10: 10, 30: 31, 100: 103, 300: 308}[R] + (103 if cell.endswith("decoys") else 0))
+            k = 3.0 if "no_mark" in cell and v == "content_server" else 1.5 if (cell, R, v) == ("G1_bundle_mixed", 10, "every_link") else 1.0
+            k = self.change.get((cell, R, v, group), k)
+            word = "pass" if 1.1 * k < 5 else "fail" if 0.9 * k > 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.9 * k * g, caught_hi=1.1 * k * g, bar_hi=1.1 * k * g, limit=5 * g, guess=g, verdict=word)
+
+        def auc(self, cell, R, party, level):
+            a = 0.509 if cell == "G3_filler" else 0.503
+            a = self.change.get((cell, R, party, level), a)
+            return dict(auc=a, auc_lo=a - 0.002, auc_hi=a + 0.002)
+
+        def cost(self, cell, R):
+            return dict(gk_day=self.change.get(("gk", cell, R), 960.0), captures_h=3.0)
+
+        def run(self, cell, R):
+            return dict(records=self.change.get(("records", cell, R), 1000), unpublished=0)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 10)}
+    broken = {1: (("G5_unlinked", 100, "validator", "all"), 1.2), 2: (("records", "G5_unlinked_decoys", 30), 999),
+              3: (("G5_unlinked_decoys", 300, "gatekeeper", "top 1%"), 9.0), 4: (("G5_unlinked", 30, "every_link", "all"), 1.6),
+              5: (("G5_unlinked", 10, "every_link", "all"), 1.4), 6: (("G5_unlinked_filler_decoys", 300, "validator", "bundle"), 0.52),
+              7: (("G5_unlinked_filler_decoys", 100, "combined", "bundle"), 0.508), 8: (("G5_unlinked_no_mark", 30, "content_server", "all"), 1.1),
+              9: (("gk", "G5_unlinked", 10), 72.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("G5_unlinked", 100, "combined", "top 1%"), 4.8)]))[3] == "UNDECIDED"

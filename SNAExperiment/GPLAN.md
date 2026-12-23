@@ -379,7 +379,7 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 | G3 | Can any party tell filler from real packets? | 100, and the locked design at 300 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
 
-| G5 | Does unlinked filler do as well as the filler that C can read? | 10, 30, 100, 300 | The locked bundle with unlinked filler, with and without system decoys, with and without the hourly mark. Every vantage. The filler test at R = 100 and 300. Each cell runs on G1's traffic, so it pairs with a G1 cell |
+| G5 | Does unlinked filler do as well as the filler that C can read? | 10, 30, 100, 300 | The locked bundle with unlinked filler, with system decoys. Beside it, without system decoys, and without the hourly mark. Every vantage. The filler test at R = 100 and 300. Each cell runs on G1's traffic, so it pairs with a G1 cell |
 
 G2 and G3 are the most likely to break the design.
 
@@ -408,7 +408,7 @@ System decoys stay as they are: their submissions are linked and do make records
 - **C's sends to the gatekeepers are constant.** The observer of every link used them to trace photos. At R = 10 that is the one leak G1 found.
 - **The gatekeepers carry the filler too.** Each phone adds 960 checks a day at each gatekeeper, in place of one per photo.
 
-The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`.
+The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. `PREDICTIONS_G5.md` is written. Next, Sam reviews it. The full run takes about 5 to 6 hours.
 
 ### Where the F questions go
 
