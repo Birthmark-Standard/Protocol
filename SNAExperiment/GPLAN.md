@@ -451,7 +451,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3, G2, G4. `PREDICTIONS_G3.md` is written, and G3 is timed at about 1 to 1.5 hours on Sam's machine. Next, Sam reviews it. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3, G2, G4. `PREDICTIONS_G3.md` is written and approved, and the dry run is done. Next, Sam starts the full run of G3. It takes about 1 to 1.5 hours on Sam's machine. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 

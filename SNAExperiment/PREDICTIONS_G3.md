@@ -186,3 +186,38 @@ These were not fixed by Sam.
 - **The least scores of item 6.** They sit below the scratch sample's intervals.
 - **The number of runs.** `GPLAN.md` had 200 runs for `filler` and 50 for the planted cells.
 - **`filler` also at R = 300.** `GPLAN.md`'s table named only R = 100.
+
+
+## Addendum: the dry run
+
+This section was appended after the dry run and before any run on evaluation seeds. The items above stand as written. The full run judges them. Sam approved the predictions and the run numbers before the dry run.
+
+**The run.** 40 runs per cell on the dry-run seeds, all 10 cells. The runs took 12 minutes on 4 workers. The classifiers and models came from the scratch sample. They have fixed training seeds, so the full run builds the same ones. The tables are in `results/G3_dry_run/tables/`, and the output of `judge_g3.py` is in `results/G3_dry_run/judge_g3.txt`.
+
+| Item | Dry run | Note |
+|---|---|---|
+| 1. No party tells a packet | Holds | 14 of 14 |
+| 2. No party with one role tells a bundle | Undecided | 7 of 8 inside. The observer of every link at R = 100 crosses the limit by a hair: 0.5019 [0.4925, 0.5105] |
+| 3. One node with every role | Holds | 0.5116 at R = 100 and 0.5050 at R = 300 |
+| 4. The pass bar with a classifier | Undecided | No attacker fails. All ten are at 0.00% to 2.82%. 40 runs are too few |
+| 5. Near a plain guess over all devices | Holds | 0.77 to 1.26 times a guess |
+| 6. Finds every planted mistake | Holds | 23 of 23 |
+| 7. Size gives filler away | Undecided | 6 of 8 fail the bar. The outside observer and the observer of every link in `plant_size` are at 12.26% and 9.19%, with wide intervals |
+| 8. Order alone does no harm | Undecided | Nothing fails. 40 runs are too few |
+| 9. Ten seconds more at the first relay | Holds | |
+| 10. The hourly mark | Holds | |
+| 11. A little recognizable filler | Undecided | 50%: all eight fail the bar. 10%: the validator is at 5.39% [0.64, 10.47], against 12.40% in the scratch sample |
+
+No item fails. Nothing in the code or in the rules was changed.
+
+**Are the run numbers enough?** The scratch sample and the dry run were pooled and resampled at the planned number of runs. This shows how often the open pass-bar verdicts would come out as predicted, if the pooled rates are the true ones:
+
+| Item | Cell | Runs | All verdicts as predicted |
+|---|---|---|---|
+| 4 | `filler`, R = 100 | 1,000 | 99% |
+| 4 | `filler`, R = 300 | 400 | 99% |
+| 7 | `plant_size` | 400 | 100% |
+| 8 | `plant_order` | 1,000 | 99% |
+| 11 | `known10`, the validator | 400 | 98% |
+
+So the approved numbers stay: 1,000 runs for `filler` at R = 100 and for `plant_order`, and 400 for the rest.

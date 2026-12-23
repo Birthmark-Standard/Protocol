@@ -416,6 +416,7 @@ In the table, `results/C*/` means `archive/results/C1/` and `archive/results/C2/
 | `RESULTS_G1.md` | the results of G1: the fixed bundle against eight attackers |
 | `results/G1/` | the full run of G1: tables, `run_info.json`, `run_log.txt` and the output of `judge_g1.py` |
 | `results/G1_checks/` | the output of `check_g1.py` |
+| `results/G3_dry_run/` | the dry run of G3 on dry-run seeds: tables, `run_info.json`, `run_log.txt` and the output of `judge_g3.py` |
 | `results/G1_dry_run/` | the dry run of G1 on dry-run seeds: tables, `run_info.json`, `run_log.txt` and the output of `judge_g1.py` |
 | `archive/results/E1_dry_run/` to `archive/results/E5_dry_run/` | the dry runs of E1 to E5 on model seeds |
 | `archive/results/E1/` to `archive/results/E5/` | the tables, `run_info.json`, `run_log.txt`, `versions_before_run.txt` and `COMPARISON.md` (each item against its predicted range); E1 also `timing.json`, `summary.json`, `controls/` and `figures/`, the figures drawn after the run from `summary.json` and `timing.json` |

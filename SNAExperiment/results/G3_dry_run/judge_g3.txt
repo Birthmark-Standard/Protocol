@@ -1,0 +1,108 @@
+1. No party tells a filler packet from a real one: HOLDS
+  ok    filler R=100 network, packet: 0.5002 [0.4979, 0.5025]
+  ok    filler R=100 every_link, packet: 0.5002 [0.4979, 0.5025]
+  ok    filler R=100 first_relay, packet: 0.4984 [0.4915, 0.5054]
+  ok    filler R=100 second_relay, packet: 0.4995 [0.4914, 0.5087]
+  ok    filler R=100 validator, packet: 0.5015 [0.4988, 0.5043]
+  ok    filler R=100 content_server, packet: 0.4997 [0.4973, 0.5022]
+  ok    filler R=100 combined, packet: 0.4984 [0.4912, 0.5054]
+  ok    filler R=300 network, packet: 0.5003 [0.4995, 0.5012]
+  ok    filler R=300 every_link, packet: 0.5003 [0.4994, 0.5012]
+  ok    filler R=300 first_relay, packet: 0.5022 [0.4988, 0.5053]
+  ok    filler R=300 second_relay, packet: 0.4969 [0.4924, 0.5014]
+  ok    filler R=300 validator, packet: 0.5009 [0.4990, 0.5028]
+  ok    filler R=300 content_server, packet: 0.4994 [0.4986, 0.5004]
+  ok    filler R=300 combined, packet: 0.5022 [0.4991, 0.5054]
+2. No party with one role tells which bundles hold a photo: UNDECIDED
+  ok    filler R=100 network, bundle: 0.5025 [0.4958, 0.5091]
+  open  filler R=100 every_link, bundle: 0.5019 [0.4925, 0.5105]
+  ok    filler R=100 first_relay, bundle: 0.4986 [0.4922, 0.5053]
+  ok    filler R=100 validator, bundle: 0.5003 [0.4934, 0.5074]
+  ok    filler R=300 network, bundle: 0.4992 [0.4956, 0.5032]
+  ok    filler R=300 every_link, bundle: 0.5003 [0.4944, 0.5064]
+  ok    filler R=300 first_relay, bundle: 0.4971 [0.4925, 0.5015]
+  ok    filler R=300 validator, bundle: 0.5000 [0.4960, 0.5038]
+3. One node with every role gets a very small signal: HOLDS
+  ok    filler R=100 combined, bundle: 0.5116 [0.5083, 0.5150]
+  ok    filler R=300 combined, bundle: 0.5050 [0.5021, 0.5077]
+4. Every attacker with a classifier passes the pass bar: UNDECIDED
+  open  filler R=100 network: 2.14% [0.00, 7.34], upper end 7.34%, limit 4.85%: undecided
+  open  filler R=100 every_link: 2.14% [0.00, 5.97], upper end 5.97%, limit 4.85%: undecided
+  open  filler R=100 first_relay: 2.82% [0.00, 7.88], upper end 7.88%, limit 4.85%: undecided
+  open  filler R=100 validator: 1.30% [0.00, 4.06], upper end 4.86%, limit 4.85%: undecided
+  open  filler R=100 combined: 2.40% [0.00, 7.27], upper end 7.27%, limit 4.85%: undecided
+  open  filler R=300 network: 0.00% [0.00, 0.00], upper end 1.84%, limit 1.62%: undecided
+  open  filler R=300 every_link: 0.00% [0.00, 0.00], upper end 1.84%, limit 1.62%: undecided
+  open  filler R=300 first_relay: 0.67% [0.00, 2.14], upper end 2.14%, limit 1.62%: undecided
+  open  filler R=300 validator: 0.36% [0.00, 1.23], upper end 1.84%, limit 1.62%: undecided
+  open  filler R=300 combined: 0.22% [0.00, 0.67], upper end 1.84%, limit 1.62%: undecided
+5. Over all devices, a classifier leaves every attacker near a plain guess: HOLDS
+  ok    filler R=100 network: 0.95% [0.64, 1.32], 0.97 times a guess
+  ok    filler R=100 every_link: 0.99% [0.74, 1.27], 1.02 times a guess
+  ok    filler R=100 first_relay: 1.12% [0.79, 1.53], 1.15 times a guess
+  ok    filler R=100 validator: 0.92% [0.66, 1.19], 0.94 times a guess
+  ok    filler R=100 combined: 1.22% [0.89, 1.59], 1.26 times a guess
+  ok    filler R=300 network: 0.34% [0.22, 0.52], 1.06 times a guess
+  ok    filler R=300 every_link: 0.25% [0.17, 0.35], 0.77 times a guess
+  ok    filler R=300 first_relay: 0.36% [0.17, 0.60], 1.10 times a guess
+  ok    filler R=300 validator: 0.28% [0.21, 0.38], 0.87 times a guess
+  ok    filler R=300 combined: 0.34% [0.19, 0.53], 1.04 times a guess
+6. The test finds every planted mistake: HOLDS
+  ok    plant_split network, packet: 0.9952 [0.9952, 0.9953], least 0.95
+  ok    plant_split every_link, packet: 0.9952 [0.9952, 0.9953], least 0.95
+  ok    plant_split first_relay, packet: 1.0000 [1.0000, 1.0000], least 0.95
+  ok    plant_split second_relay, packet: 1.0000 [1.0000, 1.0000], least 0.95
+  ok    plant_split validator, packet: 0.9953 [0.9952, 0.9954], least 0.95
+  ok    plant_split content_server, packet: 0.9952 [0.9951, 0.9953], least 0.95
+  ok    plant_split combined, packet: 1.0000 [1.0000, 1.0000], least 0.95
+  ok    plant_size network, packet: 0.5866 [0.5848, 0.5885], least 0.55
+  ok    plant_size every_link, packet: 0.5866 [0.5847, 0.5885], least 0.55
+  ok    plant_size first_relay, packet: 0.6378 [0.6343, 0.6414], least 0.55
+  ok    plant_size second_relay, packet: 0.6378 [0.6346, 0.6411], least 0.55
+  ok    plant_size validator, packet: 0.5832 [0.5809, 0.5856], least 0.55
+  ok    plant_size content_server, packet: 0.5847 [0.5831, 0.5863], least 0.55
+  ok    plant_size combined, packet: 0.6378 [0.6343, 0.6412], least 0.55
+  ok    plant_order network, packet: 0.8955 [0.8875, 0.9045], least 0.85
+  ok    plant_order every_link, packet: 0.8955 [0.8873, 0.9047], least 0.85
+  ok    plant_order first_relay, packet: 0.6362 [0.6315, 0.6412], least 0.60
+  ok    plant_order combined, packet: 0.6362 [0.6315, 0.6411], least 0.60
+  ok    plant_hold first_relay, packet: 0.6040 [0.5980, 0.6108], least 0.57
+  ok    plant_hold combined, packet: 0.6040 [0.5976, 0.6107], least 0.57
+  ok    plant_split network, bundle: 0.9938 [0.9931, 0.9945], least 0.90
+  ok    plant_split every_link, bundle: 0.9939 [0.9931, 0.9946], least 0.90
+  ok    plant_split validator, bundle: 0.9556 [0.9523, 0.9588], least 0.90
+7. Filler that size gives away fails the pass bar: UNDECIDED
+  ok    plant_split R=100 network: 20.89% [7.08, 37.18], upper end 37.18%, limit 4.85%: fail
+  ok    plant_split R=100 every_link: 20.89% [7.28, 37.83], upper end 37.83%, limit 4.85%: fail
+  ok    plant_split R=100 first_relay: 27.67% [18.10, 38.74], upper end 38.74%, limit 4.85%: fail
+  ok    plant_split R=100 validator: 31.57% [20.85, 43.33], upper end 43.33%, limit 4.85%: fail
+  ok    plant_split R=100 combined: 25.99% [15.93, 37.06], upper end 37.06%, limit 4.85%: fail
+  open  plant_size R=100 network: 12.26% [4.03, 22.30], upper end 22.30%, limit 4.85%: undecided
+  open  plant_size R=100 every_link: 9.19% [1.03, 19.70], upper end 19.70%, limit 4.85%: undecided
+  ok    plant_size R=100 validator: 11.23% [4.86, 18.59], upper end 18.59%, limit 4.85%: fail
+8. Order alone does no harm: UNDECIDED
+  ok    plant_order R=100 network, bundle: 0.5018 [0.4955, 0.5082]
+  open  plant_order R=100 every_link, bundle: 0.5056 [0.4967, 0.5140]
+  ok    plant_order R=100 first_relay, bundle: 0.4986 [0.4922, 0.5051]
+  ok    plant_order R=100 validator, bundle: 0.5003 [0.4936, 0.5071]
+  open  plant_order R=100 network: 2.14% [0.00, 7.17], upper end 7.17%, limit 4.85%: undecided
+  open  plant_order R=100 every_link: 3.44% [0.00, 9.34], upper end 9.34%, limit 4.85%: undecided
+  open  plant_order R=100 first_relay: 2.76% [0.00, 8.26], upper end 8.26%, limit 4.85%: undecided
+  open  plant_order R=100 validator: 1.30% [0.00, 3.89], upper end 4.86%, limit 4.85%: undecided
+  open  plant_order R=100 combined: 2.46% [0.00, 6.96], upper end 6.96%, limit 4.85%: undecided
+9. Ten seconds more at the first relay is enough to help it: HOLDS
+  ok    plant_hold first_relay, all records: 1.56% [1.23, 1.97], a guess is 0.97%
+  ok    plant_hold combined, all records: 1.59% [1.24, 2.01], a guess is 0.97%
+10. The hourly mark hides which bundles hold a photo: HOLDS
+  ok    every_link, bundle: with the mark 0.5019 [0.4925, 0.5105], without 0.5423 [0.5322, 0.5524]
+  ok    combined, bundle: with the mark 0.5116 [0.5083, 0.5150], without 0.5227 [0.5194, 0.5261]
+11. A little recognizable filler is already too much: UNDECIDED
+  open  known10 R=100 validator: 5.39% [0.64, 10.47], upper end 10.47%, limit 4.85%: undecided
+  ok    known50 R=100 observer: 23.31% [7.52, 40.06], upper end 40.06%, limit 4.85%: fail
+  ok    known50 R=100 every_link: 29.53% [13.96, 45.56], upper end 45.56%, limit 4.85%: fail
+  ok    known50 R=100 first_hop: 23.31% [7.68, 40.17], upper end 40.17%, limit 4.85%: fail
+  ok    known50 R=100 cred_processor: 23.31% [8.68, 40.09], upper end 40.09%, limit 4.85%: fail
+  ok    known50 R=100 gatekeeper: 24.05% [9.60, 39.99], upper end 39.99%, limit 4.85%: fail
+  ok    known50 R=100 combined: 22.94% [9.46, 39.16], upper end 39.16%, limit 4.85%: fail
+  ok    known50 R=100 content_server: 20.19% [7.84, 34.27], upper end 34.27%, limit 4.85%: fail
+  ok    known50 R=100 validator: 52.92% [37.39, 67.53], upper end 67.53%, limit 4.85%: fail
