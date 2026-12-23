@@ -190,3 +190,8 @@ These were not fixed by Sam.
 - **The limit applies to `off5_delay`** as the main case (item 3). R = 30 and 20% offline are separate items.
 - **The groups by missed bundles:** under 2%, 2% to 10%, over 10%.
 - **The observer of every link** runs in one cell only. It takes ten times as long as the others.
+
+
+## Addendum: approved, without a dry run
+
+Sam approved the predictions and the run numbers, and decided to skip the dry run, before any G2 run on evaluation seeds. The items and the rules of `judge_g2.py` stand as written.
