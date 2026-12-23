@@ -1,0 +1,73 @@
+{
+ "jobs": {
+  "G3_filler|R100": {
+   "hash": "806c38a9d69b45b6",
+   "runs": 1000
+  },
+  "G3_filler|R300": {
+   "hash": "3dc9ddc20f5c8fc2",
+   "runs": 400
+  },
+  "G3_filler_no_mark|R100": {
+   "hash": "30cef060cf998480",
+   "runs": 400
+  },
+  "G3_plant_split|R100": {
+   "hash": "932d531c850713ee",
+   "runs": 400
+  },
+  "G3_plant_size|R100": {
+   "hash": "027ecd9a9b7030e5",
+   "runs": 400
+  },
+  "G3_plant_order|R100": {
+   "hash": "ef979bfdf0e5abca",
+   "runs": 1000
+  },
+  "G3_plant_hold|R100": {
+   "hash": "83247ce048cb678c",
+   "runs": 400
+  },
+  "G3_known0|R100": {
+   "hash": "13d0216f4ddeb271",
+   "runs": 400
+  },
+  "G3_known10|R100": {
+   "hash": "8e1167c9dc5348ba",
+   "runs": 400
+  },
+  "G3_known50|R100": {
+   "hash": "50fb43a3b8304145",
+   "runs": 400
+  },
+  "G3_known100|R100": {
+   "hash": "d0ceb2f9ae08c735",
+   "runs": 400
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G3 full run",
+ "code_commit": "dcb874b1ab956eb4654c081ed0eb0fd7379f1beb",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 11.40603610277176,
+  "runs": 67.2993680079778
+ }
+}
