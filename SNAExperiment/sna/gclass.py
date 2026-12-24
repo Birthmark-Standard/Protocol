@@ -267,7 +267,8 @@ class Views:
             F, n = self._first(), self.n1
         elif party == "combined":
             F, n = self._first(), self.n1
-            extra = self._own_share(s["C"], s["arr_c"], ~s["filler"]) + self._own_two()
+            # as C it knows which credentials are real only where C can read the filler mark
+            extra = (self._own_share(s["C"], s["arr_c"], ~s["filler"]) if run.cfg.filler_linked else ()) + self._own_two()
         elif party == "second_relay":
             g = _group(self.n2, self.n1)                               # what came from the same first relay
             tick = np.floor((self.s3 - run.phase[self.n2]) / P.TICK_S)

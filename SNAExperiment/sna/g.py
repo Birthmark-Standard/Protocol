@@ -57,6 +57,9 @@ MODEL_N = dict(reg_lag=3, weights=20, filler=8)
 # The pass bar (GPLAN.md): one limit for every attacker, on the records of the top 1% of devices: this many times a plain
 # guess. Pass: the whole interval is below it. Fail: the whole interval is above it. Otherwise undecided: more runs.
 PASS_FACTOR = 5.0
+# The limit for records known to share a device (GPLAN.md), with the delay setting on: up to 50 of them name the device at most
+# 1 time in 10. The hourly default is reported without a limit.
+LINK_LIMIT = 0.10
 
 # --------------------------------------------------------------------------- the G defaults
 # The hourly mark: the second relays hold content, and C the verdict, to 35 minutes past the hour. The device writes in the
@@ -79,6 +82,7 @@ def schedule(minutes, submissions=20, whole=True):
     return kw
 
 
+UNLINKED = dict(filler_linked=False)
 DELAY = dict(delay_share=1.0, delay_every_s=12 * 3600.0)               # on the same clock: 35 minutes past the hour
 ALL_V = GS.F1_VANTAGES + ("every_link",)
 KS = (1, 2, 5, 10, 20, 50)
@@ -95,12 +99,15 @@ class Cell:
     decoys: bool = False                       # system decoys (103 identities)
     kw: dict = field(default_factory=dict)     # options on top of the arm and the population
     opts: dict = field(default_factory=dict)   # vantages, filler_known, Ks, window (s)
-    runs: int = RUNS
+    runs: int | dict = RUNS                    # per R where it is a dict
     note: str = ""
 
     @property
     def id(self):
         return f"{self.exp}_{self.name}"
+
+    def runs_at(self, R):
+        return self.runs[R] if isinstance(self.runs, dict) else self.runs
 
 
 G1_R = (10, 30, 100, 300)
@@ -108,7 +115,8 @@ _L = dict(vantages=("observer", "validator", "content_server"), Ks=KS)
 
 
 def _g2(name, days, note, **kw):
-    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_L, window=days * DAY), runs=100 if days == 1 else 30,
+    return Cell("G2", f"{name}_{days}d", (30, 100, 300), kw=kw, opts=dict(_L, window=days * DAY),
+                runs=100 if days == 1 else 30,
                 note=f"{note}, {days} day{'s' if days > 1 else ''}")
 
 
@@ -131,14 +139,14 @@ CELLS = (
         ("off5_delay", "offline 5%, delay setting on", dict(OFF5, **DELAY)),
         ("off20_delay", "offline 20%, delay setting on", dict(OFF20, **DELAY)))),
     # G3: the filler test. A classifier per party (gclass.py), on the design and with planted mistakes it has to find
-    Cell("G3", "filler", (100, 300), opts=dict(vantages=("observer", "validator"), classify=""), note="filler test, the locked design"),
-    Cell("G3", "filler_no_mark", (100,), kw=NO_MARK, opts=dict(vantages=("observer", "validator"), classify=""), runs=100,
+    Cell("G3", "filler", (100, 300), opts=dict(vantages=("observer", "validator"), classify=""), runs={100: 1000, 300: 400}, note="filler test, the locked design"),
+    Cell("G3", "filler_no_mark", (100,), kw=NO_MARK, opts=dict(vantages=("observer", "validator"), classify=""), runs=400,
          note="filler test, without the hourly mark"),
-    *(Cell("G3", f"plant_{k}", (100,), opts=dict(vantages=("observer", "validator"), classify=k), runs=50, note=f"filler test, planted mistake: {n}")
+    *(Cell("G3", f"plant_{k}", (100,), opts=dict(vantages=("observer", "validator"), classify=k), runs=1000 if k == "order" else 400, note=f"filler test, planted mistake: {n}")
       for k, n in (("split", "filler fully recognizable by size"), ("size", "filler sizes from the lower 90% of the range"),
                    ("order", "real packets first in every bundle"), ("hold", "the first relay holds filler 10 s longer"))),
     # G3: the match rate when a share of the filler is recognized
-    *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), note=f"{int(100 * q)}% of filler recognized")
+    *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), runs=400, note=f"{int(100 * q)}% of filler recognized")
       for q in (0.0, 0.1, 0.5, 1.0)),
     # G4: size, schedule and cost
     # the interval: 15, 30 and 60 minutes at R = 100 and 300. "bundle": only the bundles change, marks and batches stay
@@ -157,9 +165,23 @@ CELLS = (
            note=f"{3 * n} packets every 30 minutes, marks and batches hourly") for n in (10, 30)),
     *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(bundle_skip=q), opts=dict(vantages=("observer", "validator")),
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
+    # G5: unlinked filler. Filler packets do all that real ones do, but their hashes never match, so no record can form and
+    # nobody, C included, knows them. On G1's traffic and windows, so each cell pairs with the G1 cell without "unlinked"
+    Cell("G5", "unlinked_decoys", G1_R, kw=UNLINKED, decoys=True, runs=400, opts=dict(vantages=ALL_V), note="unlinked filler, with system decoys"),
+    Cell("G5", "unlinked", G1_R, kw=UNLINKED, runs={10: 400, 30: 400, 100: 1000, 300: 400}, opts=dict(vantages=ALL_V),
+         note="unlinked filler, no system decoys"),
+    Cell("G5", "unlinked_no_mark_decoys", (100,), kw=dict(UNLINKED, **NO_MARK), decoys=True, runs=100, opts=dict(vantages=ALL_V),
+         note="unlinked filler, without the hourly mark, with system decoys"),
+    Cell("G5", "unlinked_no_mark", G1_R, kw=dict(UNLINKED, **NO_MARK), runs=400, opts=dict(vantages=ALL_V),
+         note="unlinked filler, without the hourly mark, no system decoys"),
+    Cell("G5", "unlinked_filler_decoys", (100, 300), kw=UNLINKED, decoys=True, opts=dict(vantages=("observer", "validator"), classify=""),
+         runs={100: 400, 300: 100}, note="unlinked filler, the filler test, with system decoys"),
+    # G2, one more: the observer of every link on G2_off5_1d's design. Ten times the cost of the others, so at one R only
+    Cell("G2", "off5_every_link_1d", (100,), kw=OFF5, opts=dict(_L, vantages=("observer", "every_link"), window=DAY), runs=40,
+         note="offline 5% of the time, with the observer of every link, 1 day"),
 )
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -214,7 +236,8 @@ def model_config(cfg):
     """What the timing models are built under: the cell's holds, schedule and mechanism, no decoys, no filler (it changes
     no real packet's timing), phones always on (an outage changes when a bundle leaves, not what happens after), at a
     volume high enough for samples."""
-    kw = dict(decoy_rate=0.0, real_rate=max(cfg.real_rate, 0.2), measure_s=F.MODEL_HOURS * 3600, offline_share=0.0, bundle_skip=0.0)
+    kw = dict(decoy_rate=0.0, real_rate=max(cfg.real_rate, 0.2), measure_s=F.MODEL_HOURS * 3600, offline_share=0.0, bundle_skip=0.0,
+              filler_linked=True)
     if cfg.bundle_slots > 0:
         kw["bundle_fill"] = False
     if cfg.delay_share > 0:
@@ -278,7 +301,12 @@ def traffic_stats(run):
     lost = 0 if run.bundles is None else int(run.bundles["late"][:nr].sum())
     late = (dep[sub] - s["t0"][sub]) > cfg.bundle_s if cfg.bundle_slots > 0 else np.zeros(sub.size, bool)
     bc = lambda d, w=None: np.bincount(d, weights=w, minlength=nr)[:nr]                  # noqa: E731
-    return dict(hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
+    out = {}
+    if cfg.bundle_slots > 0 and cfg.offline_share > 0:                         # the share of its bundles each device missed
+        b = run.bundles
+        out["missed"] = 1.0 - (b["sent"].sum(1) / np.maximum((b["T"] < cfg.horizon_s).sum(1), 1))[:nr]
+    out["gk_checks"] = np.bincount(s["src"][s["src"] < nr], weights=np.isfinite(s["gk_send"][s["src"] < nr, 0]).astype(float), minlength=nr)[:nr]
+    return dict(out, hours=cfg.horizon_s / 3600, captures=bc(s["src"][own]) if run.bundles is None else run.bundles["captures"][:nr], packets=bc(ev["ext_src"][ext]),
                 bytes=bc(ev["ext_src"][ext], ev["size"][ext].astype(float)), checks=bc(s["src"][s["src"] < nr]),
                 records=bc(dev), publish_s=bc(dev, s["posted"][sub] - s["t0"][sub]), wait_s=bc(dev, dep[sub] - s["t0"][sub]),
                 queued=bc(dev, late.astype(float)), unpublished=int(scored.size - sub.size) + lost,
@@ -339,6 +367,43 @@ def select(exps=None, cells=None, Rs=None):
             if (not exps or c.exp in exps) and (not cells or c.id in cells) and (not Rs or R in Rs)]
 
 
+def need_gb(cid, R):
+    """Memory one run needs, in GB, a little on the high side: measured at 12 GB for 308 phones over 7 days of the locked bundle,
+    and in proportion to the phones and the days (less than in proportion to a bundle's packets)."""
+    cfg = config(cid, R)
+    phones = cfg.real_devices + cfg.decoy_sources
+    per_day = 48 * 20 if cfg.bundle_slots == 0 else DAY / cfg.bundle_s * cfg.bundle_slots
+    return 1.5 + (0.0 if cfg.filler_linked else 1.6 * phones / 308) + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
+
+
+def machine_gb():
+    """The machine's memory in GB; None where it cannot be read."""
+    try:
+        import os
+        if os.name == "nt":
+            import ctypes
+
+            class MS(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [
+                    (k, ctypes.c_ulonglong) for k in ("total", "avail", "tp", "ap", "tv", "av", "ext")]
+            m = MS()
+            m.dwLength = ctypes.sizeof(MS)
+            return m.total / 1e9 if ctypes.WinDLL("kernel32").GlobalMemoryStatusEx(ctypes.byref(m)) else None
+        return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9
+    except Exception:
+        return None
+
+
+def worker_groups(sel, workers, memory):
+    """[(workers, [(cell, R)])]: the cells that can run side by side, by how many workers fit in memory (GB), small cells first."""
+    out = {}
+    for x in sel:
+        n = workers if memory is None else max(1, min(workers, int(memory / need_gb(*x))))
+        n = n if n == workers else next(k for k in (12, 8, 5, 4, 3, 2, 1) if k <= n)          # few groups: less idle time at their ends
+        out.setdefault(n, []).append(x)
+    return sorted(out.items(), reverse=True)
+
+
 def job_hash(cid, R):
     c = REG[cid]
     return F._hash(dict(job="g", cell=[cid, R, config(cid, R).hash_dict(), c.opts], slots=SLOT, n=MODEL_N))
@@ -352,7 +417,7 @@ def _models_job(a):
     return f"{cid}|R{R:g}", time.time() - t
 
 
-def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True):
+def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True, memory=None):
     from . import runner as RN
     from . import stronger as ST
     out = Path(out)
@@ -372,7 +437,7 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
         key, h = f"{cid}|R{R:g}", job_hash(cid, R)
         if key in jobs and jobs[key]["hash"] != h:
             raise SystemExit(f"{out} holds runs of {key} made under other settings. Use a new folder.")
-        n_of[(cid, R)] = runs if runs is not None else REG[cid].runs
+        n_of[(cid, R)] = runs if runs is not None else REG[cid].runs_at(R)
         jobs[key] = dict(hash=h, runs=max(n_of[(cid, R)], jobs.get(key, {}).get("runs", 0)))
     info.update(seed_set=seed_set, quick_models=bool(quick_models))
     if dry:
@@ -391,9 +456,13 @@ def run(out, exps=None, cells=None, Rs=None, runs=None, workers="auto", label=No
         _models_job(a)
     t1 = time.time()
     done = {x: RN.done_runs(out, rec_name(*x)) for x in sel}
-    todo = [(str(out), cid, R, k) for k in range(max(n_of.values())) for cid, R in sel
-            if k < n_of[(cid, R)] and k not in done[(cid, R)]]
-    RN.execute(todo, work, out, workers, label="g")
+    gb = memory if memory is not None else 0.8 * total if (total := machine_gb()) else None
+    for nw, group in worker_groups([x for x in sel if set(range(n_of[x])) - done[x]], RN.resolve_workers(workers), gb):
+        todo = [(str(out), cid, R, k) for k in range(max(n_of[x] for x in group)) for cid, R in group
+                if k < n_of[(cid, R)] and k not in done[(cid, R)]]
+        if gb:
+            print(f"g: {len(group)} cells that need up to {max(need_gb(*x) for x in group):.1f} GB a run", flush=True)
+        RN.execute(todo, work, out, nw, label="g")
     info = json.loads(p.read_text())
     el = info.setdefault("elapsed_min", {})
     el["models"] = el.get("models", 0.0) + (t1 - t0) / 60
@@ -415,8 +484,17 @@ def verdict(lo, hi, clusters, guess):
     return ("pass" if hi < limit else "fail" if lo > limit else "undecided"), hi
 
 
+def link_verdict(lo, hi, devices):
+    """The limit for linked records, for one interval. devices: the devices scored, the real sample, as in verdict()."""
+    if devices <= 0 or not math.isfinite(hi):
+        return "no data", math.nan
+    hi = max(hi, 1.0 - 0.025 ** (1.0 / devices))
+    return ("pass" if hi < LINK_LIMIT else "fail" if lo > LINK_LIMIT else "undecided"), hi
+
+
 GROUPS = (("all", lambda r: np.ones(r.size, bool)), ("top 1%", lambda r: r > TOP1), ("top 5%", lambda r: r > TOP5),
           ("other 95%", lambda r: r <= TOP5))
+MISSED = (("missed under 2%", lambda m: m < 0.02), ("missed 2% to 10%", lambda m: (m >= 0.02) & (m <= 0.10)), ("missed over 10%", lambda m: m > 0.10))
 
 
 def _ratio(num, den, seed, B=2000):
@@ -458,18 +536,23 @@ def cell_rows(recs, cid, R):
             x = _ratio(*zip(*(r["filler"][p][level] for r in recs)), seed + [90 + ip, il])
             rows.append(dict(base, kind="filler", party=p, level=level, auc=x[0], auc_lo=x[1], auc_hi=x[2]))
     if "linked" in recs[0]:
+        missed = [r["traffic"].get("missed") for r in recs]
+        by = [(g, sel, rate) for g, sel in GROUPS] + ([(g, sel, missed) for g, sel in MISSED] if missed[0] is not None else [])
+        delay = config(cid, R).delay_share > 0
         for iv, v in enumerate(recs[0]["linked"]):
             for K in recs[0]["linked"][v]:
-                for ig, (g, sel) in enumerate(GROUPS):
-                    num, den = [], []
-                    for r, x in zip(recs, rate):
+                for ig, (g, sel, by_) in enumerate(by):
+                    num, den, dev = [], [], 0
+                    for r, x in zip(recs, by_):
                         _, _, d, h = r["linked"][v][K]
                         q = sel(x)[d]
                         num.append(h[q].sum())
                         den.append(q.sum())
+                        dev += np.unique(d[q]).size
                     x = _ratio(num, den, seed + [50 + iv, ig, K])
-                    rows.append(dict(base, kind="linked", vantage=v, K=K, group=g, decisions=int(sum(den)), caught=x[0],
-                                     caught_lo=x[1], caught_hi=x[2], guess=1.0 / n_id))
+                    word, top = link_verdict(x[1], x[2], dev) if delay else (None, x[2])
+                    rows.append(dict(base, kind="linked", vantage=v, K=K, group=g, decisions=int(sum(den)), devices=int(dev), caught=x[0],
+                                     caught_lo=x[1], caught_hi=x[2], guess=1.0 / n_id, verdict=word, bar_hi=top, limit=LINK_LIMIT if delay else None))
     for g, sel in GROUPS:
         m = [sel(x) for x in rate]
         t = lambda k: float(sum(r["traffic"][k][q].sum() for r, q in zip(recs, m)))      # noqa: E731, B023
@@ -480,6 +563,7 @@ def cell_rows(recs, cid, R):
         med, p95 = np.percentile(lat, [50, 95]) if lat.size else (math.nan, math.nan)
         if dh > 0:
             rows.append(dict(base, kind="cost", publish_median=float(med), publish_p95=float(p95), group=g, devices=int(sum(q.sum() for q in m)), captures_h=t("captures") / dh,
+                             gk_day=24 * t("gk_checks") / dh if "gk_checks" in recs[0]["traffic"] else math.nan,
                              mb_day=24 * t("bytes") / dh / 1e6, packets_day=24 * t("packets") / dh, checks_day=24 * t("checks") / dh,
                              publish_min=t("publish_s") / n / 60, wait_min=t("wait_s") / n / 60, queued=t("queued") / n))
     tr = [r["trace"] for r in recs if r.get("trace") is not None]
@@ -555,10 +639,10 @@ def render(rows, info):
             au = lambda r: "-" if r is None else f"{r['auc']:.3f} [{r['auc_lo']:.3f}, {r['auc_hi']:.3f}]"          # noqa: E731
             L += [f"| {P_LABEL[p]} | {au(A.get((p, 'packet')))} | {au(A.get((p, 'bundle')))} |" for p in dict.fromkeys(k[0] for k in A)]
             L.append("")
-        K = [r for r in X if r["kind"] == "linked" and r["group"] == "all"]
-        if K:
+        for g in dict.fromkeys(r["group"] for r in X if r["kind"] == "linked"):
+            K = [r for r in X if r["kind"] == "linked" and r["group"] == g]
             ks = sorted({r["K"] for r in K})
-            L += ["Records known to share a device:", "", "| Vantage | " + " | ".join(f"K = {k}" for k in ks) + " |", "|---" * (len(ks) + 1) + "|"]
+            L += [f"Records known to share a device. Devices: {g}." + (f" The limit is {_p(LINK_LIMIT)}." if K[0]["limit"] else ""), "", "| Vantage | " + " | ".join(f"K = {k}" for k in ks) + " |", "|---" * (len(ks) + 1) + "|"]
             for v in dict.fromkeys(r["vantage"] for r in K):
                 z = {r["K"]: r for r in K if r["vantage"] == v}
                 L.append(f"| {V_LABEL.get(v, v)} | " + " | ".join(_p(z[k]["caught"], z[k]["caught_lo"], z[k]["caught_hi"]) for k in ks) + " |")
@@ -576,7 +660,7 @@ def render(rows, info):
 
 def _list():
     L = ["| Cell | R | Runs | Note |", "|---|---|---|---|"]
-    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {c.runs} | {c.note} |" for c in CELLS]
+    L += [f"| `{c.id}` | {', '.join(f'{R:g}' for R in c.Rs)} | {', '.join(str(c.runs_at(R)) for R in c.Rs) if isinstance(c.runs, dict) else c.runs} | {c.note} |" for c in CELLS]
     L += [f"| not built | | | {k}: {v} |" for k, v in NOT_BUILT.items()]
     return "\n".join(L)
 
@@ -590,6 +674,8 @@ def main(argv=None):
     ap.add_argument("--R", type=float, nargs="+")
     ap.add_argument("--runs", type=int, default=None, help="runs per cell (default: the cell's own number)")
     ap.add_argument("--workers", default="auto")
+    ap.add_argument("--memory", type=float, default=None, help="GB the workers may use together (default: 80%% of the machine's); "
+                    "cells with large runs get fewer workers")
     ap.add_argument("--label", default=None)
     ap.add_argument("--dry", action="store_true", help="a dry run on model seeds, labelled as one")
     ap.add_argument("--quick-models", action="store_true", help="models on fewer model runs (smoke runs only)")
@@ -604,7 +690,7 @@ def main(argv=None):
         write_tables(a.out)
         return
     Rs = tuple(int(x) if float(x).is_integer() else x for x in a.R) if a.R else None
-    run(a.out, a.exp, a.cells, Rs, a.runs, a.workers, a.label, a.dry, a.quick_models, tables=not a.no_tables)
+    run(a.out, a.exp, a.cells, Rs, a.runs, a.workers, a.label, a.dry, a.quick_models, tables=not a.no_tables, memory=a.memory)
 
 
 if __name__ == "__main__":

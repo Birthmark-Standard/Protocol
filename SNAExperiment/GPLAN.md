@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. No evaluation seed has been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 and G4 have not been run.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -179,7 +179,7 @@ The score is the area under the ROC curve within a clock hour. 0.5 is a coin. 1.
 1. Filler and real packets draw their size from the same range with the same law.
 2. The packets of a bundle are shuffled, and all are built before the first one leaves. The time to build a real packet must not show.
 3. Relays, the validator and the content servers run the same code on both, with the same holds.
-4. Errors, retries and logs treat both alike until C's verdict.
+4. Errors, retries and logs treat both alike until C's verdict. Target from G3: under 3% of the filler recognizable to anyone. The design passes at 7% and fails at 10% (`RESULTS_G3.md`).
 5. The same test runs on captured traffic from the phone test.
 
 ## What the scratch tests showed
@@ -376,13 +376,39 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 |---|---|---|---|
 | G1 | Does the bundle hold for every vantage, with and without system decoys? | 10, 30, 100, 300 | Bundle, bundle without the hourly mark, F mechanism and no mechanism, in the mixed population and in W0. Each with system decoys and with none. All of F1's vantages. The bundle cells also have the observer that sees every link. Positive control: filler recognizable to all |
 | G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
-| G3 | Can any party tell filler from real packets? | 100 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
+| G3 | Can any party tell filler from real packets? | 100, and the locked design at 300 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
+
+| G5 | Does unlinked filler do as well as the filler that C can read? | 10, 30, 100, 300 | The locked bundle with unlinked filler, with system decoys. Beside it, without system decoys, and without the hourly mark. Every vantage. The filler test at R = 100 and 300. Each cell runs on G1's traffic, so it pairs with a G1 cell |
 
 G2 and G3 are the most likely to break the design.
 
 - **G2.** The scratch test shows that gaps identify a phone under the hourly batch. G2 repeats it in the full simulator, with the delay setting on and off, a compromised content server, and the offline pattern from the phone test.
 - **G3.** The whole mechanism rests on filler being unrecognizable.
+
+### G5: unlinked filler
+
+Asked for by Sam. A filler packet does everything that a real packet does, but the three packets of a filler submission carry hashes that do not match. The architecture joins a credential to its content only by that hash. So no filler can form a record.
+
+| Step | Filler now | Unlinked filler |
+|---|---|---|
+| Phone, both relays, validator | Same as real | Same as real |
+| C | Reads a "filler" mark and drops it after the verdict | Cannot tell it. Signs it and sends it to the three gatekeepers |
+| Gatekeepers and match boards | Never see it | Check and post it, as any other |
+| Content servers | No quorum, dropped after 30 minutes | No matching hash, dropped after 30 minutes |
+| Registry | No record | No record |
+
+System decoys stay as they are: their submissions are linked and do make records.
+
+**What cannot change.** What leaves the phones, what the validator sees, and which records publish when are the same, packet for packet. So the outside observer, the first hop, the validator and the content servers do as in G1.
+
+**What can change.**
+
+- **C learns nothing.** A compromised C no longer sees which submissions are real. The mark that says "filler" is gone, and with it the need to trust C with it.
+- **C's sends to the gatekeepers are constant.** The observer of every link used them to trace photos. At R = 10 that is the one leak G1 found.
+- **The gatekeepers carry the filler too.** Each phone adds 960 checks a day at each gatekeeper, in place of one per photo.
+
+The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. `PREDICTIONS_G5.md` is approved, without a dry run. Sam starts the full run after G2. It takes about 5 to 6 hours.
 
 ### Where the F questions go
 
@@ -421,7 +447,14 @@ Agreed with Sam. The pass bar is the limit, written down before a full run, that
 
 It applies to the mixed population at R = 100 and 300, with one record at a time. The tables print the verdict for every attacker. With few right picks, the interval from resampling runs is too short, so its upper end is never taken below the exact one for zero right picks.
 
-**Not covered.** Records known to share a device need a limit of their own. It is not set yet.
+### The limit for linked records
+
+Agreed with Sam. If an attacker knows that several photos come from one phone, its evidence adds up. This has its own limit.
+
+- **The score.** The attacker knows that K photos share a phone, and names one phone for all of them. The share of such guesses that are right, over all phones with at least K photos.
+- **The limit.** At most 1 in 10, for up to 50 linked photos, **with the delay setting on**. It holds for every attacker, for a day and for a week of watching.
+- **The hourly default** is reported without a limit. The delay setting is the protection for linked photos.
+- **Pass, fail and undecided** work as above, with the whole 95% interval.
 
 ## Build items
 
@@ -442,7 +475,7 @@ Every new option is off by default. With every option off, the code reproduces t
 
 The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that works out who uses the delay setting.
 
-**Memory.** The largest G2 cell (R = 300, 7 days) needed about 11 GB for one run and 45 seconds before the scoring was made leaner. It is to be measured again. In the G1 dry run no worker used more than 1.3 GB.
+**Memory.** The largest G2 cells (R = 300, 7 days) need 11 to 12 GB a run, and more with bundles every 15 minutes. `sna.g` estimates the need of every cell and lowers the number of workers so that they fit in 80% of the machine's memory (`--memory` sets another amount). In the G1 dry run no worker used more than 1.3 GB.
 
 `python -m sna.g list` prints every cell. The checks are in `tests/test_g.py`.
 
@@ -450,8 +483,8 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
-3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. Next, Sam starts the full run.
-4. **Predictions, dry run, full run**, one experiment at a time: G1, G3, G2, G4. No design change after the first predictions without a new set of predictions.
+3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2, G4. Sam set the limit for linked records. `PREDICTIONS_G2.md` is approved, without a dry run. Next, Sam starts the full run, about 5 hours. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
@@ -463,7 +496,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 
 | Decision | Recommendation |
 |---|---|
-| A limit for records known to share a device | Not covered by the pass bar. To be set before `PREDICTIONS_G2.md` |
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data |
+| The queue of very busy phones | Decide after G4. With the locked bundle the busiest 1% of phones wait 150 minutes on average over a whole day. 60 packets every 15 minutes (`G4_bundle15`) cut that to 85, for twice the data (`RESULTS_G1.md`, item 9) |

@@ -1,0 +1,73 @@
+{
+ "jobs": {
+  "G3_filler|R100": {
+   "hash": "806c38a9d69b45b6",
+   "runs": 40
+  },
+  "G3_filler|R300": {
+   "hash": "3dc9ddc20f5c8fc2",
+   "runs": 40
+  },
+  "G3_filler_no_mark|R100": {
+   "hash": "30cef060cf998480",
+   "runs": 40
+  },
+  "G3_plant_split|R100": {
+   "hash": "932d531c850713ee",
+   "runs": 40
+  },
+  "G3_plant_size|R100": {
+   "hash": "027ecd9a9b7030e5",
+   "runs": 40
+  },
+  "G3_plant_order|R100": {
+   "hash": "ef979bfdf0e5abca",
+   "runs": 40
+  },
+  "G3_plant_hold|R100": {
+   "hash": "83247ce048cb678c",
+   "runs": 40
+  },
+  "G3_known0|R100": {
+   "hash": "13d0216f4ddeb271",
+   "runs": 40
+  },
+  "G3_known10|R100": {
+   "hash": "8e1167c9dc5348ba",
+   "runs": 40
+  },
+  "G3_known50|R100": {
+   "hash": "50fb43a3b8304145",
+   "runs": 40
+  },
+  "G3_known100|R100": {
+   "hash": "d0ceb2f9ae08c735",
+   "runs": 40
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run of G3",
+ "code_commit": "602791d09ca7c0e20be629034260a7e2c3e1918f",
+ "seeds": {
+  "traffic": "2250000000 + 1000 R + run id (model seeds)",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 0.0010566075642903646,
+  "runs": 12.056477165222168
+ }
+}

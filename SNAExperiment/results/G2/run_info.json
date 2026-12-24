@@ -1,0 +1,225 @@
+{
+ "jobs": {
+  "G2_on_1d|R30": {
+   "hash": "1ec33cd1c3d04753",
+   "runs": 100
+  },
+  "G2_on_1d|R100": {
+   "hash": "3c56058b206227f6",
+   "runs": 100
+  },
+  "G2_on_1d|R300": {
+   "hash": "1a1de8ade4593168",
+   "runs": 100
+  },
+  "G2_off5_1d|R30": {
+   "hash": "ae6e69fef52c8f0f",
+   "runs": 100
+  },
+  "G2_off5_1d|R100": {
+   "hash": "9fdac48e45f3986f",
+   "runs": 100
+  },
+  "G2_off5_1d|R300": {
+   "hash": "56e7e5f0ef67cf7c",
+   "runs": 100
+  },
+  "G2_off20_1d|R30": {
+   "hash": "518dadd1a35d460b",
+   "runs": 100
+  },
+  "G2_off20_1d|R100": {
+   "hash": "e22fe432d51339cf",
+   "runs": 100
+  },
+  "G2_off20_1d|R300": {
+   "hash": "83dd6a053214d468",
+   "runs": 100
+  },
+  "G2_off5_all15_1d|R30": {
+   "hash": "d9f93edeb1f03108",
+   "runs": 100
+  },
+  "G2_off5_all15_1d|R100": {
+   "hash": "827080b13286b219",
+   "runs": 100
+  },
+  "G2_off5_all15_1d|R300": {
+   "hash": "b8e2821a64eb9fcb",
+   "runs": 100
+  },
+  "G2_off5_all30_1d|R30": {
+   "hash": "bc5859a27710f98f",
+   "runs": 100
+  },
+  "G2_off5_all30_1d|R100": {
+   "hash": "103a90a518939e90",
+   "runs": 100
+  },
+  "G2_off5_all30_1d|R300": {
+   "hash": "421c817f5d0bbc91",
+   "runs": 100
+  },
+  "G2_off5_no_mark_1d|R30": {
+   "hash": "c022ab7549ab4348",
+   "runs": 100
+  },
+  "G2_off5_no_mark_1d|R100": {
+   "hash": "a6218848bfe0b626",
+   "runs": 100
+  },
+  "G2_off5_no_mark_1d|R300": {
+   "hash": "f362cd58ac404b56",
+   "runs": 100
+  },
+  "G2_off5_delay_1d|R30": {
+   "hash": "0e378eec5585c1fc",
+   "runs": 100
+  },
+  "G2_off5_delay_1d|R100": {
+   "hash": "3491bc0e6b0ad5e8",
+   "runs": 100
+  },
+  "G2_off5_delay_1d|R300": {
+   "hash": "e6e5944ff0980e67",
+   "runs": 100
+  },
+  "G2_off20_delay_1d|R30": {
+   "hash": "0787a1b615b3a507",
+   "runs": 100
+  },
+  "G2_off20_delay_1d|R100": {
+   "hash": "e08f2d8201dd155e",
+   "runs": 100
+  },
+  "G2_off20_delay_1d|R300": {
+   "hash": "e1e9056cee0dbbe5",
+   "runs": 100
+  },
+  "G2_on_7d|R30": {
+   "hash": "da52a79a775a56a8",
+   "runs": 30
+  },
+  "G2_on_7d|R100": {
+   "hash": "da021e593838314b",
+   "runs": 30
+  },
+  "G2_on_7d|R300": {
+   "hash": "90c31ab84ca6ddf5",
+   "runs": 30
+  },
+  "G2_off5_7d|R30": {
+   "hash": "1da22adc3827bfe1",
+   "runs": 30
+  },
+  "G2_off5_7d|R100": {
+   "hash": "7182eac091fb7438",
+   "runs": 30
+  },
+  "G2_off5_7d|R300": {
+   "hash": "db3414d4b62056b0",
+   "runs": 30
+  },
+  "G2_off20_7d|R30": {
+   "hash": "0130c269244ff06a",
+   "runs": 30
+  },
+  "G2_off20_7d|R100": {
+   "hash": "b2b0a0594cbff618",
+   "runs": 30
+  },
+  "G2_off20_7d|R300": {
+   "hash": "df0475f7030ccbf9",
+   "runs": 30
+  },
+  "G2_off5_all15_7d|R30": {
+   "hash": "87429f763c6b0ae2",
+   "runs": 30
+  },
+  "G2_off5_all15_7d|R100": {
+   "hash": "b25e5d86a6e5c334",
+   "runs": 30
+  },
+  "G2_off5_all15_7d|R300": {
+   "hash": "7fe020cf2d9e811c",
+   "runs": 30
+  },
+  "G2_off5_all30_7d|R30": {
+   "hash": "2ead08712164a158",
+   "runs": 30
+  },
+  "G2_off5_all30_7d|R100": {
+   "hash": "5714e39fc4600a3b",
+   "runs": 30
+  },
+  "G2_off5_all30_7d|R300": {
+   "hash": "ef3e072182738404",
+   "runs": 30
+  },
+  "G2_off5_no_mark_7d|R30": {
+   "hash": "19f2e6e46c96d09f",
+   "runs": 30
+  },
+  "G2_off5_no_mark_7d|R100": {
+   "hash": "4b8784c716377215",
+   "runs": 30
+  },
+  "G2_off5_no_mark_7d|R300": {
+   "hash": "e0813e0061a35b83",
+   "runs": 30
+  },
+  "G2_off5_delay_7d|R30": {
+   "hash": "8ce1f1a1ef3536bb",
+   "runs": 30
+  },
+  "G2_off5_delay_7d|R100": {
+   "hash": "b0676b20cae34add",
+   "runs": 30
+  },
+  "G2_off5_delay_7d|R300": {
+   "hash": "26458295f4bc8696",
+   "runs": 30
+  },
+  "G2_off20_delay_7d|R30": {
+   "hash": "f27a6721422577bb",
+   "runs": 30
+  },
+  "G2_off20_delay_7d|R100": {
+   "hash": "08a9a616c1de83a6",
+   "runs": 30
+  },
+  "G2_off20_delay_7d|R300": {
+   "hash": "90099aa93092117f",
+   "runs": 30
+  },
+  "G2_off5_every_link_1d|R100": {
+   "hash": "8de32a8072ae3e60",
+   "runs": 40
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G2 full run",
+ "code_commit": "074600a653f0f658a5bf3f11d9ae7ec698e9771f",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 6.0974183241526285,
+  "runs": 154.98936343590418
+ }
+}

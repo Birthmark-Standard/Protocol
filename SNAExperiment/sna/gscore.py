@@ -420,7 +420,8 @@ class EveryLink:
 
     What it sees and uses: the times and both ends of every packet, which hop each packet is on (told to it; on the wire
     the first and second relays' packets look alike), C's exchange with the validator, C's sends to the gatekeepers, and
-    the registry frames that each content server sends first. Only real submissions reach the last two.
+    the registry frames that each content server sends first. Only real submissions reach the last two. With unlinked filler
+    (Config.filler_linked False) every submission reaches the gatekeepers, and only the registry frames count.
 
     What it does: for every bundle j it computes where a real submission in it would show up, node by node: at each relay a
     packet leaves with the hold lottery's chances over the packets that were in fact sent there. That gives the expected
@@ -601,6 +602,8 @@ class EveryLink:
             if rel:
                 x2 = wait(x2, k0, km)
             rg = np.stack([_conv(x2[:, x], three, wg) for x in range(N)], 1)
+            if blind:
+                rg[:] = 0.0
             ab = km[:, :, None] + np.arange(wg)[None, None, :]
             jj, xx, ll = np.nonzero((rg > 1e-6) & (ab >= 0) & (ab < A))
             Rg = sparse.csr_matrix((rg[jj, xx, ll], (jj, xx * A + ab[jj, xx, ll])), shape=(J, N * A))
@@ -624,6 +627,10 @@ class EveryLink:
             Rr = np.concatenate(parts, 1)
             Rr[Rr < 1e-6] = 0
             return sparse.hstack([Rg, sparse.csr_matrix(Rr)]).tocsr()
+        # unlinked filler: C sends every submission on, real or filler, so its sends carry no news. The registry frames do
+        blind = not cfg.filler_linked
+        if blind:
+            Ng = np.zeros_like(Ng)
         # a slice of the bundles at a time, so that memory does not grow with the run
         out = [rows(j0, min(j0 + 1024, J)) for j0 in range(0, J, 1024)]
         self.R = sparse.vstack(out).tocsr() if out else sparse.csr_matrix((0, N * A + N * Bn))

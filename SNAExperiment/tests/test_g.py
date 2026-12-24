@@ -1,4 +1,5 @@
 """Checks of the G series (GPLAN.md): the fixed bundle, the filler path, the release marks, the scorer and the registry."""
+import json
 import math
 
 import numpy as np
@@ -465,3 +466,183 @@ def test_judge_reads_every_item():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     assert v(Fake([(("bundle_mixed", 300, "validator", "top 1%"), 4.5)]))[2] == "UNDECIDED"
+
+
+def test_judge_g3_reads_every_item():
+    """judge_g3.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g3 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def auc(self, cell, R, party, level):
+            a = 0.5
+            if cell.startswith("plant_") and level == "packet":
+                a = J.FOUND[cell[6:]].get(party, 0.48) + 0.02
+            elif cell == "plant_split":
+                a = 0.96
+            elif party == "combined" and level == "bundle":
+                a = 0.53 if cell == "filler_no_mark" else 0.508
+            elif cell == "filler_no_mark":
+                a = 0.54
+            a = self.change.get((cell, R, party, level), a)
+            return dict(auc=a, auc_lo=a - 0.003, auc_hi=a + 0.003)
+
+        def rate(self, cell, R, v, group="all"):
+            p = v.replace("filler_", "")
+            k = {"known50": 20.0, "plant_hold": 1.4}.get(cell, 1.0)
+            if p in J.BREAKS.get(cell[6:], ()) or (cell, v) == ("known10", "validator"):
+                k = 20.0
+            k = self.change.get((cell, R, v, group), k)
+            g = {100: 1 / 103, 300: 1 / 308}[R]
+            word = "fail" if 0.8 * k > 5 else "pass" if 1.2 * k < 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.8 * k * g, caught_hi=1.2 * k * g, guess=g, verdict=word, bar_hi=1.2 * k * g, limit=5 * g)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 12)}
+    broken = {1: (("filler", 300, "second_relay", "packet"), 0.52), 2: (("filler", 100, "validator", "bundle"), 0.52),
+              3: (("filler", 300, "combined", "bundle"), 0.53), 4: (("filler", 300, "filler_validator", "top 1%"), 9.0),
+              5: (("filler", 100, "filler_network", "all"), 1.6), 6: (("plant_size", 100, "content_server", "packet"), 0.54),
+              7: (("plant_size", 100, "filler_validator", "top 1%"), 2.0), 8: (("plant_order", 100, "network", "bundle"), 0.53),
+              9: (("plant_hold", 100, "filler_first_relay", "all"), 1.1), 10: (("filler_no_mark", 100, "every_link", "bundle"), 0.502),
+              11: (("known10", 100, "validator", "top 1%"), 2.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    for n, x in {2: (("filler", 300, "first_relay", "bundle"), 0.508), 4: (("filler", 100, "filler_network", "top 1%"), 4.5)}.items():
+        assert v(Fake([x]))[n] == "UNDECIDED"
+
+
+def test_linked_limit_and_groups(tmp_path):
+    """The limit for linked records: 1 in 10, with the delay setting on only; and the groups by missed bundles."""
+    assert G.link_verdict(0.0, 0.0, 20)[0] == "undecided"                 # no right guess on 20 devices proves little
+    assert G.link_verdict(0.0, 0.0, 200)[0] == "pass" and G.link_verdict(0.02, 0.05, 500)[0] == "pass"
+    assert G.link_verdict(0.08, 0.12, 500)[0] == "undecided" and G.link_verdict(0.12, 0.2, 500)[0] == "fail"
+    assert G.link_verdict(math.nan, math.nan, 0)[0] == "no data"
+    out = tmp_path / "g"
+    G.run(out, cells=["G2_off5_1d", "G2_off5_delay_1d"], Rs=(30,), runs=2, workers=2, dry=True, quick_models=True)
+    rows = [r for r in json.loads((out / "tables" / "g.json").read_text()) if r["kind"] == "linked"]
+    on = [r for r in rows if "delay" in r["cell"]]
+    assert on and all(r["limit"] == 0.10 and r["verdict"] for r in on) and all(r["verdict"] is None for r in rows if r not in on)
+    one = {r["group"]: r["devices"] for r in on if r["vantage"] == "observer" and r["K"] == 1}
+    assert one["all"] == sum(n for g, n in one.items() if g.startswith("missed")) == one["top 5%"] + one["other 95%"]
+    assert "The limit is 10.00%" in (out / "tables" / "g.md").read_text()
+
+
+def test_unlinked_filler():
+    """Unlinked filler does all that real packets do and makes no record; what leaves the phones, and what publishes when, is
+    as in the design with linked filler."""
+    for kw in ({}, dict(decoy_rate=10 / D)):
+        a = S.simulate(_cfg(R=30).with_(**kw), 5)
+        b = S.simulate(_cfg(R=30, filler_linked=False).with_(**kw), 5)
+        s, u = a.subs, b.subs
+        f = u["filler"]
+        assert np.array_equal(s["posted"], u["posted"], equal_nan=True) and not np.isfinite(u["posted"][f]).any()
+        assert np.array_equal(a.events["t_send"][a.events["src"] == S.EXT], b.events["t_send"][b.events["src"] == S.EXT])
+        assert np.isfinite(u["gk_send"]).all() and np.isfinite(u["posts"]).all()      # all of it reaches the gatekeepers' boards
+        assert not np.isfinite(s["gk_send"][f]).any()                                 # and in the design none of it does
+        assert not u["ok_f"][f].any() and not u["ok_i"][f].any()                      # the content servers drop it
+        w = u["gk_send"].mean(1) - np.maximum(u["cv2_a"], u["release"])
+        assert abs(w[f].mean() - w[~f].mean()) < 6                                    # C treats both alike
+
+
+def test_unlinked_filler_blinds_c(small):
+    """C's sends tell the observer of every link nothing any more, and one node with every role learns nothing as C."""
+    cfg, m, lag = small["bundle"]
+    c = cfg.with_(decoy_rate=0.0, measure_s=6 * 3600.0, filler_linked=False)
+    run = S.simulate(c, 44)
+    el = GS.EveryLink(run, GS.Evidence(run), lag)
+    el.fit()
+    size = np.asarray(el.R.sum(1)).ravel()[(el.t > 3000) & (el.t < c.horizon_s - 9000)]
+    assert 1.0 < np.median(size) <= 2.01                                  # two registry frames, no gatekeeper packets
+    v = GC.Views(run, lag)
+    linked = GC.Views(S.simulate(c.with_(filler_linked=True), 44), lag)
+    assert len(v.units("combined")["extra"]) == 2 and len(linked.units("combined")["extra"]) == 4
+    assert G.config("G5_unlinked_decoys", 100) == G.config("G1_bundle_mixed_decoys", 100).with_(filler_linked=False)
+    assert G.model_config(G.config("G5_unlinked", 30)) == G.model_config(G.config("G1_bundle_mixed", 30))
+
+
+def test_large_runs_get_fewer_workers():
+    sel = G.select(["G1", "G2", "G3"])
+    assert G.worker_groups(sel, 20, None) == [(20, sel)]
+    by = {x: n for n, group in G.worker_groups(sel, 20, 54.0) for x in group}
+    assert set(by) == set(sel) and all(n * G.need_gb(*x) <= 54.0 or n == 1 for x, n in by.items())
+    assert by[("G1_bundle_mixed", 100)] == 20 and by[("G2_off5_7d", 300)] <= 5 and by[("G2_off5_all15_7d", 300)] <= 3
+    assert G.need_gb("G2_off5_7d", 300) >= 12 and G.need_gb("G2_off5_7d", 100) >= 4.2
+    assert G.machine_gb() > 1
+
+
+def test_judge_g2_reads_every_item():
+    """judge_g2.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g2 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, K, group="all"):
+            g = {30: 1 / 31, 100: 1 / 103, 300: 1 / 308}[R]
+            if cell.startswith("on"):
+                x = g
+            elif "delay" in cell:
+                x = {"missed under 2%": 0.002, "missed over 10%": 0.2}.get(group, 0.04)
+            elif group != "all":
+                x = 0.02 if "under" in group else 0.9
+            elif "no_mark" in cell or "all" in cell:
+                x = 0.9
+            else:
+                x = {30: 0.6, 100: 0.4, 300: 0.25}[R] * (1.0 if v in J.KNOW else 0.5)
+            x = self.change.get((cell, R, v, K, group), x)
+            word = "pass" if 1.1 * x < 0.1 else "fail" if 0.9 * x > 0.1 else "undecided"
+            return dict(caught=x, caught_lo=0.9 * x, caught_hi=1.1 * x, bar_hi=1.1 * x, guess=g, verdict=word)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 13)}
+    ob = "observer_informed"
+    broken = {1: (("on_7d", 300, "validator", 50, "all"), 0.01), 3: (("off5_delay_7d", 100, "content_server", 5, "all"), 0.2),
+              4: (("off5_delay_1d", 30, "observer", 50, "all"), 0.2), 5: (("off20_delay_7d", 300, "validator", 1, "all"), 0.2),
+              6: (("off20_7d", 300, "validator_informed", 50, "all"), 0.04), 7: (("off5_1d", 300, "observer", 50, "all"), 0.25),
+              8: (("off5_1d", 30, ob, 20, "all"), 0.4), 9: (("off5_all30_7d", 300, ob, 20, "all"), 0.25),
+              10: (("off5_no_mark_1d", 100, "content_server", 20, "all"), 0.2), 11: (("off5_7d", 100, ob, 50, "missed over 10%"), 0.4),
+              12: (("off5_every_link_1d", 100, "every_link", 50, "all"), 0.8)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("off5_delay_7d", 100, "observer", 50, "all"), 0.095)]))[3] == "UNDECIDED"
+
+
+def test_judge_g5_reads_every_item():
+    """judge_g5.py on made-up tables: everything holds, then one broken number breaks its item and no other."""
+    import judge_g5 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, group="all"):
+            g = 1 / ({10: 10, 30: 31, 100: 103, 300: 308}[R] + (103 if cell.endswith("decoys") else 0))
+            k = 3.0 if "no_mark" in cell and v == "content_server" else 1.5 if (cell, R, v) == ("G1_bundle_mixed", 10, "every_link") else 1.0
+            k = self.change.get((cell, R, v, group), k)
+            word = "pass" if 1.1 * k < 5 else "fail" if 0.9 * k > 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.9 * k * g, caught_hi=1.1 * k * g, bar_hi=1.1 * k * g, limit=5 * g, guess=g, verdict=word)
+
+        def auc(self, cell, R, party, level):
+            a = 0.509 if cell == "G3_filler" else 0.503
+            a = self.change.get((cell, R, party, level), a)
+            return dict(auc=a, auc_lo=a - 0.002, auc_hi=a + 0.002)
+
+        def cost(self, cell, R):
+            return dict(gk_day=self.change.get(("gk", cell, R), 960.0), captures_h=3.0)
+
+        def run(self, cell, R):
+            return dict(records=self.change.get(("records", cell, R), 1000), unpublished=0)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 10)}
+    broken = {1: (("G5_unlinked", 100, "validator", "all"), 1.2), 2: (("records", "G5_unlinked_decoys", 30), 999),
+              3: (("G5_unlinked_decoys", 300, "gatekeeper", "top 1%"), 9.0), 4: (("G5_unlinked", 30, "every_link", "all"), 1.6),
+              5: (("G5_unlinked", 10, "every_link", "all"), 1.4), 6: (("G5_unlinked_filler_decoys", 300, "validator", "bundle"), 0.52),
+              7: (("G5_unlinked_filler_decoys", 100, "combined", "bundle"), 0.508), 8: (("G5_unlinked_no_mark", 30, "content_server", "all"), 1.1),
+              9: (("gk", "G5_unlinked", 10), 72.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("G5_unlinked", 100, "combined", "top 1%"), 4.8)]))[3] == "UNDECIDED"

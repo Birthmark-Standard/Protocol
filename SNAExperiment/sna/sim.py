@@ -580,7 +580,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
     order = r.permuted(np.tile(np.arange(3), (S, 1)), axis=1)      # order[:, i]: the i-th leg to leave
     tick = np.empty((S, 3))
     t_draw = cv2_a if mark is None else np.maximum(cv2_a, mark)     # C holds the submission to its mark after the verdict
-    go = None if filler is None else ~filler                         # C drops filler after the verdict: no fan-out
+    linked = filler is not None and cfg.filler_linked
+    go = ~filler if linked else None                                 # C drops filler after the verdict: no fan-out (not where
+                                                                     # filler is unlinked: C cannot tell it, and sends it on)
     for i in range(3):
         # a draw that succeeded sits exactly on a tick; the offset keeps the next draw off that tick
         t_draw = LT.hold(r, t_draw + (1e-6 if i else 0.0), w.phase[C], cfg.fanout_mean)
@@ -611,7 +613,7 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
             # every ready posting departs at the next boundary
             rel_gk = ph + P.BUNDLE_S * np.ceil((rel_gk - ph) / P.BUNDLE_S)
         posts[:, j] = rel_gk + _proc(r, S)
-    if filler is not None:                         # no posting, so the content servers see no quorum and drop it at the timeout
+    if linked:                                     # no posting, so the content servers see no quorum and drop it at the timeout
         for x in (gk_send, gk_arr, gk_rel, posts):
             x[filler] = np.inf
     quorum = np.sort(posts, axis=1)[:, 1]          # second of three boards
@@ -627,6 +629,8 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         ok = np.isfinite(quorum) & (det - arr <= cfg.quorum_timeout_s)
         if cfg.board_window_s > 0:               # the boards no longer hold the postings when F or I checks
             ok &= det - quorum <= cfg.board_window_s
+        if filler is not None and not linked:    # unlinked filler: the content matches no posted hash, so it times out
+            ok &= ~filler
         if mk["drop"] is not None:               # a dropped packet never confirms
             ok &= ~mk["drop"]
         hit = (node == cfg.mark_node) if cfg.mark_actor == "destination" else np.zeros(S, bool)

@@ -165,6 +165,9 @@ class Config:
     bundle_s: float = 1800.0           # the bundle's interval; each identity has its own random start offset within it
     bundle_fill: bool = True           # False: the empty places stay empty (the timing models, and the no-filler arm)
     bundle_skip: float = 0.0           # share of all-filler bundles that are not sent
+    filler_linked: bool = True         # False: the three packets of a filler submission carry hashes that do not match. Nobody
+                                       #   marks or knows filler: C sends it on to the gatekeepers, they post it, and the
+                                       #   content servers never see a quorum for its content, so it makes no record
     offline_share: float = 0.0         # mean share of time an identity is offline (its own share: exponential, at most 0.9)
     offline_mean_s: float = 7200.0     # mean length of an outage; captures wait for the first bundle after it
     release_every_s: float = 0.0       # > 0: the second relays hold content packets, and C holds after the verdict, to a mark
@@ -258,5 +261,5 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "addr_stay", "rule1", "rule1_skip", "partial_ratio", "post_phase_zero", "rule1_rate",
               "rule1_skip_window", "partial_count", "partial_random", "partial_drop", "diurnal_amp", "filler_workload",
               "batch_min_wait_s", "clock_random_start",
-              "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "offline_share", "offline_mean_s", "release_every_s",
+              "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "filler_linked", "offline_share", "offline_mean_s", "release_every_s",
               "release_phase_s", "release_lead_s", "delay_share", "delay_every_s")
