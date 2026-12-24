@@ -416,6 +416,7 @@ In the table, `results/C*/` means `archive/results/C1/` and `archive/results/C2/
 | `archive/RESULTS_C1.md` to `archive/RESULTS_C6.md`, `archive/RESULTS_E1.md` to `archive/RESULTS_E5.md` | every finding; the E files also give the cause of each miss |
 | `archive/PREDICTIONS_C1.md` to `archive/PREDICTIONS_C6.md` | the predictions, written and committed before the run; each of C3 to C6 lists its changes before the run |
 | `archive/PREDICTIONS_E1.md` to `archive/PREDICTIONS_E5.md` | the predictions of E1 to E5, from their dry runs |
+| `RESULTS_G6.md`, `results/G6/` | the results and the full run of G6: how to offer the 24-hour delay |
 | `RESULTS_G2.md`, `RESULTS_G5.md` | the results of G2 (linked photos and the delay setting) and G5 (unlinked filler) |
 | `results/G2/`, `results/G5/` | the full runs of G2 and G5: tables, `run_info.json`, `run_log.txt` and the output of the judge |
 | `results/G2_checks/`, `results/G5_checks/` | the output of `check_g2.py` and `check_g5.py` |
