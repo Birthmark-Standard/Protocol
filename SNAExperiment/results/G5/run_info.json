@@ -1,0 +1,89 @@
+{
+ "jobs": {
+  "G5_unlinked_decoys|R10": {
+   "hash": "53807311e9ffaebe",
+   "runs": 400
+  },
+  "G5_unlinked_decoys|R30": {
+   "hash": "e9513a0c67e64d76",
+   "runs": 400
+  },
+  "G5_unlinked_decoys|R100": {
+   "hash": "edcfdd9c8e4b7b0f",
+   "runs": 400
+  },
+  "G5_unlinked_decoys|R300": {
+   "hash": "fdcb92a351a6ccb2",
+   "runs": 400
+  },
+  "G5_unlinked|R10": {
+   "hash": "1e305f2e7cf11b42",
+   "runs": 400
+  },
+  "G5_unlinked|R30": {
+   "hash": "64a3c145a87007c5",
+   "runs": 400
+  },
+  "G5_unlinked|R100": {
+   "hash": "9bfe02491111f773",
+   "runs": 1000
+  },
+  "G5_unlinked|R300": {
+   "hash": "34e13042e8f0fd08",
+   "runs": 400
+  },
+  "G5_unlinked_no_mark_decoys|R100": {
+   "hash": "8fa14be7dc317679",
+   "runs": 100
+  },
+  "G5_unlinked_no_mark|R10": {
+   "hash": "4073b98f4b4e28d3",
+   "runs": 400
+  },
+  "G5_unlinked_no_mark|R30": {
+   "hash": "bfd8ad037be59149",
+   "runs": 400
+  },
+  "G5_unlinked_no_mark|R100": {
+   "hash": "9801f3155704d314",
+   "runs": 400
+  },
+  "G5_unlinked_no_mark|R300": {
+   "hash": "484a9595c17737db",
+   "runs": 400
+  },
+  "G5_unlinked_filler_decoys|R100": {
+   "hash": "dfebeaed189d9fa1",
+   "runs": 400
+  },
+  "G5_unlinked_filler_decoys|R300": {
+   "hash": "c17c1bfe7dff07fa",
+   "runs": 100
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G5 full run",
+ "code_commit": "d0f97d607042c8464f9791ba0e9debf1203131f4",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 7.690929309527079,
+  "runs": 189.1636690735817
+ }
+}
