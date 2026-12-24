@@ -696,3 +696,30 @@ def test_judge_g6_reads_every_item():
     for n, x in broken.items():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+
+
+def test_judge_g4_reads_every_item():
+    import judge_g4 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, group="all"):
+            g = {100: 1 / 103, 300: 1 / 308}[R]
+            k = self.change.get((cell, R, v, group), 3.0 if "skip" in cell else 1.0)
+            word = "pass" if 1.1 * k < 5 else "fail" if 0.9 * k > 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.9 * k * g, caught_hi=1.1 * k * g, bar_hi=1.1 * k * g, limit=5 * g, guess=g, verdict=word)
+
+        def cost(self, cell, R, group="all"):
+            m = sum(J.MINUTES.get(cell, (80, 90))) / 2 + (30 if group != "all" and cell == "bundle30" else 0)
+            return dict(publish_min=self.change.get((cell, R, group), m), mb_day=self.change.get(("mb", cell, R), J.DATA.get(cell, 1.0)), gk_day=960.0)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 8)}
+    broken = {1: (("all15", 300, "combined", "top 1%"), 9.0), 2: (("bundle60", 100, "validator", "all"), 1.6), 3: (("bundle60", 300, "all"), 120.0),
+              4: (("all30", 300, "all"), 75.5), 5: (("mb", "p90", 100), 1.0), 6: (("bundle30", 100, "top 1%"), 90.0),
+              7: (("skip50", 100, "observer_informed", "all"), 1.05)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("all15", 100, "observer", "top 1%"), 4.8)]))[1] == "UNDECIDED"
