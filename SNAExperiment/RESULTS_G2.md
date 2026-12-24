@@ -131,3 +131,19 @@ A compromised content server, 50 linked photos, a week of watching:
 
 - `results/G2/`: tables, `run_info.json`, `run_log.txt`, `versions_before_run.txt` and the output of `judge_g2.py`. The raw files are on Sam's machine.
 - `results/G2_checks/marks.txt`: the output of `check_g2.py`.
+
+
+## Addendum: the 24-hour step needs one setting for all
+
+This section was appended after the results above were written. It corrects the proposal in "The fix: 24-hour marks".
+
+That test had every phone on 24-hour marks. The proposal was different: 12 hours for most phones, and 24 for those that miss many bundles. An attacker that follows the phones sees who misses bundles, so it can work out who is on 24 hours. Those phones then hide only among each other.
+
+A scratch sample of both ways shows the effect. 50 linked photos, a week of watching, phones offline 5% of the time, 40 runs per cell. The rates are for the phones that missed over 10% of their bundles.
+
+| Phones | 12 hours for all (G2) | 24 hours only for these phones | 24 hours for all |
+|---|---|---|---|
+| 31 | 20.4% [16.4, 25.1] | 24.7% [20.8, 28.8] | 12.2% [9.5, 15.1] |
+| 103 | 10.9% [9.1, 12.6] | 8.0% [6.4, 9.7] | 4.9% [3.6, 6.2] |
+
+So the 24-hour step protects these phones only when everyone who uses the delay setting has it. G6 tests both ways in full (`PREDICTIONS_G6.md`).

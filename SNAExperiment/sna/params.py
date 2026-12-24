@@ -177,6 +177,8 @@ class Config:
     release_lead_s: float = 1800.0     # see release_every_s
     delay_share: float = 0.0           # share of identities with the delay setting on: their marks are delay_every_s apart
     delay_every_s: float = 12 * 3600.0 # see delay_share
+    delay_long_miss: float = -1.0      # >= 0: with the setting on, identities that miss more than this share of their bundles
+                                       #   have marks twice delay_every_s apart
 
     @property
     def bundle_wait_s(self) -> float:
@@ -187,7 +189,7 @@ class Config:
     @property
     def release_wait_s(self) -> float:
         """The longest wait for a release mark."""
-        every = max(self.release_every_s, self.delay_every_s if self.delay_share > 0 else 0.0)
+        every = max(self.release_every_s, self.delay_every_s * (2 if self.delay_long_miss >= 0 else 1) if self.delay_share > 0 else 0.0)
         return every + self.release_lead_s if every > 0 else 0.0
 
     @property
@@ -262,4 +264,4 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "rule1_skip_window", "partial_count", "partial_random", "partial_drop", "diurnal_amp", "filler_workload",
               "batch_min_wait_s", "clock_random_start",
               "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "filler_linked", "offline_share", "offline_mean_s", "release_every_s",
-              "release_phase_s", "release_lead_s", "delay_share", "delay_every_s")
+              "release_phase_s", "release_lead_s", "delay_share", "delay_every_s", "delay_long_miss")

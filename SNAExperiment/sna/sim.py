@@ -116,7 +116,7 @@ class World:
         # packets under partial_drop "later"
         self.rng_pfwd = np.random.default_rng(ss.spawn(1)[0])
         self.partial_fwd = None
-        self.bundles, self.delayed = {}, {}
+        self.bundles, self.delayed, self.long = {}, {}, {}
         # the clock time of time zero (s after 00:00): a whole hour drawn per run under clock_random_start, else 0
         self.clock0 = 3600.0 * int(np.random.default_rng([int(seed), 0xC10C]).integers(0, 24)) if cfg.clock_random_start else 0.0
         if cfg.post_phase_zero:                  # batches on the clock's hours (time zero is 00:00); the draw is still taken
@@ -497,6 +497,11 @@ def _release_marks(w, dep, src, n_src, decoy):
         on = rg.random(max(n_src, 1)) < cfg.delay_share
         w.delayed[bool(decoy)] = on
         every = np.where(on[src], float(cfg.delay_every_s), every)
+        if cfg.delay_long_miss >= 0 and bool(decoy) in w.bundles:
+            b = w.bundles[bool(decoy)]
+            missed = 1.0 - b["sent"].sum(1) / np.maximum((b["T"] < cfg.horizon_s).sum(1), 1)
+            w.long[bool(decoy)] = far = on[:missed.size] & (missed > cfg.delay_long_miss)
+            every = np.where(far[src], 2.0 * cfg.delay_every_s, every)
     e = np.where(every > 0, every, 1.0)
     mark = cfg.release_phase_s + e * np.ceil((dep + cfg.release_lead_s - cfg.release_phase_s) / e)
     return np.where(every > 0, mark, -np.inf)
@@ -1063,7 +1068,8 @@ def _register(w, subs, lo, hi, split, gen):
 def _bundle_table(w):
     """Every identity's bundles, real devices then decoy identities: ids, and per identity and bundle the time T, whether
     it was sent, and the captures in it (real); captures, waiting and late: per identity, all captures, those not sent by the
-    horizon, and those of the scored window among them; delayed: the identities with the delay setting on. None without the bundle."""
+    horizon, and those of the scored window among them; delayed: the identities with the delay setting on;
+    long: those of them whose marks are twice as far apart (delay_long_miss). None without the bundle."""
     if not w.bundles:
         return None
     r, d = w.bundles[False], w.bundles[True]
@@ -1074,6 +1080,8 @@ def _bundle_table(w):
     if w.delayed:
         out["delayed"] = np.r_[w.delayed.get(False, np.zeros(0, bool))[:r["T"].shape[0]],
                                w.delayed.get(True, np.zeros(0, bool))[:d["T"].shape[0]]]
+    if w.long:
+        out["long"] = np.r_[w.long.get(False, np.zeros(0, bool))[:r["T"].shape[0]], w.long.get(True, np.zeros(0, bool))[:d["T"].shape[0]]]
     return out
 
 

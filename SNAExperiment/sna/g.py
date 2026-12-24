@@ -25,6 +25,7 @@ MODEL_SEED0 onward. Dry runs: DRY_SEED0 + 1000 R + run id. None is used by any C
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -148,22 +149,22 @@ CELLS = (
     # G3: the match rate when a share of the filler is recognized
     *(Cell("G3", f"known{int(100 * q)}", (100,), opts=dict(vantages=ALL_V, filler_known=q), runs=400, note=f"{int(100 * q)}% of filler recognized")
       for q in (0.0, 0.1, 0.5, 1.0)),
-    # G4: size, schedule and cost
+    # G4: size, schedule and cost. The locked design has unlinked filler since G5, so these cells have it
     # the interval: 15, 30 and 60 minutes at R = 100 and 300. "bundle": only the bundles change, marks and batches stay
     # hourly. "all": the marks and batches follow. At 60 minutes the two are the same
-    *(Cell("G4", f"bundle{m}", (100, 300), kw=schedule(m, whole=False), opts=dict(vantages=ALL_V),
+    *(Cell("G4", f"bundle{m}", (100, 300), kw=dict(UNLINKED, **schedule(m, whole=False)), opts=dict(vantages=ALL_V),
            note=f"60 packets every {m} minutes, marks and batches hourly") for m in (15, 30, 60)),
-    *(Cell("G4", f"all{m}", (100, 300), kw=schedule(m), opts=dict(vantages=ALL_V),
+    *(Cell("G4", f"all{m}", (100, 300), kw=dict(UNLINKED, **schedule(m)), opts=dict(vantages=ALL_V),
            note=f"60 packets every {m} minutes, marks and batches every {m} minutes") for m in (15, 30)),
     # the same 40 places an hour at every interval, so the same data as the locked bundle
-    Cell("G4", "all15_p30", (100, 300), kw=schedule(15, 10), opts=dict(vantages=ALL_V),
+    Cell("G4", "all15_p30", (100, 300), kw=dict(UNLINKED, **schedule(15, 10)), opts=dict(vantages=ALL_V),
          note="30 packets every 15 minutes, marks and batches every 15 minutes"),
-    Cell("G4", "bundle60_p120", (100, 300), kw=schedule(60, 40, False), opts=dict(vantages=ALL_V),
+    Cell("G4", "bundle60_p120", (100, 300), kw=dict(UNLINKED, **schedule(60, 40, False)), opts=dict(vantages=ALL_V),
          note="120 packets every 60 minutes, marks and batches hourly"),
     # the size at the locked interval
-    *(Cell("G4", f"p{3 * n}", (100,), kw=schedule(30, n, False), opts=dict(vantages=("observer", "validator", "every_link")),
+    *(Cell("G4", f"p{3 * n}", (100,), kw=dict(UNLINKED, **schedule(30, n, False)), opts=dict(vantages=("observer", "validator", "every_link")),
            note=f"{3 * n} packets every 30 minutes, marks and batches hourly") for n in (10, 30)),
-    *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(bundle_skip=q), opts=dict(vantages=("observer", "validator")),
+    *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(UNLINKED, bundle_skip=q), opts=dict(vantages=("observer", "validator")),
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
     # G5: unlinked filler. Filler packets do all that real ones do, but their hashes never match, so no record can form and
     # nobody, C included, knows them. On G1's traffic and windows, so each cell pairs with the G1 cell without "unlinked"
@@ -180,8 +181,17 @@ CELLS = (
     Cell("G2", "off5_every_link_1d", (100,), kw=OFF5, opts=dict(_L, vantages=("observer", "every_link"), window=DAY), runs=40,
          note="offline 5% of the time, with the observer of every link, 1 day"),
 )
+CELLS += (
+    # G6: the 24-hour step of the delay setting, as G2's 7-day cells. "all": every phone has marks 24 hours apart. "split": the
+    # phones that miss more than 10% of their bundles do, the others 12. The attacker sees who misses bundles, so it knows which
+    *(Cell("G6", f"{n}_{o}_7d", (30, 100, 300), kw=dict(k, **OFF), opts=dict(vantages=("observer", "validator"), Ks=KS, window=7 * DAY),
+           runs={30: 100, 100: 100, 300: 30}, note=f"delay setting on, {t}, offline {o[3:]}%, 7 days")
+      for n, OFF, t in (("all24", dict(delay_share=1.0, delay_every_s=DAY), "marks 24 hours apart"),
+                        ("split", dict(DELAY, delay_long_miss=0.10), "24 hours for phones that miss over 10% of their bundles, 12 for the others"))
+      for o, k in (("off5", OFF5), ("off20", OFF20))),
+)
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -242,6 +252,8 @@ def model_config(cfg):
         kw["bundle_fill"] = False
     if cfg.delay_share > 0:
         kw["measure_s"] = 2 * DAY
+    if cfg.delay_long_miss >= 0:                                     # nobody misses a bundle here: the short marks (models() adds the long)
+        kw.update(delay_long_miss=-1.0, warmup_len=cfg.warmup_len - cfg.delay_every_s, cooldown_len=cfg.cooldown_len - cfg.delay_every_s)
     return cfg.with_(**kw)
 
 
@@ -256,13 +268,18 @@ def models(out, cid, R):
     sfx = "_q" if q else ""
     h = F._hash(mc.hash_dict())
     m = _load(out, f"timing_{h}{sfx}", lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=QUICK["timing"] if q else None))
+    if cfg.delay_long_miss >= 0:
+        far = model_config(cfg.with_(delay_long_miss=-1.0, delay_every_s=2 * cfg.delay_every_s))
+        m = copy.copy(m)                                             # the loaded models are shared between cells
+        m.far = _load(out, f"timing_{F._hash(far.hash_dict())}{sfx}", lambda: AT.build_models(
+            far, seed0=MODEL_SEED0 + SLOT["timing"], runs=QUICK["timing"] if q else None))
     lag = wt = None
     if "every_link" in c.opts["vantages"] or "classify" in c.opts:
         n = (QUICK if q else MODEL_N)["reg_lag"]
         lag = _load(out, f"reglag_{h}{sfx}", lambda: GS.reg_lag(mc, [MODEL_SEED0 + SLOT["reg_lag"] + k for k in range(n)]))
     if cfg.bundle_slots > 0 and (cfg.bundle_skip > 0 or cfg.offline_share > 0):
         n = (QUICK if q else MODEL_N)["weights"]
-        wc = cfg.with_(real_rate=100 / D, decoy_rate=0.0, measure_s=DAY, bundle_fill=False)
+        wc = cfg.with_(real_rate=100 / D, decoy_rate=0.0, measure_s=DAY, bundle_fill=False, delay_long_miss=-1.0)
         wt = _load(out, f"weights_{F._hash(wc.hash_dict())}{sfx}",
                    lambda: GS.bundle_weights(wc, [MODEL_SEED0 + SLOT["weights"] + k for k in range(n)]))
     return m, lag, wt
