@@ -1,0 +1,4 @@
+G1_bundle_mixed: 3000 runs. 113 of 21,730 batches tie for the first place, all in 16 runs. One run moves by up to 62 records
+  two cells of 400 runs differ by 0.011 points on average, by more than 0.10 in 0.3% of the cases, by 0.12 or more in 0.1%, at most 0.18
+G1_bundle_mixed_decoys: 3000 runs. 1,316 of 21,733 batches tie for the first place, all in 184 runs. One run moves by up to 111 records
+  two cells of 400 runs differ by 0.034 points on average, by more than 0.10 in 8.3% of the cases, by 0.12 or more in 6.0%, at most 0.39

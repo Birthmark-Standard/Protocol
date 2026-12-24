@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 and G4 have not been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G4 has not been run.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -408,7 +408,7 @@ System decoys stay as they are: their submissions are linked and do make records
 - **C's sends to the gatekeepers are constant.** The observer of every link used them to trace photos. At R = 10 that is the one leak G1 found.
 - **The gatekeepers carry the filler too.** Each phone adds 960 checks a day at each gatekeeper, in place of one per photo.
 
-The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. `PREDICTIONS_G5.md` is approved, without a dry run. Sam starts the full run after G2. It takes about 5 to 6 hours.
+The option is `filler_linked = False`. It is off by default. The cells are `G5_unlinked*`. Done: `RESULTS_G5.md`.
 
 ### Where the F questions go
 
@@ -484,7 +484,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2, G4. Sam set the limit for linked records. `PREDICTIONS_G2.md` is approved, without a dry run. Next, Sam starts the full run, about 5 hours. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2 (done), G5 (done), G4. Sam set the limit for linked records. The full run of G2 took 2.6 hours. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
@@ -498,5 +498,7 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 |---|---|
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
-| Offline gaps | A stated assumption until the phone test gives data |
+| Offline gaps | A stated assumption until the phone test gives data. G2 shows that they carry the whole risk for linked photos, so the phone test is now the most important open input |
+| Unlinked filler | Adopt it, if the gatekeepers and match boards can carry 960 checks per phone a day in place of about 72 (`RESULTS_G5.md`) |
+| A 24-hour step in the delay setting | Adopt it for phones that miss more than 10% of their bundles, after its own predictions and run (`RESULTS_G2.md`) |
 | The queue of very busy phones | Decide after G4. With the locked bundle the busiest 1% of phones wait 150 minutes on average over a whole day. 60 packets every 15 minutes (`G4_bundle15`) cut that to 85, for twice the data (`RESULTS_G1.md`, item 9) |
