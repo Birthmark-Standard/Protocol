@@ -30,7 +30,7 @@ Locked with it:
 - **Unlinked filler.** Added by Sam after G5. The three packets of a filler submission carry hashes that do not match. Nobody marks filler and nobody knows it in advance, C included. C sends it on, the gatekeepers check and post it, and the content servers drop its content after 30 minutes without a match. No record can form. G1, G2 and G3 were run with filler that C could read and drop. G5 shows that this changes nothing for the attackers they test, except for the better.
 - **Hourly mark.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. The phone writes the mark into the layers that the second relay and C read, and picks the first mark at least 15 minutes ahead. Added after the checks on the build.
 - **Old mechanism.** Partials and rule 1 are off. The hourly registry batch stays.
-- **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 12-hour mark. The second relay holds the content packets and C holds the verdict. Sam added a 24-hour step after G2. G6 tests how to offer it (see below).
+- **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 24-hour mark. The second relay holds the content packets and C holds the verdict. There is one length for everyone who uses it. Set by Sam after G6. Before that the marks were 12 hours apart, and G2 was run that way.
 - **System decoys.** None by default. They stay as an option for launch, while fewer than about 30 phones are active.
 
 ## Checks on the build
@@ -421,7 +421,7 @@ G2 found that phones that miss over 10% of their bundles stay at risk with 12-ho
 
 **The split has a weakness.** An attacker that follows the phones sees who misses bundles, so it knows who is on 24 hours. Those phones publish at every second mark only. Their crowd is then each other, about one phone in six, and not everybody.
 
-**Outcome:** one setting of 24 hours for all (`RESULTS_G6.md`).
+**Outcome:** one setting of 24 hours for all (`RESULTS_G6.md`). Sam adopted it.
 
 G6 runs both ways over 7 days, at R = 30, 100 and 300, with phones offline 5% and 20% of the time. The attackers are the passive observer and the validator, with and without knowledge of the gaps, and all of them know which phones are on 24 hours. It compares with G2's cells for 12 hours.
 
@@ -516,6 +516,5 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data. G2 shows that they carry the whole risk for linked photos, so the phone test is now the most important open input |
-| The length of the delay setting | 24 hours, one length for everyone who uses it, in place of 12 (`RESULTS_G6.md`) |
 | Load on gatekeepers and match boards | With unlinked filler each gatekeeper checks 960 submissions per phone a day. Sam confirms that this can be carried |
 | The queue of very busy phones | Decide after G4. With the locked bundle the busiest 1% of phones wait 150 minutes on average over a whole day. 60 packets every 15 minutes (`G4_bundle15`) cut that to 85, for twice the data (`RESULTS_G1.md`, item 9) |
