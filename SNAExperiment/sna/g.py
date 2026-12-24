@@ -121,6 +121,7 @@ def _g2(name, days, note, **kw):
                 note=f"{note}, {days} day{'s' if days > 1 else ''}")
 
 
+G4_RUNS = {100: 1000, 300: 400}
 OFF5, OFF20 = dict(offline_share=0.05), dict(offline_share=0.20)
 CELLS = (
     # G1: every vantage, one record at a time
@@ -152,19 +153,19 @@ CELLS = (
     # G4: size, schedule and cost. The locked design has unlinked filler since G5, so these cells have it
     # the interval: 15, 30 and 60 minutes at R = 100 and 300. "bundle": only the bundles change, marks and batches stay
     # hourly. "all": the marks and batches follow. At 60 minutes the two are the same
-    *(Cell("G4", f"bundle{m}", (100, 300), kw=dict(UNLINKED, **schedule(m, whole=False)), opts=dict(vantages=ALL_V),
+    *(Cell("G4", f"bundle{m}", (100, 300), kw=dict(UNLINKED, **schedule(m, whole=False)), opts=dict(vantages=ALL_V), runs=G4_RUNS,
            note=f"60 packets every {m} minutes, marks and batches hourly") for m in (15, 30, 60)),
-    *(Cell("G4", f"all{m}", (100, 300), kw=dict(UNLINKED, **schedule(m)), opts=dict(vantages=ALL_V),
+    *(Cell("G4", f"all{m}", (100, 300), kw=dict(UNLINKED, **schedule(m)), opts=dict(vantages=ALL_V), runs=G4_RUNS,
            note=f"60 packets every {m} minutes, marks and batches every {m} minutes") for m in (15, 30)),
     # the same 40 places an hour at every interval, so the same data as the locked bundle
-    Cell("G4", "all15_p30", (100, 300), kw=dict(UNLINKED, **schedule(15, 10)), opts=dict(vantages=ALL_V),
+    Cell("G4", "all15_p30", (100, 300), kw=dict(UNLINKED, **schedule(15, 10)), opts=dict(vantages=ALL_V), runs=G4_RUNS,
          note="30 packets every 15 minutes, marks and batches every 15 minutes"),
-    Cell("G4", "bundle60_p120", (100, 300), kw=dict(UNLINKED, **schedule(60, 40, False)), opts=dict(vantages=ALL_V),
+    Cell("G4", "bundle60_p120", (100, 300), kw=dict(UNLINKED, **schedule(60, 40, False)), opts=dict(vantages=ALL_V), runs=G4_RUNS,
          note="120 packets every 60 minutes, marks and batches hourly"),
     # the size at the locked interval
-    *(Cell("G4", f"p{3 * n}", (100,), kw=dict(UNLINKED, **schedule(30, n, False)), opts=dict(vantages=("observer", "validator", "every_link")),
+    *(Cell("G4", f"p{3 * n}", (100,), kw=dict(UNLINKED, **schedule(30, n, False)), opts=dict(vantages=("observer", "validator", "every_link")), runs=400,
            note=f"{3 * n} packets every 30 minutes, marks and batches hourly") for n in (10, 30)),
-    *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(UNLINKED, bundle_skip=q), opts=dict(vantages=("observer", "validator")),
+    *(Cell("G4", f"skip{int(100 * q)}", (100,), kw=dict(UNLINKED, bundle_skip=q), opts=dict(vantages=("observer", "validator")), runs=1000,
            note=f"{int(100 * q)}% of all-filler bundles skipped") for q in (0.2, 0.5, 1.0)),
     # G5: unlinked filler. Filler packets do all that real ones do, but their hashes never match, so no record can form and
     # nobody, C included, knows them. On G1's traffic and windows, so each cell pairs with the G1 cell without "unlinked"
@@ -390,7 +391,7 @@ def need_gb(cid, R):
     cfg = config(cid, R)
     phones = cfg.real_devices + cfg.decoy_sources
     per_day = 48 * 20 if cfg.bundle_slots == 0 else DAY / cfg.bundle_s * cfg.bundle_slots
-    return 1.5 + (0.0 if cfg.filler_linked else 1.6 * phones / 308) + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
+    return 1.5 + (0.0 if cfg.filler_linked else 1.9 * phones / 308 * per_day / 960) + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
 
 
 def machine_gb():
