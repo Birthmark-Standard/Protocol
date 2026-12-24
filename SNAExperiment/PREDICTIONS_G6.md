@@ -122,3 +122,8 @@ These were not fixed by Sam.
 - **10% of bundles missed** as the border in the split.
 - **The attackers know who is on 24 hours** in the split. They can work it out from the missed bundles.
 - **The number of runs.**
+
+
+## Addendum: approved, without a dry run
+
+Sam approved the predictions and the run numbers, and decided to skip the dry run, before any G6 run on evaluation seeds. The items and the rules of `judge_g6.py` stand as written.

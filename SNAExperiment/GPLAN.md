@@ -421,7 +421,7 @@ G2 found that phones that miss over 10% of their bundles stay at risk with 12-ho
 
 **The split has a weakness.** An attacker that follows the phones sees who misses bundles, so it knows who is on 24 hours. Those phones publish at every second mark only. Their crowd is then each other, about one phone in six, and not everybody.
 
-A scratch sample already points to one setting for all. `PREDICTIONS_G6.md` is written. Next, Sam reviews it. The full run takes about 2 hours.
+A scratch sample already points to one setting for all. `PREDICTIONS_G6.md` is approved, without a dry run. Next, Sam starts the full run, about 2 hours.
 
 G6 runs both ways over 7 days, at R = 30, 100 and 300, with phones offline 5% and 20% of the time. The attackers are the passive observer and the validator, with and without knowledge of the gaps, and all of them know which phones are on 24 hours. It compares with G2's cells for 12 hours.
 
