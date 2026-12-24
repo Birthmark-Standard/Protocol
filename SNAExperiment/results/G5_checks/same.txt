@@ -1,0 +1,8 @@
+G5_unlinked         observer        400 runs, ties broken alike: 0 of 2,899 names differ
+G5_unlinked         first_hop       400 runs, ties broken alike: 0 of 57,980 names differ
+G5_unlinked         validator       400 runs, ties broken alike: 0 of 2,899 names differ
+G5_unlinked         content_server  400 runs, ties broken alike: 0 of 166,270 names differ
+G5_unlinked_decoys  observer        400 runs, ties broken alike: 0 of 2,905 names differ
+G5_unlinked_decoys  first_hop       400 runs, ties broken alike: 0 of 58,100 names differ
+G5_unlinked_decoys  validator       400 runs, ties broken alike: 0 of 2,905 names differ
+G5_unlinked_decoys  content_server  400 runs, ties broken alike: 0 of 165,404 names differ

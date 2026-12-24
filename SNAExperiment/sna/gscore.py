@@ -139,12 +139,18 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
     """{vantage: (L, node)}: L log scores, rows by identities; node the compromised node per row (-1: none). Rows are
     batches for every vantage except content_server, whose rows are its records (see "_cs" for their index). "_ev" holds
     the Evidence."""
+    far = run.cfg.delay_long_miss >= 0
+    if far and set(vantages) - {"observer", "validator"}:
+        raise ValueError("the long marks are built for the observer and the validator only")
     pdf, s = m.pdf, run.subs
     ev = Evidence(run, filler_known, rng)
     us, B = ev.us, ev.us.size
     out = {"_ev": ev}
     y = us[:, None] - ev.t[None, :]
     G = _exp(pdf["g"], y)                                            # batches by groups, per packet
+    if far:                                                          # some phones have marks twice as far apart, and it knows which
+        is_far, at = run.bundles["long"], _far_batch(run, us)
+        G = np.where(is_far[ev.dev][None, :], at[:, None] * _exp(m.far.pdf["g"], y), G)
     none = np.full(B, -1, np.int64)
     if "observer" in vantages:
         out["observer"] = (ev.by_dev(G * ev.n), none)
@@ -197,6 +203,8 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
         L, Lw = np.zeros((B, ev.n_id)), np.zeros((B, ev.n_id))
         for i in range(B):
             q = _exp(pdf["gV"], us[i] - t[keep])
+            if far:
+                q = np.where(is_far[d[keep]], at[i] * _exp(m.far.pdf["gV"], us[i] - t[keep]), q)
             L[i] = np.bincount(d[keep], weights=q, minlength=ev.n_id)
             if w is not None:
                 Lw[i] = np.bincount(d[keep], weights=q * w, minlength=ev.n_id)
@@ -204,6 +212,14 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
         if w is not None:
             out["validator_informed"] = (np.log(np.maximum(Lw, FLOOR)), none)
     return out
+
+
+def _far_batch(run, us):
+    """Per batch: 2 where it follows a mark of the phones whose marks are twice as far apart, else 0. Their timing model spreads
+    the marks evenly over the day; everybody knows the clock, and with it that they publish at every second mark only."""
+    cfg = run.cfg
+    e = 2.0 * cfg.delay_every_s
+    return 2.0 * (np.mod(us - cfg.release_phase_s, e) < 0.5 * cfg.delay_every_s)
 
 
 def _nodes(run, ev, pdf, us, G, node_v, out, cs_rows, ratio):

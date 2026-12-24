@@ -1,0 +1,6 @@
+G5_unlinked         observer     21 of 2,892 names differ, in 3 runs. 21 of them are exact ties (the same share of the posterior in both cells). The difference is -94 records
+G5_unlinked         first_hop    0 of 57,840 names differ, in 0 runs. 0 of them are exact ties (the same share of the posterior in both cells). The difference is +0 records
+G5_unlinked         validator    2 of 2,892 names differ, in 2 runs. 2 of them are exact ties (the same share of the posterior in both cells). The difference is +6 records
+G5_unlinked_decoys  observer     96 of 2,906 names differ, in 13 runs. 96 of them are exact ties (the same share of the posterior in both cells). The difference is +90 records
+G5_unlinked_decoys  first_hop    0 of 58,120 names differ, in 0 runs. 0 of them are exact ties (the same share of the posterior in both cells). The difference is +0 records
+G5_unlinked_decoys  validator    1 of 2,906 names differ, in 1 runs. 1 of them are exact ties (the same share of the posterior in both cells). The difference is -1 records

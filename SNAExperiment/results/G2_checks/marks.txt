@@ -1,0 +1,9 @@
+12 runs of 7 days each. 50 photos known to share a phone, a passive observer that knows which bundles each phone missed
+R=30  off5_12h   publication after  7.1 h | all:  7.84% [5.87, 9.91] | missed under 2%:  0.96% [0.00, 2.62] | missed 2% to 10%:  9.87% [6.85, 12.74] | missed over 10%: 17.68% [9.52, 27.40]
+R=30  off5_24h   publication after 13.8 h | all:  3.36% [2.33, 4.36] | missed under 2%:  0.00% [0.00, 2.91] | missed 2% to 10%:  4.51% [2.61, 6.40] | missed over 10%:  6.99% [2.04, 11.11]
+R=30  off20_12h  publication after  8.1 h | all: 12.79% [10.87, 14.70] | missed under 2%:  1.48% [0.00, 7.87] | missed 2% to 10%:  3.06% [1.23, 4.98] | missed over 10%: 19.63% [16.29, 23.14]
+R=30  off20_24h  publication after 14.8 h | all:  6.16% [4.63, 7.64] | missed under 2%:  0.00% [0.00, 8.81] | missed 2% to 10%:  2.24% [0.33, 4.64] | missed over 10%:  9.23% [6.73, 11.87]
+R=100 off5_12h   publication after  7.2 h | all:  2.96% [2.34, 3.62] | missed under 2%:  0.00% [0.00, 0.76] | missed 2% to 10%:  3.06% [2.18, 3.95] | missed over 10%: 10.34% [7.38, 13.79]
+R=100 off5_24h   publication after 13.0 h | all:  1.15% [0.89, 1.39] | missed under 2%:  0.00% [0.00, 0.74] | missed 2% to 10%:  1.49% [0.74, 2.22] | missed over 10%:  3.28% [1.54, 5.09]
+R=100 off20_12h  publication after  8.2 h | all:  5.95% [5.11, 6.85] | missed under 2%:  0.00% [0.00, 2.32] | missed 2% to 10%:  0.30% [0.00, 1.12] | missed over 10%:  9.76% [8.44, 11.06]
+R=100 off20_24h  publication after 14.1 h | all:  1.89% [1.31, 2.46] | missed under 2%:  0.00% [0.00, 2.35] | missed 2% to 10%:  0.39% [0.00, 1.08] | missed over 10%:  3.01% [2.16, 3.85]

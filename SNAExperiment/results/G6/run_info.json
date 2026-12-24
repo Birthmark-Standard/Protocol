@@ -1,0 +1,77 @@
+{
+ "jobs": {
+  "G6_all24_off5_7d|R30": {
+   "hash": "5aa65ebaf8ad3dce",
+   "runs": 100
+  },
+  "G6_all24_off5_7d|R100": {
+   "hash": "54576a2d52df114c",
+   "runs": 100
+  },
+  "G6_all24_off5_7d|R300": {
+   "hash": "3a66a26cca8b0bbb",
+   "runs": 30
+  },
+  "G6_all24_off20_7d|R30": {
+   "hash": "7029a8e0f3d53cd1",
+   "runs": 100
+  },
+  "G6_all24_off20_7d|R100": {
+   "hash": "95fe2fd7988bcbd2",
+   "runs": 100
+  },
+  "G6_all24_off20_7d|R300": {
+   "hash": "b1daf66187a1a401",
+   "runs": 30
+  },
+  "G6_split_off5_7d|R30": {
+   "hash": "c8208c601dab581b",
+   "runs": 100
+  },
+  "G6_split_off5_7d|R100": {
+   "hash": "e639b2dfdb3ac329",
+   "runs": 100
+  },
+  "G6_split_off5_7d|R300": {
+   "hash": "c5a2b5c36322da6c",
+   "runs": 30
+  },
+  "G6_split_off20_7d|R30": {
+   "hash": "260879112175d875",
+   "runs": 100
+  },
+  "G6_split_off20_7d|R100": {
+   "hash": "e605d7bb0cdaa05e",
+   "runs": 100
+  },
+  "G6_split_off20_7d|R300": {
+   "hash": "eec11e1167fdbb00",
+   "runs": 30
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G6 full run",
+ "code_commit": "6e144576ee74d0d10276f75fa3a9367dbed11e6e",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 3.914228626092275,
+  "runs": 34.54799224535624
+ }
+}

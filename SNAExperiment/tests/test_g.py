@@ -646,3 +646,80 @@ def test_judge_g5_reads_every_item():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     assert v(Fake([(("G5_unlinked", 100, "combined", "top 1%"), 4.8)]))[3] == "UNDECIDED"
+
+
+def test_long_marks_per_phone():
+    """delay_long_miss: phones that miss more than the share have 24-hour marks, the others 12, and the attacker knows both."""
+    cfg = G.config("G6_split_off20_7d", 30).with_(measure_s=2 * 86400.0, bundle_fill=False)
+    run = S.simulate(cfg, 11)
+    s, b = run.subs, run.bundles
+    missed = 1 - b["sent"].sum(1) / (b["T"] < cfg.horizon_s).sum(1)
+    assert (b["long"] == (missed > 0.10)).all() and 0 < b["long"].sum() < b["long"].size
+    far, ph = b["long"][s["src"]], cfg.release_phase_s
+    assert np.allclose((s["release"][far] - ph) % 86400, 0) and np.allclose((s["release"] - ph) % 43200, 0)
+    assert not np.allclose((s["release"][~far] - ph) % 86400, 0)
+    u = np.unique(s["posted"][far & np.isfinite(s["posted"])])
+    assert (GS._far_batch(run, u) == 2).all() and (GS._far_batch(run, u + 43200) == 0).all()
+    same = S.simulate(cfg.with_(delay_long_miss=-1.0, warmup_len=cfg.warmup_len, cooldown_len=cfg.cooldown_len), 11)
+    assert "long" not in same.bundles and np.array_equal(same.subs["dep"], s["dep"])            # only the marks change
+    a, c = G.config("G6_split_off5_7d", 100), G.config("G2_off5_delay_7d", 100)
+    assert G.model_config(a) == G.model_config(c) and a.warmup_len == G.config("G6_all24_off5_7d", 100).warmup_len
+    with pytest.raises(ValueError):
+        GS.scores(run, None, ("observer", "content_server"))
+
+
+def test_g4_has_the_locked_design():
+    assert all(not G.config(c.id, R).filler_linked for c in G.CELLS if c.exp == "G4" for R in c.Rs)
+    assert G.config("G4_bundle30", 100).with_(warmup_len=0.0, cooldown_len=0.0) == G.config("G5_unlinked", 100).with_(warmup_len=0.0, cooldown_len=0.0)
+
+
+def test_judge_g6_reads_every_item():
+    import judge_g6 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, K, group="all"):
+            x = 0.2 if "split" in cell else 0.08 if cell.startswith("G2") else 0.03
+            x = self.change.get((cell, R, v, K, group), x)
+            return dict(caught=x, caught_lo=0.9 * x, caught_hi=1.1 * x, bar_hi=1.1 * x, verdict="pass" if 1.1 * x < 0.1 else "fail" if 0.9 * x > 0.1 else "undecided")
+
+        def hours(self, cell, R):
+            return self.change.get((cell, R), 13.5)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 6)}
+    ob = "observer_informed"
+    broken = {1: (("G6_all24_off20_7d", 30, "validator", 5, "all"), 0.2), 2: (("G6_all24_off20_7d", 100, ob, 50, J.RISK), 0.2),
+              3: (("G2_off5_delay_7d", 300, ob, 50, "all"), 0.03), 4: (("G6_split_off5_7d", 30, ob, 50, J.RISK), 0.03),
+              5: (("G6_all24_off5_7d", 100), 17.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+
+
+def test_judge_g4_reads_every_item():
+    import judge_g4 as J
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def rate(self, cell, R, v, group="all"):
+            g = {100: 1 / 103, 300: 1 / 308}[R]
+            k = self.change.get((cell, R, v, group), 3.0 if "skip" in cell else 1.0)
+            word = "pass" if 1.1 * k < 5 else "fail" if 0.9 * k > 5 else "undecided"
+            return dict(caught=k * g, caught_lo=0.9 * k * g, caught_hi=1.1 * k * g, bar_hi=1.1 * k * g, limit=5 * g, guess=g, verdict=word)
+
+        def cost(self, cell, R, group="all"):
+            m = sum(J.MINUTES.get(cell, (80, 90))) / 2 + (30 if group != "all" and cell == "bundle30" else 0)
+            return dict(publish_min=self.change.get((cell, R, group), m), mb_day=self.change.get(("mb", cell, R), J.DATA.get(cell, 1.0)), gk_day=960.0)
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 8)}
+    broken = {1: (("all15", 300, "combined", "top 1%"), 9.0), 2: (("bundle60", 100, "validator", "all"), 1.6), 3: (("bundle60", 300, "all"), 120.0),
+              4: (("all30", 300, "all"), 75.5), 5: (("mb", "p90", 100), 1.0), 6: (("bundle30", 100, "top 1%"), 90.0),
+              7: (("skip50", 100, "observer_informed", "all"), 1.05)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
+    assert v(Fake([(("all15", 100, "observer", "top 1%"), 4.8)]))[1] == "UNDECIDED"
