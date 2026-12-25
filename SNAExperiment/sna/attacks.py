@@ -144,6 +144,17 @@ BW_X = 10.0               # bin width (s) of a vantage's extra observation x
 REF_DELAY_S = P.Config().max_delay_s   # bins widen with a configuration's delay bound beyond the main one's
 
 
+# Under relay_release the credential packet can leave its second relay at another release time than the content packet does.
+# The quorum's time shows that to a content server, so there it is part of its evidence. With marks both wait for the same
+# mark, and the quorum's time says nothing more. Classes of (quorum known - content arrival), in seconds.
+Z_EDGES = np.arange(0.0, 1801.0, 300.0)
+Z_MIN = 500
+
+
+def quorum_class(x):
+    return np.digitize(np.nan_to_num(x, posinf=1e9), Z_EDGES)
+
+
 def _true_samples(run, acc):
     """Every true (record, own packet) pair: y = u - s (s: the packet's departure) and each
     vantage's extra observation x. A record has three true packets (credential, F content, I
@@ -169,6 +180,8 @@ def _true_samples(run, acc):
     add("cs_x", np.r_[s["arr_f"][sub] - sk, s["arr_i"][sub] - sk])
     add("cs_y", np.r_[y, y])
     add("cs_y_mid", np.r_[ym, ym])
+    if run.cfg.relay_release:                     # when it learned of the quorum, against its content arrival (quorum_class)
+        add("cs_z", quorum_class(np.r_[s["known_f"][sub] - s["arr_f"][sub], s["known_i"][sub] - s["arr_i"][sub]]))
     # gatekeeper: each of the three postings relative to the packet's departure
     add("gk_x", (s["posts"][sub] - sk[:, None]).ravel())
     add("gk_y", np.repeat(y, 3))
@@ -206,6 +219,13 @@ def build_models(cfg: P.Config, seed0=1_000_000_000, min_samples=300_000, max_ru
         m.pdf[name] = CondPDF(cat[f"{name}_x"], cat[f"{name}_y"], g, bw_x)
         xs = cat[f"{name}_x"]
         m.pdf[name + "_q"] = LT.EmpiricalLogPDF(xs[np.isfinite(xs)], bw_x)     # marginal of x
+    if "cs_z" in cat:
+        # relay_release: one pair of densities per class of the quorum's time. A class with few samples keeps the pooled pair
+        m.pdf["cs_z"] = []
+        for z in range(Z_EDGES.size + 1):
+            k = cat["cs_z"] == z
+            m.pdf["cs_z"].append((CondPDF(cat["cs_x"][k], cat["cs_y"][k], g, bw_x), LT.EmpiricalLogPDF(cat["cs_x"][k], bw_x))
+                                 if k.sum() >= Z_MIN else (m.pdf["cs"], m.pdf["cs_q"]))
     m.pdf["gV"] = LT.EmpiricalLogPDF(cat["gV"], bw_y)
     g_mid = LT.EmpiricalLogPDF(cat["y_mid"][np.isfinite(cat["y_mid"])], bw_y)
     m.pdf["g_mid"] = g_mid

@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7 is done: the final design holds as a whole, and all eight predictions hold (`RESULTS_G7.md`). **The series is complete.** `ANALYSIS_G.md` pulls it together. The phone test is set aside until an app is built (`PHONE_TEST.md`). The paper states the assumption about offline phones. `PAPER_DRAFT_G.md` is a draft of the paper's Appendix B, and `PAPER_CHANGES_G.md` lists what else changes in the paper.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7 is done: the final design holds as a whole, and all eight predictions hold (`RESULTS_G7.md`). `ANALYSIS_G.md` pulls G1 to G7 together. **G8 is open.** It asks whether the second relays can release by their own clock, in place of the publication mark. A screening run comes first. See "G8: relay release". The phone test is set aside until an app is built (`PHONE_TEST.md`). The paper states the assumption about offline phones. `PAPER_DRAFT_G.md` is a draft of the paper's Appendix B, and `PAPER_CHANGES_G.md` lists what else changes in the paper.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -440,6 +440,61 @@ The filler in G6's simulation is linked, as in G2, to save memory. By G5's item 
 | F5, F7, F9, F11 | Not run. `ANALYSIS_G.md` lists them under what the series does not cover |
 
 **R = 1 is dropped.** With no system decoys a crowd of one phone is always named. Small crowds of 10 and 30 replace it.
+
+### G8: relay release
+
+**Question.** Can the second relays release by their own clock, and can some random holds then be removed, so that records publish sooner with no real loss of privacy?
+
+**This run is a screen.** It is exploratory and has no predictions. It uses the dry-run seeds. No number from it goes in a paper. A full G8 run comes later, with `PREDICTIONS_G8.md` committed first.
+
+**The mechanism.** `relay_release`, off by default.
+
+- There is no publication mark. The device writes none, and C does not wait for one.
+- Every second relay (B, E and H) follows the same rule. Without a mark, B cannot tell that it is on the credential path.
+- A second relay holds each packet until the next release time at or after its arrival: 5, 20, 35 and 50 minutes past the hour. There is no lead time.
+- Then it applies its second-relay hold. With that hold at 0, it forwards everything at the release time, in random order.
+- First relays do not change. The registry batches stay every 15 minutes, at 0, 15, 30 and 45 minutes past the hour.
+
+**The arms.** All start from the final design, with the delay setting off.
+
+| Arm | Change |
+|---|---|
+| A | None. Publication marks as they are now |
+| B | Relay release. The second-relay hold stays at 300 s |
+| C | B with the second-relay hold at 0 |
+| D | C with the pre-match hold of F and I at 0 (`cs_mean`) |
+| E | C without the gatekeepers' departure bundle (`gk_depart=False`). A posting leaves when the gatekeeper's own hold ends |
+| F | C with both removals. It runs only if D and E both pass |
+
+F and I keep their hold after the match in every arm.
+
+**The attackers.** Each attacker knows the rules of the arm it attacks. Its timing model is built from runs of that arm. The observer of every link computes the release times, the split of a bundle over two release times, and the holds that are left. The content server also uses the time at which it learned of the quorum, because the credential packet can now have another release time than the content packet. In arm A that time says nothing more, so arm A's attackers are unchanged. The models of arms B to F use 80 model runs in place of 26. `tests/test_g8.py` checks all of this.
+
+**The cells.** `G8_<arm>_<cell>` in `sna/g.py`. All arms run on the same photos.
+
+| Cell | R | Runs | Attackers |
+|---|---|---|---|
+| `one`: one photo at a time | 10, 30, 100 | 100 | All eight |
+| `one` | 300 | 16 | All eight |
+| `off5_7d`, `off20_7d`: linked photos, 7 days, offline 5% and 20% | 30, 100 | 20 | As in G7's linked cells |
+| `off5_7d`, `off20_7d` | 300 | 8 | As in G7's linked cells |
+| `control`: every party recognizes filler, arms A and C | 100 | 40 | All eight |
+
+**The pass rule.** Set by Sam.
+
+- **One photo, 30 users and up.** The busiest 1% stay within five times a plain guess. This is the pass bar below.
+- **Linked photos, and 10 users.** No worse than arm A, beyond the intervals.
+- **Records.** No more lost than in arm A.
+- **Control.** The attackers must catch the recognizable filler. If they do not, the screen is not valid.
+- **Undecided.** The interval crosses the limit.
+
+**How the rule is read.** Fixed before the run.
+
+- **No worse than arm A.** The score is the arm's rate minus arm A's rate, on the same photos, over all phones. The arm fails where the whole interval is above 0. It is undecided where the interval includes 0 and also reaches more than one fifth of arm A's rate. Otherwise it passes. An interval around "no difference" always includes 0, so without a margin like this no cell could pass.
+- **Linked photos** are judged at K = 20 and 50 linked photos, for every attacker in the cell. The tables show the other K.
+- **Several comparisons.** One cell makes 8 or 10 comparisons. The intervals of the differences are widened for that, so that a cell without any real difference fails by chance at most 1 time in 20.
+- **Records.** The arm passes where it loses no more records than arm A. It fails where it loses more and chance does not explain it (5% level). Otherwise it is undecided.
+- **An arm** fails if any of its cells fails. It passes if all of them pass. Otherwise it is undecided.
 
 ## What every G table reports
 

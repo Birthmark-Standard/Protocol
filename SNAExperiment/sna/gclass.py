@@ -186,6 +186,8 @@ class Views:
     """The packets of one run and what each party can measure about them."""
 
     def __init__(self, run, lag=None, el=None):
+        if run.cfg.relay_release:
+            raise ValueError("the filler test is not built for relay_release")
         self.run, s, ev = run, run.subs, run.events
         self.S = s["t0"].size
         self.sub = np.tile(np.arange(self.S), 3)

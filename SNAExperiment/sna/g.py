@@ -55,6 +55,7 @@ RUNS = 200
 TOP1, TOP5 = 20.058881242808678, 10.257382453708983      # captures an hour: the F1 groups' cut points at R = 100
 QUICK = dict(timing=2, reg_lag=1, weights=2, filler=2)
 MODEL_N = dict(reg_lag=3, weights=20, filler=8)
+RELAY_TIMING = 80          # model runs behind the timing models under relay_release: its delays lie on narrower peaks (tests/test_g8.py)
 # The pass bar (GPLAN.md): one limit for every attacker, on the records of the top 1% of devices: this many times a plain
 # guess. Pass: the whole interval is below it. Fail: the whole interval is above it. Otherwise undecided: more runs.
 PASS_FACTOR = 5.0
@@ -206,8 +207,23 @@ CELLS += (
       for n, k, t in (("linked_off5", OFF5, "offline 5% of the time, no delay setting"), ("delay_off5", dict(OFF5, **DELAY24), "offline 5%, delay setting on"),
                       ("delay_off20", dict(OFF20, **DELAY24), "offline 20%, delay setting on"))),
 )
+# G8 (GPLAN.md): the second relays release on their own clock, in place of the publication mark, and some holds are removed. A
+# screen, on the dry-run seeds: every arm at one R runs on the same traffic. F runs only if D and E both pass
+_RR = dict(FINAL, relay_release=True)
+G8_ARMS = dict(A=(FINAL, "the final design, with publication marks"),
+               B=(_RR, "relay release"),
+               C=(dict(_RR, relay2_mean=0.0), "relay release, no second-relay hold"),
+               D=(dict(_RR, relay2_mean=0.0, cs_mean=0.0), "C without the pre-match hold at F and I"),
+               E=(dict(_RR, relay2_mean=0.0, gk_depart=False), "C without the gatekeepers' departure bundle"),
+               F=(dict(_RR, relay2_mean=0.0, cs_mean=0.0, gk_depart=False), "C without either"))
+CELLS += tuple(x for a, (k, t) in G8_ARMS.items() for x in (
+    Cell("G8", f"{a}_one", G1_R, kw=k, runs={10: 100, 30: 100, 100: 100, 300: 16}, opts=dict(vantages=ALL_V), note=f"arm {a}, {t}"),
+    *(Cell("G8", f"{a}_{o}_7d", (30, 100, 300), kw=dict(k, **off), runs={30: 20, 100: 20, 300: 8}, opts=dict(_L, window=7 * DAY),
+           note=f"arm {a}, {t}, offline {o[3:]}%, 7 days") for o, off in (("off5", OFF5), ("off20", OFF20))),
+    *((Cell("G8", f"{a}_control", (100,), kw=k, runs=40, opts=dict(vantages=ALL_V, filler_known=1.0),
+            note=f"arm {a}, {t}, positive control: everyone recognizes filler"),) if a in "AC" else ())))
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -283,7 +299,8 @@ def models(out, cid, R):
     mc, q = model_config(cfg), quick(out)
     sfx = "_q" if q else ""
     h = F._hash(mc.hash_dict())
-    m = _load(out, f"timing_{h}{sfx}", lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=QUICK["timing"] if q else None))
+    n = QUICK["timing"] if q else RELAY_TIMING if cfg.relay_release else None
+    m = _load(out, f"timing_{h}{sfx}", lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=n))
     if cfg.delay_long_miss >= 0:
         far = model_config(cfg.with_(delay_long_miss=-1.0, delay_every_s=2 * cfg.delay_every_s))
         m = copy.copy(m)                                             # the loaded models are shared between cells
@@ -347,6 +364,23 @@ def traffic_stats(run):
                 peak_open=None if run.bundles is None else int(run.bundles["real"].max(initial=0)))
 
 
+def release_stats(run):
+    """G8, per scored capture of a real device that left in a bundle: its device; whether no record came of it; how long after
+    each content packet the content server learned of the quorum (s); and whether its three packets have different release
+    times at their second relays. Under relay_release that is the first time on the relays' clock at or after the arrival.
+    With marks the content packets share the device's mark and the credential packet has none, so nothing can differ."""
+    s, ev, cfg = run.subs, run.events, run.cfg
+    i = np.nonzero(S.real_capture(s))[0]
+    i = i[AT.scored_mask(run, i)]
+    out = dict(dev=s["src"][i].astype(np.int32), lost=~np.isfinite(s["posted"][i]),
+               gap=np.stack([s["known_f"][i] - s["arr_f"][i], s["known_i"][i] - s["arr_i"][i]], 1).astype(np.float32))
+    if cfg.relay_release:
+        at = np.stack([ev["t_arr"][s[k][i, 1]] for k in ("ev_cred", "ev_ca", "ev_cb")], 1)
+        k = np.ceil((at - cfg.release_phase_s) / cfg.release_every_s)
+        out["split"] = k.max(1) > k.min(1)
+    return out
+
+
 def score_run(run, c, m, lag, wt, seed, filler=None):
     """The decisions of one run, and the attacker with K linked records where the cell asks for it."""
     o = c.opts
@@ -389,6 +423,8 @@ def work(out, cid, R, run_id):
     rec = dict(run=run_id, cell=cid, R=R, sim_seconds=t_sim, traffic=traffic_stats(run))
     rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, list(REG).index(cid), int(R), int(run_id)],
                          filler_model(out, cid, R)))
+    if c.exp == "G8":
+        rec["release"] = release_stats(run)
     rec["score_seconds"] = time.time() - t
     rec["peak_rss_gb"] = F.peak_rss_gb()
     return [(rec_name(cid, R), rec)]
