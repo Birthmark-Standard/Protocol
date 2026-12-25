@@ -87,6 +87,126 @@
   "G8_E_one|R300": {
    "hash": "e33126a6bf3f7c16",
    "runs": 16
+  },
+  "G8_A_off5_7d|R30": {
+   "hash": "d5def97d412c3f5e",
+   "runs": 20
+  },
+  "G8_A_off5_7d|R100": {
+   "hash": "4c32c137f601ca56",
+   "runs": 20
+  },
+  "G8_A_off5_7d|R300": {
+   "hash": "61c0d7769cffbb91",
+   "runs": 8
+  },
+  "G8_A_off20_7d|R30": {
+   "hash": "d36e9944cab2c9f7",
+   "runs": 20
+  },
+  "G8_A_off20_7d|R100": {
+   "hash": "e2bdc683fdca136c",
+   "runs": 20
+  },
+  "G8_A_off20_7d|R300": {
+   "hash": "264c14ab680b1271",
+   "runs": 8
+  },
+  "G8_B_off5_7d|R30": {
+   "hash": "8e6b9b0eb53a59cb",
+   "runs": 20
+  },
+  "G8_B_off5_7d|R100": {
+   "hash": "6e16936dd45d8ead",
+   "runs": 20
+  },
+  "G8_B_off5_7d|R300": {
+   "hash": "92ff6846fc7c90a1",
+   "runs": 8
+  },
+  "G8_B_off20_7d|R30": {
+   "hash": "1434ff8f88c92785",
+   "runs": 20
+  },
+  "G8_B_off20_7d|R100": {
+   "hash": "a01a3860e201cb2e",
+   "runs": 20
+  },
+  "G8_B_off20_7d|R300": {
+   "hash": "543f0a10b0b1cadc",
+   "runs": 8
+  },
+  "G8_C_off5_7d|R30": {
+   "hash": "b3a38e85127dfeed",
+   "runs": 20
+  },
+  "G8_C_off5_7d|R100": {
+   "hash": "29571cb0ee746f8b",
+   "runs": 20
+  },
+  "G8_C_off5_7d|R300": {
+   "hash": "3bf3196490a40ed0",
+   "runs": 8
+  },
+  "G8_C_off20_7d|R30": {
+   "hash": "992057d7581fd357",
+   "runs": 20
+  },
+  "G8_C_off20_7d|R100": {
+   "hash": "1d7a909916952d69",
+   "runs": 20
+  },
+  "G8_C_off20_7d|R300": {
+   "hash": "b3c375433dd534c9",
+   "runs": 8
+  },
+  "G8_D_off5_7d|R30": {
+   "hash": "baa18791d3829a8e",
+   "runs": 20
+  },
+  "G8_D_off5_7d|R100": {
+   "hash": "f9d8db223a1be7ef",
+   "runs": 20
+  },
+  "G8_D_off5_7d|R300": {
+   "hash": "e88198c3f73f8f49",
+   "runs": 8
+  },
+  "G8_D_off20_7d|R30": {
+   "hash": "2b5e15a8d0c4b675",
+   "runs": 20
+  },
+  "G8_D_off20_7d|R100": {
+   "hash": "5984fb55cb859bba",
+   "runs": 20
+  },
+  "G8_D_off20_7d|R300": {
+   "hash": "9fce0ca5a8d9ee75",
+   "runs": 8
+  },
+  "G8_E_off5_7d|R30": {
+   "hash": "f4ec835427c70260",
+   "runs": 20
+  },
+  "G8_E_off5_7d|R100": {
+   "hash": "835534a8a52e7a89",
+   "runs": 20
+  },
+  "G8_E_off5_7d|R300": {
+   "hash": "c313a5754284e35c",
+   "runs": 8
+  },
+  "G8_E_off20_7d|R30": {
+   "hash": "45eff409b0159848",
+   "runs": 20
+  },
+  "G8_E_off20_7d|R100": {
+   "hash": "3969a312232c7fc8",
+   "runs": 20
+  },
+  "G8_E_off20_7d|R300": {
+   "hash": "e141347a323a1da9",
+   "runs": 8
   }
  },
  "seed_set": "model (dry run)",
@@ -111,7 +231,7 @@
   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
  },
  "elapsed_min": {
-  "models": 0.9739496111869812,
-  "runs": 0.8684326529502868
+  "models": 6.795041080315908,
+  "runs": 25.291377011934916
  }
 }
