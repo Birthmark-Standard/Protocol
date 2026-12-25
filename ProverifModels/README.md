@@ -9,6 +9,8 @@ For the architecture these models formalize (the capture device, the credential
 channel server (C), the credential validator, the three gatekeepers and their paired match
 boards, the two content channel servers, and the registry) see the paper.
 
+**Status of the results below.** All 18 models and 18 twins returned these results on 2026-12-25 with ProVerif 2.05.
+
 ## Running a model
 
 Each file is a complete ProVerif specification. With ProVerif 2.05 installed:
@@ -63,7 +65,7 @@ gatekeeper).
 | File | Establishes | Tests | Result |
 |---|---|---|---|
 | `BM_Baseline_Identity.pv` | Property B | No compromise: can an observer of the public channel and the registry tell which device authenticated which content? | Observational equivalence is true |
-| `BM_CredentialChannelServer_Compromise_Identity.pv` | Property D | All of C's keys leaked. Does that reveal which device holds which token? The validator stays honest and answers any request. `key_ref` is not modeled. C sees it in the clear, so the result holds between devices that share a Token Key. | Observational equivalence is true |
+| `BM_CredentialChannelServer_Compromise_Identity.pv` | Property D | All of C's keys leaked. Does that reveal which device holds which token? The validator stays honest and answers any request. `key_ref` is not modeled. C sees it in the clear, so the result holds between devices on the same member list. | Observational equivalence is true |
 | `BM_Validator_Compromise_Secrecy.pv` | Properties A, E | All of the validator's keys leaked. Can the validator ever derive a FullPacketHash? | `not attacker(hash((hash(imgX[]),n_m[])))` is true |
 | `BM_Validator_Compromise_Content_SameClass.pv` | Properties A, E | Validator's keys leaked, device identities public. Can the validator tell which content a device authenticated, when both transactions carry the same claim? | Observational equivalence is true |
 | `BM_ContentChannelServer_Compromise_Identity.pv` | Properties C, F | A content channel server's key leaked, with the full honest pipeline running behind it. Does that reveal which device holds which token? | Observational equivalence is true |
@@ -72,7 +74,7 @@ gatekeeper).
 | `BM_Gatekeeper_Pair_Compromise_QuorumForgery.pv` | Properties G, I (two gatekeepers compromised) | Same questions, with two of the three gatekeepers fully compromised | Queries 1 and 2 true; quorum reachable |
 | `BM_ContentChannelServer_Compromise_RegistryConvergence.pv` | Property H | One content channel server (F) fully compromised. Can the registry finalize a record that the other server (I) did not sign? Can F change the optional fields of a record? | Queries a, c, d true; s reachable |
 | `BM_FirstRelay_Compromise_Secrecy.pv` | Property K | A first relay's Server Transit Key leaked, with a passive observer of every leg of one content path (device, first relay, second relay, destination). The relay sees each device's address with its packet. Can it derive either device's ContentHash? | `not attacker(hash(secret_img_1[]))` and `not attacker(hash(secret_img_2[]))` are true |
-| `BM_CredentialChannelServer_Compromise_TokenBinding.pv` | Property L | C compromised: the attacker plays C and may send the validator any token with any wrapped value, or the same token twice. Is a verdict issued for a (replay nonce, wrapped value) pair the device did not commit to? Does each commitment back at most one verdict? The validator claims each nonce in one atomic step, stated as a restriction. | Queries 1 and 2 true; a verdict is reachable |
+| `BM_CredentialChannelServer_Compromise_TokenBinding.pv` | Property L | C compromised: the attacker plays C and may send the validator any token with any wrapped value, or the same token twice. Is a verdict issued for a (header, wrapped value) pair the device did not commit to? Does each commitment back at most one verdict? The validator accepts each header once, in one atomic step, stated as a restriction. | Queries 1 and 2 true; a verdict is reachable |
 | `BM_Pipeline_Liveness.pv` | none | Does the honest pipeline reach every stage? | All 8 events reachable |
 | `BM_Gatekeeper_Compromise_QuorumForgery_RingExclusion.pv` | none (sensitivity check) | Quorum_Forgery with the ring exclusion absent: gatekeeper 1's signing key is also C's, and is leaked. Which check then protects the quorum? | Queries 1 and 2 true; quorum reachable |
 | `BM_Gatekeeper_Pair_Compromise_Identity.pv` | Property J (two gatekeepers compromised) | Gatekeepers 1 and 2 fully compromised together; gatekeeper 3, F and I stay honest. Does that reveal which device holds which token? | Observational equivalence is true |
@@ -94,7 +96,7 @@ model cannot see the fault, and its "true" proves nothing.
 | `BM_CredentialChannelServer_Compromise_Identity_TWIN.pv` | Same | Observational equivalence cannot be proved |
 | `BM_ContentChannelServer_Compromise_Identity_TWIN.pv` | Same | Observational equivalence cannot be proved |
 | `BM_Gatekeeper_Compromise_Identity_TWIN.pv` | Same | Observational equivalence cannot be proved |
-| `BM_Validator_Compromise_Secrecy_TWIN.pv` | C sends the FullPacketHash to the validator without the BlindShare wrap | `not attacker(fph_m[])` is false |
+| `BM_Validator_Compromise_Secrecy_TWIN.pv` | C sends the FullPacketHash to the validator without the BlindShare wrap | `not attacker(hash((hash(imgX[]),n_m[])))` is false |
 | `BM_Validator_Compromise_Content_SameClass_TWIN.pv` | The two transactions carry different claims, so the verdicts differ | Observational equivalence cannot be proved |
 | `BM_Gatekeeper_Compromise_QuorumForgery_TWIN.pv` | Gatekeepers 2 and 3 and the quorum verify no signatures | Query 1 is false |
 | `BM_Gatekeeper_Pair_Compromise_QuorumForgery_TWIN.pv` | The quorum of boards 1 and 2 does not verify C's signature | Query 1 is false |
@@ -102,14 +104,13 @@ model cannot see the fault, and its "true" proves nothing.
 | `BM_ContentChannelServer_Compromise_RegistryConvergence_TWIN.pv` | The registry accepts two signatures from the same signer | Query a is false |
 | `BM_FirstRelay_Compromise_Secrecy_TWIN.pv` | The device does not encrypt the payload under the destination's Channel Key | Both queries are false |
 | `BM_CredentialChannelServer_Compromise_TokenBinding_TWIN.pv` | The validator does not compare the binding hash in the token with the wrapped value it is handed | Queries 1 and 2 are false |
-| `BM_CredentialChannelServer_Compromise_TokenBinding_NoNonceClaim_TWIN.pv` | The validator does not claim the replay nonce | Query 1 is true; query 2 is false |
-| `BM_CredentialChannelServer_Compromise_TokenBinding_NonAtomic_TWIN.pv` | Checking that the nonce is unused and recording it are separate steps | Query 1 is true; query 2 is false |
+| `BM_CredentialChannelServer_Compromise_TokenBinding_NoNonceClaim_TWIN.pv` | The validator does not record the header as accepted | Query 1 is true; query 2 is false |
+| `BM_CredentialChannelServer_Compromise_TokenBinding_NonAtomic_TWIN.pv` | Checking that the header is unused and recording it are separate steps | Query 1 is true; query 2 is false |
 | `BM_Gatekeeper_Pair_Compromise_Identity_TWIN.pv` | The validator folds the credential into its verdict | Observational equivalence cannot be proved |
 | `BM_ContentChannelServer_Pair_Compromise_Identity_TWIN.pv` | The validator folds the credential into its verdict | Observational equivalence cannot be proved |
 | `BM_Validator_And_CredentialChannelServer_Compromise_Content_TWIN.pv` | The device sends n to C inside the credential bundle | Observational equivalence cannot be proved |
 | `BM_Validator_And_Gatekeeper_Compromise_Content_TWIN.pv` | The device sends n to C, and C forwards it to gatekeeper 1 | Observational equivalence cannot be proved |
 
-The last five rows of the model table and the last four rows of the Twins table were run on 2026-11-24.
 
 ## Boundary models
 
@@ -126,8 +127,8 @@ Two files do not prove a property of the protocol. Each marks where a property s
   carries hash(img), which separates the two scenarios. This is the active step Table 4,
   row 1 lists for the coalition, so "cannot be proved" confirms that row. It does not show
   how often the attack succeeds: Table 4 limits its reach to the transactions C handles,
-  which include decoys that C cannot tell from real transactions, and the model represents
-  neither. This file has no twin, because its result is a failure to prove and not a "true"
+  which include filler (and decoys, where in use) that C cannot tell from real transactions, and
+  the model represents neither. This file has no twin, because its result is a failure to prove and not a "true"
   that a twin has to back.
 
 ## Reading the results
@@ -162,11 +163,11 @@ The correspondence queries, numbered as in the files:
      verdict, belong to a real device submission.
   s. `registry_final(h,v,m)` is reachable.
 - **Token binding model:**
-  1. `v_issued(rn,e) ==> dev_committed(rn,e)`: the validator issues a verdict only for a (replay nonce,
+  1. `v_issued(hd,e) ==> dev_committed(hd,e)`: the validator issues a verdict only for a (header,
      wrapped value) pair the device committed to.
-  2. `inj-event(v_issued(rn,e)) ==> inj-event(dev_committed(rn,e))`: each device commitment backs at
+  2. `inj-event(v_issued(hd,e)) ==> inj-event(dev_committed(hd,e))`: each device commitment backs at
      most one verdict.
-  3. `v_issued(rn,e)` is reachable.
+  3. `v_issued(hd,e)` is reachable.
 
 ## What "true" means for the equivalence models
 
@@ -184,23 +185,22 @@ The correspondence queries, numbered as in the files:
 - **Public and private names.** Device identities and contents are public names in the
   equivalence models. With private names the two scenarios would differ only by a
   renaming, and the result would hold for any protocol. Nonces and keys are private. In
-  the correspondence models the device identity is private, so the adversary cannot forge
+  the correspondence models the device secret is private, so the adversary cannot forge
   a token.
 
 ## Not modeled
 
+- The device token is modeled as a header `hdr(x)` and `senc` under `tkey(x)`, with `x = mac(j, k_dev)`. The `precomputed`
+  table stands for the headers the validator derives in advance for its members.
 - Time. No model carries holds, timing or padding. SNAExperiment evaluates timing (Protocol paper, Appendix B).
 - Selective denial by a compromised validator (Table A.2, row 7).
 - In `BM_Validator_Compromise_Content_SameClass.pv` and the two `BM_Validator_And_*_Content.pv` models, F's record goes to a private channel and the public registry output is fixed, the same in both scenarios whatever the validator does. This excludes selective denial from all three, and the active posting attack of Table 4 from the validator-and-C model. `BM_Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting.pv` drops the fixed output and shows that attack.
 
 ## Naming
 
-Each file's key variables follow the paper's own terms, lowercased and with underscores
-in place of hyphens (ProVerif identifiers can't contain hyphens). Private keys are
-written `X_sk`, and the public key is `pk(X_sk)`: `v_token_sk` for the validator's token
-key and `v_sign_sk` for its signing key, `c_device_sk` for C's relay-terminus key,
-`c_sign_sk` for C's own Registry Node signing key, `f_device_sk` and `i_device_sk`
-for the two content channel servers' keys, `f_sign_sk` and `i_sign_sk` for their separate
-registry-signing keys, and `g1_sk`/`g1_sign_sk`, `g2_sk`/`g2_sign_sk`, `g3_sk`/`g3_sign_sk`
-for the three gatekeepers' terminus and signing keys respectively. `fullpackethash` is
-FullPacketHash and `blindshare_key` is BlindShare_key.
+Key variables follow the paper's terms, lowercased and with underscores in place of hyphens. Private keys are written
+`X_sk`, and the public key is `pk(X_sk)`: `v_sign_sk` for the validator's signing key, `c_device_sk` for C's Channel
+Key, `c_sign_sk` for the shared C-Ring signing key, `f_device_sk` and `i_device_sk` for the two content channel
+servers' Channel Keys, and `g1_sk`/`g1_sign_sk`, `g2_sk`/`g2_sign_sk`, `g3_sk`/`g3_sign_sk` for the three
+gatekeepers. `k_dev` (`k_dev1`, `k_dev2`) is a device's secret, and `f_mac` and `i_mac` are the registry MAC keys.
+`fullpackethash` is FullPacketHash and `blindshare_key` is BlindShare_key.
