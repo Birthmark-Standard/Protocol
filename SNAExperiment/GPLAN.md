@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7, a confirmation of the final design as a whole, has not been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7 is done: the final design holds as a whole, and all eight predictions hold (`RESULTS_G7.md`). **The series is complete.** `ANALYSIS_G.md` pulls it together. The phone test is next.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -502,19 +502,19 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2 (done), G5 (done), G6 (done), G4 (done), G7. G7 confirms the final design as a whole. `PREDICTIONS_G7.md` is approved, without a dry run. Next, Sam starts the full run, about 3 hours. G4 has the locked design with unlinked filler. The full run of G4 took 7 hours. Sam set the limit for linked records. The full run of G2 took 2.6 hours. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2 (done), G5 (done), G6 (done), G4 (done), G7 (done). G7 confirms the final design as a whole. Its full run took 2.5 hours. G4 has the locked design with unlinked filler. The full run of G4 took 7 hours. Sam set the limit for linked records. The full run of G2 took 2.6 hours. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
 ### Outside the simulator: a phone test
 
-The simulator cannot show whether a phone's operating system lets an app send every 30 minutes in the background. iPhones and Android phones both limit background work. A small test app on a few phones, logging how many bundles leave on time, gives the real rate of skipped and late bundles. G4 and G2 should use that rate. This test can start now and does not wait for the build.
+The simulator cannot show whether a phone's operating system lets an app send every 15 or every 30 minutes in the background. iPhones and Android phones both limit background work. A small test app on a few phones, logging how many bundles leave on time, gives the real rate of skipped and late bundles. The linked cells of G7 should run again with that rate. This test can start now and does not wait for the build.
 
 ## Open decisions for Sam
 
 | Decision | Recommendation |
 |---|---|
 | Stop the F series after F1 | Yes |
-| What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
+| What the paper reports | G, with F1 as the baseline. `ANALYSIS_G.md` lists what the paper can state, with the condition for each statement. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data. G2 shows that they carry the whole risk for linked photos, so the phone test is now the most important open input |
 | Load on gatekeepers and match boards | With unlinked filler each gatekeeper checks 960 submissions per phone a day. Sam confirms that this can be carried |
