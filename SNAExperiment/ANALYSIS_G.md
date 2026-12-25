@@ -221,6 +221,7 @@ Each line has the condition it needs.
 - **Operators that work together,** beyond one node with every role.
 - **More than a week of watching,** and more than 50 linked photos.
 - **The observer of every link with the delay setting on.** That attacker is not built. Without the setting it added nothing for linked photos (G2).
+- **Four questions of the F series.** An attacker that links photos by itself (F5), several phones that share an address (F7), an attacker trained on the wrong traffic (F9), and an attacker whose links are partly wrong (F11). In G the attacker is told which photos belong together, it is right about that, and it knows how the traffic behaves. That is the stronger attacker for F5, F9 and F11. F7 stays open: every phone in G has an address of its own.
 - **Activity.** How many photos people take is a model: 3 an hour on average, and far more for a few. It is not measured on users of an app.
 
 ### What to do next
@@ -228,4 +229,4 @@ Each line has the condition it needs.
 1. **The phone test.** A small test app on a few iPhones and Android phones that sends every 15 and every 30 minutes, and logs what leaves on time. It gives the missed-bundle rate. If 15 minutes is unreliable and 30 is not, the design goes back to 60 packets every 30 minutes.
 2. **Put the measured rate into the simulator,** and run the linked cells again. That replaces the 5% and 20%.
 3. **Confirm the load.** Each gatekeeper checks 960 submissions a day per phone, about 11 a second for 1,000 phones.
-4. **Decide on the paper.** The recommendation is to report G, with F1 as the baseline.
+4. **The paper.** Decided by Sam: it reports G, with F1 as the baseline, and the F series stops after F1.

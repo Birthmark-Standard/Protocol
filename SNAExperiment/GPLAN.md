@@ -437,7 +437,7 @@ The filler in G6's simulation is linked, as in G2, to save memory. By G5's item 
 | F3 parts of the mechanism, F10 cost | G4 |
 | F4 Decoy-Classifier | G3 |
 | F6 set size, F12 activity law | Partly in G1: four values of R, no system decoys, and W0 beside the mixed population |
-| F5, F7, F9, F11 | Not planned. Added only if G1 to G4 give a reason |
+| F5, F7, F9, F11 | Not run. `ANALYSIS_G.md` lists them under what the series does not cover |
 
 **R = 1 is dropped.** With no system decoys a crowd of one phone is always named. Small crowds of 10 and 30 replace it.
 
@@ -510,11 +510,14 @@ If a later check fails and cannot be fixed, stop there. The full series is not w
 
 The simulator cannot show whether a phone's operating system lets an app send every 15 or every 30 minutes in the background. iPhones and Android phones both limit background work. A small test app on a few phones, logging how many bundles leave on time, gives the real rate of skipped and late bundles. The linked cells of G7 should run again with that rate. This test can start now and does not wait for the build.
 
+## Decided by Sam after G7
+
+- **The paper reports the G series, with F1 as the baseline.** `ANALYSIS_G.md` lists what the paper can state, with the condition for each statement.
+- **The F series stops after F1.** See "Where the F questions go" for what G covers and what it leaves open.
+
 ## Open decisions for Sam
 
 | Decision | Recommendation |
 |---|---|
-| Stop the F series after F1 | Yes |
-| What the paper reports | G, with F1 as the baseline. `ANALYSIS_G.md` lists what the paper can state, with the condition for each statement. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data. G2 shows that they carry the whole risk for linked photos, so the phone test is now the most important open input |
 | Load on gatekeepers and match boards | With unlinked filler each gatekeeper checks 960 submissions per phone a day. Sam confirms that this can be carried |

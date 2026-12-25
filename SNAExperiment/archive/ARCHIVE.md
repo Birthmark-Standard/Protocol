@@ -1,6 +1,6 @@
 # Archive: rounds C1 to C6 and E1 to E6
 
-Archived record. The Protocol paper reports the F series. These rounds are not reported.
+Archived record. The Protocol paper reports the G series, with F1 as the baseline. These rounds are not reported.
 
 Any test the paper uses is run again in the F series (`../FPLAN.md`). The files of these rounds stay as they are.
 
