@@ -136,3 +136,8 @@ These were not fixed by Sam.
 - **The cells,** and that `G4_all15_p30` stands for one photo with 103 and 308 phones.
 - **The number of runs.**
 - **The rules are those of G1 to G6** wherever the same question was asked.
+
+
+## Addendum: approved, without a dry run
+
+Sam approved the predictions and the run numbers, and decided to skip the dry run, before any G7 run on evaluation seeds. The items and the rules of `judge_g7.py` stand as written.
