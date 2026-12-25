@@ -1,5 +1,7 @@
 __pycache__/
 results/**/raw/
 results/**/models/
+archive/results/**/raw/
+archive/results/**/models/
 results/quick/
 .pytest_cache/

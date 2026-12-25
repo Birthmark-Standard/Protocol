@@ -1,6 +1,6 @@
 """Judge PREDICTIONS_G1.md against a finished G1 run. The rules here are the predictions' failure rules, written before the run.
 
-    python judge_g1.py results/G1            reads results/G1/tables/g.json and results/F1/TABLES_F.json
+    python judge_g1.py results/G1            reads results/G1/tables/g.json and archive/results/F1/TABLES_F.json
 
 It prints every item with its verdict and every number behind it. HOLDS: every check of the item is met. FAILS: at least one
 is not (more than the item allows). UNDECIDED: the pass bar needs more runs, and nothing failed."""
@@ -23,7 +23,7 @@ BRIDGE_MISS = 2               # of 28 comparisons
 class Tables:
     def __init__(self, folder):
         self.rows = json.loads((Path(folder) / "tables" / "g.json").read_text())
-        self.f1 = json.loads((ROOT / "results" / "F1" / "TABLES_F.json").read_text())
+        self.f1 = json.loads((ROOT / "archive" / "results" / "F1" / "TABLES_F.json").read_text())
 
     def rate(self, cell, R, v, group="all"):
         return next(r for r in self.rows if r["kind"] == "rate" and r["cell"] == f"G1_{cell}" and r["R"] == R and r["vantage"] == v and r["group"] == group)

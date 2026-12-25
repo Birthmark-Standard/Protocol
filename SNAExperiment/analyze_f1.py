@@ -2,15 +2,15 @@
 
     python analyze_f1.py [--page DIR]
 
-Reads results/F1/TABLES_F.json and results/F1/TABLES_F_groups_R100_R300.json. Writes results/F1/analysis_f1.json (every
-derived table) and results/F1/analysis_f1.txt (the same, as text); with --page, one JSON file per table of the shareable page
+Reads archive/results/F1/TABLES_F.json and archive/results/F1/TABLES_F_groups_R100_R300.json. Writes archive/results/F1/analysis_f1.json (every
+derived table) and archive/results/F1/analysis_f1.txt (the same, as text); with --page, one JSON file per table of the shareable page
 into DIR. Nothing else.
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-F1 = ROOT / "results" / "F1"
+F1 = ROOT / "archive" / "results" / "F1"
 MAIN = ("F1_main", "F1_off_mixed", "F1_w0_bridge", "F1_off_w0")
 CTL = ("F1_ctl_no_holds", "F1_ctl_first_relay_cred", "F1_ctl_first_relay_content", "F1_ctl_first_relay_f")
 PAIRS = (("F1_main", "F1_off_mixed", "mixed"), ("F1_w0_bridge", "F1_off_w0", "W0"))
@@ -160,7 +160,7 @@ def page_datasets(out, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     meta = [dict(label="analyze_f1.py", value=Path(__file__).read_text(), type="code", lang="python"),
-            dict(label="Input", value="results/F1/TABLES_F.json and results/F1/TABLES_F_groups_R100_R300.json, "
+            dict(label="Input", value="archive/results/F1/TABLES_F.json and archive/results/F1/TABLES_F_groups_R100_R300.json, "
                                       "SNAExperiment in the Birthmark-Standard/Protocol repository (F1 full run, 100 runs per cell)")]
     sets = {}
     sets["headline"] = [dict(key=f"{r['cell']}|{r['R']}|{VID[r['vantage']]}", cell=r["cell"], label=LABEL[r["cell"]], R=r["R"],

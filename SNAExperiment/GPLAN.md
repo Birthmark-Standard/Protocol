@@ -8,7 +8,7 @@ This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds tho
 
 ## Why a new series
 
-F1 measured the F mechanism (partials, rule 1 and the hourly batch). In the mixed population at R = 100, the passive observer named the top 1% of devices on 48.78% of their records and the other 95% on 0.73% (`RESULTS_F1.md`, `ANALYSIS_F1.md`). The cause is volume. The observer names the busiest sender in the hour before a batch.
+F1 measured the F mechanism (partials, rule 1 and the hourly batch). In the mixed population at R = 100, the passive observer named the top 1% of devices on 48.78% of their records and the other 95% on 0.73% (`archive/RESULTS_F1.md`, `archive/ANALYSIS_F1.md`). The cause is volume. The observer names the busiest sender in the hour before a batch.
 
 The bundle removes that signal at the phone. It replaces partials and rule 1, so F2 to F12 as planned would measure a mechanism that is no longer proposed.
 
