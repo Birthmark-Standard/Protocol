@@ -30,11 +30,14 @@ FLOOR = 1e-300
 
 # =========================================================================== the model side
 def reg_lag(cfg, seeds):
-    """Samples of (registry submission - content arrival) at a content server, for EveryLink."""
+    """Samples of (registry submission - content arrival) at a content server, for EveryLink. Under relay_release: of (ready -
+    content arrival), the wait before the shared registry schedule. There the arrivals sit at fixed clock times, so the wait
+    for that schedule is no random part of the lag: it follows from the clock, which everybody sees."""
     out = []
     for sd in seeds:
         s = S.simulate(cfg, sd).subs
-        out += [(s["reg_f"] - s["arr_f"])[s["ok_f"]], (s["reg_i"] - s["arr_i"])[s["ok_i"]]]
+        end = "ready" if cfg.relay_release else "reg"
+        out += [(s[f"{end}_f"] - s["arr_f"])[s["ok_f"]], (s[f"{end}_i"] - s["arr_i"])[s["ok_i"]]]
     return np.concatenate(out)
 
 
@@ -170,17 +173,23 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
         nd = np.r_[fr, ir]
         a = np.r_[s["arr_f"][ev.sub], s["arr_i"][ev.sub]]
         cs, csq = pdf["cs"], pdf["cs_q"]
+        zc = None
+        if run.cfg.relay_release:                                    # it also uses when it learned of the quorum
+            zc = AT.quorum_class(np.r_[s["known_f"][ev.sub], s["known_i"][ev.sub]] - a)
         Ls = np.empty((r_.size, ev.n_id), np.float32)
         ratio = {}
         sup = pdf["g"].support
         qs = csq.support
         for z in range(r_.size):                                     # only the groups that can explain this record
             u = us[ev.batch[r_[z]]]
+            if zc is not None:
+                cs, csq = pdf["cs_z"][zc[z]]
+                qs = csq.support
             lo = np.searchsorted(ev.t, max(u - sup[1], a[z] - qs[1] - 1e-6))
             hi = max(np.searchsorted(ev.t, min(u - sup[0], a[z] - qs[0] + 1e-6), "right"), lo)
             tg = ev.t[lo:hi]
             x = a[z] - tg
-            w_ = _exp(lambda v, x=x: cs(x, v) + csq(x), u - tg)
+            w_ = _exp(lambda v, x=x, cs=cs, csq=csq: cs(x, v) + csq(x), u - tg)
             Ls[z] = np.log(np.maximum(np.bincount(ev.dev[lo:hi], weights=w_ * ev.n[lo:hi], minlength=ev.n_id), FLOOR))
             if "combined" in vantages:
                 ratio[z] = (lo, hi, w_.astype(np.float32))
@@ -453,6 +462,8 @@ class EveryLink:
         cfg = run.cfg
         if cfg.delay_share > 0:
             raise ValueError("every_link is not built for the delay setting")
+        if cfg.relay_release and cfg.filler_linked:
+            raise ValueError("every_link under relay_release is built for unlinked filler only")
         self.run, self.ev, self.iters, self.shape, self.temper = run, ev, iters, shape, temper
         c = ev.c
         slot = slot_s or (1.0 if cfg.bundle_slots > 0 else 120.0)
@@ -489,6 +500,16 @@ class EveryLink:
         w2 = w1 + L(f2) + 2
         wc = w2 + L(fc) + L(fv) + 4
         self.W = wg = wc + 3 * L(ff) + 3
+        rr = cfg.relay_release
+        if rr:
+            # no mark: a second relay releases at the first time on its clock at or after a packet's arrival. All packets of a
+            # bundle reach their second relays within one period, so they leave at its first release time or at the next one
+            every = int(round(cfg.release_every_s / T))
+            if abs(every * T - cfg.release_every_s) > 1e-6 or w1 >= every:
+                raise ValueError("every_link: the release period must be whole ticks, and longer than the first relay's hold")
+            hold2 = np.array([1.0]) if f2 is None else f2                        # no hold: it leaves in the tick of the release
+            wr = every + hold2.size + 1
+            self.W = wg = wr + 3
         c = self.ev.c
         X = c["node"][:, 0]
         ta = tick(run.events["t_arr"][c["ev"]], X)                               # where and when each packet arrives
@@ -544,6 +565,43 @@ class EveryLink:
                                 out[j0 + r, y, lo:hi] += v[r, lo - s_ - a:hi - s_ - a]
             return out
 
+        def to_release(m, n, k0, r0):
+            """Mass leaving a first relay x at tick l -> mass at the second relays y, by release time: the first at or after the
+            bundle's departure (r0, counted on the release clock), or the one after it. The times are exact, not whole ticks:
+            a packet that arrives just after a release waits for the next."""
+            tot = n.sum(2)
+            out = np.zeros((m.shape[0], N, 2), np.float32)
+            lat = run_lat(run) + 0.002                                           # and the relay's processing, about 2 ms
+            for x in range(N):
+                ab = k0[:, x][:, None] + np.arange(m.shape[2])[None, :]
+                at = np.clip(ab, 0, A - 1)
+                left = ph[x] + T * ab                                            # when the packets of this tick left x
+                for y in range(N):
+                    if y == x:
+                        continue
+                    v = m[:, x] * (n[x, :, y] / np.maximum(tot[x], 1))[at]
+                    late = np.ceil((left + lat[x, y] - cfg.release_phase_s) / cfg.release_every_s) > r0[:, None]
+                    out[:, y, 1] += (v * late).sum(1)
+                    out[:, y, 0] += (v * ~late).sum(1)
+            return out
+
+        def from_release(m, n, W, km, mk):
+            """spread for a second relay without a hold: its packets left at the release times themselves (mk and one period
+            later), and not on its tick."""
+            tot = n.sum(2)
+            out = np.zeros((m.shape[0], N, W), np.float32)
+            lat = run_lat(run) + 0.002
+            for x in range(N):
+                for k in range(2):
+                    at = np.clip(km[:, x] + k * every, 0, A - 1)
+                    for y in range(N):
+                        if y == x:
+                            continue
+                        l = np.floor((mk + k * cfg.release_every_s + lat[x, y] - ph[y]) / T).astype(np.int64) - km[:, y]
+                        ok = (l >= 0) & (l < W)
+                        np.add.at(out, (np.nonzero(ok)[0], y, l[ok]), (m[:, x, k * every] * n[x, at, y] / np.maximum(tot[x, at], 1))[ok])
+            return out
+
         def wait(m, k0, km):
             """A hold to the bundle's release mark: arrivals before it start their lottery at the mark. From here on, ticks are
             counted from the mark (km), so the windows stay short."""
@@ -592,7 +650,18 @@ class EveryLink:
         hd, ed = np.histogram(lag, bins=np.arange(0, lag.max() + T, T))
         hd = hd / hd.sum()
         Qs = []
-        for x in range(N):
+        for x in range(N if rr else 0):
+            # the chance of each slot: that the submission is ready after the slot before it and by this one. A second relay
+            # without a hold sends at the release time itself, so an arrival in the tick of a release came then
+            at = ph[x] + T * (np.arange(A) + 0.5)
+            if f2 is None:
+                r_ = S.release_time(cfg, ph[x] + T * np.arange(A))
+                at = np.where(r_ < ph[x] + T * (np.arange(A) + 1), r_, at)
+            ls = np.sort(lag)
+            ed_ = np.searchsorted(ls, (sp + slot * np.arange(-1, Bn))[None, :] - at[:, None], "right") / ls.size
+            Q = np.diff(ed_, axis=1)
+            Qs.append((Q / np.maximum(Q.sum(1, keepdims=True), 1e-12)).astype(np.float32))
+        for x in range(0 if rr else N):
             yb = sp + slot * np.arange(Bn)[None, :] - (ph[x] + T * (np.arange(A) + 0.5))[:, None]     # lag from the arrival to each slot
             Q = hd[np.clip(np.floor(yb / T), 0, hd.size - 1).astype(np.int64)] * ((yb >= 0) & (yb < hd.size * T))
             Q = Q / np.maximum(Q.sum(1, keepdims=True), 1e-12)
@@ -608,6 +677,16 @@ class EveryLink:
             m0 = np.zeros((J, N, w1), np.float32)
             np.add.at(m0, (r, X[pk], np.clip(ta[pk] - k0[r, X[pk]], 0, w1 - 1)), 1.0 / self.n[self.row[pk]])
             km = k0
+            if rr:
+                r0 = np.ceil((t - cfg.release_phase_s) / cfg.release_every_s)
+                mk = cfg.release_phase_s + cfg.release_every_s * r0
+                km = np.stack([np.floor((mk - ph[x]) / T + 1e-9).astype(np.int64) for x in range(N)], 1).reshape(J, N)
+                two = to_release(leave(m0, f1, n2t, w1, k0), n2, k0, r0)
+                m1 = np.zeros((J, N, every + 1), np.float32)
+                m1[:, :, 0], m1[:, :, every] = two[:, :, 0], two[:, :, 1]
+                out2 = leave(m1, hold2, n3t, wr, km)
+                cont = from_release(out2, n3, wg, km, mk) if f2 is None else spread(out2, n3, wg, km)
+                return registry(cont, km, sparse.csr_matrix((J, N * A), dtype=np.float32))
             if rel:
                 mk = cfg.release_phase_s + cfg.release_every_s * np.ceil((t - 0.01 + cfg.release_lead_s - cfg.release_phase_s) / cfg.release_every_s)
                 km = np.stack([np.floor((mk - ph[x]) / T).astype(np.int64) for x in range(N)], 1).reshape(J, N)
@@ -623,6 +702,11 @@ class EveryLink:
             ab = km[:, :, None] + np.arange(wg)[None, None, :]
             jj, xx, ll = np.nonzero((rg > 1e-6) & (ab >= 0) & (ab < A))
             Rg = sparse.csr_matrix((rg[jj, xx, ll], (jj, xx * A + ab[jj, xx, ll])), shape=(J, N * A))
+            return registry(cont, km, Rg)
+
+        def registry(cont, km, Rg):
+            """The content that reached each content server -> its registry frames, beside the gatekeeper packets Rg."""
+            J = cont.shape[0]
             parts = []
             for x in range(N):
                 Q = Qs[x]

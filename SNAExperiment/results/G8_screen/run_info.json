@@ -1,0 +1,117 @@
+{
+ "jobs": {
+  "G8_A_control|R100": {
+   "hash": "053869f1ac1cfeba",
+   "runs": 40
+  },
+  "G8_C_control|R100": {
+   "hash": "44d3c4775477100b",
+   "runs": 40
+  },
+  "G8_A_one|R10": {
+   "hash": "59ac2bbd214945e4",
+   "runs": 100
+  },
+  "G8_A_one|R30": {
+   "hash": "5c8406a5d60bf2ce",
+   "runs": 100
+  },
+  "G8_A_one|R100": {
+   "hash": "a16a84b62b84bc43",
+   "runs": 100
+  },
+  "G8_A_one|R300": {
+   "hash": "46c34cf11101751d",
+   "runs": 16
+  },
+  "G8_B_one|R10": {
+   "hash": "a37dda926e5ae42a",
+   "runs": 100
+  },
+  "G8_B_one|R30": {
+   "hash": "4fdf429c3719857d",
+   "runs": 100
+  },
+  "G8_B_one|R100": {
+   "hash": "a113a1a8c43c0581",
+   "runs": 100
+  },
+  "G8_B_one|R300": {
+   "hash": "b867394e36208d13",
+   "runs": 16
+  },
+  "G8_C_one|R10": {
+   "hash": "2e2f55514d47729a",
+   "runs": 100
+  },
+  "G8_C_one|R30": {
+   "hash": "97fed386b71e46b5",
+   "runs": 100
+  },
+  "G8_C_one|R100": {
+   "hash": "4f61fec0aa433580",
+   "runs": 100
+  },
+  "G8_C_one|R300": {
+   "hash": "d3130130a39e68fe",
+   "runs": 16
+  },
+  "G8_D_one|R10": {
+   "hash": "957df9bbfcda9f1a",
+   "runs": 100
+  },
+  "G8_D_one|R30": {
+   "hash": "63e38e1cf3e21384",
+   "runs": 100
+  },
+  "G8_D_one|R100": {
+   "hash": "6dad8ff05e203705",
+   "runs": 100
+  },
+  "G8_D_one|R300": {
+   "hash": "be64b5eaaeea1180",
+   "runs": 16
+  },
+  "G8_E_one|R10": {
+   "hash": "e37ea90c9332a486",
+   "runs": 100
+  },
+  "G8_E_one|R30": {
+   "hash": "927d2f816e8091ed",
+   "runs": 100
+  },
+  "G8_E_one|R100": {
+   "hash": "5d62abb15f2bf7f5",
+   "runs": 100
+  },
+  "G8_E_one|R300": {
+   "hash": "e33126a6bf3f7c16",
+   "runs": 16
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run",
+ "code_commit": "a3d5c2b13edf4f876bc3c9f29308787361f1e95e",
+ "seeds": {
+  "traffic": "2250000000 + 1000 R + run id (model seeds)",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 0.9739496111869812,
+  "runs": 0.8684326529502868
+ }
+}

@@ -216,7 +216,8 @@ def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mea
     fresh clock phase for this channel with its own mean; each relay hop holds on its node clock, with
     the mean of its hop position (first or second). Nothing here depends on the path: a relay cannot
     tell a credential packet from a content packet. release, if given, is the time before which the second relay does
-    not start its hold (the mark in the layer that relay reads)."""
+    not start its hold (the mark in the layer that relay reads). With relay_release there is no mark: the second relay holds
+    each packet to the first release time at or after its arrival (release_time), on every path alike."""
     n = t0.shape[0]
     dep = LT.hold(r, t0, None, device_mean) + _proc(r, n)
     arr = dep + lat_src[np.arange(n), first] + _jit(r, n)
@@ -228,6 +229,8 @@ def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mea
     cur = first
     for hop, (nxt, leg, mean) in enumerate(((second, legs[1], w.cfg.relay1_mean), (dest, legs[2], w.cfg.relay2_mean))):
         ready = np.maximum(arr, release) if (hop == 1 and release is not None) else arr
+        if hop == 1 and w.cfg.relay_release:
+            ready = release_time(w.cfg, arr)
         rel = LT.hold(r, ready, w.phase[cur], mean) + _proc(r, n)
         if hop == 0 and d_first is not None:     # a first-relay mark: the relay holds the packet longer
             rel = rel + d_first
@@ -236,6 +239,11 @@ def _chain(w, r, t0, src_id, lat_src, first, second, dest, legs, sub, device_mea
         arrs.append(arr)
         cur = nxt
     return arrs, np.stack(ids, 1)
+
+
+def release_time(cfg, t):
+    """relay_release: the first time at or after t on the second relays' release clock."""
+    return cfg.release_phase_s + cfg.release_every_s * np.ceil((t - cfg.release_phase_s) / cfg.release_every_s)
 
 
 def _jit(r, n):
@@ -489,7 +497,7 @@ def _release_marks(w, dep, src, n_src, decoy):
     """The release mark of each submission (release_every_s, and delay_every_s for the identities with the delay setting):
     the first mark at least release_lead_s after the submission left; -inf where there is none. None without marks."""
     cfg = w.cfg
-    if cfg.release_every_s <= 0 and cfg.delay_share <= 0:
+    if cfg.relay_release or (cfg.release_every_s <= 0 and cfg.delay_share <= 0):
         return None
     every = np.full(dep.size, float(cfg.release_every_s))
     if cfg.delay_share > 0:
@@ -608,7 +616,7 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         rel_gk = LT.hold(r, chk, w.gk_phase[g], cfg.gk_mean)
         gk_rel[:, j] = rel_gk
         ph = w.bundle_phase[g]
-        if cfg.grid_off:
+        if cfg.grid_off or not cfg.gk_depart:
             pass                                 # no departure grid: the posting leaves when ready
         elif cfg.gk_inclusion:
             # inclusion lottery: at each boundary of this gatekeeper's grid the ready posting draws
@@ -800,6 +808,8 @@ def gen_birthmark(w: World):
     cfg = w.cfg
     if cfg.bundle_slots > 0 and (cfg.rule1 or cfg.partial_ratio > 0 or cfg.partial_count > 0 or cfg.edit_share > 0 or cfg.mark_actor):
         raise ValueError("the fixed bundle replaces rule 1 and the partial packets, and is not built with edits or active marks")
+    if cfg.relay_release and (cfg.release_every_s <= 0 or cfg.delay_share > 0):
+        raise ValueError("relay_release needs release_every_s, and is not built with the delay setting")
     grow = 1.0 + cfg.edits_per_capture           # edits are transactions too: captures slow so the volume holds
     real = gen_transactions(w, w.rng_real, cfg.real_rate / grow, cfg.real_devices, 0, 0, decoy=False)
     S_r = real["t0"].shape[0]

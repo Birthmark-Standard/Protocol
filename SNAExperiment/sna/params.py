@@ -179,6 +179,10 @@ class Config:
     delay_every_s: float = 12 * 3600.0 # see delay_share
     delay_long_miss: float = -1.0      # >= 0: with the setting on, identities that miss more than this share of their bundles
                                        #   have marks twice delay_every_s apart
+    relay_release: bool = False        # G8: no mark. The device writes none and C waits for none. Every second relay holds each packet
+                                       #   to the first time at or after its arrival on the clock of release_every_s and release_phase_s,
+                                       #   then applies its own hold (relay2_mean; 0: it leaves at that time). release_lead_s is not used
+    gk_depart: bool = True             # G8: False removes the gatekeeper's departure bundle: a posting leaves when its own hold ends
 
     @property
     def bundle_wait_s(self) -> float:
@@ -188,7 +192,9 @@ class Config:
 
     @property
     def release_wait_s(self) -> float:
-        """The longest wait for a release mark."""
+        """The longest wait for a release mark, or for a relay release."""
+        if self.relay_release:
+            return self.release_every_s
         every = max(self.release_every_s, self.delay_every_s * (2 if self.delay_long_miss >= 0 else 1) if self.delay_share > 0 else 0.0)
         return every + self.release_lead_s if every > 0 else 0.0
 
@@ -199,7 +205,7 @@ class Config:
         dev_i = self.dev_content_mean if self.dev_content_i_mean < 0 else self.dev_content_i_mean
         relays = cap(self.relay1_mean) + cap(self.relay2_mean)
         cred = (cap(self.dev_cred_mean) + relays + cap(self.c_hold_mean) + cap(self.v_hold_mean) + 3 * cap(self.fanout_mean)
-                + cap(self.gk_mean) + BUNDLE_S * (INCLUSION_MAX if self.gk_inclusion else 1) + BOARD_PUSH_S)
+                + cap(self.gk_mean) + BUNDLE_S * (0 if not self.gk_depart else INCLUSION_MAX if self.gk_inclusion else 1) + BOARD_PUSH_S)
         content = cap(max(self.dev_content_mean, dev_i)) + relays + cap(self.cs_mean)
         return max(cred, content) + (cap(self.pm_mean) if self.post_match else 0.0) + self.reg_bundle_s + self.reg_post_s + 60.0 \
             + self.release_wait_s
@@ -264,4 +270,5 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "rule1_skip_window", "partial_count", "partial_random", "partial_drop", "diurnal_amp", "filler_workload",
               "batch_min_wait_s", "clock_random_start",
               "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "filler_linked", "offline_share", "offline_mean_s", "release_every_s",
-              "release_phase_s", "release_lead_s", "delay_share", "delay_every_s", "delay_long_miss")
+              "release_phase_s", "release_lead_s", "delay_share", "delay_every_s", "delay_long_miss",
+              "relay_release", "gk_depart")
