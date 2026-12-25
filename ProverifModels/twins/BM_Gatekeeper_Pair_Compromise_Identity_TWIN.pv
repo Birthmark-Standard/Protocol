@@ -15,7 +15,7 @@ What "true" means: nothing visible to the pair separates T1-then-T2 from T2-then
 The twin (twins/ folder) makes V fold the credential into the verdict. The credential then reaches the boards, F and the registry. The twin must come out
 with observational equivalence not proved, or this model's "true" proves nothing.
 
-THIS FILE IS THE TWIN. Fault: V folds the credential into the verdict, judge((claim, token)). Expected: observational equivalence cannot be proved. Run 2026-11-24: observational equivalence cannot be proved, as required. *)
+THIS FILE IS THE TWIN. Fault: V folds the credential into the verdict, judge((claim, token)). Expected: observational equivalence cannot be proved. Run 2026-11-24, before the token change, not re-run since: observational equivalence cannot be proved, as required. *)
 
 
 type skey.
@@ -35,6 +35,15 @@ reduc forall m: bitstring, sk: skey; checksign(sign(m, sk), pk(sk)) = m.
 fun hash(bitstring): bitstring.
 fun judge(bitstring): bitstring.
 
+(* Device token. k_dev is the secret a device shares with its validator. For transaction j the device derives
+   x = mac(j, k_dev), a header hdr(x) sent in the clear and a token key tkey(x). j stands for the date and daily count;
+   it is guessable, so it is published. In the identity models a device's identity (T) and its secret move together,
+   and "credential" in the notes above means that pair. The table stands for the headers the validator precomputes for its devices. *)
+type mkey.
+fun mac(bitstring, mkey): bitstring.
+fun hdr(bitstring): bitstring.
+fun tkey(bitstring): key.
+
 free pub: channel.
 free c_to_val: channel [private].
 free val_to_c: channel [private].
@@ -44,7 +53,8 @@ free match_board_3: channel.
 free quorum_out: channel [private].
 free registry: channel.
 
-free v_token_sk: skey [private].
+free k_dev1: mkey [private].
+free k_dev2: mkey [private].
 free v_sign_sk: skey [private].
 free c_device_sk: skey [private].
 free c_sign_sk: skey [private].
@@ -57,6 +67,8 @@ free g2_sign_sk: skey [private].
 free g3_sk: skey [private].
 free g3_sign_sk: skey [private].
 
+table precomputed(bitstring, key, bitstring).
+
 free T1: bitstring.
 free T2: bitstring.
 free imgX: bitstring.
@@ -67,15 +79,20 @@ free v_ok: bitstring.
 free v_no: bitstring.
 free no_sig: bitstring.
 
-let device(token: bitstring, content: bitstring, claim: bitstring) =
+let device(token: bitstring, k_dev: mkey, content: bitstring, claim: bitstring) =
     let h = hash(content) in
     new n: bitstring;
     let fullpackethash = hash((h, n)) in
-    new rnd_token: bitstring;
+    new j: bitstring;
+    out(pub, j);
+    let x = mac(j, k_dev) in
+    let hdr_t = hdr(x) in
+    let k_tok = tkey(x) in
     new blindshare_key: key;
     let wrapped_dev = senc(fullpackethash, blindshare_key) in
     let binding = hash(wrapped_dev) in
-    let enc_token = aenc((token, claim, binding), pk(v_token_sk), rnd_token) in
+    insert precomputed(hdr_t, k_tok, token);
+    let enc_token = (hdr_t, senc((claim, binding), k_tok)) in
     new rnd_bundle: bitstring;
     let enc_bundle = aenc((enc_token, fullpackethash, blindshare_key), pk(c_device_sk), rnd_bundle) in
     new rnd_f: bitstring;
@@ -113,10 +130,12 @@ let credential_channel_server =
 let validator =
     !
     in(c_to_val, (enc_token_in: bitstring, wrapped_in: bitstring));
-    let (token_in: bitstring, claim_in: bitstring, binding_in: bitstring) = adec(enc_token_in, v_token_sk) in
-    if ((token_in = T1) || (token_in = T2)) && (binding_in = hash(wrapped_in)) then
+    let (hdr_in: bitstring, ct_in: bitstring) = enc_token_in in
+    get precomputed(=hdr_in, k_in, id_in) in
+    let (claim_in: bitstring, binding_in: bitstring) = sdec(ct_in, k_in) in
+    if binding_in = hash(wrapped_in) then
     (
-        out(val_to_c, (v_ok, sign((judge((claim_in, token_in)), wrapped_in), v_sign_sk)))
+        out(val_to_c, (v_ok, sign((judge((claim_in, id_in)), wrapped_in), v_sign_sk)))
     )
     else
         out(val_to_c, (v_no, no_sig)).
@@ -193,8 +212,7 @@ let content_matcher_i =
     ).
 
 process
-    out(pub, pk(v_token_sk));
-    out(pub, pk(v_sign_sk));
+        out(pub, pk(v_sign_sk));
     out(pub, pk(c_device_sk));
     out(pub, pk(c_sign_sk));
     out(pub, pk(f_device_sk));
@@ -206,8 +224,8 @@ process
     out(pub, pk(g3_sk));
     out(pub, pk(g3_sign_sk));
     (
-        device(choice[T1,T2], imgX, claimX)
-        | device(choice[T2,T1], imgY, claimY)
+        device(choice[T1,T2], choice[k_dev1,k_dev2], imgX, claimX)
+        | device(choice[T2,T1], choice[k_dev2,k_dev1], imgY, claimY)
         | credential_channel_server
         | validator
         | gatekeeper_3
