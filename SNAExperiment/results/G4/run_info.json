@@ -1,0 +1,105 @@
+{
+ "jobs": {
+  "G4_bundle15|R100": {
+   "hash": "c80664d3ab4d6d68",
+   "runs": 1000
+  },
+  "G4_bundle15|R300": {
+   "hash": "e8692e03c4a28ecd",
+   "runs": 400
+  },
+  "G4_bundle30|R100": {
+   "hash": "8c1fbddacd3e61e0",
+   "runs": 1000
+  },
+  "G4_bundle30|R300": {
+   "hash": "403bf2ac9d9d27e5",
+   "runs": 400
+  },
+  "G4_bundle60|R100": {
+   "hash": "23fd7080b70e527f",
+   "runs": 1000
+  },
+  "G4_bundle60|R300": {
+   "hash": "204ad10fa58a84d0",
+   "runs": 400
+  },
+  "G4_all15|R100": {
+   "hash": "2559fc1013a14918",
+   "runs": 1000
+  },
+  "G4_all15|R300": {
+   "hash": "db5465dd6e979112",
+   "runs": 400
+  },
+  "G4_all30|R100": {
+   "hash": "cac992b2aa88f2fe",
+   "runs": 1000
+  },
+  "G4_all30|R300": {
+   "hash": "5e80ffaa63131ba0",
+   "runs": 400
+  },
+  "G4_all15_p30|R100": {
+   "hash": "159ea46e39c8ca25",
+   "runs": 1000
+  },
+  "G4_all15_p30|R300": {
+   "hash": "d7a5ada90ecdd157",
+   "runs": 400
+  },
+  "G4_bundle60_p120|R100": {
+   "hash": "0b5b4eba9a5ad6bf",
+   "runs": 1000
+  },
+  "G4_bundle60_p120|R300": {
+   "hash": "eb11b156cc0cb1fc",
+   "runs": 400
+  },
+  "G4_p30|R100": {
+   "hash": "673055d66da79520",
+   "runs": 400
+  },
+  "G4_p90|R100": {
+   "hash": "7e7a529a4db8c54e",
+   "runs": 400
+  },
+  "G4_skip20|R100": {
+   "hash": "607a2e480f49ee47",
+   "runs": 1000
+  },
+  "G4_skip50|R100": {
+   "hash": "71efaa9ecdf37922",
+   "runs": 1000
+  },
+  "G4_skip100|R100": {
+   "hash": "674d77ac552e1fe0",
+   "runs": 1000
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G4 full run",
+ "code_commit": "081f916a6212014a9af1d7dbfd2b03a0f8e7d62f",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 5.556494510173797,
+  "runs": 418.33024212519325
+ }
+}
