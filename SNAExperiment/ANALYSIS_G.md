@@ -17,7 +17,7 @@ This document pulls G1 to G7 together. It has two parts:
 - **A plain guess:** one pick at random among all phones. 10% with 10 phones, 3.2% with 31, 1.0% with 103, 0.3% with 308.
 - **The busiest 1%:** phones with more than about 20 photos an hour. The average phone makes 3.
 - **Linked photos:** photos that an attacker knows to come from one phone, for example because one account posted them.
-- **Offline 5%:** phones are offline 5% of the time on average, in outages of 2 hours on average. Some phones are offline much more than others.
+- **Offline 5%:** phones are offline 5% of the time on average, in outages of 2 hours on average. Some phones are offline much more than others. All G results for phones that go offline have this outage length.
 
 ## The answer in short
 
@@ -203,7 +203,7 @@ Each line has the condition it needs.
 | Neither a network observer nor any compromised component names the device behind a record measurably better than a random guess | One record at a time, phones online, 103 and 308 phones | Findings 1 and 2 |
 | This holds for the most active 1% of devices, which were named 61% and 37% of the time before | The same | Finding 1 |
 | No party on the path can tell filler from real traffic | In the simulator, with a classifier per party | Finding 4 |
-| With the delay setting, an attacker that links 50 photos and watches for a week names the device less than 1 time in 10 | 31 phones or more, offline 5% to 20% of the time, on average over all phones | Finding 5 |
+| With the delay setting, an attacker that links 50 photos and watches for a week names the device less than 1 time in 10 | 31 phones or more, offline 5% to 20% of the time in outages of 2 hours on average, over all phones | Finding 5 |
 | Protection costs 1.33 MB a day per phone and about 50 minutes | The default setting | Finding 8 |
 
 ### What the paper should not state
@@ -211,6 +211,7 @@ Each line has the condition it needs.
 - **That linked photos are safe by default.** They are not. 50 photos name the phone 36% to 54% of the time.
 - **That one photo is at a plain guess for every phone by default.** Phones that miss over 10% of their bundles are at 12.5% with 103 phones, when the attacker follows the gaps.
 - **That every phone is under 1 in 10 with the setting on.** In a crowd of 31, phones that are often offline are at 14.1%.
+- **That outages of any length are covered.** A check on scratch seeds, made after the series, has outages of 8 hours. At 5% offline the limit still holds, with 6.3% [5.2, 7.3] at 31 phones and 2.6% [2.0, 3.2] at 103. At 20% offline 31 phones are at the limit, with 10.3% [8.8, 11.9], and 103 are under it, with 4.6% [3.7, 5.5] (`PHONE_TEST.md`).
 - **That it works on a real phone.** That is not tested yet.
 
 ### What the series does not cover
@@ -226,7 +227,7 @@ Each line has the condition it needs.
 
 ### What to do next
 
-1. **The phone test.** A small test app on a few iPhones and Android phones that sends every 15 and every 30 minutes, and logs what leaves on time. It gives the missed-bundle rate. If 15 minutes is unreliable and 30 is not, the design goes back to 60 packets every 30 minutes.
+1. **The phone test.** `PHONE_TEST.md` is the plan. A small test app on iPhones and Android phones sends every 15 and every 30 minutes, and logs what leaves on time. It gives the missed-bundle rate and the length of the gaps. If 15 minutes is unreliable and 30 is not, the design goes back to 60 packets every 30 minutes.
 2. **Put the measured rate into the simulator,** and run the linked cells again. That replaces the 5% and 20%.
 3. **Confirm the load.** Each gatekeeper checks 960 submissions a day per phone, about 11 a second for 1,000 phones.
 4. **The paper.** Decided by Sam: it reports G, with F1 as the baseline, and the F series stops after F1.
