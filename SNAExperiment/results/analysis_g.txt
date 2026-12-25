@@ -1,0 +1,399 @@
+runs
+  G1=23000  G2=3160  G3=5600  G4=13600  G5=6000  G6=920  G7=2790  total=55070
+
+before_after
+  R=100  design=no mechanism  group=top 1%  p=60.5  lo=56.11  hi=64.85  guess=0.9709  times=62.32
+  R=100  design=F mechanism  group=top 1%  p=61.12  lo=56.18  hi=65.66  guess=0.9709  times=62.95
+  R=100  design=final design  group=top 1%  p=0.8649  lo=0.1142  hi=2.026  guess=0.9709  times=0.8909
+  R=100  design=no mechanism  group=top 5%  p=36.36  lo=34.16  hi=38.69  guess=0.9709  times=37.45
+  R=100  design=F mechanism  group=top 5%  p=35.11  lo=32.66  hi=37.61  guess=0.9709  times=36.16
+  R=100  design=final design  group=top 5%  p=0.69  lo=0.3753  hi=1.113  guess=0.9709  times=0.7107
+  R=100  design=no mechanism  group=all  p=11.59  lo=10.89  hi=12.34  guess=0.9709  times=11.94
+  R=100  design=F mechanism  group=all  p=9.872  lo=9.179  hi=10.65  guess=0.9709  times=10.17
+  R=100  design=final design  group=all  p=0.933  lo=0.8428  hi=1.036  guess=0.9709  times=0.961
+  R=300  design=no mechanism  group=top 1%  p=36.08  lo=32.9  hi=39.36  guess=0.3247  times=111.1
+  R=300  design=F mechanism  group=top 1%  p=37.18  lo=33.8  hi=40.6  guess=0.3247  times=114.5
+  R=300  design=final design  group=top 1%  p=0.137  lo=0  hi=0.4339  guess=0.3247  times=0.4221
+  R=300  design=no mechanism  group=top 5%  p=19.75  lo=18.39  hi=21.1  guess=0.3247  times=60.83
+  R=300  design=F mechanism  group=top 5%  p=17.79  lo=16.5  hi=19.22  guess=0.3247  times=54.78
+  R=300  design=final design  group=top 5%  p=0.2878  lo=0.1405  hi=0.4704  guess=0.3247  times=0.8864
+  R=300  design=no mechanism  group=all  p=5.908  lo=5.593  hi=6.252  guess=0.3247  times=18.2
+  R=300  design=F mechanism  group=all  p=4.867  lo=4.526  hi=5.228  guess=0.3247  times=14.99
+  R=300  design=final design  group=all  p=0.3147  lo=0.2743  hi=0.359  guess=0.3247  times=0.9692
+
+final_attackers
+  R=100  attacker=observer  group=top 1%  verdict=pass  p=0.8649  lo=0.1142  hi=2.026  guess=0.9709  times=0.8909
+  R=100  attacker=every_link  group=top 1%  verdict=pass  p=1.004  lo=0.1955  hi=2.254  guess=0.9709  times=1.035
+  R=100  attacker=first_hop  group=top 1%  verdict=pass  p=0.8654  lo=0.1111  hi=2.049  guess=0.9709  times=0.8913
+  R=100  attacker=cred_processor  group=top 1%  verdict=pass  p=0.7287  lo=0.2549  hi=1.313  guess=0.9709  times=0.7506
+  R=100  attacker=gatekeeper  group=top 1%  verdict=pass  p=0.8432  lo=0.3935  hi=1.416  guess=0.9709  times=0.8685
+  R=100  attacker=content_server  group=top 1%  verdict=pass  p=0.8742  lo=0.6333  hi=1.162  guess=0.9709  times=0.9004
+  R=100  attacker=validator  group=top 1%  verdict=pass  p=1.004  lo=0.6521  hi=1.399  guess=0.9709  times=1.035
+  R=100  attacker=combined  group=top 1%  verdict=pass  p=0.7605  lo=0.3431  hi=1.272  guess=0.9709  times=0.7833
+  R=100  attacker=observer  group=all  verdict=pass  p=0.933  lo=0.8428  hi=1.036  guess=0.9709  times=0.961
+  R=100  attacker=every_link  group=all  verdict=pass  p=0.9555  lo=0.8674  hi=1.062  guess=0.9709  times=0.9842
+  R=100  attacker=first_hop  group=all  verdict=pass  p=0.94  lo=0.8507  hi=1.043  guess=0.9709  times=0.9682
+  R=100  attacker=cred_processor  group=all  verdict=pass  p=0.9447  lo=0.8733  hi=1.019  guess=0.9709  times=0.973
+  R=100  attacker=gatekeeper  group=all  verdict=pass  p=0.9358  lo=0.8729  hi=1.002  guess=0.9709  times=0.9639
+  R=100  attacker=content_server  group=all  verdict=pass  p=0.9805  lo=0.9378  hi=1.021  guess=0.9709  times=1.01
+  R=100  attacker=validator  group=all  verdict=pass  p=0.9623  lo=0.915  hi=1.016  guess=0.9709  times=0.9912
+  R=100  attacker=combined  group=all  verdict=pass  p=0.9518  lo=0.8933  hi=1.018  guess=0.9709  times=0.9803
+  R=300  attacker=observer  group=top 1%  verdict=pass  p=0.137  lo=0  hi=0.4339  guess=0.3247  times=0.4221
+  R=300  attacker=every_link  group=top 1%  verdict=pass  p=0.137  lo=0  hi=0.4398  guess=0.3247  times=0.4221
+  R=300  attacker=first_hop  group=top 1%  verdict=pass  p=0.137  lo=0  hi=0.4341  guess=0.3247  times=0.4221
+  R=300  attacker=cred_processor  group=top 1%  verdict=pass  p=0.1581  lo=0  hi=0.4676  guess=0.3247  times=0.487
+  R=300  attacker=gatekeeper  group=top 1%  verdict=pass  p=0.1909  lo=0.008175  hi=0.5455  guess=0.3247  times=0.588
+  R=300  attacker=content_server  group=top 1%  verdict=pass  p=0.3478  lo=0.2399  hi=0.479  guess=0.3247  times=1.071
+  R=300  attacker=validator  group=top 1%  verdict=pass  p=0.2284  lo=0.09817  hi=0.3819  guess=0.3247  times=0.7034
+  R=300  attacker=combined  group=top 1%  verdict=pass  p=0.2085  lo=0.03513  hi=0.5349  guess=0.3247  times=0.6423
+  R=300  attacker=observer  group=all  verdict=pass  p=0.3147  lo=0.2743  hi=0.359  guess=0.3247  times=0.9692
+  R=300  attacker=every_link  group=all  verdict=pass  p=0.3272  lo=0.284  hi=0.3711  guess=0.3247  times=1.008
+  R=300  attacker=first_hop  group=all  verdict=pass  p=0.3192  lo=0.2779  hi=0.3649  guess=0.3247  times=0.9832
+  R=300  attacker=cred_processor  group=all  verdict=pass  p=0.3054  lo=0.2683  hi=0.3508  guess=0.3247  times=0.9405
+  R=300  attacker=gatekeeper  group=all  verdict=pass  p=0.3151  lo=0.2782  hi=0.3591  guess=0.3247  times=0.9705
+  R=300  attacker=content_server  group=all  verdict=pass  p=0.3177  lo=0.2948  hi=0.3433  guess=0.3247  times=0.9784
+  R=300  attacker=validator  group=all  verdict=pass  p=0.3222  lo=0.2964  hi=0.3472  guess=0.3247  times=0.9925
+  R=300  attacker=combined  group=all  verdict=pass  p=0.3139  lo=0.2787  hi=0.3549  guess=0.3247  times=0.9667
+
+final_right
+  R=100  attacker=observer  group=top 1%  p=8.6  lo=5.485  hi=15.47  guess=0.9709  times=8.858
+  R=100  attacker=every_link  group=top 1%  p=7.79  lo=5.185  hi=12.72  guess=0.9709  times=8.023
+  R=100  attacker=first_hop  group=top 1%  p=8.594  lo=5.286  hi=15.38  guess=0.9709  times=8.852
+  R=100  attacker=cred_processor  group=top 1%  p=7.726  lo=5.512  hi=12.48  guess=0.9709  times=7.958
+  R=100  attacker=gatekeeper  group=top 1%  p=8.147  lo=6.111  hi=11.65  guess=0.9709  times=8.391
+  R=100  attacker=content_server  group=top 1%  p=6.951  lo=6.06  hi=8.055  guess=0.9709  times=7.16
+  R=100  attacker=validator  group=top 1%  p=6.871  lo=6.112  hi=7.68  guess=0.9709  times=7.077
+  R=100  attacker=combined  group=top 1%  p=7.798  lo=5.719  hi=12.05  guess=0.9709  times=8.032
+  R=300  attacker=observer  group=top 1%  p=3.562  lo=3.439  hi=8.889  guess=0.3247  times=10.97
+  R=300  attacker=every_link  group=top 1%  p=3.562  lo=3.439  hi=8.889  guess=0.3247  times=10.97
+  R=300  attacker=first_hop  group=top 1%  p=3.562  lo=3.439  hi=8.889  guess=0.3247  times=10.97
+  R=300  attacker=cred_processor  group=top 1%  p=3.352  lo=1.59  hi=8.447  guess=0.3247  times=10.32
+  R=300  attacker=gatekeeper  group=top 1%  p=2.999  lo=1.919  hi=5.514  guess=0.3247  times=9.238
+  R=300  attacker=content_server  group=top 1%  p=2.441  lo=2.038  hi=2.849  guess=0.3247  times=7.519
+  R=300  attacker=validator  group=top 1%  p=2.451  lo=2.005  hi=2.88  guess=0.3247  times=7.55
+  R=300  attacker=combined  group=top 1%  p=3.484  lo=2.237  hi=4.633  guess=0.3247  times=10.73
+
+small
+  R=10  decoys=False  attacker=observer  p=10.67  lo=9.604  hi=11.84  guess=10  times=1.067
+  R=10  decoys=False  attacker=every_link  p=11.78  lo=10.6  hi=13.04  guess=10  times=1.178
+  R=10  decoys=False  attacker=first_hop  p=10.66  lo=9.532  hi=11.85  guess=10  times=1.066
+  R=10  decoys=False  attacker=cred_processor  p=10.75  lo=9.643  hi=11.87  guess=10  times=1.075
+  R=10  decoys=False  attacker=gatekeeper  p=10.53  lo=9.496  hi=11.59  guess=10  times=1.053
+  R=10  decoys=False  attacker=content_server  p=10.71  lo=10.11  hi=11.39  guess=10  times=1.071
+  R=10  decoys=False  attacker=validator  p=9.807  lo=9.496  hi=10.13  guess=10  times=0.9807
+  R=10  decoys=False  attacker=combined  p=10.74  lo=9.715  hi=11.75  guess=10  times=1.074
+  R=30  decoys=False  attacker=observer  p=2.99  lo=2.585  hi=3.474  guess=3.226  times=0.9268
+  R=30  decoys=False  attacker=every_link  p=2.991  lo=2.596  hi=3.466  guess=3.226  times=0.9272
+  R=30  decoys=False  attacker=first_hop  p=2.991  lo=2.592  hi=3.474  guess=3.226  times=0.9271
+  R=30  decoys=False  attacker=cred_processor  p=3.114  lo=2.748  hi=3.524  guess=3.226  times=0.9652
+  R=30  decoys=False  attacker=gatekeeper  p=3.082  lo=2.742  hi=3.467  guess=3.226  times=0.9554
+  R=30  decoys=False  attacker=content_server  p=3.188  lo=3.005  hi=3.384  guess=3.226  times=0.9884
+  R=30  decoys=False  attacker=validator  p=3.103  lo=2.918  hi=3.293  guess=3.226  times=0.9619
+  R=30  decoys=False  attacker=combined  p=3.111  lo=2.77  hi=3.519  guess=3.226  times=0.9644
+  R=10  decoys=True  attacker=observer  p=1.144  lo=0.4426  hi=2.185  guess=0.9091  times=1.258
+  R=10  decoys=True  attacker=every_link  p=1.129  lo=0.4415  hi=2.177  guess=0.9091  times=1.242
+  R=10  decoys=True  attacker=first_hop  p=1.169  lo=0.4532  hi=2.154  guess=0.9091  times=1.286
+  R=10  decoys=True  attacker=cred_processor  p=1.215  lo=0.5018  hi=2.226  guess=0.9091  times=1.336
+  R=10  decoys=True  attacker=gatekeeper  p=0.8974  lo=0.5241  hi=1.381  guess=0.9091  times=0.9871
+  R=10  decoys=True  attacker=content_server  p=0.9338  lo=0.657  hi=1.304  guess=0.9091  times=1.027
+  R=10  decoys=True  attacker=validator  p=0.7682  lo=0.619  hi=0.9254  guess=0.9091  times=0.845
+  R=10  decoys=True  attacker=combined  p=1.17  lo=0.5883  hi=2.111  guess=0.9091  times=1.287
+  R=30  decoys=True  attacker=observer  p=0.6403  lo=0.3616  hi=0.9781  guess=0.7463  times=0.858
+  R=30  decoys=True  attacker=every_link  p=0.6558  lo=0.3806  hi=0.9886  guess=0.7463  times=0.8788
+  R=30  decoys=True  attacker=first_hop  p=0.6361  lo=0.3675  hi=0.9719  guess=0.7463  times=0.8523
+  R=30  decoys=True  attacker=cred_processor  p=0.622  lo=0.4012  hi=0.8777  guess=0.7463  times=0.8334
+  R=30  decoys=True  attacker=gatekeeper  p=0.6412  lo=0.4547  hi=0.8548  guess=0.7463  times=0.8592
+  R=30  decoys=True  attacker=content_server  p=0.63  lo=0.5344  hi=0.7346  guess=0.7463  times=0.8442
+  R=30  decoys=True  attacker=validator  p=0.7462  lo=0.6101  hi=0.8865  guess=0.7463  times=0.9999
+  R=30  decoys=True  attacker=combined  p=0.6242  lo=0.433  hi=0.8213  guess=0.7463  times=0.8364
+
+control
+  R=100  attacker=observer  p=40.84  lo=33.96  hi=48.1  guess=0.9709  times=42.07
+  R=100  attacker=every_link  p=40.92  lo=33.88  hi=48.49  guess=0.9709  times=42.15
+  R=100  attacker=first_hop  p=40.77  lo=34.03  hi=48.08  guess=0.9709  times=42
+  R=100  attacker=cred_processor  p=41.52  lo=34.92  hi=48.4  guess=0.9709  times=42.77
+  R=100  attacker=gatekeeper  p=42.83  lo=36.37  hi=49.27  guess=0.9709  times=44.12
+  R=100  attacker=content_server  p=34.16  lo=29.32  hi=39.66  guess=0.9709  times=35.18
+  R=100  attacker=validator  p=53.13  lo=47.69  hi=59.43  guess=0.9709  times=54.72
+  R=100  attacker=combined  p=41  lo=34.65  hi=47.86  guess=0.9709  times=42.23
+  R=300  attacker=observer  p=23.81  lo=19.97  hi=27.84  guess=0.3247  times=73.33
+  R=300  attacker=every_link  p=23.79  lo=20.15  hi=27.6  guess=0.3247  times=73.27
+  R=300  attacker=first_hop  p=23.86  lo=20.17  hi=27.91  guess=0.3247  times=73.49
+  R=300  attacker=cred_processor  p=24.03  lo=20.48  hi=27.7  guess=0.3247  times=74.02
+  R=300  attacker=gatekeeper  p=23.31  lo=19.61  hi=27.15  guess=0.3247  times=71.78
+  R=300  attacker=content_server  p=19.77  lo=17.18  hi=22.53  guess=0.3247  times=60.9
+  R=300  attacker=validator  p=24.16  lo=21.2  hi=27.29  guess=0.3247  times=74.41
+  R=300  attacker=combined  p=23.48  lo=19.89  hi=27.26  guess=0.3247  times=72.31
+
+mark
+  R=10  mark=True  p=10.81  lo=10.08  hi=11.6  guess=10  times=1.081
+  R=10  mark=False  p=29.14  lo=28.35  hi=29.92  guess=10  times=2.914
+  R=30  mark=True  p=3.126  lo=2.847  hi=3.438  guess=3.226  times=0.9691
+  R=30  mark=False  p=10.72  lo=10.38  hi=11.07  guess=3.226  times=3.324
+  R=100  mark=True  p=0.9814  lo=0.9216  hi=1.051  guess=0.9709  times=1.011
+  R=100  mark=False  p=3.42  lo=3.306  hi=3.545  guess=0.9709  times=3.523
+  R=300  mark=True  p=0.3277  lo=0.2999  hi=0.3574  guess=0.3247  times=1.009
+  R=300  mark=False  p=1.19  lo=1.149  hi=1.231  guess=0.3247  times=3.665
+
+filler
+  R=100  party=network  level=packet  auc=0.5  lo=0.4994  hi=0.5005
+  R=100  party=network  level=bundle  auc=0.5007  lo=0.499  hi=0.5023
+  R=100  party=every_link  level=packet  auc=0.5  lo=0.4994  hi=0.5006
+  R=100  party=every_link  level=bundle  auc=0.5039  lo=0.502  hi=0.5058
+  R=100  party=first_relay  level=packet  auc=0.5003  lo=0.499  hi=0.5015
+  R=100  party=first_relay  level=bundle  auc=0.5001  lo=0.4984  hi=0.502
+  R=100  party=second_relay  level=packet  auc=0.5021  lo=0.5  hi=0.5043
+  R=100  party=validator  level=packet  auc=0.4993  lo=0.4985  hi=0.5002
+  R=100  party=validator  level=bundle  auc=0.4988  lo=0.4972  hi=0.5003
+  R=100  party=content_server  level=packet  auc=0.5  lo=0.4993  hi=0.5006
+  R=100  party=combined  level=packet  auc=0.5003  lo=0.499  hi=0.5015
+  R=100  party=combined  level=bundle  auc=0.5058  lo=0.505  hi=0.5066
+  R=300  party=network  level=packet  auc=0.5002  lo=0.4995  hi=0.5007
+  R=300  party=network  level=bundle  auc=0.5006  lo=0.4988  hi=0.5024
+  R=300  party=every_link  level=packet  auc=0.5002  lo=0.4996  hi=0.5007
+  R=300  party=every_link  level=bundle  auc=0.5022  lo=0.4997  hi=0.5047
+  R=300  party=first_relay  level=packet  auc=0.4996  lo=0.4986  hi=0.5007
+  R=300  party=first_relay  level=bundle  auc=0.5004  lo=0.4982  hi=0.5026
+  R=300  party=second_relay  level=packet  auc=0.4994  lo=0.4965  hi=0.5024
+  R=300  party=validator  level=packet  auc=0.4999  lo=0.4987  hi=0.5011
+  R=300  party=validator  level=bundle  auc=0.499  lo=0.4972  hi=0.5008
+  R=300  party=content_server  level=packet  auc=0.4995  lo=0.4987  hi=0.5003
+  R=300  party=combined  level=packet  auc=0.4996  lo=0.4985  hi=0.5006
+  R=300  party=combined  level=bundle  auc=0.5037  lo=0.503  hi=0.5044
+
+linked
+  setting=off  offline=5%  R=30  attacker=observer  K=1  p=3.645  lo=3.441  hi=3.839  guess=3.226  times=1.13
+  setting=off  offline=5%  R=30  attacker=observer  K=2  p=4.344  lo=4.097  hi=4.591  guess=3.226  times=1.347
+  setting=off  offline=5%  R=30  attacker=observer  K=5  p=6.376  lo=5.968  hi=6.785  guess=3.226  times=1.977
+  setting=off  offline=5%  R=30  attacker=observer  K=10  p=10.04  lo=9.441  hi=10.62  guess=3.226  times=3.113
+  setting=off  offline=5%  R=30  attacker=observer  K=20  p=17.65  lo=16.76  hi=18.51  guess=3.226  times=5.47
+  setting=off  offline=5%  R=30  attacker=observer  K=50  p=35.37  lo=34.04  hi=36.74  guess=3.226  times=10.97
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=1  p=6.366  lo=5.935  hi=6.828  guess=3.226  times=1.973
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=2  p=9.538  lo=8.968  hi=10.1  guess=3.226  times=2.957
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=5  p=15.24  lo=14.53  hi=15.96  guess=3.226  times=4.723
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=10  p=22.87  lo=21.95  hi=23.83  guess=3.226  times=7.09
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=20  p=34.7  lo=33.69  hi=35.78  guess=3.226  times=10.76
+  setting=off  offline=5%  R=30  attacker=observer_informed  K=50  p=54  lo=52.63  hi=55.39  guess=3.226  times=16.74
+  setting=off  offline=5%  R=100  attacker=observer  K=1  p=1.188  lo=1.123  hi=1.256  guess=0.9709  times=1.223
+  setting=off  offline=5%  R=100  attacker=observer  K=2  p=1.537  lo=1.44  hi=1.638  guess=0.9709  times=1.583
+  setting=off  offline=5%  R=100  attacker=observer  K=5  p=2.437  lo=2.285  hi=2.586  guess=0.9709  times=2.51
+  setting=off  offline=5%  R=100  attacker=observer  K=10  p=4.321  lo=4.084  hi=4.563  guess=0.9709  times=4.45
+  setting=off  offline=5%  R=100  attacker=observer  K=20  p=9.282  lo=8.881  hi=9.688  guess=0.9709  times=9.56
+  setting=off  offline=5%  R=100  attacker=observer  K=50  p=23.84  lo=23.19  hi=24.5  guess=0.9709  times=24.55
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=1  p=3.521  lo=3.324  hi=3.709  guess=0.9709  times=3.627
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=2  p=5.061  lo=4.809  hi=5.314  guess=0.9709  times=5.213
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=5  p=8.621  lo=8.33  hi=8.932  guess=0.9709  times=8.88
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=10  p=14.21  lo=13.84  hi=14.59  guess=0.9709  times=14.63
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=20  p=24.38  lo=23.78  hi=25  guess=0.9709  times=25.11
+  setting=off  offline=5%  R=100  attacker=observer_informed  K=50  p=43.95  lo=43.18  hi=44.69  guess=0.9709  times=45.27
+  setting=off  offline=5%  R=300  attacker=observer  K=1  p=0.4185  lo=0.368  hi=0.469  guess=0.3247  times=1.289
+  setting=off  offline=5%  R=300  attacker=observer  K=2  p=0.588  lo=0.5375  hi=0.6421  guess=0.3247  times=1.811
+  setting=off  offline=5%  R=300  attacker=observer  K=5  p=0.974  lo=0.873  hi=1.068  guess=0.3247  times=3
+  setting=off  offline=5%  R=300  attacker=observer  K=10  p=2.046  lo=1.858  hi=2.237  guess=0.3247  times=6.301
+  setting=off  offline=5%  R=300  attacker=observer  K=20  p=5.341  lo=5.033  hi=5.633  guess=0.3247  times=16.45
+  setting=off  offline=5%  R=300  attacker=observer  K=50  p=17.12  lo=16.43  hi=17.83  guess=0.3247  times=52.72
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=1  p=1.988  lo=1.804  hi=2.168  guess=0.3247  times=6.122
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=2  p=2.551  lo=2.352  hi=2.749  guess=0.3247  times=7.856
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=5  p=4.845  lo=4.61  hi=5.087  guess=0.3247  times=14.92
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=10  p=9.254  lo=8.873  hi=9.658  guess=0.3247  times=28.5
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=20  p=17.73  lo=17.31  hi=18.11  guess=0.3247  times=54.6
+  setting=off  offline=5%  R=300  attacker=observer_informed  K=50  p=35.61  lo=34.9  hi=36.32  guess=0.3247  times=109.7
+  setting=on  offline=5%  R=30  attacker=observer  K=1  p=3.419  lo=3.129  hi=3.71  guess=3.226  times=1.06
+  setting=on  offline=5%  R=30  attacker=observer  K=2  p=3.247  lo=2.946  hi=3.559  guess=3.226  times=1.007
+  setting=on  offline=5%  R=30  attacker=observer  K=5  p=3.301  lo=2.946  hi=3.667  guess=3.226  times=1.023
+  setting=on  offline=5%  R=30  attacker=observer  K=10  p=3.55  lo=3.163  hi=3.935  guess=3.226  times=1.1
+  setting=on  offline=5%  R=30  attacker=observer  K=20  p=3.37  lo=3.004  hi=3.779  guess=3.226  times=1.045
+  setting=on  offline=5%  R=30  attacker=observer  K=50  p=3.554  lo=3.245  hi=3.872  guess=3.226  times=1.102
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=1  p=3.441  lo=3.108  hi=3.763  guess=3.226  times=1.067
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=2  p=3.559  lo=3.215  hi=3.882  guess=3.226  times=1.103
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=5  p=3.495  lo=3.204  hi=3.796  guess=3.226  times=1.083
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=10  p=3.765  lo=3.388  hi=4.14  guess=3.226  times=1.167
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=20  p=3.682  lo=3.389  hi=3.997  guess=3.226  times=1.141
+  setting=on  offline=5%  R=30  attacker=observer_informed  K=50  p=3.916  lo=3.504  hi=4.331  guess=3.226  times=1.214
+  setting=on  offline=5%  R=100  attacker=observer  K=1  p=1.032  lo=0.932  hi=1.129  guess=0.9709  times=1.063
+  setting=on  offline=5%  R=100  attacker=observer  K=2  p=1.016  lo=0.8997  hi=1.136  guess=0.9709  times=1.047
+  setting=on  offline=5%  R=100  attacker=observer  K=5  p=1.1  lo=0.9838  hi=1.223  guess=0.9709  times=1.133
+  setting=on  offline=5%  R=100  attacker=observer  K=10  p=1.11  lo=1.01  hi=1.22  guess=0.9709  times=1.143
+  setting=on  offline=5%  R=100  attacker=observer  K=20  p=1.085  lo=0.9818  hi=1.189  guess=0.9709  times=1.118
+  setting=on  offline=5%  R=100  attacker=observer  K=50  p=1.07  lo=0.958  hi=1.179  guess=0.9709  times=1.102
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=1  p=0.9871  lo=0.8931  hi=1.084  guess=0.9709  times=1.017
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=2  p=1.1  lo=0.9903  hi=1.214  guess=0.9709  times=1.133
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=5  p=1.214  lo=1.11  hi=1.32  guess=0.9709  times=1.25
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=10  p=1.175  lo=1.059  hi=1.282  guess=0.9709  times=1.21
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=20  p=1.435  lo=1.3  hi=1.568  guess=0.9709  times=1.478
+  setting=on  offline=5%  R=100  attacker=observer_informed  K=50  p=1.44  lo=1.303  hi=1.586  guess=0.9709  times=1.483
+  setting=on  offline=5%  R=300  attacker=observer  K=1  p=0.3355  lo=0.2633  hi=0.4076  guess=0.3247  times=1.033
+  setting=on  offline=5%  R=300  attacker=observer  K=2  p=0.3066  lo=0.2489  hi=0.3752  guess=0.3247  times=0.9444
+  setting=on  offline=5%  R=300  attacker=observer  K=5  p=0.3175  lo=0.2597  hi=0.3824  guess=0.3247  times=0.9778
+  setting=on  offline=5%  R=300  attacker=observer  K=10  p=0.4005  lo=0.3427  hi=0.4582  guess=0.3247  times=1.233
+  setting=on  offline=5%  R=300  attacker=observer  K=20  p=0.376  lo=0.3072  hi=0.4447  guess=0.3247  times=1.158
+  setting=on  offline=5%  R=300  attacker=observer  K=50  p=0.3893  lo=0.3082  hi=0.4856  guess=0.3247  times=1.199
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=1  p=0.3608  lo=0.303  hi=0.4185  guess=0.3247  times=1.111
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=2  p=0.2994  lo=0.2417  hi=0.3608  guess=0.3247  times=0.9222
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=5  p=0.3139  lo=0.2453  hi=0.386  guess=0.3247  times=0.9667
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=10  p=0.4402  lo=0.3752  hi=0.5087  guess=0.3247  times=1.356
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=20  p=0.4917  lo=0.4013  hi=0.589  guess=0.3247  times=1.514
+  setting=on  offline=5%  R=300  attacker=observer_informed  K=50  p=0.4408  lo=0.3598  hi=0.5256  guess=0.3247  times=1.358
+  setting=on  offline=20%  R=30  attacker=observer  K=1  p=3.452  lo=3.108  hi=3.785  guess=3.226  times=1.07
+  setting=on  offline=20%  R=30  attacker=observer  K=2  p=3.731  lo=3.387  hi=4.086  guess=3.226  times=1.157
+  setting=on  offline=20%  R=30  attacker=observer  K=5  p=3.355  lo=2.968  hi=3.742  guess=3.226  times=1.04
+  setting=on  offline=20%  R=30  attacker=observer  K=10  p=3.775  lo=3.4  hi=4.183  guess=3.226  times=1.17
+  setting=on  offline=20%  R=30  attacker=observer  K=20  p=4.145  lo=3.68  hi=4.6  guess=3.226  times=1.285
+  setting=on  offline=20%  R=30  attacker=observer  K=50  p=3.982  lo=3.565  hi=4.396  guess=3.226  times=1.234
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=1  p=3.538  lo=3.194  hi=3.86  guess=3.226  times=1.097
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=2  p=3.183  lo=2.86  hi=3.495  guess=3.226  times=0.9867
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=5  p=4.118  lo=3.72  hi=4.516  guess=3.226  times=1.277
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=10  p=3.861  lo=3.465  hi=4.258  guess=3.226  times=1.197
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=20  p=4.49  lo=4.047  hi=4.939  guess=3.226  times=1.392
+  setting=on  offline=20%  R=30  attacker=observer_informed  K=50  p=4.936  lo=4.435  hi=5.455  guess=3.226  times=1.53
+  setting=on  offline=20%  R=100  attacker=observer  K=1  p=1.049  lo=0.9547  hi=1.149  guess=0.9709  times=1.08
+  setting=on  offline=20%  R=100  attacker=observer  K=2  p=1.136  lo=1.026  hi=1.246  guess=0.9709  times=1.17
+  setting=on  offline=20%  R=100  attacker=observer  K=5  p=1.152  lo=1.058  hi=1.252  guess=0.9709  times=1.187
+  setting=on  offline=20%  R=100  attacker=observer  K=10  p=1.288  lo=1.162  hi=1.418  guess=0.9709  times=1.327
+  setting=on  offline=20%  R=100  attacker=observer  K=20  p=1.513  lo=1.377  hi=1.652  guess=0.9709  times=1.558
+  setting=on  offline=20%  R=100  attacker=observer  K=50  p=1.503  lo=1.349  hi=1.658  guess=0.9709  times=1.548
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=1  p=1.117  lo=1.013  hi=1.217  guess=0.9709  times=1.15
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=2  p=1.065  lo=0.9385  hi=1.188  guess=0.9709  times=1.097
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=5  p=1.294  lo=1.181  hi=1.408  guess=0.9709  times=1.333
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=10  p=1.473  lo=1.33  hi=1.615  guess=0.9709  times=1.517
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=20  p=1.63  lo=1.49  hi=1.767  guess=0.9709  times=1.679
+  setting=on  offline=20%  R=100  attacker=observer_informed  K=50  p=1.989  lo=1.832  hi=2.157  guess=0.9709  times=2.048
+  setting=on  offline=20%  R=300  attacker=observer  K=1  p=0.3788  lo=0.3247  hi=0.4293  guess=0.3247  times=1.167
+  setting=on  offline=20%  R=300  attacker=observer  K=2  p=0.4185  lo=0.339  hi=0.4978  guess=0.3247  times=1.289
+  setting=on  offline=20%  R=300  attacker=observer  K=5  p=0.3644  lo=0.2994  hi=0.4365  guess=0.3247  times=1.122
+  setting=on  offline=20%  R=300  attacker=observer  K=10  p=0.5051  lo=0.4364  hi=0.5736  guess=0.3247  times=1.556
+  setting=on  offline=20%  R=300  attacker=observer  K=20  p=0.5676  lo=0.477  hi=0.6649  guess=0.3247  times=1.748
+  setting=on  offline=20%  R=300  attacker=observer  K=50  p=0.6134  lo=0.5034  hi=0.7293  guess=0.3247  times=1.889
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=1  p=0.4401  lo=0.368  hi=0.5195  guess=0.3247  times=1.356
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=2  p=0.4582  lo=0.3824  hi=0.5303  guess=0.3247  times=1.411
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=5  p=0.4618  lo=0.3679  hi=0.5556  guess=0.3247  times=1.422
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=10  p=0.5592  lo=0.469  hi=0.6494  guess=0.3247  times=1.722
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=20  p=0.6616  lo=0.5745  hi=0.7515  guess=0.3247  times=2.038
+  setting=on  offline=20%  R=300  attacker=observer_informed  K=50  p=0.8081  lo=0.691  hi=0.9319  guess=0.3247  times=2.489
+
+linked_groups
+  setting=off  offline=5%  R=30  K=1  group=all  devices=3100  p=6.366  lo=5.935  hi=6.828  guess=3.226  times=1.973
+  setting=off  offline=5%  R=30  K=1  group=missed under 2%  devices=1246  p=0.6688  lo=0.4132  hi=0.9472  guess=3.226  times=0.2073
+  setting=off  offline=5%  R=30  K=1  group=missed 2% to 10%  devices=1358  p=4.271  lo=3.565  hi=5.01  guess=3.226  times=1.324
+  setting=off  offline=5%  R=30  K=1  group=missed over 10%  devices=496  p=26.41  lo=24.52  hi=28.37  guess=3.226  times=8.188
+  setting=off  offline=5%  R=30  K=50  group=all  devices=3039  p=54  lo=52.63  hi=55.39  guess=3.226  times=16.74
+  setting=off  offline=5%  R=30  K=50  group=missed under 2%  devices=1216  p=11.57  lo=10.37  hi=12.87  guess=3.226  times=3.586
+  setting=off  offline=5%  R=30  K=50  group=missed 2% to 10%  devices=1341  p=76.21  lo=74.56  hi=77.85  guess=3.226  times=23.63
+  setting=off  offline=5%  R=30  K=50  group=missed over 10%  devices=482  p=99.24  lo=98.79  hi=99.64  guess=3.226  times=30.76
+  setting=off  offline=5%  R=100  K=1  group=all  devices=10300  p=3.521  lo=3.324  hi=3.709  guess=0.9709  times=3.627
+  setting=off  offline=5%  R=100  K=1  group=missed under 2%  devices=4111  p=0.2432  lo=0.1529  hi=0.3379  guess=0.9709  times=0.2505
+  setting=off  offline=5%  R=100  K=1  group=missed 2% to 10%  devices=4560  p=3.268  lo=2.939  hi=3.611  guess=0.9709  times=3.366
+  setting=off  offline=5%  R=100  K=1  group=missed over 10%  devices=1629  p=12.5  lo=11.47  hi=13.52  guess=0.9709  times=12.88
+  setting=off  offline=5%  R=100  K=50  group=all  devices=10094  p=43.95  lo=43.18  hi=44.69  guess=0.9709  times=45.27
+  setting=off  offline=5%  R=100  K=50  group=missed under 2%  devices=4038  p=3.83  lo=3.416  hi=4.259  guess=0.9709  times=3.945
+  setting=off  offline=5%  R=100  K=50  group=missed 2% to 10%  devices=4463  p=60.77  lo=59.78  hi=61.82  guess=0.9709  times=62.59
+  setting=off  offline=5%  R=100  K=50  group=missed over 10%  devices=1593  p=98.51  lo=98.15  hi=98.88  guess=0.9709  times=101.5
+  setting=off  offline=5%  R=300  K=1  group=all  devices=9240  p=1.988  lo=1.804  hi=2.168  guess=0.3247  times=6.122
+  setting=off  offline=5%  R=300  K=1  group=missed under 2%  devices=3766  p=0.2213  lo=0.1325  hi=0.3197  guess=0.3247  times=0.6815
+  setting=off  offline=5%  R=300  K=1  group=missed 2% to 10%  devices=3984  p=1.673  lo=1.387  hi=1.974  guess=0.3247  times=5.154
+  setting=off  offline=5%  R=300  K=1  group=missed over 10%  devices=1490  p=7.293  lo=6.68  hi=7.977  guess=0.3247  times=22.46
+  setting=off  offline=5%  R=300  K=50  group=all  devices=9060  p=35.61  lo=34.9  hi=36.32  guess=0.3247  times=109.7
+  setting=off  offline=5%  R=300  K=50  group=missed under 2%  devices=3696  p=1.218  lo=0.9678  hi=1.466  guess=0.3247  times=3.75
+  setting=off  offline=5%  R=300  K=50  group=missed 2% to 10%  devices=3907  p=45.33  lo=44.27  hi=46.44  guess=0.3247  times=139.6
+  setting=off  offline=5%  R=300  K=50  group=missed over 10%  devices=1457  p=96.8  lo=96.07  hi=97.44  guess=0.3247  times=298.1
+  setting=on  offline=5%  R=30  K=1  group=all  devices=3100  p=3.441  lo=3.108  hi=3.763  guess=3.226  times=1.067
+  setting=on  offline=5%  R=30  K=1  group=missed under 2%  devices=1188  p=0.1403  lo=0  hi=0.3229  guess=3.226  times=0.04349
+  setting=on  offline=5%  R=30  K=1  group=missed 2% to 10%  devices=1441  p=1.666  lo=1.194  hi=2.161  guess=3.226  times=0.5163
+  setting=on  offline=5%  R=30  K=1  group=missed over 10%  devices=471  p=17.2  lo=15.19  hi=19.31  guess=3.226  times=5.331
+  setting=on  offline=5%  R=30  K=50  group=all  devices=3039  p=3.916  lo=3.504  hi=4.331  guess=3.226  times=1.214
+  setting=on  offline=5%  R=30  K=50  group=missed under 2%  devices=1167  p=0.08569  lo=0  hi=0.1961  guess=3.226  times=0.02656
+  setting=on  offline=5%  R=30  K=50  group=missed 2% to 10%  devices=1412  p=3.777  lo=3.126  hi=4.476  guess=3.226  times=1.171
+  setting=on  offline=5%  R=30  K=50  group=missed over 10%  devices=460  p=14.06  lo=12.15  hi=16.06  guess=3.226  times=4.358
+  setting=on  offline=5%  R=100  K=1  group=all  devices=10300  p=0.9871  lo=0.8931  hi=1.084  guess=0.9709  times=1.017
+  setting=on  offline=5%  R=100  K=1  group=missed under 2%  devices=4051  p=0  lo=0  hi=0  guess=0.9709  times=0
+  setting=on  offline=5%  R=100  K=1  group=missed 2% to 10%  devices=4655  p=0.1146  lo=0.0567  hi=0.186  guess=0.9709  times=0.118
+  setting=on  offline=5%  R=100  K=1  group=missed over 10%  devices=1594  p=6.043  lo=5.442  hi=6.713  guess=0.9709  times=6.225
+  setting=on  offline=5%  R=100  K=50  group=all  devices=10091  p=1.44  lo=1.303  hi=1.586  guess=0.9709  times=1.483
+  setting=on  offline=5%  R=100  K=50  group=missed under 2%  devices=3971  p=0  lo=0  hi=0  guess=0.9709  times=0
+  setting=on  offline=5%  R=100  K=50  group=missed 2% to 10%  devices=4556  p=1.149  lo=0.9106  hi=1.392  guess=0.9709  times=1.183
+  setting=on  offline=5%  R=100  K=50  group=missed over 10%  devices=1564  p=5.946  lo=5.27  hi=6.585  guess=0.9709  times=6.125
+  setting=on  offline=5%  R=300  K=1  group=all  devices=9240  p=0.3608  lo=0.303  hi=0.4185  guess=0.3247  times=1.111
+  setting=on  offline=5%  R=300  K=1  group=missed under 2%  devices=3621  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=5%  R=300  K=1  group=missed 2% to 10%  devices=4178  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=5%  R=300  K=1  group=missed over 10%  devices=1441  p=2.313  lo=1.951  hi=2.671  guess=0.3247  times=7.125
+  setting=on  offline=5%  R=300  K=50  group=all  devices=9075  p=0.4408  lo=0.3598  hi=0.5256  guess=0.3247  times=1.358
+  setting=on  offline=5%  R=300  K=50  group=missed under 2%  devices=3562  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=5%  R=300  K=50  group=missed 2% to 10%  devices=4100  p=0.2358  lo=0.1398  hi=0.3391  guess=0.3247  times=0.7262
+  setting=on  offline=5%  R=300  K=50  group=missed over 10%  devices=1413  p=2.147  lo=1.699  hi=2.607  guess=0.3247  times=6.612
+  setting=on  offline=20%  R=30  K=1  group=all  devices=3100  p=3.538  lo=3.194  hi=3.86  guess=3.226  times=1.097
+  setting=on  offline=20%  R=30  K=1  group=missed under 2%  devices=408  p=0  lo=0  hi=0  guess=3.226  times=0
+  setting=on  offline=20%  R=30  K=1  group=missed 2% to 10%  devices=805  p=0.08282  lo=0  hi=0.2571  guess=3.226  times=0.02567
+  setting=on  offline=20%  R=30  K=1  group=missed over 10%  devices=1887  p=5.776  lo=5.2  hi=6.375  guess=3.226  times=1.791
+  setting=on  offline=20%  R=30  K=50  group=all  devices=3039  p=4.936  lo=4.435  hi=5.455  guess=3.226  times=1.53
+  setting=on  offline=20%  R=30  K=50  group=missed under 2%  devices=402  p=0  lo=0  hi=0  guess=3.226  times=0
+  setting=on  offline=20%  R=30  K=50  group=missed 2% to 10%  devices=790  p=1.35  lo=0.8236  hi=1.943  guess=3.226  times=0.4186
+  setting=on  offline=20%  R=30  K=50  group=missed over 10%  devices=1847  p=7.544  lo=6.731  hi=8.369  guess=3.226  times=2.339
+  setting=on  offline=20%  R=100  K=1  group=all  devices=10300  p=1.117  lo=1.013  hi=1.217  guess=0.9709  times=1.15
+  setting=on  offline=20%  R=100  K=1  group=missed under 2%  devices=1305  p=0  lo=0  hi=0  guess=0.9709  times=0
+  setting=on  offline=20%  R=100  K=1  group=missed 2% to 10%  devices=2850  p=0  lo=0  hi=0  guess=0.9709  times=0
+  setting=on  offline=20%  R=100  K=1  group=missed over 10%  devices=6145  p=1.871  lo=1.696  hi=2.038  guess=0.9709  times=1.928
+  setting=on  offline=20%  R=100  K=50  group=all  devices=10090  p=1.989  lo=1.832  hi=2.157  guess=0.9709  times=2.048
+  setting=on  offline=20%  R=100  K=50  group=missed under 2%  devices=1279  p=0  lo=0  hi=0  guess=0.9709  times=0
+  setting=on  offline=20%  R=100  K=50  group=missed 2% to 10%  devices=2779  p=0.1439  lo=0.05837  hi=0.2614  guess=0.9709  times=0.1483
+  setting=on  offline=20%  R=100  K=50  group=missed over 10%  devices=6032  p=3.26  lo=2.972  hi=3.55  guess=0.9709  times=3.358
+  setting=on  offline=20%  R=300  K=1  group=all  devices=9240  p=0.4401  lo=0.368  hi=0.5195  guess=0.3247  times=1.356
+  setting=on  offline=20%  R=300  K=1  group=missed under 2%  devices=1225  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=20%  R=300  K=1  group=missed 2% to 10%  devices=2499  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=20%  R=300  K=1  group=missed over 10%  devices=5516  p=0.7372  lo=0.6199  hi=0.8618  guess=0.3247  times=2.271
+  setting=on  offline=20%  R=300  K=50  group=all  devices=9075  p=0.8081  lo=0.691  hi=0.9319  guess=0.3247  times=2.489
+  setting=on  offline=20%  R=300  K=50  group=missed under 2%  devices=1203  p=0  lo=0  hi=0  guess=0.3247  times=0
+  setting=on  offline=20%  R=300  K=50  group=missed 2% to 10%  devices=2460  p=0.01355  lo=0  hi=0.04098  guess=0.3247  times=0.04173
+  setting=on  offline=20%  R=300  K=50  group=missed over 10%  devices=5412  p=1.349  lo=1.142  hi=1.55  guess=0.3247  times=4.154
+
+always_on
+  R=30  K=50  p=3.297  lo=3.272  hi=3.322  guess=3.226  times=1.022
+  R=100  K=50  p=0.958  lo=0.892  hi=0.9934  guess=0.9709  times=0.9868
+  R=300  K=50  p=0.3348  lo=0.3301  hi=0.3435  guess=0.3247  times=1.031
+
+cost
+  design=no mechanism  R=100  group=all  publish_min=19.37  publish_median=19.13  publish_p95=28.01  mb_day=0.09936  checks_day=71.69
+  design=no mechanism  R=100  group=top 1%  publish_min=19.46  publish_median=19.25  publish_p95=27.95  mb_day=0.9657  checks_day=696.7
+  design=no mechanism  R=300  group=all  publish_min=19.38  publish_median=19.11  publish_p95=28.03  mb_day=0.1026  checks_day=74.02
+  design=no mechanism  R=300  group=top 1%  publish_min=19.37  publish_median=19.12  publish_p95=27.95  mb_day=0.9827  checks_day=709
+  design=F mechanism  R=100  group=all  publish_min=48.43  publish_median=48.5  publish_p95=76.61  mb_day=0.3348  checks_day=80.52
+  design=F mechanism  R=100  group=top 1%  publish_min=48.57  publish_median=48.31  publish_p95=76.96  mb_day=2.898  checks_day=696.9
+  design=F mechanism  R=300  group=all  publish_min=48.37  publish_median=48.4  publish_p95=76.56  mb_day=0.3437  checks_day=82.66
+  design=F mechanism  R=300  group=top 1%  publish_min=48.44  publish_median=48.68  publish_p95=76.4  mb_day=2.949  checks_day=709.3
+  design=bundle of G1  R=100  group=all  publish_min=87.97  publish_median=86.16  publish_p95=121  mb_day=1.331  checks_day=960.1
+  design=bundle of G1  R=100  group=top 1%  publish_min=117.8  publish_median=100.8  publish_p95=249.6  mb_day=1.331  checks_day=960
+  design=bundle of G1  R=300  group=all  publish_min=88.2  publish_median=86.37  publish_p95=121  mb_day=1.331  checks_day=960
+  design=bundle of G1  R=300  group=top 1%  publish_min=117.4  publish_median=99.52  publish_p95=249.5  mb_day=1.332  checks_day=960.7
+  design=final design  R=100  group=all  publish_min=50.96  publish_median=48.93  publish_p95=66.51  mb_day=1.331  checks_day=960
+  design=final design  R=100  group=top 1%  publish_min=83.24  publish_median=56.91  publish_p95=227  mb_day=1.331  checks_day=960.5
+  design=final design  R=300  group=all  publish_min=51.52  publish_median=48.98  publish_p95=67.14  mb_day=1.331  checks_day=960
+  design=final design  R=300  group=top 1%  publish_min=88.11  publish_median=58.51  publish_p95=253.2  mb_day=1.331  checks_day=960.4
+  design=final design  R=10  group=all  publish_min=49.3  publish_median=48.75  publish_p95=65.55  mb_day=1.33  checks_day=959.8
+  design=final design  R=10  group=top 1%  publish_min=67.51  publish_median=55.89  publish_p95=136.1  mb_day=1.331  checks_day=960.5
+  design=final design  R=30  group=all  publish_min=49.7  publish_median=48.44  publish_p95=65.31  mb_day=1.33  checks_day=959.8
+  design=final design  R=30  group=top 1%  publish_min=74.15  publish_median=55.36  publish_p95=187.9  mb_day=1.328  checks_day=958.6
+
+delay_cost
+  offline=5%  R=30  hours=12.85
+  offline=5%  R=100  hours=13.02
+  offline=5%  R=300  hours=13.37
+  offline=20%  R=30  hours=13.72
+  offline=20%  R=100  hours=14.13
+  offline=20%  R=300  hours=14.48
+
+skip
+  R=100  skipped=none  attacker=observer  verdict=pass  p=1.206  lo=0.4562  hi=2.126  guess=0.9709  times=1.242
+  R=100  skipped=none  attacker=validator  verdict=pass  p=1.039  lo=0.56  hi=1.624  guess=0.9709  times=1.07
+  R=100  skipped=20%  attacker=observer  verdict=pass  p=1.684  lo=0.7272  hi=2.788  guess=0.9709  times=1.735
+  R=100  skipped=20%  attacker=observer_informed  verdict=pass  p=1.819  lo=0.8071  hi=2.985  guess=0.9709  times=1.874
+  R=100  skipped=20%  attacker=validator  verdict=pass  p=0.6049  lo=0.2373  hi=1.033  guess=0.9709  times=0.623
+  R=100  skipped=20%  attacker=validator_informed  verdict=pass  p=1.061  lo=0.5041  hi=1.751  guess=0.9709  times=1.093
+  R=100  skipped=50%  attacker=observer  verdict=pass  p=1.861  lo=0.8336  hi=3.05  guess=0.9709  times=1.917
+  R=100  skipped=50%  attacker=observer_informed  verdict=undecided  p=3.718  lo=2.459  hi=5.362  guess=0.9709  times=3.829
+  R=100  skipped=50%  attacker=validator  verdict=pass  p=1.303  lo=0.6916  hi=2.038  guess=0.9709  times=1.342
+  R=100  skipped=50%  attacker=validator_informed  verdict=pass  p=3.029  lo=1.999  hi=4.179  guess=0.9709  times=3.12
+  R=100  skipped=100%  attacker=observer  verdict=pass  p=2.675  lo=1.512  hi=4.03  guess=0.9709  times=2.756
+  R=100  skipped=100%  attacker=observer_informed  verdict=undecided  p=6.905  lo=4.793  hi=9.196  guess=0.9709  times=7.112
+  R=100  skipped=100%  attacker=validator  verdict=pass  p=3.09  lo=1.957  hi=4.238  guess=0.9709  times=3.182
+  R=100  skipped=100%  attacker=validator_informed  verdict=fail  p=8.184  lo=6.547  hi=10.05  guess=0.9709  times=8.43
+  R=300  skipped=none  attacker=observer  verdict=pass  p=0.2545  lo=0.022  hi=0.6162  guess=0.3247  times=0.784
+  R=300  skipped=none  attacker=validator  verdict=pass  p=0.3834  lo=0.09999  hi=0.7754  guess=0.3247  times=1.181

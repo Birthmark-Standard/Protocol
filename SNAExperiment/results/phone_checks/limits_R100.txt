@@ -1,0 +1,10 @@
+How often may phones miss a bundle before the design stops holding? The check behind PHONE_TEST.md, on scratch seeds.
+
+R=100 offline 5%, outages 2 h | missed 5.2% | days without a bundle 0.0% | K=1   1.1% [0.8, 1.4] | K=50   1.5% [1.2, 1.9] | K=50, missed over 10%   5.8% [4.4, 7.6] | 13.3 h | 5.1 GB
+R=100 offline 20%, outages 2 h | missed 20.4% | days without a bundle 0.0% | K=1   1.3% [1.0, 1.6] | K=50   1.7% [1.3, 2.1] | K=50, missed over 10%   2.8% [2.1, 3.5] | 14.2 h | 4.8 GB
+R=100 offline 40%, outages 2 h | missed 36.9% | days without a bundle 0.0% | K=1   1.2% [0.9, 1.5] | K=50   3.2% [2.6, 3.8] | K=50, missed over 10%   4.1% [3.3, 4.9] | 16.8 h | 4.3 GB
+R=100 offline 60%, outages 2 h | missed 47.8% | days without a bundle 0.0% | K=1   1.2% [1.0, 1.5] | K=50   4.3% [3.6, 4.8] | K=50, missed over 10%   5.1% [4.3, 5.9] | 19.6 h | 4.0 GB
+R=100 offline 5%, outages 8 h | missed 5.0% | days without a bundle 0.2% | K=1   0.9% [0.7, 1.0] | K=50   2.6% [2.0, 3.2] | K=50, missed over 10%  12.2% [9.2, 15.7] | 13.6 h | 5.7 GB
+R=100 offline 20%, outages 8 h | missed 20.4% | days without a bundle 1.1% | K=1   1.5% [1.3, 1.8] | K=50   4.6% [3.7, 5.5] | K=50, missed over 10%   7.7% [6.2, 9.1] | 15.9 h | 5.3 GB
+R=100 offline 40%, outages 8 h | missed 36.8% | days without a bundle 2.1% | K=1   1.9% [1.6, 2.2] | K=50   7.9% [7.0, 8.9] | K=50, missed over 10%  10.4% [9.1, 11.8] | 19.7 h | 4.9 GB
+R=100 offline 60%, outages 8 h | missed 47.9% | days without a bundle 3.2% | K=1   2.1% [1.8, 2.4] | K=50  12.9% [11.2, 14.5] | K=50, missed over 10%  15.5% [13.7, 17.3] | 23.7 h | 4.4 GB

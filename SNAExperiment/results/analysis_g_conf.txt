@@ -1,0 +1,132 @@
+G1_none_mixed, R=100, 400 runs
+  observer           124194 guesses, right  11.59% | ROC area 0.667 | highest confidence 0.603 | stated at 0.2 or more: 11342 (3445 right) | largest group right more than half the time: 1209 (0.973%)
+  content_server     248388 guesses, right  12.07% | ROC area 0.662 | highest confidence 0.778 | stated at 0.2 or more: 23748 (7256 right) | largest group right more than half the time: 2603 (1.048%)
+  first_hop         2483880 guesses, right  11.60% | ROC area 0.667 | highest confidence 0.604 | stated at 0.2 or more: 227309 (69080 right) | largest group right more than half the time: 24137 (0.972%)
+  cred_processor    2111298 guesses, right  11.60% | ROC area 0.667 | highest confidence 0.603 | stated at 0.2 or more: 192618 (58569 right) | largest group right more than half the time: 20509 (0.971%)
+  gatekeeper         372582 guesses, right  11.62% | ROC area 0.667 | highest confidence 0.602 | stated at 0.2 or more: 33767 (10297 right) | largest group right more than half the time: 3598 (0.966%)
+  combined          2483880 guesses, right  11.65% | ROC area 0.666 | highest confidence 0.780 | stated at 0.2 or more: 227924 (69362 right) | largest group right more than half the time: 24116 (0.971%)
+  validator          124194 guesses, right  11.74% | ROC area 0.664 | highest confidence 0.612 | stated at 0.2 or more: 11906 (3580 right) | largest group right more than half the time: 1049 (0.845%)
+
+G1_none_mixed, R=300, 400 runs
+  observer           380129 guesses, right   5.91% | ROC area 0.661 | highest confidence 0.290 | stated at 0.2 or more: 4247 (984 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     760258 guesses, right   6.08% | ROC area 0.659 | highest confidence 0.544 | stated at 0.2 or more: 9350 (2182 right) | largest group right more than half the time: 3 (0.000%)
+  first_hop         7602580 guesses, right   5.91% | ROC area 0.661 | highest confidence 0.291 | stated at 0.2 or more: 85047 (19707 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    6462193 guesses, right   5.91% | ROC area 0.661 | highest confidence 0.290 | stated at 0.2 or more: 72199 (16728 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper        1140387 guesses, right   5.91% | ROC area 0.661 | highest confidence 0.285 | stated at 0.2 or more: 12577 (2923 right) | largest group right more than half the time: 0 (0.000%)
+  combined          7602580 guesses, right   5.93% | ROC area 0.661 | highest confidence 0.719 | stated at 0.2 or more: 85659 (19871 right) | largest group right more than half the time: 0 (0.000%)
+  validator          380129 guesses, right   5.91% | ROC area 0.658 | highest confidence 0.283 | stated at 0.2 or more: 4040 (942 right) | largest group right more than half the time: 0 (0.000%)
+
+G1_none_mixed_decoys, R=100, 400 runs
+  observer           123680 guesses, right   7.32% | ROC area 0.645 | highest confidence 0.412 | stated at 0.2 or more: 3329 (810 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     247360 guesses, right   7.57% | ROC area 0.645 | highest confidence 0.457 | stated at 0.2 or more: 7056 (1727 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         2473600 guesses, right   7.32% | ROC area 0.645 | highest confidence 0.414 | stated at 0.2 or more: 66378 (16167 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    2102560 guesses, right   7.33% | ROC area 0.645 | highest confidence 0.413 | stated at 0.2 or more: 56462 (13740 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         371040 guesses, right   7.31% | ROC area 0.647 | highest confidence 0.417 | stated at 0.2 or more: 9907 (2414 right) | largest group right more than half the time: 0 (0.000%)
+  combined          2473600 guesses, right   7.35% | ROC area 0.645 | highest confidence 0.458 | stated at 0.2 or more: 66720 (16265 right) | largest group right more than half the time: 0 (0.000%)
+  validator          123680 guesses, right   7.34% | ROC area 0.649 | highest confidence 0.439 | stated at 0.2 or more: 3326 (804 right) | largest group right more than half the time: 0 (0.000%)
+
+G1_none_mixed_decoys, R=300, 400 runs
+  observer           380085 guesses, right   4.74% | ROC area 0.651 | highest confidence 0.338 | stated at 0.2 or more: 1317 (304 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     760170 guesses, right   4.88% | ROC area 0.647 | highest confidence 0.632 | stated at 0.2 or more: 2639 (610 right) | largest group right more than half the time: 285 (0.037%)
+  first_hop         7601700 guesses, right   4.74% | ROC area 0.651 | highest confidence 0.338 | stated at 0.2 or more: 26311 (6045 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    6461445 guesses, right   4.74% | ROC area 0.651 | highest confidence 0.338 | stated at 0.2 or more: 22389 (5168 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper        1140255 guesses, right   4.73% | ROC area 0.652 | highest confidence 0.338 | stated at 0.2 or more: 3788 (867 right) | largest group right more than half the time: 0 (0.000%)
+  combined          7601700 guesses, right   4.75% | ROC area 0.650 | highest confidence 0.613 | stated at 0.2 or more: 26273 (6043 right) | largest group right more than half the time: 281 (0.004%)
+  validator          380085 guesses, right   4.73% | ROC area 0.647 | highest confidence 0.334 | stated at 0.2 or more: 1299 (332 right) | largest group right more than half the time: 0 (0.000%)
+
+G1_fmech_mixed, R=100, 400 runs
+  observer           124194 guesses, right   9.87% | ROC area 0.659 | highest confidence 0.356 | stated at 0.2 or more: 7456 (2116 right) | largest group right more than half the time: 202 (0.163%)
+  content_server     248388 guesses, right  11.57% | ROC area 0.662 | highest confidence 0.626 | stated at 0.2 or more: 18967 (6055 right) | largest group right more than half the time: 2237 (0.901%)
+  first_hop         2483880 guesses, right   9.87% | ROC area 0.659 | highest confidence 0.356 | stated at 0.2 or more: 151877 (42946 right) | largest group right more than half the time: 202 (0.008%)
+  cred_processor    2111298 guesses, right   9.87% | ROC area 0.659 | highest confidence 0.356 | stated at 0.2 or more: 128957 (36492 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         372582 guesses, right   9.87% | ROC area 0.659 | highest confidence 0.357 | stated at 0.2 or more: 22864 (6469 right) | largest group right more than half the time: 0 (0.000%)
+  combined          2483880 guesses, right  10.04% | ROC area 0.660 | highest confidence 0.616 | stated at 0.2 or more: 156605 (44906 right) | largest group right more than half the time: 2233 (0.090%)
+  validator          124194 guesses, right   9.86% | ROC area 0.660 | highest confidence 0.362 | stated at 0.2 or more: 7659 (2167 right) | largest group right more than half the time: 202 (0.163%)
+
+G1_fmech_mixed, R=300, 400 runs
+  observer           380129 guesses, right   4.87% | ROC area 0.647 | highest confidence 0.220 | stated at 0.2 or more: 240 (11 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     760258 guesses, right   5.89% | ROC area 0.657 | highest confidence 0.297 | stated at 0.2 or more: 6418 (1562 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         7602580 guesses, right   4.87% | ROC area 0.647 | highest confidence 0.220 | stated at 0.2 or more: 4800 (220 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    6462193 guesses, right   4.87% | ROC area 0.647 | highest confidence 0.220 | stated at 0.2 or more: 4080 (187 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper        1140387 guesses, right   4.87% | ROC area 0.647 | highest confidence 0.220 | stated at 0.2 or more: 720 (33 right) | largest group right more than half the time: 0 (0.000%)
+  combined          7602580 guesses, right   4.97% | ROC area 0.649 | highest confidence 0.297 | stated at 0.2 or more: 10731 (1757 right) | largest group right more than half the time: 0 (0.000%)
+  validator          380129 guesses, right   4.86% | ROC area 0.646 | highest confidence 0.219 | stated at 0.2 or more: 240 (11 right) | largest group right more than half the time: 0 (0.000%)
+
+G1_fmech_mixed_decoys, R=100, 400 runs
+  observer           123680 guesses, right   5.94% | ROC area 0.632 | highest confidence 0.227 | stated at 0.2 or more: 569 (117 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     247360 guesses, right   7.27% | ROC area 0.647 | highest confidence 0.395 | stated at 0.2 or more: 4722 (1242 right) | largest group right more than half the time: 647 (0.262%)
+  first_hop         2473600 guesses, right   5.95% | ROC area 0.632 | highest confidence 0.227 | stated at 0.2 or more: 11380 (2340 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    2102560 guesses, right   5.94% | ROC area 0.632 | highest confidence 0.227 | stated at 0.2 or more: 9673 (1989 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         371040 guesses, right   5.93% | ROC area 0.634 | highest confidence 0.229 | stated at 0.2 or more: 1707 (351 right) | largest group right more than half the time: 0 (0.000%)
+  combined          2473600 guesses, right   6.08% | ROC area 0.635 | highest confidence 0.395 | stated at 0.2 or more: 14963 (3349 right) | largest group right more than half the time: 647 (0.026%)
+  validator          123680 guesses, right   5.99% | ROC area 0.635 | highest confidence 0.226 | stated at 0.2 or more: 335 (117 right) | largest group right more than half the time: 0 (0.000%)
+
+G1_fmech_mixed_decoys, R=300, 400 runs
+  observer           380085 guesses, right   3.76% | ROC area 0.645 | highest confidence 0.218 | stated at 0.2 or more: 94 (0 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     760170 guesses, right   4.72% | ROC area 0.647 | highest confidence 0.325 | stated at 0.2 or more: 1989 (499 right) | largest group right more than half the time: 5 (0.001%)
+  first_hop         7601700 guesses, right   3.76% | ROC area 0.644 | highest confidence 0.219 | stated at 0.2 or more: 1880 (0 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    6461445 guesses, right   3.76% | ROC area 0.645 | highest confidence 0.219 | stated at 0.2 or more: 1598 (0 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper        1140255 guesses, right   3.77% | ROC area 0.644 | highest confidence 0.219 | stated at 0.2 or more: 282 (0 right) | largest group right more than half the time: 0 (0.000%)
+  combined          7601700 guesses, right   3.86% | ROC area 0.646 | highest confidence 0.325 | stated at 0.2 or more: 3681 (497 right) | largest group right more than half the time: 5 (0.000%)
+  validator          380085 guesses, right   3.76% | ROC area 0.643 | highest confidence 0.219 | stated at 0.2 or more: 94 (0 right) | largest group right more than half the time: 0 (0.000%)
+
+G4_all15_p30, R=100, 1000 runs
+  observer           311026 guesses, right   0.93% | ROC area 0.481 | highest confidence 0.083 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  every_link         311026 guesses, right   0.96% | ROC area 0.472 | highest confidence 0.083 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     622052 guesses, right   0.98% | ROC area 0.506 | highest confidence 0.532 | stated at 0.2 or more: 10 (0 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         6220520 guesses, right   0.94% | ROC area 0.483 | highest confidence 0.083 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    5287442 guesses, right   0.94% | ROC area 0.480 | highest confidence 0.093 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         933078 guesses, right   0.94% | ROC area 0.494 | highest confidence 0.092 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  combined          6220520 guesses, right   0.95% | ROC area 0.488 | highest confidence 0.533 | stated at 0.2 or more: 8 (0 right) | largest group right more than half the time: 0 (0.000%)
+  validator          311026 guesses, right   0.96% | ROC area 0.507 | highest confidence 0.025 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+
+G4_all15_p30, R=300, 400 runs
+  observer           383259 guesses, right   0.31% | ROC area 0.514 | highest confidence 0.031 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  every_link         383259 guesses, right   0.33% | ROC area 0.516 | highest confidence 0.031 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     766518 guesses, right   0.32% | ROC area 0.499 | highest confidence 0.208 | stated at 0.2 or more: 1 (0 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         7665180 guesses, right   0.32% | ROC area 0.517 | highest confidence 0.032 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    6515403 guesses, right   0.31% | ROC area 0.518 | highest confidence 0.034 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper        1149777 guesses, right   0.32% | ROC area 0.504 | highest confidence 0.045 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  combined          7665180 guesses, right   0.31% | ROC area 0.518 | highest confidence 0.199 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  validator          383259 guesses, right   0.32% | ROC area 0.488 | highest confidence 0.012 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+
+G7_small, R=10, 400 runs
+  observer            80918 guesses, right  10.67% | ROC area 0.525 | highest confidence 0.226 | stated at 0.2 or more: 1919 (143 right) | largest group right more than half the time: 0 (0.000%)
+  every_link          80918 guesses, right  11.78% | ROC area 0.571 | highest confidence 0.233 | stated at 0.2 or more: 2221 (304 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     161836 guesses, right  10.71% | ROC area 0.503 | highest confidence 0.958 | stated at 0.2 or more: 33162 (3540 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         1618360 guesses, right  10.66% | ROC area 0.527 | highest confidence 0.228 | stated at 0.2 or more: 38380 (2860 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    1375606 guesses, right  10.75% | ROC area 0.528 | highest confidence 0.248 | stated at 0.2 or more: 24096 (2186 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         242754 guesses, right  10.53% | ROC area 0.525 | highest confidence 0.248 | stated at 0.2 or more: 8976 (956 right) | largest group right more than half the time: 0 (0.000%)
+  combined          1618360 guesses, right  10.74% | ROC area 0.524 | highest confidence 0.956 | stated at 0.2 or more: 63661 (6502 right) | largest group right more than half the time: 0 (0.000%)
+  validator           80918 guesses, right   9.81% | ROC area 0.496 | highest confidence 0.142 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+
+G7_small, R=30, 400 runs
+  observer            79574 guesses, right   2.99% | ROC area 0.490 | highest confidence 0.078 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  every_link          79574 guesses, right   2.99% | ROC area 0.496 | highest confidence 0.079 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     159148 guesses, right   3.19% | ROC area 0.500 | highest confidence 0.786 | stated at 0.2 or more: 60 (2 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         1591480 guesses, right   2.99% | ROC area 0.490 | highest confidence 0.079 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    1352758 guesses, right   3.11% | ROC area 0.478 | highest confidence 0.082 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         238722 guesses, right   3.08% | ROC area 0.497 | highest confidence 0.085 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  combined          1591480 guesses, right   3.11% | ROC area 0.484 | highest confidence 0.792 | stated at 0.2 or more: 61 (2 right) | largest group right more than half the time: 0 (0.000%)
+  validator           79574 guesses, right   3.10% | ROC area 0.500 | highest confidence 0.057 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+
+G7_control, R=100, 200 runs
+  observer            64061 guesses, right   8.19% | ROC area 0.592 | highest confidence 0.539 | stated at 0.2 or more: 1506 (290 right) | largest group right more than half the time: 11 (0.017%)
+  every_link          64061 guesses, right   8.19% | ROC area 0.591 | highest confidence 0.505 | stated at 0.2 or more: 1497 (281 right) | largest group right more than half the time: 11 (0.017%)
+  content_server     128122 guesses, right   8.30% | ROC area 0.594 | highest confidence 0.632 | stated at 0.2 or more: 5505 (1086 right) | largest group right more than half the time: 75 (0.059%)
+  first_hop         1281220 guesses, right   8.18% | ROC area 0.592 | highest confidence 0.541 | stated at 0.2 or more: 30356 (5800 right) | largest group right more than half the time: 764 (0.060%)
+  cred_processor    1089037 guesses, right   8.24% | ROC area 0.594 | highest confidence 0.563 | stated at 0.2 or more: 26567 (5111 right) | largest group right more than half the time: 574 (0.053%)
+  gatekeeper         192183 guesses, right   8.37% | ROC area 0.598 | highest confidence 0.608 | stated at 0.2 or more: 4429 (929 right) | largest group right more than half the time: 52 (0.027%)
+  combined          1281220 guesses, right   8.27% | ROC area 0.594 | highest confidence 0.628 | stated at 0.2 or more: 33385 (6520 right) | largest group right more than half the time: 636 (0.050%)
+  validator           64061 guesses, right   9.27% | ROC area 0.606 | highest confidence 0.292 | stated at 0.2 or more: 612 (190 right) | largest group right more than half the time: 104 (0.162%)
+
+G7_control, R=300, 200 runs
+  observer           188622 guesses, right   3.56% | ROC area 0.593 | highest confidence 0.139 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  every_link         188622 guesses, right   3.56% | ROC area 0.592 | highest confidence 0.138 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  content_server     377244 guesses, right   3.55% | ROC area 0.584 | highest confidence 0.664 | stated at 0.2 or more: 80 (5 right) | largest group right more than half the time: 0 (0.000%)
+  first_hop         3772440 guesses, right   3.57% | ROC area 0.593 | highest confidence 0.140 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  cred_processor    3206574 guesses, right   3.57% | ROC area 0.594 | highest confidence 0.141 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  gatekeeper         565866 guesses, right   3.54% | ROC area 0.595 | highest confidence 0.142 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+  combined          3772440 guesses, right   3.56% | ROC area 0.593 | highest confidence 0.659 | stated at 0.2 or more: 76 (5 right) | largest group right more than half the time: 0 (0.000%)
+  validator          188622 guesses, right   3.70% | ROC area 0.590 | highest confidence 0.120 | stated at 0.2 or more: 0 (0 right) | largest group right more than half the time: 0 (0.000%)
+

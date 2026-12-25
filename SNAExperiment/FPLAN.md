@@ -1,6 +1,8 @@
 # F series plan
 
-The Protocol paper reports the F series only. No C or E result is reported. Any test the paper uses is run again in the F series. The C and E rounds stay as an archived record under `archive/` (`archive/ARCHIVE.md`).
+**The F series stops after F1.** Decided by Sam after G7. F2 to F12 are not run, because they would measure a mechanism that is no longer proposed. The Protocol paper reports the G series (`GPLAN.md`, `ANALYSIS_G.md`), with F1 as the baseline. The rest of this file is the plan as it stood, kept as a record.
+
+No C or E result is reported. The C and E rounds stay as an archived record under `archive/` (`archive/ARCHIVE.md`).
 
 This file holds the plan. It holds no predictions. Each F experiment gets its own `PREDICTIONS_F<n>.md`, committed before its run.
 
