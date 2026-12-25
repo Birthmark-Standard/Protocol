@@ -27,6 +27,8 @@ The commit column gives the code commit recorded in the full run's `run_info.jso
 
 The F series also has its plan, `FPLAN.md`, the design note for F5, `F5_DESIGN.md`, and the costs of its smoke run, `smoke/costs.json`. F2 to F12 were not run.
 
+**The README of these rounds** is `README_C_E.md`. It was the README of `SNAExperiment/` until the G series was finished, and it is unchanged. Its paths start from `SNAExperiment/`. One thing has changed since: `python -m sna run` now needs `--out DIR`. It used to write to `results/E1/` in this folder when no folder was given.
+
 **Older references.** `PREDICTIONS_G1.md` to `RESULTS_G7.md` were written before F1 was moved. Where they name an F1 file, or `results/F1/`, it is now in this folder. Those files are not edited.
 
 **Scripts.** Six scripts of these rounds are here too: `compare_r1.py`, `conf_tail.py`, `c5_marks_extra.py`, `examine_e.py`, `check_f1_skip.py` and `analyze_f1.py`. Run them from `SNAExperiment/`, for example `python archive/examine_e.py`. The simulator they use stays in `sna/`. `check_f1_skip.py` writes to `../results/F1_skip_check/`, so it does not write over the archived output.

@@ -11,7 +11,7 @@ This repository is the companion repository of the two papers in `Docs/`: "The B
 | `Docs/` | The Protocol paper, the Integration paper and the Messaging Structure specification | |
 | `ProverifModels/` | ProVerif models of the privacy and integrity properties, each with a twin that carries one deliberate fault | Protocol paper, Appendix A and Table A.1 |
 | `RoutingModels/` | Small simulation and enumeration scripts for the device routing table: the validator's tag a first relay can infer, the skew of F and I, and how often roles coincide | Integration paper, Section 3.9; Protocol paper, Section 6.3 |
-| `SNAExperiment/` | A simulation of the protocol's full message flow that measures how often each component, and a passive observer, names the device behind a registry record. Experiments C3 to C6 test stronger attackers and compare the credential path with blind-issued one-time certificates. | Protocol paper, Appendix B; Integration paper, Section 7 |
+| `SNAExperiment/` | A simulation of the protocol's full message flow. It measures how often a network observer, or any single server, names the device behind a registry record. The current results are the G series, which tests a design where every device sends the same number of packets on a fixed schedule. Earlier rounds are in `SNAExperiment/archive/` | Protocol paper, Appendix B; Integration paper, Section 7. Version 174 of the Protocol paper still reports an earlier round, C2 (`SNAExperiment/archive/RESULTS_C2.md`) |
 | `Benchmark/` | A harness that measures, for a Raspberry Pi 4, the device-side cost of a capture, the cost of proving a SHA-256 hash in zero knowledge, and the device-side primitives of the two anonymous-credential baselines in Protocol paper Table 5. The committed results are dry runs on a virtual machine, not Pi measurements. | Protocol paper, Section 6.1 and Table 5, and Integration paper, Section 8, which calculate these costs from published benchmarks |
 
 Each folder has a README that says what it holds, how to run it and what the output means.
@@ -22,10 +22,10 @@ Each folder has a README that says what it holds, how to run it and what the out
 |---|---|---|---|
 | `ProverifModels/` | ProVerif 2.05 | `proverif BM_Baseline_Identity.pv`, one model at a time, from `ProverifModels/` | one model per command |
 | `RoutingModels/` | Python 3 and NumPy | `python run_all.py > output.txt`, then compare with `expected_output.txt` | about 1 second |
-| `SNAExperiment/` | Python 3.10 or later, NumPy, SciPy and Matplotlib | `python -m sna run` for C1 and C2; `python -m sna.stronger` with the jobs its README lists for C3 to C6; from `SNAExperiment/` | C2: about 8.7 hours on 8 worker processes. C3 to C6: each run's `run_info.json` |
+| `SNAExperiment/` | Python 3.10 or later, NumPy, SciPy and Matplotlib | `python -m sna.g run --out results/my_G7 --exp G7`, then `python judge_g7.py results/my_G7`, from `SNAExperiment/` | G7: about 2.5 hours on 20 worker processes. The longest, G4: 7 hours |
 | `Benchmark/` | A Raspberry Pi 4 with the packages `python3 check_prereqs.py` lists | `python3 run_partA.py` for Part A; `python3 run_partB.py setup`, `prove` and `hash` for Part B; `python3 run_partC.py --partA-json PATH` for Part C, from `Benchmark/` | not recorded for a Pi |
 
-The smallest check of `SNAExperiment/` is its test suite: `python -m pytest tests -q` from `SNAExperiment/`, about 3 minutes. `python -m sna run --runs 2 --out results/quick` runs every step of the experiment on two runs per cell, in about 20 minutes on a four-core machine.
+The smallest check of `SNAExperiment/` is the test suite of the G series: `python -m pytest tests/test_g.py -q` from `SNAExperiment/`, about 2 minutes. Its README has the commands for smaller runs, and `SNAExperiment/archive/README_C_E.md` those for the earlier rounds.
 
 ## Licence
 
