@@ -1,0 +1,16 @@
+R=10 observer        11.19% [9.81, 12.52], 1.12 times a guess
+R=10 every_link      11.95% [10.51, 13.36], 1.20 times a guess
+R=10 content_server  10.56% [9.81, 11.35], 1.06 times a guess
+R=10 first_hop       11.22% [9.83, 12.63], 1.12 times a guess
+R=10 cred_processor  11.25% [9.95, 12.60], 1.13 times a guess
+R=10 gatekeeper      10.55% [9.46, 11.66], 1.05 times a guess
+R=10 combined        11.09% [9.99, 12.34], 1.11 times a guess
+R=10 validator       10.16% [9.74, 10.59], 1.02 times a guess
+R=30 observer        3.39% [2.82, 4.07], 1.05 times a guess
+R=30 every_link      3.59% [2.97, 4.35], 1.11 times a guess
+R=30 content_server  3.24% [2.94, 3.59], 1.00 times a guess
+R=30 first_hop       3.47% [2.88, 4.21], 1.07 times a guess
+R=30 cred_processor  3.27% [2.71, 3.99], 1.01 times a guess
+R=30 gatekeeper      3.41% [2.89, 4.04], 1.06 times a guess
+R=30 combined        3.30% [2.80, 3.95], 1.02 times a guess
+R=30 validator       3.37% [3.10, 3.65], 1.04 times a guess
