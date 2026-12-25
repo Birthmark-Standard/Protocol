@@ -2,7 +2,7 @@
 
 Run from SNAExperiment/ in the checkout that made the run:
 
-    python c5_marks_extra.py archive/results/C5 > c5_marks_extra.json
+    python archive/c5_marks_extra.py archive/results/C5 > c5_marks_extra.json
 
 For each setting and cell it prints, over every run:
   marked           the target's marked transactions in the window
@@ -18,7 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from sna import runner as RN
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
+from sna import runner as RN  # noqa: E402
 
 PATHS = ("credential", "F content", "I content")
 

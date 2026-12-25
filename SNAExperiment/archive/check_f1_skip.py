@@ -1,6 +1,6 @@
 """Does rule 1's 40-minute skip window cause the R = 1 result of F1 (RESULTS_F1.md, "Reported first")?
 
-    python check_f1_skip.py [--runs 400] [--workers 4]
+    python archive/check_f1_skip.py [--runs 400] [--workers 4]
 
 The passive observer on F1_main at R = 1, in two arms on the same runs:
   skip40   the F1 configuration (rule 1 with the 40-minute skip window);
@@ -22,11 +22,12 @@ from pathlib import Path
 
 import numpy as np
 
-from sna import attacks as AT
-from sna import f as F
-from sna import sim as S
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
+from sna import attacks as AT  # noqa: E402
+from sna import f as F  # noqa: E402
+from sna import sim as S  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "results" / "F1_skip_check"
+OUT = Path(__file__).resolve().parent.parent / "results" / "F1_skip_check"
 SEED0 = 2_190_000_000
 ARMS = {"skip40": {}, "noskip": dict(rule1_skip_window=0.0, rule1_skip=False)}
 

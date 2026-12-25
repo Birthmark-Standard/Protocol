@@ -29,6 +29,8 @@ The F series also has its plan, `FPLAN.md`, the design note for F5, `F5_DESIGN.m
 
 **Older references.** `PREDICTIONS_G1.md` to `RESULTS_G7.md` were written before F1 was moved. Where they name an F1 file, or `results/F1/`, it is now in this folder. Those files are not edited.
 
+**Scripts.** Six scripts of these rounds are here too: `compare_r1.py`, `conf_tail.py`, `c5_marks_extra.py`, `examine_e.py`, `check_f1_skip.py` and `analyze_f1.py`. Run them from `SNAExperiment/`, for example `python archive/examine_e.py`. The simulator they use stays in `sna/`. `check_f1_skip.py` writes to `../results/F1_skip_check/`, so it does not write over the archived output.
+
 C6's two runs also carry the tags `sna-c6-run1` (42509f0) and `sna-c6-run2` (d3d9fc4).
 
 The gitignored `raw/` and `models/` folders of each round live under `results/<round>/` on the machine that ran it. They are not in the repository and were not moved.

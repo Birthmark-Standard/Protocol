@@ -1,7 +1,7 @@
 """Print the figures behind the causes of the E1 to E5 misses (RESULTS_E1.md to RESULTS_E5.md).
 
-    python examine_e.py                       # every part that the files on this machine allow
-    python examine_e.py --extra-runs DIR      # also run 400 more addr_pool 2 unmatched runs (about 15 min on 4 cores)
+    python archive/examine_e.py                       # every part that the files on this machine allow
+    python archive/examine_e.py --extra-runs DIR      # also run 400 more addr_pool 2 unmatched runs (about 15 min on 4 cores)
 
 E2 to E5 parts read the raw/ folders of archive/results/E2 to E5 and of their dry runs; raw/ folders are not in this
 repository and exist on the machine that made a run. E1 parts read the committed files of archive/results/E1 and the E1 dry
@@ -17,12 +17,13 @@ from pathlib import Path
 
 import numpy as np
 
-from sna import eexp as EE
-from sna import reporte as RE
-from sna import runner as RN
-from sna import sim as S
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
+from sna import eexp as EE  # noqa: E402
+from sna import reporte as RE  # noqa: E402
+from sna import runner as RN  # noqa: E402
+from sna import sim as S  # noqa: E402
 
-RES = Path(__file__).resolve().parent / "archive" / "results"
+RES = Path(__file__).resolve().parent / "results"
 
 
 def per_run(folder, name, obs, K, key="ok", pair=False, temps=None):

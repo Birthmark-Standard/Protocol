@@ -1,6 +1,6 @@
 """The derived figures behind ANALYSIS_F1.md, from the committed F1 tables. Read only: no simulation, no raw files.
 
-    python analyze_f1.py [--page DIR]
+    python archive/analyze_f1.py [--page DIR]
 
 Reads archive/results/F1/TABLES_F.json and archive/results/F1/TABLES_F_groups_R100_R300.json. Writes archive/results/F1/analysis_f1.json (every
 derived table) and archive/results/F1/analysis_f1.txt (the same, as text); with --page, one JSON file per table of the shareable page
@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-F1 = ROOT / "archive" / "results" / "F1"
+F1 = ROOT / "results" / "F1"
 MAIN = ("F1_main", "F1_off_mixed", "F1_w0_bridge", "F1_off_w0")
 CTL = ("F1_ctl_no_holds", "F1_ctl_first_relay_cred", "F1_ctl_first_relay_content", "F1_ctl_first_relay_f")
 PAIRS = (("F1_main", "F1_off_mixed", "mixed"), ("F1_w0_bridge", "F1_off_w0", "W0"))
