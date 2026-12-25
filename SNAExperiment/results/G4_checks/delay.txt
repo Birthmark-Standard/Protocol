@@ -1,0 +1,4 @@
+R=30  observer_informed   K=50 | all: 4.16% [2.97, 5.61] pass | missed 2% to 10%: 4.14% [2.28, 6.32] pass | missed over 10%: 15.02% [9.35, 20.95] undecided
+R=30  validator_informed  K=50 | all: 3.94% [3.05, 4.93] pass | missed 2% to 10%: 4.14% [2.47, 5.99] pass | missed over 10%: 13.55% [9.80, 17.05] undecided
+R=100 observer_informed   K=50 | all: 1.45% [1.14, 1.75] pass | missed 2% to 10%: 1.37% [0.79, 1.98] pass | missed over 10%: 4.93% [3.31, 6.38] pass
+R=100 validator_informed  K=50 | all: 1.36% [0.99, 1.75] pass | missed 2% to 10%: 0.93% [0.54, 1.38] pass | missed over 10%: 5.52% [3.75, 7.35] pass

@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G4 has not been run.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7, a confirmation of the final design as a whole, has not been run.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -16,21 +16,21 @@ The bundle removes that signal at the phone. It replaces partials and rule 1, so
 
 Set by Sam:
 
-- **Size.** 60 packets: 20 submissions of 3 packets each.
-- **Schedule.** One bundle every 30 minutes.
+- **Size.** 30 packets: 10 submissions of 3 packets each.
+- **Schedule.** One bundle every 15 minutes. Changed by Sam after G4, from 60 packets every 30 minutes. If the phone test shows that phones cannot send every 15 minutes in the background, the design goes back to that.
 - **Filler.** Empty places are filled with filler packets. With no pictures, the bundle is all filler.
 - **Queue.** Up to 40 submissions an hour go out without queuing. The rest wait for the next bundle, first in, first out.
 - **Addresses.** Nothing forces a change of IP address.
 
 Locked with it:
 
-- **Start offset.** Each phone has its own random start offset within the 30 minutes.
+- **Start offset.** Each phone has its own random start offset within the 15 minutes.
 - **Submissions.** The three packets of a submission go in the same bundle, to three different first relays. The device's own holds are removed, because the wait for the bundle replaces them.
-- **Filler credentials.** Every bundle carries 20 credentials that the validator checks. Filler takes the full path.
+- **Filler credentials.** Every bundle carries 10 credentials that the validator checks. Filler takes the full path.
 - **Unlinked filler.** Added by Sam after G5. The three packets of a filler submission carry hashes that do not match. Nobody marks filler and nobody knows it in advance, C included. C sends it on, the gatekeepers check and post it, and the content servers drop its content after 30 minutes without a match. No record can form. G1, G2 and G3 were run with filler that C could read and drop. G5 shows that this changes nothing for the attackers they test, except for the better.
-- **Hourly mark.** The second relays hold content packets, and C holds after the verdict, until 35 minutes past the hour. The phone writes the mark into the layers that the second relay and C read, and picks the first mark at least 15 minutes ahead. Added after the checks on the build.
-- **Old mechanism.** Partials and rule 1 are off. The hourly registry batch stays.
-- **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 12-hour mark. The second relay holds the content packets and C holds the verdict. Sam added a 24-hour step after G2. G6 tests how to offer it (see below).
+- **The mark, every 15 minutes.** Hourly until G4, and called the hourly mark in G1 to G6. The second relays hold content packets, and C holds after the verdict, until the next mark: 5, 20, 35 and 50 minutes past the hour. The phone writes the mark into the layers that the second relay and C read, and picks the first mark at least 15 minutes ahead. Added after the checks on the build.
+- **Old mechanism.** Partials and rule 1 are off. The registry batch stays, every 15 minutes in place of every hour.
+- **Delay setting.** A setting for a whole phone or project, off by default. Its photos publish at the next 24-hour mark. The second relay holds the content packets and C holds the verdict. There is one length for everyone who uses it. Set by Sam after G6. Before that the marks were 12 hours apart, and G2 was run that way.
 - **System decoys.** None by default. They stay as an option for launch, while fewer than about 30 phones are active.
 
 ## Checks on the build
@@ -379,6 +379,7 @@ With them removed, only real phones send. Bundle with 20 credentials, filler as 
 | G2 | Can an attacker that collects a phone's records over days find it? | 30, 100, 300, no system decoys | K = 1, 2, 5, 10, 20, 50 records known to share a device, over 1 and 7 days. Phones always on, and phones with offline gaps. Observers with and without knowledge of each phone's gaps |
 | G3 | Can any party tell filler from real packets? | 100, and the locked design at 300 | A classifier per vantage, trained on labeled traffic. First relay, second relay, C, the validator and the observer that sees every link. The match rate when 0, 10, 50 and 100% of filler is recognized |
 | G6 | Which way of offering the 24-hour step protects phones that are often offline? | 30, 100, 300 | 24 hours for all, or only for phones that miss over 10% of their bundles. 7 days, offline 5% and 20% of the time |
+| G7 | Does the final design hold as a whole? | 10 to 300 | Small crowds, with and without system decoys. The control, the filler test, and linked photos with and without the 24-hour delay setting, on 30 packets every 15 minutes with unlinked filler |
 | G4 | Which interval, at which scale? What does it cost? | 100, 300 | Bundles every 15, 30 and 60 minutes at both R, in two forms: only the bundles change, or the marks and registry batches follow them. Every vantage. Time to publication (mean, median, 95%), data per phone, validator load and queue. At R = 100 only: 30, 60 and 90 packets, and 20, 50 and 100% of all-filler bundles skipped |
 
 | G5 | Does unlinked filler do as well as the filler that C can read? | 10, 30, 100, 300 | The locked bundle with unlinked filler, with system decoys. Beside it, without system decoys, and without the hourly mark. Every vantage. The filler test at R = 100 and 300. Each cell runs on G1's traffic, so it pairs with a G1 cell |
@@ -421,7 +422,7 @@ G2 found that phones that miss over 10% of their bundles stay at risk with 12-ho
 
 **The split has a weakness.** An attacker that follows the phones sees who misses bundles, so it knows who is on 24 hours. Those phones publish at every second mark only. Their crowd is then each other, about one phone in six, and not everybody.
 
-A scratch sample already points to one setting for all. `PREDICTIONS_G6.md` is approved, without a dry run. Next, Sam starts the full run, about 2 hours.
+**Outcome:** one setting of 24 hours for all (`RESULTS_G6.md`). Sam adopted it.
 
 G6 runs both ways over 7 days, at R = 30, 100 and 300, with phones offline 5% and 20% of the time. The attackers are the passive observer and the validator, with and without knowledge of the gaps, and all of them know which phones are on 24 hours. It compares with G2's cells for 12 hours.
 
@@ -501,7 +502,7 @@ The G3 classifier is built too (`sna/gclass.py`). Not built: an attacker that wo
 1. **Design locked and built.** Done.
 2. **Sam decides** the open points below.
 3. **The G3 classifier, and the cost of G1.** Done. G1 takes about 10.5 hours on 4 workers at 400 runs per cell, and about half that at 200. `PREDICTIONS_G1.md` is written and approved, with 400 runs per cell. The dry run is done, and its outcome is in the addendum there. Sam set 1,000 runs for `G1_bundle_mixed` at R = 100. The full run is done (`RESULTS_G1.md`). It took 4.1 hours on 20 workers.
-4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2 (done), G5 (done), G6, G4. G4 has the locked design with unlinked filler. `PREDICTIONS_G4.md` is written. Next, Sam reviews it. The full run takes about 5 to 6 hours, after G6. Sam set the limit for linked records. The full run of G2 took 2.6 hours. No design change after the first predictions without a new set of predictions.
+4. **Predictions, dry run, full run**, one experiment at a time: G1 (done), G3 (done), G2 (done), G5 (done), G6 (done), G4 (done), G7. G7 confirms the final design as a whole. `PREDICTIONS_G7.md` is approved, without a dry run. Next, Sam starts the full run, about 3 hours. G4 has the locked design with unlinked filler. The full run of G4 took 7 hours. Sam set the limit for linked records. The full run of G2 took 2.6 hours. No design change after the first predictions without a new set of predictions.
 
 If a later check fails and cannot be fixed, stop there. The full series is not worth running on a design that is known to fail.
 
@@ -516,6 +517,4 @@ The simulator cannot show whether a phone's operating system lets an app send ev
 | Stop the F series after F1 | Yes |
 | What the paper reports | G, with F1 as the baseline. `FPLAN.md` says the paper reports the F series only, so that line would need to change |
 | Offline gaps | A stated assumption until the phone test gives data. G2 shows that they carry the whole risk for linked photos, so the phone test is now the most important open input |
-| The 24-hour step | Decided after G6: 24 hours for all who use the setting, or a second step |
 | Load on gatekeepers and match boards | With unlinked filler each gatekeeper checks 960 submissions per phone a day. Sam confirms that this can be carried |
-| The queue of very busy phones | Decide after G4. With the locked bundle the busiest 1% of phones wait 150 minutes on average over a whole day. 60 packets every 15 minutes (`G4_bundle15`) cut that to 85, for twice the data (`RESULTS_G1.md`, item 9) |

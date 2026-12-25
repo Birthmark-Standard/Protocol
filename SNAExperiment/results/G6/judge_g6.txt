@@ -1,0 +1,189 @@
+1. The limit holds with 24-hour marks for everyone: HOLDS
+  ok    G6_all24_off5_7d R=30 observer K=1 all: 3.35% [3.06, 3.66], upper end 3.66%: pass
+  ok    G6_all24_off5_7d R=30 observer K=2 all: 3.04% [2.74, 3.34], upper end 3.34%: pass
+  ok    G6_all24_off5_7d R=30 observer K=5 all: 3.31% [2.98, 3.67], upper end 3.67%: pass
+  ok    G6_all24_off5_7d R=30 observer K=10 all: 3.41% [3.05, 3.78], upper end 3.78%: pass
+  ok    G6_all24_off5_7d R=30 observer K=20 all: 3.63% [3.24, 4.00], upper end 4.00%: pass
+  ok    G6_all24_off5_7d R=30 observer K=50 all: 3.43% [3.09, 3.82], upper end 3.82%: pass
+  ok    G6_all24_off5_7d R=30 validator K=1 all: 3.48% [3.17, 3.80], upper end 3.80%: pass
+  ok    G6_all24_off5_7d R=30 validator K=2 all: 3.31% [3.01, 3.60], upper end 3.60%: pass
+  ok    G6_all24_off5_7d R=30 validator K=5 all: 3.61% [3.28, 3.98], upper end 3.98%: pass
+  ok    G6_all24_off5_7d R=30 validator K=10 all: 3.24% [2.91, 3.58], upper end 3.58%: pass
+  ok    G6_all24_off5_7d R=30 validator K=20 all: 3.43% [3.09, 3.79], upper end 3.79%: pass
+  ok    G6_all24_off5_7d R=30 validator K=50 all: 3.53% [3.16, 3.91], upper end 3.91%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=1 all: 3.34% [3.03, 3.66], upper end 3.66%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=2 all: 3.72% [3.42, 4.03], upper end 4.03%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=5 all: 3.59% [3.23, 3.96], upper end 3.96%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=10 all: 3.83% [3.43, 4.26], upper end 4.26%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=20 all: 3.91% [3.56, 4.27], upper end 4.27%: pass
+  ok    G6_all24_off5_7d R=30 observer_informed K=50 all: 3.99% [3.64, 4.38], upper end 4.38%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=1 all: 3.01% [2.74, 3.30], upper end 3.30%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=2 all: 3.63% [3.28, 3.99], upper end 3.99%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=5 all: 3.73% [3.39, 4.08], upper end 4.08%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=10 all: 3.86% [3.48, 4.24], upper end 4.24%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=20 all: 3.93% [3.54, 4.34], upper end 4.34%: pass
+  ok    G6_all24_off5_7d R=30 validator_informed K=50 all: 4.11% [3.73, 4.50], upper end 4.50%: pass
+  ok    G6_all24_off5_7d R=100 observer K=1 all: 0.99% [0.90, 1.09], upper end 1.09%: pass
+  ok    G6_all24_off5_7d R=100 observer K=2 all: 0.99% [0.89, 1.11], upper end 1.11%: pass
+  ok    G6_all24_off5_7d R=100 observer K=5 all: 1.00% [0.91, 1.10], upper end 1.10%: pass
+  ok    G6_all24_off5_7d R=100 observer K=10 all: 1.13% [1.00, 1.25], upper end 1.25%: pass
+  ok    G6_all24_off5_7d R=100 observer K=20 all: 1.11% [1.01, 1.23], upper end 1.23%: pass
+  ok    G6_all24_off5_7d R=100 observer K=50 all: 1.17% [1.06, 1.27], upper end 1.27%: pass
+  ok    G6_all24_off5_7d R=100 validator K=1 all: 0.86% [0.77, 0.94], upper end 0.94%: pass
+  ok    G6_all24_off5_7d R=100 validator K=2 all: 0.97% [0.89, 1.07], upper end 1.07%: pass
+  ok    G6_all24_off5_7d R=100 validator K=5 all: 1.06% [0.96, 1.17], upper end 1.17%: pass
+  ok    G6_all24_off5_7d R=100 validator K=10 all: 1.13% [1.03, 1.23], upper end 1.23%: pass
+  ok    G6_all24_off5_7d R=100 validator K=20 all: 1.11% [1.01, 1.21], upper end 1.21%: pass
+  ok    G6_all24_off5_7d R=100 validator K=50 all: 1.23% [1.11, 1.35], upper end 1.35%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=1 all: 1.20% [1.10, 1.30], upper end 1.30%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=2 all: 1.10% [1.01, 1.19], upper end 1.19%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=5 all: 1.23% [1.11, 1.36], upper end 1.36%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=10 all: 1.22% [1.11, 1.34], upper end 1.34%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=20 all: 1.46% [1.35, 1.58], upper end 1.58%: pass
+  ok    G6_all24_off5_7d R=100 observer_informed K=50 all: 1.59% [1.44, 1.75], upper end 1.75%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=1 all: 1.11% [0.99, 1.22], upper end 1.22%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=2 all: 1.17% [1.06, 1.28], upper end 1.28%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=5 all: 1.19% [1.09, 1.29], upper end 1.29%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=10 all: 1.24% [1.14, 1.34], upper end 1.34%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=20 all: 1.44% [1.31, 1.57], upper end 1.57%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=50 all: 1.50% [1.35, 1.65], upper end 1.65%: pass
+  ok    G6_all24_off5_7d R=300 observer K=1 all: 0.31% [0.25, 0.37], upper end 0.37%: pass
+  ok    G6_all24_off5_7d R=300 observer K=2 all: 0.36% [0.31, 0.42], upper end 0.42%: pass
+  ok    G6_all24_off5_7d R=300 observer K=5 all: 0.30% [0.24, 0.37], upper end 0.37%: pass
+  ok    G6_all24_off5_7d R=300 observer K=10 all: 0.38% [0.30, 0.44], upper end 0.44%: pass
+  ok    G6_all24_off5_7d R=300 observer K=20 all: 0.38% [0.31, 0.46], upper end 0.46%: pass
+  ok    G6_all24_off5_7d R=300 observer K=50 all: 0.35% [0.28, 0.43], upper end 0.43%: pass
+  ok    G6_all24_off5_7d R=300 validator K=1 all: 0.29% [0.25, 0.33], upper end 0.33%: pass
+  ok    G6_all24_off5_7d R=300 validator K=2 all: 0.38% [0.32, 0.44], upper end 0.44%: pass
+  ok    G6_all24_off5_7d R=300 validator K=5 all: 0.28% [0.21, 0.36], upper end 0.36%: pass
+  ok    G6_all24_off5_7d R=300 validator K=10 all: 0.33% [0.26, 0.40], upper end 0.40%: pass
+  ok    G6_all24_off5_7d R=300 validator K=20 all: 0.34% [0.27, 0.42], upper end 0.42%: pass
+  ok    G6_all24_off5_7d R=300 validator K=50 all: 0.33% [0.27, 0.38], upper end 0.38%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=1 all: 0.38% [0.31, 0.44], upper end 0.44%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=2 all: 0.35% [0.29, 0.41], upper end 0.41%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=5 all: 0.36% [0.30, 0.43], upper end 0.43%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=10 all: 0.45% [0.38, 0.51], upper end 0.51%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=20 all: 0.42% [0.36, 0.47], upper end 0.47%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=50 all: 0.49% [0.38, 0.61], upper end 0.61%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=1 all: 0.36% [0.30, 0.41], upper end 0.41%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=2 all: 0.39% [0.34, 0.45], upper end 0.45%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=5 all: 0.42% [0.36, 0.48], upper end 0.48%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=10 all: 0.44% [0.35, 0.52], upper end 0.52%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=20 all: 0.52% [0.44, 0.61], upper end 0.61%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=50 all: 0.55% [0.44, 0.68], upper end 0.68%: pass
+  ok    G6_all24_off20_7d R=30 observer K=1 all: 3.57% [3.25, 3.89], upper end 3.89%: pass
+  ok    G6_all24_off20_7d R=30 observer K=2 all: 3.11% [2.74, 3.46], upper end 3.46%: pass
+  ok    G6_all24_off20_7d R=30 observer K=5 all: 3.73% [3.31, 4.15], upper end 4.15%: pass
+  ok    G6_all24_off20_7d R=30 observer K=10 all: 4.08% [3.72, 4.44], upper end 4.44%: pass
+  ok    G6_all24_off20_7d R=30 observer K=20 all: 4.11% [3.63, 4.62], upper end 4.62%: pass
+  ok    G6_all24_off20_7d R=30 observer K=50 all: 4.55% [4.08, 5.02], upper end 5.02%: pass
+  ok    G6_all24_off20_7d R=30 validator K=1 all: 3.22% [2.88, 3.55], upper end 3.55%: pass
+  ok    G6_all24_off20_7d R=30 validator K=2 all: 3.42% [3.11, 3.73], upper end 3.73%: pass
+  ok    G6_all24_off20_7d R=30 validator K=5 all: 4.13% [3.68, 4.56], upper end 4.56%: pass
+  ok    G6_all24_off20_7d R=30 validator K=10 all: 4.08% [3.69, 4.46], upper end 4.46%: pass
+  ok    G6_all24_off20_7d R=30 validator K=20 all: 4.17% [3.78, 4.57], upper end 4.57%: pass
+  ok    G6_all24_off20_7d R=30 validator K=50 all: 4.38% [3.92, 4.84], upper end 4.84%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=1 all: 3.65% [3.30, 4.00], upper end 4.00%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=2 all: 4.08% [3.74, 4.43], upper end 4.43%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=5 all: 4.18% [3.81, 4.58], upper end 4.58%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=10 all: 4.57% [4.14, 5.02], upper end 5.02%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=20 all: 5.03% [4.57, 5.50], upper end 5.50%: pass
+  ok    G6_all24_off20_7d R=30 observer_informed K=50 all: 5.94% [5.42, 6.45], upper end 6.45%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=1 all: 3.76% [3.41, 4.12], upper end 4.12%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=2 all: 3.83% [3.47, 4.20], upper end 4.20%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=5 all: 4.09% [3.72, 4.49], upper end 4.49%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=10 all: 4.74% [4.36, 5.14], upper end 5.14%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=20 all: 5.31% [4.90, 5.73], upper end 5.73%: pass
+  ok    G6_all24_off20_7d R=30 validator_informed K=50 all: 5.78% [5.26, 6.29], upper end 6.29%: pass
+  ok    G6_all24_off20_7d R=100 observer K=1 all: 1.08% [0.97, 1.18], upper end 1.18%: pass
+  ok    G6_all24_off20_7d R=100 observer K=2 all: 1.12% [0.99, 1.24], upper end 1.24%: pass
+  ok    G6_all24_off20_7d R=100 observer K=5 all: 1.30% [1.17, 1.43], upper end 1.43%: pass
+  ok    G6_all24_off20_7d R=100 observer K=10 all: 1.36% [1.24, 1.49], upper end 1.49%: pass
+  ok    G6_all24_off20_7d R=100 observer K=20 all: 1.59% [1.44, 1.74], upper end 1.74%: pass
+  ok    G6_all24_off20_7d R=100 observer K=50 all: 1.62% [1.47, 1.79], upper end 1.79%: pass
+  ok    G6_all24_off20_7d R=100 validator K=1 all: 1.04% [0.94, 1.14], upper end 1.14%: pass
+  ok    G6_all24_off20_7d R=100 validator K=2 all: 1.19% [1.07, 1.31], upper end 1.31%: pass
+  ok    G6_all24_off20_7d R=100 validator K=5 all: 1.29% [1.18, 1.41], upper end 1.41%: pass
+  ok    G6_all24_off20_7d R=100 validator K=10 all: 1.43% [1.30, 1.56], upper end 1.56%: pass
+  ok    G6_all24_off20_7d R=100 validator K=20 all: 1.54% [1.40, 1.69], upper end 1.69%: pass
+  ok    G6_all24_off20_7d R=100 validator K=50 all: 1.68% [1.50, 1.87], upper end 1.87%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=1 all: 1.15% [1.04, 1.26], upper end 1.26%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=2 all: 1.18% [1.07, 1.30], upper end 1.30%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=5 all: 1.47% [1.35, 1.59], upper end 1.59%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=10 all: 1.68% [1.53, 1.83], upper end 1.83%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=20 all: 1.91% [1.75, 2.08], upper end 2.08%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=50 all: 2.39% [2.18, 2.61], upper end 2.61%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=1 all: 1.15% [1.05, 1.27], upper end 1.27%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=2 all: 1.33% [1.21, 1.46], upper end 1.46%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=5 all: 1.49% [1.36, 1.61], upper end 1.61%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=10 all: 1.60% [1.46, 1.73], upper end 1.73%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=20 all: 2.02% [1.85, 2.19], upper end 2.19%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=50 all: 2.33% [2.15, 2.53], upper end 2.53%: pass
+  ok    G6_all24_off20_7d R=300 observer K=1 all: 0.35% [0.27, 0.44], upper end 0.44%: pass
+  ok    G6_all24_off20_7d R=300 observer K=2 all: 0.44% [0.37, 0.51], upper end 0.51%: pass
+  ok    G6_all24_off20_7d R=300 observer K=5 all: 0.54% [0.44, 0.63], upper end 0.63%: pass
+  ok    G6_all24_off20_7d R=300 observer K=10 all: 0.50% [0.42, 0.60], upper end 0.60%: pass
+  ok    G6_all24_off20_7d R=300 observer K=20 all: 0.65% [0.53, 0.77], upper end 0.77%: pass
+  ok    G6_all24_off20_7d R=300 observer K=50 all: 0.83% [0.70, 0.95], upper end 0.95%: pass
+  ok    G6_all24_off20_7d R=300 validator K=1 all: 0.39% [0.33, 0.45], upper end 0.45%: pass
+  ok    G6_all24_off20_7d R=300 validator K=2 all: 0.38% [0.33, 0.44], upper end 0.44%: pass
+  ok    G6_all24_off20_7d R=300 validator K=5 all: 0.51% [0.42, 0.58], upper end 0.58%: pass
+  ok    G6_all24_off20_7d R=300 validator K=10 all: 0.59% [0.51, 0.68], upper end 0.68%: pass
+  ok    G6_all24_off20_7d R=300 validator K=20 all: 0.63% [0.53, 0.73], upper end 0.73%: pass
+  ok    G6_all24_off20_7d R=300 validator K=50 all: 0.75% [0.61, 0.88], upper end 0.88%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=1 all: 0.44% [0.38, 0.51], upper end 0.51%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=2 all: 0.47% [0.39, 0.54], upper end 0.54%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=5 all: 0.60% [0.52, 0.68], upper end 0.68%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=10 all: 0.69% [0.59, 0.78], upper end 0.78%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=20 all: 0.87% [0.74, 1.01], upper end 1.01%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=50 all: 1.11% [0.97, 1.24], upper end 1.24%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=1 all: 0.40% [0.34, 0.47], upper end 0.47%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=2 all: 0.49% [0.43, 0.56], upper end 0.56%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=5 all: 0.61% [0.53, 0.70], upper end 0.70%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=10 all: 0.71% [0.61, 0.80], upper end 0.80%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=20 all: 0.92% [0.81, 1.03], upper end 1.03%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=50 all: 1.10% [0.96, 1.25], upper end 1.25%: pass
+2. With 103 phones and more it also holds for the phones that miss the most: HOLDS
+  ok    G6_all24_off5_7d R=100 observer_informed K=50 missed over 10%: 6.35% [5.51, 7.26], upper end 7.26%: pass
+  ok    G6_all24_off5_7d R=100 validator_informed K=50 missed over 10%: 6.05% [5.24, 6.82], upper end 6.82%: pass
+  ok    G6_all24_off5_7d R=300 observer_informed K=50 missed over 10%: 2.32% [1.74, 2.90], upper end 2.90%: pass
+  ok    G6_all24_off5_7d R=300 validator_informed K=50 missed over 10%: 2.60% [1.96, 3.26], upper end 3.26%: pass
+  ok    G6_all24_off20_7d R=100 observer_informed K=50 missed over 10%: 3.90% [3.55, 4.27], upper end 4.27%: pass
+  ok    G6_all24_off20_7d R=100 validator_informed K=50 missed over 10%: 3.82% [3.50, 4.14], upper end 4.14%: pass
+  ok    G6_all24_off20_7d R=300 observer_informed K=50 missed over 10%: 1.85% [1.62, 2.08], upper end 2.08%: pass
+  ok    G6_all24_off20_7d R=300 validator_informed K=50 missed over 10%: 1.83% [1.61, 2.07], upper end 2.07%: pass
+3. 24 hours beat 12 hours: HOLDS
+  ok    off5 R=30 observer_informed K=50, 12 hours: 5.77% [4.81, 6.73] against 3.99% [3.64, 4.38]
+  ok    off5 R=30 validator_informed K=50, 12 hours: 6.32% [5.38, 7.29] against 4.11% [3.73, 4.50]
+  ok    off5 R=100 observer_informed K=50, 12 hours: 3.00% [2.65, 3.34] against 1.59% [1.44, 1.75]
+  ok    off5 R=100 validator_informed K=50, 12 hours: 2.99% [2.58, 3.40] against 1.50% [1.35, 1.65]
+  ok    off5 R=300 observer_informed K=50, 12 hours: 1.09% [0.93, 1.25] against 0.49% [0.38, 0.61]
+  ok    off5 R=300 validator_informed K=50, 12 hours: 1.04% [0.88, 1.20] against 0.55% [0.44, 0.68]
+  ok    off20 R=30 observer_informed K=50, 12 hours: 12.12% [10.64, 13.62] against 5.94% [5.42, 6.45]
+  ok    off20 R=30 validator_informed K=50, 12 hours: 11.72% [10.54, 12.89] against 5.78% [5.26, 6.29]
+  ok    off20 R=100 observer_informed K=50, 12 hours: 5.93% [5.34, 6.52] against 2.39% [2.18, 2.61]
+  ok    off20 R=100 validator_informed K=50, 12 hours: 5.97% [5.36, 6.61] against 2.33% [2.15, 2.53]
+  ok    off20 R=300 observer_informed K=50, 12 hours: 3.27% [3.06, 3.47] against 1.11% [0.97, 1.24]
+  ok    off20 R=300 validator_informed K=50, 12 hours: 3.26% [2.99, 3.54] against 1.10% [0.96, 1.25]
+4. One setting for all beats a second step for some: HOLDS
+  ok    off5 R=30 observer_informed K=50, all, split: 8.81% [8.21, 9.39] against 3.99% [3.64, 4.38]
+  ok    off5 R=30 validator_informed K=50, all, split: 8.88% [8.33, 9.44] against 4.11% [3.73, 4.50]
+  ok    off5 R=100 observer_informed K=50, all, split: 3.44% [3.23, 3.64] against 1.59% [1.44, 1.75]
+  ok    off5 R=100 validator_informed K=50, all, split: 3.36% [3.13, 3.59] against 1.50% [1.35, 1.65]
+  ok    off5 R=300 observer_informed K=50, all, split: 1.20% [1.07, 1.34] against 0.49% [0.38, 0.61]
+  ok    off5 R=300 validator_informed K=50, all, split: 1.28% [1.12, 1.45] against 0.55% [0.44, 0.68]
+  ok    off20 R=30 observer_informed K=50, all, split: 9.79% [9.16, 10.43] against 5.94% [5.42, 6.45]
+  ok    off20 R=30 validator_informed K=50, all, split: 10.05% [9.45, 10.61] against 5.78% [5.26, 6.29]
+  ok    off20 R=100 observer_informed K=50, all, split: 4.12% [3.87, 4.38] against 2.39% [2.18, 2.61]
+  ok    off20 R=100 validator_informed K=50, all, split: 4.08% [3.85, 4.32] against 2.33% [2.15, 2.53]
+  ok    off20 R=300 observer_informed K=50, all, split: 1.68% [1.51, 1.87] against 1.11% [0.97, 1.24]
+  ok    off20 R=300 validator_informed K=50, all, split: 1.64% [1.45, 1.84] against 1.10% [0.96, 1.25]
+  ok    off5 R=30 observer_informed K=50, missed over 10%, split: 25.27% [22.59, 28.34] against 12.96% [10.85, 15.02]
+  ok    off5 R=30 validator_informed K=50, missed over 10%, split: 25.85% [22.93, 28.87] against 14.04% [11.78, 16.38]
+5. The price in time: HOLDS
+  ok    off5 R=30: 13.1 hours from photo to publication on average, 12-hour marks 7.1
+  ok    off5 R=100: 13.2 hours from photo to publication on average, 12-hour marks 7.4
+  ok    off5 R=300: 13.6 hours from photo to publication on average, 12-hour marks 7.3
+  ok    off20 R=30: 14.0 hours from photo to publication on average, 12-hour marks 8.1
+  ok    off20 R=100: 14.4 hours from photo to publication on average, 12-hour marks 8.5
+  ok    off20 R=300: 14.8 hours from photo to publication on average, 12-hour marks 8.3

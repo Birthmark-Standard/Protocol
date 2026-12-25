@@ -191,8 +191,23 @@ CELLS += (
                         ("split", dict(DELAY, delay_long_miss=0.10), "24 hours for phones that miss over 10% of their bundles, 12 for the others"))
       for o, k in (("off5", OFF5), ("off20", OFF20))),
 )
+# The final design (GPLAN.md, after G4): 30 packets every 15 minutes, marks and registry batches every 15 minutes, unlinked filler.
+# The delay setting is 24 hours for everyone who uses it.
+FINAL = dict(UNLINKED, **schedule(15, 10))
+DELAY24 = dict(delay_share=1.0, delay_every_s=DAY)
+CELLS += (
+    # G7: the final design as a whole. One photo at a time at R = 100 and 300 is G4_all15_p30, so it is not run again
+    Cell("G7", "small", (10, 30), kw=FINAL, opts=dict(vantages=ALL_V), runs=400, note="the final design, small crowds"),
+    Cell("G7", "small_decoys", (10, 30), kw=FINAL, decoys=True, opts=dict(vantages=ALL_V), runs=200, note="the final design, small crowds, with system decoys"),
+    Cell("G7", "control", (100, 300), kw=FINAL, opts=dict(vantages=ALL_V, filler_known=1.0), runs=200, note="positive control: everyone recognizes filler"),
+    Cell("G7", "filler", (100, 300), kw=FINAL, opts=dict(vantages=("observer", "validator"), classify=""), runs={100: 400, 300: 100},
+         note="the filler test on the final design"),
+    *(Cell("G7", f"{n}_7d", (30, 100, 300), kw=dict(FINAL, **k), opts=dict(_L, window=7 * DAY), runs={30: 100, 100: 100, 300: 30}, note=f"{t}, 7 days")
+      for n, k, t in (("linked_off5", OFF5, "offline 5% of the time, no delay setting"), ("delay_off5", dict(OFF5, **DELAY24), "offline 5%, delay setting on"),
+                      ("delay_off20", dict(OFF20, **DELAY24), "offline 20%, delay setting on"))),
+)
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -391,7 +406,8 @@ def need_gb(cid, R):
     cfg = config(cid, R)
     phones = cfg.real_devices + cfg.decoy_sources
     per_day = 48 * 20 if cfg.bundle_slots == 0 else DAY / cfg.bundle_s * cfg.bundle_slots
-    return 1.5 + (0.0 if cfg.filler_linked else 1.9 * phones / 308 * per_day / 960) + 11.5 * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
+    nodes = not cfg.filler_linked and any(v in REG[cid].opts["vantages"] for v in GS.NODE_VANTAGES)
+    return 1.5 + (1.9 * phones / 308 * per_day / 960 if nodes else 0.0) + (10.5 if cfg.filler_linked else 11.5) * (phones / 308) * (cfg.horizon_s / DAY / 7.3) * (per_day / 960) ** 0.6
 
 
 def machine_gb():

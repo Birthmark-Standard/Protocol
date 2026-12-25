@@ -1,0 +1,4 @@
+20,600 phone-days. Minutes from photo to publication, by the schedule alone (the holds on the way can add a batch). top: the 1% of phones with the most photos
+60 packets / 30 min, hourly (locked)  mean  90.6  95% 120.7 | top mean 151.1  95% 379.2 | photos over 3 h 1.19% | phones with a photo over 3 h 0.63%
+30 / 15, every 15 min                 mean  60.7  95%  68.0 | top mean 121.6  95% 346.9 | photos over 3 h 0.94% | phones with a photo over 3 h 0.32%
+60 / 15, every 15 min                 mean  55.4  95%  65.7 | top mean  59.7  95%  88.9 | photos over 3 h 0.01% | phones with a photo over 3 h 0.01%

@@ -1,0 +1,97 @@
+{
+ "jobs": {
+  "G7_small|R10": {
+   "hash": "cee1068c204254a8",
+   "runs": 400
+  },
+  "G7_small|R30": {
+   "hash": "69c2cb48f3f13d18",
+   "runs": 400
+  },
+  "G7_small_decoys|R10": {
+   "hash": "c5fb97e9d4702648",
+   "runs": 200
+  },
+  "G7_small_decoys|R30": {
+   "hash": "07fe14090a17cd70",
+   "runs": 200
+  },
+  "G7_control|R100": {
+   "hash": "6c293a3086674948",
+   "runs": 200
+  },
+  "G7_control|R300": {
+   "hash": "6670513fc086e98d",
+   "runs": 200
+  },
+  "G7_filler|R100": {
+   "hash": "9bd0c34eec2045cd",
+   "runs": 400
+  },
+  "G7_filler|R300": {
+   "hash": "e58bd85e78a513dc",
+   "runs": 100
+  },
+  "G7_linked_off5_7d|R30": {
+   "hash": "3506db04dd96ebb5",
+   "runs": 100
+  },
+  "G7_linked_off5_7d|R100": {
+   "hash": "dec3bc8fd31e113d",
+   "runs": 100
+  },
+  "G7_linked_off5_7d|R300": {
+   "hash": "ef3bbacdba904a1b",
+   "runs": 30
+  },
+  "G7_delay_off5_7d|R30": {
+   "hash": "6f2142fd6784cb9e",
+   "runs": 100
+  },
+  "G7_delay_off5_7d|R100": {
+   "hash": "7df1ccddf2b6127d",
+   "runs": 100
+  },
+  "G7_delay_off5_7d|R300": {
+   "hash": "a11e90b8a82777c1",
+   "runs": 30
+  },
+  "G7_delay_off20_7d|R30": {
+   "hash": "d50510affb72aaf5",
+   "runs": 100
+  },
+  "G7_delay_off20_7d|R100": {
+   "hash": "0059689927066152",
+   "runs": 100
+  },
+  "G7_delay_off20_7d|R300": {
+   "hash": "abd69b5bf343a6c1",
+   "runs": 30
+  }
+ },
+ "seed_set": "evaluation",
+ "quick_models": false,
+ "label": "G7 full run",
+ "code_commit": "70788525e707837aa26b40efc62b3b7359210ac2",
+ "seeds": {
+  "traffic": "sha256 of 'sna-g|R=<R>|run=<run id>'",
+  "models": {
+   "timing": 2200000000,
+   "reg_lag": 2200100000,
+   "weights": 2200200000,
+   "filler": 2200300000
+  },
+  "picks": 22000000,
+  "boot": 22100000
+ },
+ "versions": {
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "elapsed_min": {
+  "models": 9.716102278232574,
+  "runs": 150.3162753065427
+ }
+}

@@ -125,3 +125,21 @@ Unlinked filler takes away part of what the mark hides from the observer of ever
 
 - `results/G5/`: tables, `run_info.json`, `run_log.txt`, `versions_before_run.txt` and the output of `judge_g5.py`. The raw files are on Sam's machine.
 - `results/G5_checks/`: the output of `check_g5.py`.
+
+
+## Addendum: item 1 is settled
+
+This section was appended after Sam ran `python check_g5.py raw` on the machine that holds the raw files. The output is in `results/G5_checks/raw.txt`.
+
+It compares the names in the raw files of G1 and G5 one by one, at R = 10. **Every name that differs was an exact tie:** 120 of 120.
+
+| Cell | Attacker | Names that differ | Of them exact ties | Records moved |
+|---|---|---|---|---|
+| Without system decoys | Passive observer | 21 of 2,892, in 3 runs | 21 | -94 |
+| | First hop | 0 of 57,840 | - | 0 |
+| | Validator | 2 of 2,892, in 2 runs | 2 | +6 |
+| With system decoys | Passive observer | 96 of 2,906, in 13 runs | 96 | +90 |
+| | First hop | 0 of 58,120 | - | 0 |
+| | Validator | 1 of 2,906, in 1 run | 1 | -1 |
+
+So both misses, 0.12 and 0.11 points, come from how ties are broken, and three runs are enough to cause one of them. The build is right, and the other items can be read. The verdict of item 1 stays "fails", because its rule was written too strictly.

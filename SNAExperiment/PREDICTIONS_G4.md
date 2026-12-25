@@ -151,3 +151,8 @@ These were not fixed by Sam.
 - **The four faster schedules** carry the pass bar item, because they are the candidates for a change.
 - **The ranges of item 3** and the 3 and 15 minutes of items 4 and 6.
 - **The number of runs.** `GPLAN.md` had 200 per cell.
+
+
+## Addendum: approved, without a dry run
+
+Sam approved the predictions and the run numbers, and decided to skip the dry run, before any G4 run on evaluation seeds. The items and the rules of `judge_g4.py` stand as written.

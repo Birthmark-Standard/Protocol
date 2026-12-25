@@ -1,0 +1,4 @@
+R=100 observer_informed   K=20: 24.86% [23.63, 26.05]
+R=100 observer_informed   K=50: 45.73% [44.23, 47.22]
+R=100 validator_informed  K=20: 20.53% [18.82, 22.38]
+R=100 validator_informed  K=50: 38.12% [36.00, 40.30]
