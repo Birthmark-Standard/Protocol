@@ -1,8 +1,10 @@
-"""Command line: python -m sna run [--runs N] [--workers N] [--out DIR] [--seeds SET]
+"""Command line of rounds C1, C2 and E1 (archive/). The G series runs with python -m sna.g.
+
+python -m sna run --out DIR [--runs N] [--workers N] [--seeds SET]
 
   run   calibrates D under every configuration's own holds, builds the attacker's models, simulates
         and scores every run of the main configuration and the controls, and writes every file in
-        the results directory (default archive/results/E1/). Resumable: rerunning the same command skips the
+        the results directory. --out has no default, so the archived results are never written over. Resumable: rerunning the same command skips the
         runs already on disk. --seeds picks the traffic seed set: e1 (default), e1_dry (a dry run on
         model seeds), e1_dry_r1 (the R = 1 dry run on its own model seeds) or c2 (C2's). --r limits the
         cells to the given real volumes.
@@ -77,11 +79,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m sna", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["run"])
-    ap.add_argument("--out", help="results directory (default: archive/results/E1/)")
+    ap.add_argument("--out", required=True, help="results directory; use a new one, not one under archive/")
     ap.add_argument("--seeds", default="e1", choices=sorted(EX.SEED_SETS), help="traffic seed set (default: e1)")
     ap.add_argument("--workers", default="auto", help="worker processes (default: half the cores)")
     ap.add_argument("--runs", type=int, default=EX.RUNS, help="runs per cell of the main configuration (default: %(default)s); "
                     "each control runs its own count or this, whichever is smaller")
     ap.add_argument("--r", type=float, nargs="+", help="real volumes to run (default: every cell)")
     a = ap.parse_args(argv)
-    run(Path(a.out or EX.RESULTS), a.runs, a.workers, a.seeds, a.r)
+    run(Path(a.out), a.runs, a.workers, a.seeds, a.r)

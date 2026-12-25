@@ -439,3 +439,12 @@ def test_compare_r1_counts_differing_decisions(tmp_path):
     write("bad", [dict(run=0, vantages=bad)])
     res = compare_r1.compare(tmp_path / "old", tmp_path / "bad")
     assert res["differ"] == 2 and res["dev_outcome_differ"] == 1 and res["incomplete"]
+
+
+def test_the_old_command_needs_a_folder(capsys):
+    """python -m sna run writes nowhere on its own: its default was the archived results of E1."""
+    import pytest
+    from sna.cli import main
+    with pytest.raises(SystemExit) as e:
+        main(["run"])
+    assert e.value.code == 2 and "--out" in capsys.readouterr().err
