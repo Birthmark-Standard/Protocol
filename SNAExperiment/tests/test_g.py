@@ -723,3 +723,41 @@ def test_judge_g4_reads_every_item():
         w = v(Fake([x]))
         assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
     assert v(Fake([(("all15", 100, "observer", "top 1%"), 4.8)]))[1] == "UNDECIDED"
+
+
+def test_final_design_and_judge_g7():
+    import judge_g7 as J
+    c = G.config("G7_small", 30)
+    assert (c.bundle_slots, c.bundle_s, c.release_every_s, c.release_phase_s, c.reg_post_s, c.filler_linked) == (10, 900.0, 900.0, 300.0, 900.0, False)
+    d = G.config("G7_delay_off5_7d", 100)
+    assert d.delay_every_s == 86400 and d.delay_share == 1.0 and d.bundle_slots == 10 and d.offline_share == 0.05
+    assert G.config("G4_all15_p30", 100).with_(warmup_len=0.0, cooldown_len=0.0) == G.config("G7_control", 100).with_(warmup_len=0.0, cooldown_len=0.0)
+
+    class Fake(J.Tables):
+        def __init__(self, change=()):
+            self.change = dict(change)
+
+        def get(self, *k):
+            kind, cell, R = k[:3]
+            if kind == "filler":
+                a = self.change.get(k, 0.5)
+                return dict(auc=a, auc_lo=a - 0.002, auc_hi=a + 0.002)
+            if kind == "cost":
+                return dict(publish_min=self.change.get(k, 50.0 if "small" in cell else 13.5 * 60))
+            if kind == "linked":
+                x = self.change.get(k, 0.4 if "linked" in cell else 0.03)
+                return dict(caught=x, caught_lo=0.9 * x, caught_hi=1.1 * x, bar_hi=1.1 * x, verdict="pass" if 1.1 * x < 0.1 else "fail" if 0.9 * x > 0.1 else "undecided")
+            g = 1 / ({10: 10, 30: 31, 100: 103, 300: 308}[R] + (103 if "decoys" in cell else 0))
+            m = self.change.get(k, 9.0 if "control" in cell else 1.0)
+            return dict(caught=m * g, caught_lo=0.9 * m * g, caught_hi=1.1 * m * g, bar_hi=1.1 * m * g, limit=5 * g, guess=g,
+                        verdict="pass" if 1.1 * m < 5 else "fail" if 0.9 * m > 5 else "undecided")
+    v = lambda t: {n: w for n, _, w, _ in J.items(t)}                     # noqa: E731
+    assert v(Fake()) == {n: "HOLDS" for n in range(1, 9)}
+    ob = "observer_informed"
+    broken = {1: (("rate", "G7_small_decoys", 10, "every_link", "all"), 2.0), 2: (("rate", "G7_control", 300, "validator", "top 1%"), 1.0),
+              3: (("filler", "G7_filler", 100, "combined", "packet"), 0.52), 4: (("linked", "G7_delay_off5_7d", 30, "content_server", 5, "all"), 0.2),
+              5: (("linked", "G7_delay_off20_7d", 300, ob, 50, J.RISK), 0.2), 6: (("linked", "G6_all24_off5_7d", 100, ob, 50, "all"), 0.01),
+              7: (("linked", "G7_linked_off5_7d", 300, ob, 50, "all"), 0.05), 8: (("cost", "G7_small", 10, "all"), 60.0)}
+    for n, x in broken.items():
+        w = v(Fake([x]))
+        assert w[n] == "FAILS" and all(w[k] == "HOLDS" for k in w if k != n), (n, w)
