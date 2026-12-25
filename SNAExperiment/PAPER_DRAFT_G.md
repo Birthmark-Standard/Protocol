@@ -20,7 +20,7 @@ Eight vantages are tested. The passive observer sees the packets that leave each
 
 **Runs.** Twenty Registry Nodes, one validator and three active gatekeepers operate per run, and every node is compromised in turn. Crowds of 10, 31, 103 and 308 devices are tested, with 400, 400, 1,000 and 400 runs. In all, 80,918, 79,574, 311,026 and 383,259 records are scored. Each attacker works with timing distributions built on seeds that no evaluation run uses, so it has a correct model of the system’s delays. Intervals are 95%, resampling whole runs.
 
-**Predictions.** The design was tested in seven experiments. The predictions of each, and the rules that judge them, were fixed before its run. Of 61 predictions, 59 held. The companion repository has the predictions, the results and the two misses (SNAExperiment/ANALYSIS_G.md).
+**Predictions.** The design was tested in seven experiments. The predictions of each, and the rules that judge them, were fixed before its run. Of 61 predictions, 59 held. The two that failed concern the waiting time of a few very busy devices, and a software check whose margin did not allow for ties. Neither concerns how often a device is named. The companion repository has the predictions, the results and both failures (SNAExperiment/ANALYSIS_G.md).
 
 ## B.3 Results for Single Records
 
