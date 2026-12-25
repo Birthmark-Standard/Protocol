@@ -2,7 +2,7 @@
 
 The simulator assumes how often phones miss a bundle. This test measures it on real phones. It also shows whether 30 packets every 15 minutes is possible in the background.
 
-**Status.** A plan. Nothing is built. Sam decides the open points at the end.
+**Status.** Set aside by Sam. The paper does not need this test: it states the assumption about offline devices. The plan is kept for when a phone app is built. Nothing is built.
 
 ## In short
 

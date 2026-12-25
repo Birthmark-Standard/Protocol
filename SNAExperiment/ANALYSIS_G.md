@@ -227,7 +227,6 @@ Each line has the condition it needs.
 
 ### What to do next
 
-1. **The phone test.** `PHONE_TEST.md` is the plan. A small test app on iPhones and Android phones sends every 15 and every 30 minutes, and logs what leaves on time. It gives the missed-bundle rate and the length of the gaps. If 15 minutes is unreliable and 30 is not, the design goes back to 60 packets every 30 minutes.
-2. **Put the measured rate into the simulator,** and run the linked cells again. That replaces the 5% and 20%.
-3. **Confirm the load.** Each gatekeeper checks 960 submissions a day per phone, about 11 a second for 1,000 phones.
-4. **The paper.** Decided by Sam: it reports G, with F1 as the baseline, and the F series stops after F1.
+1. **The paper.** Decided by Sam: it reports G, with F1 as the baseline, and the F series stops after F1. `PAPER_DRAFT_G.md` is a draft of its Appendix B. `PAPER_CHANGES_G.md` lists what else changes.
+2. **The confidence test of the paper.** `python check_conf.py raw` reads it from the raw files. A scratch sample has it already: with bundles no attacker has a group of guesses that is right more than half the time, and without them every attacker has one (`results/conf_checks/scratch.txt`).
+3. **Before an app is built:** the phone test (`PHONE_TEST.md`), and the load on the gatekeepers. Each checks 960 submissions a day per phone, about 11 a second for 1,000 phones.
