@@ -422,7 +422,7 @@ In the table, `results/C*/` means `archive/results/C1/` and `archive/results/C2/
 | `archive/PREDICTIONS_E1.md` to `archive/PREDICTIONS_E5.md` | the predictions of E1 to E5, from their dry runs |
 | `ANALYSIS_G.md`, `results/analysis_g.json`, `results/analysis_g.txt` | the whole G series in one document: findings, interpretation, what the paper can state, and the derived tables |
 | `PAPER_DRAFT_G.md`, `PAPER_CHANGES_G.md` | a draft of the paper's Appendix B on the G series, and the list of other places in the paper that change |
-| `results/conf_checks/` | the output of `check_conf.py scratch` |
+| `results/analysis_g_conf.txt`, `results/conf_checks/` | the output of `check_conf.py raw`, and of `check_conf.py scratch` |
 | `PHONE_TEST.md`, `results/phone_checks/` | the plan for the test on real phones, and the output of `check_phone.py` |
 | `RESULTS_G7.md`, `results/G7/` | the results and the full run of G7: the final design as a whole |
 | `RESULTS_G4.md`, `results/G4/`, `results/G4_checks/` | the results and the full run of G4: interval, size and cost, and the output of `check_g4.py` |

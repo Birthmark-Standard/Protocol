@@ -228,5 +228,5 @@ Each line has the condition it needs.
 ### What to do next
 
 1. **The paper.** Decided by Sam: it reports G, with F1 as the baseline, and the F series stops after F1. `PAPER_DRAFT_G.md` is a draft of its Appendix B. `PAPER_CHANGES_G.md` lists what else changes.
-2. **The confidence test of the paper.** `python check_conf.py raw` reads it from the raw files. A scratch sample has it already: with bundles no attacker has a group of guesses that is right more than half the time, and without them every attacker has one (`results/conf_checks/scratch.txt`).
+2. **The confidence test of the paper is done.** With bundles no attacker has a group of its most confident guesses that is right more than half the time, at 10, 31, 103 and 308 phones. Without bundles some attackers have one, of about 1% of their guesses at most (`results/analysis_g_conf.txt`). An 80-run scratch sample had put it at 5% (`results/conf_checks/scratch.txt`). The full runs replace it.
 3. **Before an app is built:** the phone test (`PHONE_TEST.md`), and the load on the gatekeepers. Each checks 960 submissions a day per phone, about 11 a second for 1,000 phones.
