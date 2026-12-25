@@ -1,10 +1,10 @@
-# Archive: rounds C1 to C6 and E1 to E6
+# Archive: rounds C1 to C6, E1 to E6, and F1
 
-Archived record. The Protocol paper reports the G series, with F1 as the baseline. These rounds are not reported.
+Archived record. The Protocol paper reports the G series (`../ANALYSIS_G.md`). Of the rounds here it uses F1 only, as the baseline. Rounds C and E are not reported.
 
-Any test the paper uses is run again in the F series (`../FPLAN.md`). The files of these rounds stay as they are.
+The F series stops after F1 (`FPLAN.md`). The files of these rounds stay as they are.
 
-Layout. These files were moved here, unchanged, from the top of `SNAExperiment/` (`git mv`, so each keeps its history). Paths in this file and in the archived files are relative to this folder: `results/C1/` is `archive/results/C1/`. `results/ARCHIVE_MANIFEST.txt` lists every file as it was before the move, with its size and, for tracked and model files, its SHA-256.
+Layout. These files were moved here, unchanged, from the top of `SNAExperiment/` (`git mv`, so each keeps its history). Paths in this file and in the archived files are relative to this folder: `results/C1/` is `archive/results/C1/`. `results/ARCHIVE_MANIFEST.txt` lists every file as it was before the move, with its size and, for tracked and model files, its SHA-256. F1 was moved later, and has a section of its own at the end of the manifest.
 
 The commit column gives the code commit recorded in the full run's `run_info.json`. Where a run recorded none, it gives the commit that added the results, marked "results".
 
@@ -23,6 +23,13 @@ The commit column gives the code commit recorded in the full run's `run_info.jso
 | E4 | e181ccd | `results/E4/`, `results/E4_dry_run/` | `PREDICTIONS_E4.md` | `RESULTS_E4.md` |
 | E5 | e181ccd | `results/E5/`, `results/E5_dry_run/` | `PREDICTIONS_E5.md` | `RESULTS_E5.md` |
 | E6 | 01e51e0 | `results/E6/`, `results/E6_dry_run/`, `results/E6_dry_run_addendum/` | `PREDICTIONS_E6.md` | `RESULTS_E6.md` |
+| F1 | 9bf908b | `results/F1/`, `results/F1_dry_run/`, `results/F1_skip_check/` | `PREDICTIONS_F1.md` | `RESULTS_F1.md`, `ANALYSIS_F1.md` |
+
+The F series also has its plan, `FPLAN.md`, the design note for F5, `F5_DESIGN.md`, and the costs of its smoke run, `smoke/costs.json`. F2 to F12 were not run.
+
+**Older references.** `PREDICTIONS_G1.md` to `RESULTS_G7.md` were written before F1 was moved. Where they name an F1 file, or `results/F1/`, it is now in this folder. Those files are not edited.
+
+**Scripts.** Six scripts of these rounds are here too: `compare_r1.py`, `conf_tail.py`, `c5_marks_extra.py`, `examine_e.py`, `check_f1_skip.py` and `analyze_f1.py`. Run them from `SNAExperiment/`, for example `python archive/examine_e.py`. The simulator they use stays in `sna/`. `check_f1_skip.py` writes to `../results/F1_skip_check/`, so it does not write over the archived output.
 
 C6's two runs also carry the tags `sna-c6-run1` (42509f0) and `sna-c6-run2` (d3d9fc4).
 

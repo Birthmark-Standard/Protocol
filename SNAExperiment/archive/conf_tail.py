@@ -1,8 +1,8 @@
 """Read-only. Lists the most confident guesses of one vantage in one cell, and how often the
 confident ones were right. Writes nothing. Run from the SNAExperiment folder:
 
-    py conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage content_server
-    py conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage combined
+    py archive\\conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage content_server
+    py archive\\conf_tail.py archive\\results\\C2 --cell main__R100_D100 --vantage combined
 """
 import argparse
 import sys
@@ -10,9 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-from sna import analyze as A
-from sna import attacks as AT
-from sna import runner as RU
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
+from sna import analyze as A  # noqa: E402
+from sna import attacks as AT  # noqa: E402
+from sna import runner as RU  # noqa: E402
 
 
 def main():

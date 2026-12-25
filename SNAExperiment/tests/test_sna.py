@@ -1,6 +1,7 @@
 """Fast tests: python -m pytest tests -q"""
 import gzip
 import pickle
+import sys
 
 import numpy as np
 
@@ -415,6 +416,7 @@ def test_typed_diagnostic_moves_no_other_interval(tmp_path):
 def test_compare_r1_counts_differing_decisions(tmp_path):
     """compare_r1 compares every R = 1 decision of the vantages the earlier run scored, counts a row as
     differing when any of its columns differs, skips vantages only the new run has, and flags runs on one side only."""
+    sys.path.insert(0, str(EX.ROOT / "archive"))
     import compare_r1
     m, run, out = _small_scored()
     f = EX.rec_name("main", 1)

@@ -1,9 +1,9 @@
 """The derived figures behind ANALYSIS_F1.md, from the committed F1 tables. Read only: no simulation, no raw files.
 
-    python analyze_f1.py [--page DIR]
+    python archive/analyze_f1.py [--page DIR]
 
-Reads results/F1/TABLES_F.json and results/F1/TABLES_F_groups_R100_R300.json. Writes results/F1/analysis_f1.json (every
-derived table) and results/F1/analysis_f1.txt (the same, as text); with --page, one JSON file per table of the shareable page
+Reads archive/results/F1/TABLES_F.json and archive/results/F1/TABLES_F_groups_R100_R300.json. Writes archive/results/F1/analysis_f1.json (every
+derived table) and archive/results/F1/analysis_f1.txt (the same, as text); with --page, one JSON file per table of the shareable page
 into DIR. Nothing else.
 """
 import json
@@ -160,7 +160,7 @@ def page_datasets(out, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     meta = [dict(label="analyze_f1.py", value=Path(__file__).read_text(), type="code", lang="python"),
-            dict(label="Input", value="results/F1/TABLES_F.json and results/F1/TABLES_F_groups_R100_R300.json, "
+            dict(label="Input", value="archive/results/F1/TABLES_F.json and archive/results/F1/TABLES_F_groups_R100_R300.json, "
                                       "SNAExperiment in the Birthmark-Standard/Protocol repository (F1 full run, 100 runs per cell)")]
     sets = {}
     sets["headline"] = [dict(key=f"{r['cell']}|{r['R']}|{VID[r['vantage']]}", cell=r["cell"], label=LABEL[r["cell"]], R=r["R"],

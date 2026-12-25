@@ -586,3 +586,149 @@ gitignored: 16 files, 112,164,769 bytes
   (raw, not hashed)                                                    14,059,894  results/E6_dry_run_addendum/raw/e6__sess_batch__R1.pkl.gz
   (raw, not hashed)                                                    14,510,689  results/E6_dry_run_addendum/raw/e6__sessm_control__R1.pkl.gz
   (raw, not hashed)                                                    14,851,374  results/E6_dry_run_addendum/raw/e6__sessm_r1__R1.pkl.gz
+
+
+F1: added when the F series was archived. Paths are as before the move. Files are now at archive/<path>.
+Branch sna-f at 5990860. Tracked files only.
+Totals: tracked 121 files, 6,179,732 bytes.
+
+== documents (top of SNAExperiment)
+
+tracked: 5 files, 140,134 bytes
+  db1bbb83fd8a94021d8d7c20e0c2aaa86738d29a0be624e1cbc7b76c30efd3df         71,932  PREDICTIONS_F1.md
+  44bfa3954a5820aa105d323e00546af665d1fb64b49ba194d504fb2757d80881         31,285  RESULTS_F1.md
+  ffaf023b7dac8f0c17a971ccfdc9a09bc50e3b23367f3cef010e0ae69e31b72d         15,589  ANALYSIS_F1.md
+  7d262254c8de0b072fdbae1050061b643a76cd7919f2a7c45352d0e597e4fdf3         18,440  FPLAN.md
+  e8ed67ac4dca5b053ad9112d3c50a3852ed62d34b091d4155d7dc03a2cbbe273          2,888  F5_DESIGN.md
+
+== results/F1
+
+tracked: 59 files, 4,119,234 bytes
+  c7812029eec0c408632355305fae3c724f173d0a4138548a72e25fd3fee6a0df        434,219  results/F1/TABLES_F.json
+  a20d0667b8d948651fb7f376d8cc9ae6f7e36133e2082a470091646663325351        106,509  results/F1/TABLES_F.md
+  cbdabf093c1e84aa7f9d8980305d30555392755e49e69bfe3e43ea05674ef833      1,757,409  results/F1/TABLES_F_groups_R100_R300.json
+  f3c94cca93de2e9bd5a8ef4f37cf2f713396b7f0fd919a26be5da49a12ba14c2        235,859  results/F1/TABLES_F_groups_R100_R300.md
+  108f0db39fc94f2594a65da70a9a305ce35c670c9c15f458935ec78cb709f1c9        438,947  results/F1/TABLES_F_shuffle_permutation.json
+  7eae2371d0b8df562985c6d2bff4adddf68ec7ad5c0cf9f5c036e9a000237f36        106,326  results/F1/TABLES_F_shuffle_permutation.md
+  bfa7778979d409323337020a68492c354b7de8ad06a0290808b76b8db316c734         82,716  results/F1/analysis_f1.json
+  0d9331a4349e4dad5a776a35fd7ea989a30dbc71139650a9ed9278a0fc1c8f10         72,534  results/F1/analysis_f1.txt
+  a7ea2a9187902863ffb027f1ae1163fadc23aa5b3af7c0e05d570b871fddffd7          4,634  results/F1/costs.json
+  2f71269277edc62e5c2968a78eecdb8d49c080a880013050782201cf7ab9bed7          3,489  results/F1/run_info.json
+  34990cc9753fa262a509100000bb1b53b624a826809ace86bebdca1f1b09c83c          9,308  results/F1/run_log.txt
+  2b3eeb53702b774682ca46878b3c260c70efd80368ce33127ff92c8702cf7a5f         31,748  results/F1/tables/f__F1_ctl_first_relay_content__R1.json
+  69dd8267e90117da5c9cdc2ebe7e039ac6943c7503e547afa4d0829bb170192b         13,865  results/F1/tables/f__F1_ctl_first_relay_content__R100.json
+  953509640d41166ce2c1aea26fe54be33fe1a421a586487ad03e84151b816eed         31,851  results/F1/tables/f__F1_ctl_first_relay_cred__R1.json
+  66268081a65d2f29a922efee045d89056a97472fef41f54b14dcfcefc3bb436d         13,887  results/F1/tables/f__F1_ctl_first_relay_cred__R100.json
+  c321270368e93dcaf29b206736bce30873c720d2779da4e3bc8dad9df7300dbe         13,958  results/F1/tables/f__F1_ctl_first_relay_cred__R300.json
+  33e2e6b17dcc92604a9e54ff24ed689a0ba71ae9d9e7c51661e25cbbf2fb38e1         31,461  results/F1/tables/f__F1_ctl_first_relay_f__R1.json
+  6d5b7b0eb7d9b62c7b27d3bd6dcb05780751404e1cae38bb5f81fc6b46eb4671         13,718  results/F1/tables/f__F1_ctl_first_relay_f__R100.json
+  821533a6ffeee3f4842864445010b69b62db032e281b2d2b3934d44692c0df60         31,078  results/F1/tables/f__F1_ctl_no_holds__R1.json
+  6d9e23dd7fdb43fe5c321e1b15bb802411cf9478217bb3819ffb3808e0e122be         13,561  results/F1/tables/f__F1_ctl_no_holds__R100.json
+  2787f719cfd029633a4c6e3aa8ff2cb012e23591f4e402ee65eb2422ba83436b         13,622  results/F1/tables/f__F1_ctl_no_holds__R300.json
+  4afd1651719bf2914c9868aef992883fab2bcc1655e073ed2679ec4a29689215         30,694  results/F1/tables/f__F1_main__R1.json
+  7b7e29fe1d520e1719eda982f8bf91108b9e92d5e83090e22eb7ab7dc39260f6         13,272  results/F1/tables/f__F1_main__R100.json
+  f3c570e3da9da0ad87d4982347e61e54b2f91f74112329408797205999536d9e         13,349  results/F1/tables/f__F1_main__R300.json
+  70fcd3efd14a78c3cb9bb9aa03109de2105c151f070c4fe9eab604252c47c64d         31,122  results/F1/tables/f__F1_off_mixed__R1.json
+  ff77e88628ed8873a460741bd1b6c77d8653c3e96ac96e9d5c018dd2f8a3addc         13,312  results/F1/tables/f__F1_off_mixed__R100.json
+  c3ba2bdde29aa3f5d81e5461e71533ede802be9580d4b602ce81465ce3e89109         13,378  results/F1/tables/f__F1_off_mixed__R300.json
+  0c2cf9f5bdeab274bc0a3ffa927481a2977d7a847f455ef272a798f3806e1fca         28,624  results/F1/tables/f__F1_off_w0__R1.json
+  059013538ef19a35ca851e7473188c587d92f21aad694900cc925b6f06a780c4         11,822  results/F1/tables/f__F1_off_w0__R100.json
+  63113983c01fedba466c66db81f7a00f5c17590408679765caf9a26400eade56         11,869  results/F1/tables/f__F1_off_w0__R300.json
+  60911e9ec1135535ae06a5a99cc4e2bc11f6268d93355dd6de21683295c63941         28,973  results/F1/tables/f__F1_w0_bridge__R1.json
+  7a5ee93dd8af74fc7f33ee269d6ae671d5b86b8ea0ba4777b5a609d3d2c3d928         11,984  results/F1/tables/f__F1_w0_bridge__R100.json
+  d3e06c4611cac556d8252710af65b14ba4f3c92161f6cf8aa6cdc6e6e899de9c         12,043  results/F1/tables/f__F1_w0_bridge__R300.json
+  46307185d4890eea415ea6f9b6e240c726554fd35d0c60590f938de5752c3673          1,158  results/F1/tables_build_log.txt
+  69e14007fab5b1a5c9058700f0988c7ccd5861fa237e453e01d95968a6d2b427          1,157  results/F1/tables_build_log_shuffle_permutation.txt
+  e72b29dd9048746f3bd6aae4690630b94ea23bdb139a91f7328336de0c5646ce          1,267  results/F1/tables_groups_build_log.txt
+  cbd77d85f4ed7d15f0e4b7ce0b2ce70e638967d4c3cece4593b9c7925bc8ed40         31,996  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_content__R1.json
+  5c9cf7d00a501f4a963ed13926784da206dc90d9fa870ab754d18462463ba6d4         14,164  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_content__R100.json
+  b8780d14e74bd72cf835c95cb10e7fd2d5e913fe380849a007d1cffc8b283dc6         32,063  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R1.json
+  c9a9064a567b20265dd0188d795e35f21be65a59c0d8f30902895064ab517bdf         14,098  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R100.json
+  d8f21d77462116fddd0d13c70096518a11c37f40e78c3798be1cefb7278c1bbb         14,170  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R300.json
+  42d867ec288879f6372279d8650b0870c8027ccb9ad0a760dc4f2a06a71b6c58         31,666  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_f__R1.json
+  e8450608f126603a46e400890233cc869a0b37e035348d7b34a8f4686c8b3022         13,931  results/F1/tables_shuffle_permutation/f__F1_ctl_first_relay_f__R100.json
+  8003b117808dafddd6ef2e693d8f1dc7ca151d91b8383f1df548c0549da80fd6         31,282  results/F1/tables_shuffle_permutation/f__F1_ctl_no_holds__R1.json
+  44553ba5905cc96dd853f569a53bac5e0a48cd32d35fb3b23a42b4b4979db6a0         13,767  results/F1/tables_shuffle_permutation/f__F1_ctl_no_holds__R100.json
+  ac71cfb7425c191021b6cd30521bd2fcff6e552565f8a1b2557b7cd58fbfd016         13,818  results/F1/tables_shuffle_permutation/f__F1_ctl_no_holds__R300.json
+  8361f887a1ef0c082575ba42de9a2effbc94058c0b622661372474fda6364222         30,901  results/F1/tables_shuffle_permutation/f__F1_main__R1.json
+  17f0e19cc6276503590b80543651d6b5425074dfcce2f328f9c30482c93b536b         13,482  results/F1/tables_shuffle_permutation/f__F1_main__R100.json
+  8123cee5c355343933025add550342c23980317b492eb94281a69a23ac6d85de         13,549  results/F1/tables_shuffle_permutation/f__F1_main__R300.json
+  99316b9ceac179eb1eef5428c8b57f3d8304c164d1408cfd5378444a34964655         31,341  results/F1/tables_shuffle_permutation/f__F1_off_mixed__R1.json
+  1ee6bab07f0b392ccd0e348adb33494dbc0c2b267bf2d0aa0e8672e5d58b0c3a         13,524  results/F1/tables_shuffle_permutation/f__F1_off_mixed__R100.json
+  46eae8257a1e170ae20000709576a6b0e5a9c2e70c00e9206d5d2853fb12a994         13,586  results/F1/tables_shuffle_permutation/f__F1_off_mixed__R300.json
+  1ebecc2fecd76924f1b8b64026a218ff412a17a9a265738bf713dbe7b6f1cf85         28,839  results/F1/tables_shuffle_permutation/f__F1_off_w0__R1.json
+  3ab3e5b2fad8d80a19a3b8a3326ff209e69712288d37ad438c52975151be43f2         12,030  results/F1/tables_shuffle_permutation/f__F1_off_w0__R100.json
+  4edf02a5e897632d33995cfc287a74a200725585aba729795e7e94c90fd75833         12,078  results/F1/tables_shuffle_permutation/f__F1_off_w0__R300.json
+  e130bb84b75f89dc53a13dba47eb5c60e83f352739ad8306b57f28e1d2ddef05         29,189  results/F1/tables_shuffle_permutation/f__F1_w0_bridge__R1.json
+  1f6deaa435f6b82a00f42b58406436bc4bb5e8cdb835d2ec1983bb24a034be67         12,194  results/F1/tables_shuffle_permutation/f__F1_w0_bridge__R100.json
+  324b7f21c16f74a55465a9d7b380cbfcb27e7732556e1d98680666c33dda4d34         12,251  results/F1/tables_shuffle_permutation/f__F1_w0_bridge__R300.json
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/F1/versions_before_run.txt
+
+== results/F1_dry_run
+
+tracked: 54 files, 1,622,224 bytes
+  a2970b903804d7972f62f8e10d60b79709b6787dc3f8e2ac7c4344a809c2b269        284,508  results/F1_dry_run/TABLES_F.json
+  d927ada7815e8f991fa8172dca49c7a8e4f5683a4397d80c03eabe4edb53cbb5         69,507  results/F1_dry_run/TABLES_F.md
+  e34cbe58d068da65eb5b0dfa91b3aad64d67f9f1201afa3f5ab7b7f527302bf1        433,672  results/F1_dry_run/TABLES_F_shuffle_permutation.json
+  bfc25aacbe4287ed3c7b94c12b95f4ee7f1a32ffac7a8538f14d3e762108695a        106,096  results/F1_dry_run/TABLES_F_shuffle_permutation.md
+  39ef45c885aae738545d9865252b6a0aa72fd28b2781ebe87b320393b2a2f1af          4,708  results/F1_dry_run/costs.json
+  2cc8952a90cc43299c0eb660240b2a8d053f293322462f22c8fa9d103bd7d0f0          2,844  results/F1_dry_run/run_info.json
+  fbdf552c3cd7306e2b757e0dcd5de67a1375a5e5433a2a21710a9bf287918376          3,634  results/F1_dry_run/run_log.txt
+  669fee8bc0368dae39fea7a0d1f6a3d36166c572b386c419bbcb5819c91643b6         13,314  results/F1_dry_run/tables/f__F1_ctl_first_relay_content__R1.json
+  0d340fb2e94e36ed014fac05f5e31d2012e8c9ac467c9ff5b6422aab4b43cd85         13,949  results/F1_dry_run/tables/f__F1_ctl_first_relay_content__R100.json
+  1f573730de8bcf1a9be138f4c8d71c6b4cd9ee5275f660030abbd137c13b8549         13,632  results/F1_dry_run/tables/f__F1_ctl_first_relay_cred__R1.json
+  30097678ab8fc4d69d1ed2e54cf483f5d02ad17c061f19255a5103b81e9217bf         13,656  results/F1_dry_run/tables/f__F1_ctl_first_relay_cred__R100.json
+  9154ec6c7acae11f1fcf939d2a31964ffc1c51166cc95f01d4d8cd5614e76ee5         13,703  results/F1_dry_run/tables/f__F1_ctl_first_relay_cred__R300.json
+  6007477f555f7eeac27070dae7917a3b45222ef16e211a8bc169253b7be09794         13,212  results/F1_dry_run/tables/f__F1_ctl_first_relay_f__R1.json
+  20cbc62b47cc7d4b20fe7db799eca1dbf7ea76af8034dc8d12a5f3372adb55ae         13,702  results/F1_dry_run/tables/f__F1_ctl_first_relay_f__R100.json
+  8234d3caef2778a4b58cb665f40a553b0d25d437d73e033ddd82432bc5fbf400         13,034  results/F1_dry_run/tables/f__F1_ctl_no_holds__R1.json
+  44f02d79b8951b85766e9ddcf0824dfcae9083085e8bb408b097847e5db0f74b         13,468  results/F1_dry_run/tables/f__F1_ctl_no_holds__R100.json
+  cc95e3f5bfb0016c7f449aec557afcea993c527a165c45ad0ddb1e6e6f5941e8         13,425  results/F1_dry_run/tables/f__F1_ctl_no_holds__R300.json
+  f9c545bf954670444f63422efb57ad6e2af1129e90255e0f98c3dcf0fe78bf29         12,928  results/F1_dry_run/tables/f__F1_main__R1.json
+  401f22eb04d02aee5e49eab8ccb3c4bc58046885789f91f730d02882ef981f4c         13,145  results/F1_dry_run/tables/f__F1_main__R100.json
+  2b81a794572bfbab0f7ce20eeb4e24fd4f24d5fb66f978622fadcf8ce86451c9         13,222  results/F1_dry_run/tables/f__F1_main__R300.json
+  e0556b54a0568ff385e01376c71e5a89e6cf39596c4743cc87cfafe940f2d97d         13,128  results/F1_dry_run/tables/f__F1_off_mixed__R1.json
+  eb57d3caa5a2443731728a7ffc5a9bea03975a5c68cda4040a13eb91f5ddcdb7         13,162  results/F1_dry_run/tables/f__F1_off_mixed__R100.json
+  946ebeaa8071802f59ec88db71c062d9a76847cdb844c7fd10df938fdbd8fcee         13,253  results/F1_dry_run/tables/f__F1_off_mixed__R300.json
+  31d79eea201de0ccd2b464c74e6440d29edb436fcd8b4859fd88524ecba1e295         11,580  results/F1_dry_run/tables/f__F1_off_w0__R1.json
+  a0f4610576e4c63866a8cfa575e3721704f00c71e070863646330fd96078a3d1         11,681  results/F1_dry_run/tables/f__F1_off_w0__R100.json
+  7c107e41ed17a83fa69f98d977738241cdee438f8ca014cbfbf7f4e971ae5706         11,761  results/F1_dry_run/tables/f__F1_off_w0__R300.json
+  cd69266a681cc0340f0e8e5876e73b5b3234f1ef5c2aa5d4c32117f772f02e72         11,786  results/F1_dry_run/tables/f__F1_w0_bridge__R1.json
+  ca7a321ad39b7b467bef5b84fdc8d509f98d93cf288004d06a92ad726b6d9250         11,877  results/F1_dry_run/tables/f__F1_w0_bridge__R100.json
+  25122873b077a65914e54f2a8e1b2c0e73ad4e8a106b91739635b6e2164610d9         11,932  results/F1_dry_run/tables/f__F1_w0_bridge__R300.json
+  40164d424ee9c3bb435dc7cffad52e0b172e8041c46393a2abad7342dd2cf564          1,157  results/F1_dry_run/tables_build_log.txt
+  77c9ea143fc1aea0a05c4eea221c033dba0cbd0a2a9b4eccd8f625297a55f4d2          1,165  results/F1_dry_run/tables_build_log_shuffle_permutation.txt
+  038a2a589bab13611b8c6e659d1fb362fcc5d6cca18b7a6dc58a78da1c1c2790         31,012  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_content__R1.json
+  994752edabdda582aa4211062201ee4269a12d3cf3db9430425a517fad1b3cd4         14,141  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_content__R100.json
+  8f614b7fc1d514204f5b2c9d06d2ce1ee5eb9cb1bce8677669830565fc2ec0a6         31,704  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R1.json
+  de2e9698042d94bab0619696cd16eff9278edc3f00e61809b01271e9254a6917         13,960  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R100.json
+  0f3e77df671b2d9df339fdef04b2442df21a76cd8e245eb60d13e43e935b73f7         13,999  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_cred__R300.json
+  d9560ddefd13a96f4e014acf8226bb861c7d9c1cad950abc443595ad073164b8         30,851  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_f__R1.json
+  3b70018f863d9b41877c03cd84f6083fd1e9b2410514868c127eefea21f44ca4         13,916  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_first_relay_f__R100.json
+  f3341545765d991e1300afd96e4b6e62a2154d7e83d71d8e1bd9cee5328c9e2f         30,616  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_no_holds__R1.json
+  1e6edef4091e6a25c86c07cad1f4c228c28708b612f1d9aa9ea1823f70b9cce3         13,656  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_no_holds__R100.json
+  772d7ffe8db2958f8672ee172cae61061d1801bfca981fea8731b2ad11fa4f65         13,708  results/F1_dry_run/tables_shuffle_permutation/f__F1_ctl_no_holds__R300.json
+  bff4e0cc228f69484ac6fa288f1a04b29a632ff4860689c7804f4c9d76d5caf9         30,469  results/F1_dry_run/tables_shuffle_permutation/f__F1_main__R1.json
+  a89ac941614b5da48ec80afbdc6e47047ee7904115b37738a4e5aa7b9cb59d28         13,351  results/F1_dry_run/tables_shuffle_permutation/f__F1_main__R100.json
+  b4fb25495e53247b17e31a48e6450c7e2b41419ee23bdd4a1ae003e62bec4d75         13,426  results/F1_dry_run/tables_shuffle_permutation/f__F1_main__R300.json
+  d80bc72dab95368620f9429a8ae3b8fe03e9fb5a74293eb35aa24d4b619c6fa7         31,108  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_mixed__R1.json
+  b3efb1f4162d2cddf508974155388bbe8b69198ee4cdb7ede6c127b8cd64e25b         13,373  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_mixed__R100.json
+  ac104aad02ebdc1ed7c5d277647baed1f9cdafc31b4d572b3e33edc6d241344a         13,464  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_mixed__R300.json
+  9ee1071383ca97e0df24e2eb6917175a883fc0e4f86050aa29a7260c510708e3         28,801  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_w0__R1.json
+  10e24328d45052ed4af6b68e57ab67a86174463488a9fc8f60b9eefe8613b841         11,895  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_w0__R100.json
+  760323d637fa4495084c83beb54c210a5ed9a77d14a0be59d2e90d7a159f0526         11,957  results/F1_dry_run/tables_shuffle_permutation/f__F1_off_w0__R300.json
+  fe6f3ba8a46bf9b16463b1098ad31736240d0d14a8d7b05c38324a7e2f7f8fbe         29,037  results/F1_dry_run/tables_shuffle_permutation/f__F1_w0_bridge__R1.json
+  caca388f3521191b62dc049a3073f2ee200cc4ddefc266143b6a6cd25c603701         12,090  results/F1_dry_run/tables_shuffle_permutation/f__F1_w0_bridge__R100.json
+  7da85867c4b01b6391c9fa8dcae9fd5cb29aae490783e1f7dc4b7775de0d4ad1         12,136  results/F1_dry_run/tables_shuffle_permutation/f__F1_w0_bridge__R300.json
+  317b1bd34f7622da9e5b89782d6d921c3f2fc86b93f77bb23c4372c2aacbc2c0          1,713  results/F1_dry_run/versions_before_run.txt
+
+== results/F1_skip_check
+
+tracked: 2 files, 275,733 bytes
+  8bdd340737a7f575283efb1c33a69f373234148cbfd455aa43492c764a099965          2,105  results/F1_skip_check/output.txt
+  58f5d10e8634ea9060ead48209978b41e85340e4ac95d86b8b59a341b39a4d60        273,628  results/F1_skip_check/runs.json
+
+== smoke
+
+tracked: 1 files, 22,407 bytes
+  42434945dccf72cee1ea4b6845bddcaf7192c5f569ec81f0283e222309b8029e         22,407  smoke/costs.json

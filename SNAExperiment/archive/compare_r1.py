@@ -1,6 +1,6 @@
 """Compare the R = 1 cell of a new run with the R = 1 cell of an earlier run, decision by decision.
 
-    python compare_r1.py archive/results/C1 --new archive/results/C2
+    python archive/compare_r1.py archive/results/C1 --new archive/results/C2
 
 OLD_RESULTS and --new are results directories (each holding raw/ and run_info.json) or their raw/ folders.
 Every configuration's R = 1 file is read from both sides, run by run, for every vantage the earlier run
@@ -27,8 +27,9 @@ from pathlib import Path
 
 import numpy as np
 
-from sna import experiment as EX
-from sna import runner as RN
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
+from sna import experiment as EX  # noqa: E402
+from sna import runner as RN  # noqa: E402
 
 R = 1
 

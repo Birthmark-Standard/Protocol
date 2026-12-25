@@ -1,5 +1,6 @@
 """Fast checks of the C3 to C5 options and attackers. The C2 reproduction check is test_c2_r1_reproduction."""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -139,6 +140,7 @@ def test_c2_r1_reproduction(tmp_path):
     if info.get("versions") != EX.versions():
         pytest.skip(f"versions differ from C2's ({info.get('versions')} against {EX.versions()}); decisions are compared "
                     "only on the same versions")
+    sys.path.insert(0, str(EX.ROOT / "archive"))
     import compare_r1
     from sna import runner as RN
     EX.ensure_models(tmp_path, EX.MAIN)

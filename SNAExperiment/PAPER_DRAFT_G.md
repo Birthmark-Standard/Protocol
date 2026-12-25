@@ -40,7 +40,7 @@ Table B.1. Device-named accuracy (percent) for single records. All devices are o
 | One node, every role | 0.95 [0.89, 1.02] | 0.76 [0.34, 1.27] | 0.31 [0.28, 0.35] | 0.21 [0.04, 0.53] |
 | Chance | 0.97 | 0.97 | 0.32 | 0.32 |
 
-**The busiest devices.** Without bundles, volume gives a device away. Among 103 devices, the passive observer names the busiest 1% on 60.5% of their records. Decoys sent at random times do not change that, because a busy device still sends more than the others (Table B.2). With bundles every device sends the same amount, and the rate falls to chance. An earlier experiment, with 100 decoy identities and the same decoys from each device, gave 48.8% [38.2, 58.6] among 103 real devices and 26.8% [20.7, 32.8] among 308.
+**The busiest devices.** Without bundles, volume gives a device away. Among 103 devices, the passive observer names the busiest 1% on 60.5% of their records. Decoys sent at random times do not change that, because a busy device still sends more than the others (Table B.2). With bundles every device sends the same amount, and the rate falls to chance. An earlier experiment, with 103 decoy identities and the same decoys from each device, gave 48.8% [38.2, 58.6] among 103 real devices and 26.8% [20.7, 32.8] among 308.
 
 Table B.2. Device-named accuracy of the passive observer (percent), without and with bundles. The first two rows run on the same captures.
 
@@ -55,11 +55,28 @@ Table B.2. Device-named accuracy of the passive observer (percent), without and 
 
 ## B.4 Confidence Analysis
 
-The claim criterion asks whether an attacker can tell which of its guesses are right. Rank a vantage’s guesses from the most confident to the least, and ask whether any group of them, counted from the most confident guess down, is right more than half the time. An attacker who acts only on such a group is right more often than wrong.
+The claim criterion asks whether an attacker can tell which of its guesses are right. Rank a vantage’s guesses from the most confident to the least, and ask whether any group of them, counted from the most confident guess down, is right more than half the time. An attacker who acts only on such a group is right more often than wrong. A guess is one record at one compromised node. Its confidence is the share of the posterior that the named device holds.
 
-With bundles no vantage has such a group. **[80 runs with 103 devices, on scratch seeds. To be replaced by the full runs.]** The area under the ROC curve of confidence for separating right guesses from wrong ones is 0.40 to 0.50, where 0.5 is no separation. The highest confidence in any guess is 0.23, and that guess was wrong.
+**With bundles no vantage has such a group,** with 10, 31, 103 or 308 devices (Table B.3). Confidence does not separate right guesses from wrong ones either. The area under the ROC curve is 0.47 to 0.52 with 103 and 308 devices, where 0.5 is no separation. With 10 devices it is 0.50 to 0.57, the highest for the observer of every link. High confidence carries no information. With 10 devices the content channel server states a confidence of 0.2 or more on 33,162 guesses, up to 0.96, and is right on 10.7% of them. Chance is 10%.
 
-Without bundles every vantage has such a group. **[Same sample.]** It holds 5.0% to 5.4% of the guesses with no protection of volume, and 4.6% to 5.2% with decoys at random times. The ROC area is 0.69 to 0.70. In this sample the criterion therefore fails when devices differ in how much they capture, unless their volume is hidden.
+**Without bundles confidence separates in part.** The ROC area is 0.63 to 0.67 in every design. Some vantages have a group that is right more than half the time, but it is small: at most 1.05% of the guesses without decoy identities, and at most 0.26% with them.
+
+Table B.3. The claim criterion for single records, by design. Decoy identities are 103 further senders that behave like devices.
+
+| Design | Devices | Vantages with a group right more than half the time | Largest group, share of guesses | ROC area |
+|---|---|---|---|---|
+| No protection of volume | 103 | 7 of 7 | 1.05% | 0.66 to 0.67 |
+| | 308 | 1 of 7 | 3 guesses | 0.66 |
+| The same, with decoy identities | 103 | 0 of 7 | none | 0.65 |
+| | 308 | 2 of 7 | 0.04% | 0.65 |
+| Decoys at random times | 103 | 5 of 7 | 0.90% | 0.66 |
+| | 308 | 0 of 7 | none | 0.65 to 0.66 |
+| The same, with decoy identities | 103 | 2 of 7 | 0.26% | 0.63 to 0.65 |
+| | 308 | 2 of 7 | 5 guesses | 0.64 to 0.65 |
+| Bundles | 103 | 0 of 8 | none | 0.47 to 0.51 |
+| | 308 | 0 of 8 | none | 0.49 to 0.52 |
+
+**The criterion does not replace the result for the busiest devices.** Without bundles an observer names the busiest 1% on up to 61% of their records, and most of its guesses are still wrong. It names a busy device far more often than that device is the source, so it catches most of the device’s records along with many that belong to others. The two measures belong together: Table B.2 shows how exposed a device is, and this section shows how sure an attacker can be.
 
 ## B.5 Linked Records
 
@@ -67,11 +84,11 @@ An attacker may know that several records come from one device, for example beca
 
 **The signal is absence.** A device that is offline sends no bundle, so it cannot be the source of a record that was in transit just then. Devices that never miss a bundle give nothing away. With 50 linked records and a week of watching, the passive observer is right 3.3%, 1.0% and 0.3% of the time with 31, 103 and 308 devices, which is chance (60 packets every 30 minutes, the same number of packets an hour).
 
-**When devices miss bundles, linked records expose them.** In Table B.3 devices are offline 5% of the time on average, in outages with a mean of 2 hours, and the attacker knows which bundles each device missed. With 50 linked records it is right 54.0%, 43.9% and 35.6% of the time.
+**When devices miss bundles, linked records expose them.** In Table B.4 devices are offline 5% of the time on average, in outages with a mean of 2 hours, and the attacker knows which bundles each device missed. With 50 linked records it is right 54.0%, 43.9% and 35.6% of the time.
 
 **The delay setting prevents this.** A device is then ruled out only if it sent nothing that could have reached the same daily mark. The limit fixed before the run was 1 in 10 for up to 50 linked records, averaged over the devices. Five attackers were tested at three crowd sizes and six values of K, with devices offline 5% and 20% of the time. All 180 results are below the limit. The highest is 4.9% [4.4, 5.5], with 31 devices offline 20% of the time.
 
-Table B.3. Device-named accuracy (percent) for K linked records, a week of watching, for the passive observer that knows which bundles each device missed.
+Table B.4. Device-named accuracy (percent) for K linked records, a week of watching, for the passive observer that knows which bundles each device missed.
 
 | K | 31 devices, no delay | 31 devices, delay | 103 devices, no delay | 103 devices, delay | 308 devices, no delay | 308 devices, delay |
 |---|---|---|---|---|---|---|
@@ -82,13 +99,13 @@ Table B.3. Device-named accuracy (percent) for K linked records, a week of watch
 | 50 | 54.0 [52.6, 55.4] | 3.9 [3.5, 4.3] | 43.9 [43.2, 44.7] | 1.4 [1.3, 1.6] | 35.6 [34.9, 36.3] | 0.4 [0.4, 0.5] |
 | Chance | 3.2 | 3.2 | 1.0 | 1.0 | 0.3 | 0.3 |
 
-**A single record is also affected.** Table B.1 has devices that are always online. In the first row of Table B.3 devices miss bundles, and the attacker does 2 to 6 times better than chance on one record. With the delay setting it is at chance.
+**A single record is also affected.** Table B.1 has devices that are always online. In the first row of Table B.4 devices miss bundles, and the attacker does 2 to 6 times better than chance on one record. With the delay setting it is at chance.
 
 **The risk is uneven.** Devices that missed over 10% of their bundles, 16% of all devices, carry most of it. With the delay setting and 50 linked records they are named 14.1% [12.2, 16.1] of the time among 31 devices, 5.9% [5.3, 6.6] among 103 and 2.1% [1.7, 2.6] among 308. Only the smallest crowd is above 1 in 10.
 
 ## B.6 Controls
 
-**Recognizable filler.** When every party can recognize filler, the same attackers name the busiest 1% on 34% to 53% of their records with 103 devices, and on 20% to 24% with 308. All sixteen results fail the limit of Appendix B.3. The test can therefore detect a failure.
+**Recognizable filler.** When every party can recognize filler, the same attackers name the busiest 1% on 34% to 53% of their records with 103 devices, and on 20% to 24% with 308. All sixteen results fail the limit of Appendix B.3. With 103 devices all eight vantages also have a group that is right more than half the time, of up to 0.16% of the guesses. The tests can therefore detect a failure.
 
 **Can any party recognize filler?** A classifier was trained for each party on everything that party can see. For single packets the area under the ROC curve is 0.499 to 0.502 for all seven parties. For whole bundles it is 0.499 to 0.504 for a party with one role, and 0.506 and 0.504 for one node with every role, with 103 and 308 devices. Using the classifier, that node still names devices at chance over all records. The classifiers found all four mistakes that were planted on purpose. The largest was filler that never uses the top tenth of the range of packet sizes: it raised the rate on the busiest 1% to 23.0% [19.0, 27.3].
 
@@ -100,7 +117,7 @@ The planted mistakes, the marks and the omitted bundles were tested with 60 pack
 
 ## B.7 Cost
 
-Table B.4. Time from capture to publication, and data, for three schedules. Marks and registry batches are as frequent as the bundles, 103 devices.
+Table B.5. Time from capture to publication, and data, for three schedules. Marks and registry batches are as frequent as the bundles, 103 devices.
 
 | Schedule | Mean time | 95% within | Mean time, busiest 1% | Data per device and day |
 |---|---|---|---|---|
