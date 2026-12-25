@@ -1,15 +1,14 @@
 (* BM_ContentChannelServer_Compromise_RegistryConvergence_TWIN.pv
-Property H: one compromised content channel server F cannot, on its own, make the registry finalise a record I did not sign; and what I signs is bound to what the device sent.
+Property H: one compromised content channel server F cannot, on its own, make the registry finalise a record I did not submit; and what I signs is bound to what the device sent.
 
-Leaked keys: f_device_sk, f_sign_sk, c_sign_sk (F fully compromised; c_sign_sk stands for F's ring key). I is honest. The full honest pipeline runs behind them (device, C, V, three gatekeepers, quorum). The attacker plays F: it reads content packets, boards and quorum output, and may send I any packet.
+Leaked keys: f_device_sk, f_mac, c_sign_sk (F fully compromised; c_sign_sk is the shared C-Ring signing key). I is honest. The full honest pipeline runs behind them (device, C, V, three gatekeepers, quorum). The attacker plays F: it reads content packets, boards and quorum output, and may send I any packet.
 
 The content packet carries an optional field m (metadata hash), and FullPacketHash covers it. The registry
-accepts a record when it holds two signatures, one under F's registry key and
-one under I's, over the same (ContentHash, verdict, m).
+accepts a record when it holds two entries, one with a valid MAC under F's registry MAC key (f_mac) and one under I's (i_mac), over the same (ContentHash, verdict, m).
 
 Queries and expected answers.
  a  registry_final(h,v,m) ==> i_signed(h,v,m)      expected: false in this twin (true in the model)
-    The registry cannot finalise a record I did not sign.
+    The registry cannot finalise a record I did not authenticate (i_signed marks I's MAC).
  c  i_signed_n(h,n,v,m) ==> device_sent(h,n,m)      expected: true
     F knows (h,n) and can send I a packet with a different m. FullPacketHash
     = hash(h,n,m) covers m, so I computes a different FullPacketHash, finds no
@@ -18,7 +17,7 @@ Queries and expected answers.
  d  i_signed_n(h,n,v,m) ==> device_sent_hn(h,n)      expected: true
     ContentHash and the nonce, and so the verdict, are bound to a real device submission.
  s  event(registry_final(h,v,m))      expected: "not event(...) is false" (sanity)
-THIS FILE IS THE TWIN. Fault: the registry accepts two signatures from the same signer (both under F's key). Expected: query a is false. *)
+THIS FILE IS THE TWIN. Fault: the registry accepts two entries from the same submitter (both MACs under f_mac). Expected: query a is false. *)
 
 type skey.
 type pkey.
@@ -37,6 +36,14 @@ reduc forall m: bitstring, sk: skey; checksign(sign(m, sk), pk(sk)) = m.
 fun hash(bitstring): bitstring.
 fun judge(bitstring): bitstring.
 
+(* Device token. k_dev is the secret a device shares with its validator. For transaction j the device derives
+   x = mac(j, k_dev), a header hdr(x) sent in the clear and a token key tkey(x). j stands for the date and daily count;
+   it is guessable, so it is published. The table stands for the headers the validator precomputes for its devices. *)
+type mkey.
+fun mac(bitstring, mkey): bitstring.
+fun hdr(bitstring): bitstring.
+fun tkey(bitstring): key.
+
 free pub: channel.
 free c_to_val: channel [private].
 free val_to_c: channel [private].
@@ -46,7 +53,8 @@ free match_board_3: channel.
 free quorum_out: channel [private].
 free registry: channel.
 
-free v_token_sk: skey [private].
+free k_dev1: mkey [private].
+free k_dev2: mkey [private].
 free v_sign_sk: skey [private].
 free c_device_sk: skey [private].
 free c_sign_sk: skey [private].
@@ -58,8 +66,10 @@ free g2_sk: skey [private].
 free g2_sign_sk: skey [private].
 free g3_sk: skey [private].
 free g3_sign_sk: skey [private].
-free f_sign_sk: skey [private].
-free i_sign_sk: skey [private].
+free f_mac: mkey [private].
+free i_mac: mkey [private].
+
+table precomputed(bitstring, key, bitstring).
 
 free T1: bitstring [private].
 free T2: bitstring [private].
@@ -89,17 +99,22 @@ query h: bitstring, n: bitstring, v: bitstring, m: bitstring; event(i_signed_n(h
 query h: bitstring, n: bitstring, v: bitstring, m: bitstring; event(i_signed_n(h, n, v, m)) ==> event(device_sent_hn(h, n)).
 query h: bitstring, v: bitstring, m: bitstring; event(registry_final(h, v, m)).
 
-let device_rc(token: bitstring, content: bitstring, claim: bitstring, meta: bitstring) =
+let device_rc(token: bitstring, k_dev: mkey, content: bitstring, claim: bitstring, meta: bitstring) =
     let h = hash(content) in
     new n: bitstring;
     event device_sent(h, n, meta);
     event device_sent_hn(h, n);
     let fullpackethash = hash((h, n, meta)) in
-    new rnd_token: bitstring;
+    new j: bitstring;
+    out(pub, j);
+    let x = mac(j, k_dev) in
+    let hdr_t = hdr(x) in
+    let k_tok = tkey(x) in
     new blindshare_key: key;
     let wrapped_dev = senc(fullpackethash, blindshare_key) in
     let binding = hash(wrapped_dev) in
-    let enc_token = aenc((token, claim, binding), pk(v_token_sk), rnd_token) in
+    insert precomputed(hdr_t, k_tok, token);
+    let enc_token = (hdr_t, senc((claim, binding), k_tok)) in
     new rnd_bundle: bitstring;
     let enc_bundle = aenc((enc_token, fullpackethash, blindshare_key), pk(c_device_sk), rnd_bundle) in
     new rnd_f: bitstring;
@@ -140,8 +155,10 @@ let credential_channel_server =
 let validator =
     !
     in(c_to_val, (enc_token_in: bitstring, wrapped_in: bitstring));
-    let (token_in: bitstring, claim_in: bitstring, binding_in: bitstring) = adec(enc_token_in, v_token_sk) in
-    if ((token_in = T1) || (token_in = T2)) && (binding_in = hash(wrapped_in)) then
+    let (hdr_in: bitstring, ct_in: bitstring) = enc_token_in in
+    get precomputed(=hdr_in, k_in, id_in) in
+    let (claim_in: bitstring, binding_in: bitstring) = sdec(ct_in, k_in) in
+    if binding_in = hash(wrapped_in) then
     (
         event v_issued(judge(claim_in), wrapped_in);
         out(val_to_c, (v_ok, sign((judge(claim_in), wrapped_in), v_sign_sk)))
@@ -240,21 +257,19 @@ let content_matcher_i_rc =
     (
         event i_signed_n(h, n, v_posted, m);
         event i_signed(h, v_posted, m);
-        out(pub, sign((h, v_posted, m), i_sign_sk))
+        out(pub, ((h, v_posted, m), mac((h, v_posted, m), i_mac)))
     ).
 
 let registry_rule =
     !
-    in(pub, (s1: bitstring, s2: bitstring));
-    let (h1: bitstring, v1: bitstring, m1: bitstring) = checksign(s1, pk(f_sign_sk)) in
-    let (h2: bitstring, v2: bitstring, m2: bitstring) = checksign(s2, pk(f_sign_sk)) in
+    in(pub, (h1: bitstring, v1: bitstring, m1: bitstring, t1: bitstring, h2: bitstring, v2: bitstring, m2: bitstring, t2: bitstring));
+    if (t1 = mac((h1, v1, m1), f_mac)) && (t2 = mac((h2, v2, m2), f_mac)) then
     if (h1 = h2) && (v1 = v2) && (m1 = m2) then
         event registry_final(h1, v1, m1);
         out(registry, (h1, v1, m1)).
 
 process
-    out(pub, pk(v_token_sk));
-    out(pub, pk(v_sign_sk));
+        out(pub, pk(v_sign_sk));
     out(pub, pk(c_device_sk));
     out(pub, c_sign_sk);
     out(pub, f_device_sk);
@@ -265,10 +280,9 @@ process
     out(pub, pk(g2_sign_sk));
     out(pub, pk(g3_sk));
     out(pub, pk(g3_sign_sk));
-    out(pub, f_sign_sk);
-    out(pub, pk(i_sign_sk));
+    out(pub, f_mac);
     (
-        !(in(pub, claim_a: bitstring); device_rc(T1, imgX, claim_a, meta_a))
+        !(in(pub, claim_a: bitstring); device_rc(T1, k_dev1, imgX, claim_a, meta_a))
         | credential_channel_server
         | validator
         | gatekeeper_1
