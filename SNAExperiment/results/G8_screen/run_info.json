@@ -211,7 +211,7 @@
  },
  "seed_set": "model (dry run)",
  "quick_models": false,
- "label": "dry run",
+ "label": "dry run: screening run (G8)",
  "code_commit": "a3d5c2b13edf4f876bc3c9f29308787361f1e95e",
  "seeds": {
   "traffic": "2250000000 + 1000 R + run id (model seeds)",
