@@ -30,7 +30,7 @@ The answer is the **G series**, experiments G1 to G7. It tests the final design,
 
 They ran in the order G1, G3, G2, G5, G6, G4, G7. The design changed after G5, G6 and G4, so G1 to G3 tested an earlier schedule of the same design. `ANALYSIS_G.md` says which number comes from which schedule.
 
-**G8 is a screening run, not a full experiment.** It asked whether the second relays can release by their own clock, in place of the mark. Every arm fails its pass rule, so the design did not change. It has no predictions, and none of its numbers go in a paper. See `RESULTS_G8_SCREEN.md`.
+**G8 is a screening run, not a full experiment.** It asked whether the second relays can release by their own clock, in place of the mark. Every arm fails its pass rule, so the design did not change. It has no predictions, and none of its numbers go in a paper. See `RESULTS_G8_SCREEN.md`. A second screen kept the mark and tried a lead time of 5 minutes in place of 15. It publishes 10 minutes sooner and fails the pass rule by 1 to 2 points. See `RESULTS_G8_LEAD.md`.
 
 ## Words used in these files
 
@@ -71,6 +71,7 @@ The eight attackers, with the names used in the code:
 | `results/G1_checks/` to `results/G5_checks/`, `results/conf_checks/`, `results/phone_checks/` | The output of the check scripts, on scratch seeds. `results/G5_checks/raw.txt` compares raw files of the full runs |
 | `results/G1_dry_run/`, `results/G3_dry_run/` | The two dry runs, on dry-run seeds |
 | `results/G8_screen/` | The G8 screen, on dry-run seeds. `tables/screen.md` has every attacker in every arm |
+| `results/G8_lead/` | The second G8 screen, the 5-minute lead time. Same layout |
 | `results/analysis_g.json`, `results/analysis_g.txt` | The numbers behind `ANALYSIS_G.md` |
 | `results/analysis_g_conf.txt` | Whether an attacker can tell which of its guesses are right |
 | `sna/` | The simulator and the attackers |
