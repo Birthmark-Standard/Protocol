@@ -101,3 +101,7 @@ Items 2, 3 and 7 of G7 rest on the control, the filler test and the cell without
 - **The traffic is the same on this machine.** The records and waiting times of `small`, `small_decoys` and `delay_off20_7d` at R = 30 equal the committed tables of G7. No attacker was run on them.
 - **A test on scratch seeds, for the observer of every link** with 10 phones, 240 runs. With 80 model runs in place of 32 its rate moved by -0.6 points [-2.4, +1.2]. With 80 runs behind the registry lag too, in place of 3, it moved by a further +0.04 points [+0.01, +0.07].
 - **Arm A of the G8 screen,** on the dry-run seeds, in the file named above. It has one photo at a time with 10 phones and more, and linked photos without the delay setting. The delay setting was not tested with 80 runs.
+
+## Addendum: approved as written
+
+Sam was told before the run that the setting does not reach the registry lag and the captures behind missed bundles. Sam chose to run G7T as written, with both as in G7. The items and rules above stand. This note was added just after the run started, before any result was read.
