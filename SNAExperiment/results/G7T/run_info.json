@@ -61,5 +61,9 @@
   "numpy": "2.4.6",
   "scipy": "1.17.1",
   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 0.0004611492156982422,
+  "runs": 103.10244009494781
  }
 }

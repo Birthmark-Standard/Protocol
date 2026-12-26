@@ -58,16 +58,17 @@ def pc(x, sign=""):
 
 
 def render(rows):
-    L = ["# G7T beside G7: every rate", "", "Percent, with 95% intervals. The difference is in points. Its interval treats the two runs as independent.", ""]
+    L = ["# G7T beside G7: every rate", "", "Percent, with 95% intervals. The difference is in points. Its interval treats the two runs as independent.", "",
+         "K is the number of linked records. \"Every record\" scores each record alone, so busy devices count more. With K = 1 every device counts the same.", ""]
     for name in CELLS:
         for R in dict.fromkeys(r["R"] for r in rows if r["cell"] == name):
             X = [r for r in rows if r["cell"] == name and r["R"] == R]
             L += [f"## {name}, R = {R:g}", ""]
             for g in dict.fromkeys(r["group"] for r in X if r["kind"] != "cost"):
-                Y = [r for r in X if r["group"] == g and r["kind"] == ("linked" if any(r["kind"] == "linked" for r in X) else "rate")]
+                Y = [r for r in X if r["group"] == g and r["kind"] != "cost"]
                 if Y:
                     L += [f"Devices: {g}. A plain guess: {100 * Y[0]['guess']:.2f}.", "", "| Attacker | K | G7 | G7T | Difference |", "|---|---|---|---|---|"]
-                    L += [f"| {G.V_LABEL[r['vantage']]} | {r['K'] or 1} | {pc(r['old'])} | {pc(r['new'])} | {pc(r['diff'], '+')} |" for r in Y] + [""]
+                    L += [f"| {G.V_LABEL[r['vantage']]} | {r['K'] or 'every record'} | {pc(r['old'])} | {pc(r['new'])} | {pc(r['diff'], '+')} |" for r in Y] + [""]
     return "\n".join(L)
 
 
