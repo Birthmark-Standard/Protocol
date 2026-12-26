@@ -306,6 +306,28 @@ def test_loader_reads_resumed_file(tmp_path):
     assert after == before + [5, 6, 7, 8]
 
 
+def test_a_stopped_session_keeps_every_run_it_wrote(tmp_path):
+    """Records written and flushed one by one, a stop before the trailer, then a resumed session in the same megabyte: the runs
+    before the stop are all still read. The reader used to lose the ones in the block with the break (found in the G8 screen)."""
+    import gzip
+    import pickle
+    p = RN.raw_path(tmp_path, "z")
+    p.parent.mkdir(parents=True)
+    with open(tmp_path / "session", "wb") as f:
+        g = gzip.GzipFile(fileobj=f, mode="wb")
+        for k in range(4):
+            pickle.dump(dict(run=k, x=np.random.default_rng(k).random(5000)), g)
+            g.flush()
+        f.flush()
+        stopped = (tmp_path / "session").read_bytes()                              # no trailer: the program was killed here
+        g.close()
+    p.write_bytes(stopped)
+    assert sorted(RN.done_runs(tmp_path, "z")) == [0, 1, 2, 3]
+    with gzip.open(p, "ab") as g:
+        pickle.dump(dict(run=4, x=np.zeros(3)), g)
+    assert sorted(RN.done_runs(tmp_path, "z")) == [0, 1, 2, 3, 4]
+
+
 # --------------------------------------------------------------------------- the observer told the packet type
 def test_every_candidate_has_a_packet_type():
     """Every device packet on the wire, real or decoy, is a credential, F content or I content packet."""

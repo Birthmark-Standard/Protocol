@@ -226,10 +226,75 @@ def test_g8_cells_and_their_statistics():
     x = G.select(["G8"])
     assert len(x) == 6 * (4 + 2 * 3) + 2 and all(G.REG[c].exp == "G8" for c, _ in x)
     assert [G.REG["G8_A_one"].runs_at(R) for R in G.G1_R] == [100, 100, 100, 16]
-    assert G.CELLS[-1].exp == "G8" and [c.exp for c in G.CELLS].index("G8") == len(G.CELLS) - sum(c.exp == "G8" for c in G.CELLS)
+    e = [c.exp for c in G.CELLS]                                                                   # after all others: a cell's place seeds
+    assert e.index("G8") == len(e) - sum(x.startswith("G8") for x in e) and e.index("G8L") == len(e) - e.count("G8L")   # its ties
     a, c = G.release_stats(_run("A")), G.release_stats(_run("C"))
     assert "split" not in a and 0.0 < c["split"].mean() < 0.3
     t = G.traffic_stats(_run("C"))
     assert int(c["lost"].sum()) == t["unpublished"] - int(_run("C").bundles["late"][:31].sum())
     k = ~c["lost"]
     assert (c["gap"][k] <= _run("C").cfg.quorum_timeout_s).all()                                   # the 30-minute match window
+
+
+# --------------------------------------------------------------------------- G8L: the mark with a lead time of 5 minutes
+def _cfg(a, R=30, cell="one"):
+    return G.config(f"G8L_{a}_{cell}", R)
+
+
+def test_g8l_changes_the_lead_time_only_and_runs_on_the_traffic_of_g8():
+    for cell in ("one", "off5_7d", "off20_7d"):
+        A, L = _cfg("A", 30, cell), _cfg("L", 30, cell)
+        assert A == G.config(f"G8_A_{cell}", 30) and L == A.with_(release_lead_s=300.0) and L.horizon_s == A.horizon_s
+        assert G.REG[f"G8L_A_{cell}"].opts == G.REG[f"G8L_L_{cell}"].opts and G.REG[f"G8L_A_{cell}"].opts["timing"] == 80
+        assert G.REG[f"G8L_L_{cell}"].runs == G.REG[f"G8_A_{cell}"].runs
+    a, x = _run("A"), S.simulate(_cfg("L"), 2_507_000_000)
+    assert np.array_equal(a.subs["t0"], x.subs["t0"]) and np.array_equal(a.subs["src"], x.subs["src"])
+    # nobody else's attackers change: the quorum's time counts under relay release and with a short lead time only
+    for c in G.CELLS:
+        want = c.exp in ("G8", "G8L") and c.name[0] != "A"
+        assert G.config(c.id, c.Rs[0]).quorum_tells == want, c.id
+
+
+def test_with_a_short_lead_time_the_marks_hold_and_some_credentials_miss_them():
+    run = S.simulate(_cfg("L"), 2_507_000_000)
+    s, ev = run.subs, run.events
+    mark = s["release"]
+    k = np.nonzero(np.isfinite(mark) & (s["ev_ca"] >= 0).all(1) & (s["ev_cb"] >= 0).all(1))[0]
+    dep = ev["t_send"][s["ev_cred"][k, 0]]
+    assert (mark[k] - dep > 299.0).all() and (mark[k] - dep < 1201.0).all() and np.allclose((mark[k] - 300.0) % 900.0, 0.0)
+    for e in ("ev_ca", "ev_cb"):
+        assert (ev["t_send"][s[e][k, 2]] >= mark[k]).all()                                         # content waits for the mark
+    go = np.nonzero(np.isfinite(s["gk_send"]).all(1) & np.isfinite(mark))[0]
+    assert (s["gk_send"][go].min(1) >= mark[go]).all()                                             # and so does C
+    late, a = G.release_stats(run), G.release_stats(_run("A"))
+    assert 0.12 < late["late"].mean() < 0.25 and "late" not in a and "split" not in late
+    assert (late["gap"][~late["lost"]] <= run.cfg.quorum_timeout_s).all()
+
+
+def test_the_attackers_know_the_short_lead_time():
+    acc = {}
+    for k in range(10):
+        AT._true_samples(S.simulate(_cfg("L", 100).with_(bundle_fill=False), 2_507_100_000 + k), acc)
+    x = {k: np.concatenate(v) for k, v in acc.items()}
+    m = AT.build_models(G.model_config(_cfg("L", 100)), seed0=2_300_000_000, runs=16)
+    right = {p: _cdf_dist(m.pdf[p], x[k]) for p, k in PARTS.items()}
+    stale = {p: _cdf_dist(_timing("A").pdf[p], x[k]) for p, k in PARTS.items()}
+    assert max(right.values()) < 0.08, right
+    assert min(stale[p] for p in ("g", "cs_q", "c_q")) > 0.2, stale
+    late = x["cs_z"] >= 2                                                                          # a quorum over 5 minutes after the content
+    assert 0.03 < late.mean() < 0.3
+    y, cx = x["cs_y"][late], x["cs_x"][late]
+    k = np.isfinite(y)
+    fit = np.zeros(y.size)
+    for z in np.unique(x["cs_z"][late]).astype(int):
+        q = x["cs_z"][late] == z
+        fit[q] = m.pdf["cs_z"][z][0](cx[q], y[q]) + m.pdf["cs_z"][z][1](cx[q])
+    assert np.median((fit - m.pdf["cs"](cx, y) - m.pdf["cs_q"](cx))[k]) > 0.03                     # it is worth something to it
+
+
+def test_the_every_link_observer_knows_the_short_lead_time():
+    run, cfg, old = S.simulate(_cfg("L"), 2_507_000_000), _cfg("L"), _cfg("A")
+    size, covered, fit = _every_link_mass(run, GS.reg_lag(G.model_config(cfg), [2_300_000_100, 2_300_000_101]), cfg)
+    assert abs(size - 2.0) < 0.02 and covered > 0.99, (size, covered)
+    _, c0, f0 = _every_link_mass(run, GS.reg_lag(G.model_config(old), [2_300_000_100]), old)
+    assert c0 < 0.8 and fit > f0 + 1.0, (c0, fit, f0)

@@ -174,7 +174,7 @@ def scores(run, m, vantages=F1_VANTAGES, filler_known=0.0, rng=None, wt=None, la
         a = np.r_[s["arr_f"][ev.sub], s["arr_i"][ev.sub]]
         cs, csq = pdf["cs"], pdf["cs_q"]
         zc = None
-        if run.cfg.relay_release:                                    # it also uses when it learned of the quorum
+        if run.cfg.quorum_tells:                                     # it also uses when it learned of the quorum
             zc = AT.quorum_class(np.r_[s["known_f"][ev.sub], s["known_i"][ev.sub]] - a)
         Ls = np.empty((r_.size, ev.n_id), np.float32)
         ratio = {}

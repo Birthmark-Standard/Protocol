@@ -222,8 +222,17 @@ CELLS += tuple(x for a, (k, t) in G8_ARMS.items() for x in (
            note=f"arm {a}, {t}, offline {o[3:]}%, 7 days") for o, off in (("off5", OFF5), ("off20", OFF20))),
     *((Cell("G8", f"{a}_control", (100,), kw=k, runs=40, opts=dict(vantages=ALL_V, filler_known=1.0),
             note=f"arm {a}, {t}, positive control: everyone recognizes filler"),) if a in "AC" else ())))
+# G8L (GPLAN.md): a second screen, the publication mark with a lead time of 5 minutes in place of 15 (arm L). Arm A runs beside it.
+# The attackers of both arms have RELAY_TIMING model runs, so arm A is not the one of G8. The traffic is that of G8
+G8L_ARMS = dict(A=(FINAL, "the final design, lead time 15 minutes"), L=(dict(FINAL, release_lead_s=300.0), "lead time 5 minutes"))
+CELLS += tuple(x for a, (k, t) in G8L_ARMS.items() for x in (
+    Cell("G8L", f"{a}_one", G1_R, kw=k, runs={10: 100, 30: 100, 100: 100, 300: 16}, opts=dict(vantages=ALL_V, timing=RELAY_TIMING), note=f"arm {a}, {t}"),
+    *(Cell("G8L", f"{a}_{o}_7d", (30, 100, 300), kw=dict(k, **off), runs={30: 20, 100: 20, 300: 8}, opts=dict(_L, window=7 * DAY, timing=RELAY_TIMING),
+           note=f"arm {a}, {t}, offline {o[3:]}%, 7 days") for o, off in (("off5", OFF5), ("off20", OFF20))),
+    Cell("G8L", f"{a}_control", (100,), kw=k, runs=40, opts=dict(vantages=ALL_V, filler_known=1.0, timing=RELAY_TIMING),
+         note=f"arm {a}, {t}, positive control: everyone recognizes filler")))
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G8L")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -299,8 +308,9 @@ def models(out, cid, R):
     mc, q = model_config(cfg), quick(out)
     sfx = "_q" if q else ""
     h = F._hash(mc.hash_dict())
-    n = QUICK["timing"] if q else RELAY_TIMING if cfg.relay_release else None
-    m = _load(out, f"timing_{h}{sfx}", lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=n))
+    own = 0 if q else c.opts.get("timing", 0)                        # a cell can ask for its own number of model runs
+    n = own or (QUICK["timing"] if q else RELAY_TIMING if cfg.relay_release else None)
+    m = _load(out, f"timing_{h}{sfx}" + (f"_n{own}" if own else ""), lambda: AT.build_models(mc, seed0=MODEL_SEED0 + SLOT["timing"], runs=n))
     if cfg.delay_long_miss >= 0:
         far = model_config(cfg.with_(delay_long_miss=-1.0, delay_every_s=2 * cfg.delay_every_s))
         m = copy.copy(m)                                             # the loaded models are shared between cells
@@ -368,7 +378,8 @@ def release_stats(run):
     """G8, per scored capture of a real device that left in a bundle: its device; whether no record came of it; how long after
     each content packet the content server learned of the quorum (s); and whether its three packets have different release
     times at their second relays. Under relay_release that is the first time on the relays' clock at or after the arrival.
-    With marks the content packets share the device's mark and the credential packet has none, so nothing can differ."""
+    With marks the content packets share the device's mark and the credential packet has none, so nothing can differ. With a
+    short lead time: whether the credential reached C, after the verdict, later than the mark it should have waited for."""
     s, ev, cfg = run.subs, run.events, run.cfg
     i = np.nonzero(S.real_capture(s))[0]
     i = i[AT.scored_mask(run, i)]
@@ -378,6 +389,8 @@ def release_stats(run):
         at = np.stack([ev["t_arr"][s[k][i, 1]] for k in ("ev_cred", "ev_ca", "ev_cb")], 1)
         k = np.ceil((at - cfg.release_phase_s) / cfg.release_every_s)
         out["split"] = k.max(1) > k.min(1)
+    elif cfg.quorum_tells:
+        out["late"] = ev["t_arr"][s["ev_cv2"][i]] > s["release"][i]
     return out
 
 
@@ -423,7 +436,7 @@ def work(out, cid, R, run_id):
     rec = dict(run=run_id, cell=cid, R=R, sim_seconds=t_sim, traffic=traffic_stats(run))
     rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, list(REG).index(cid), int(R), int(run_id)],
                          filler_model(out, cid, R)))
-    if c.exp == "G8":
+    if c.exp in ("G8", "G8L"):
         rec["release"] = release_stats(run)
     rec["score_seconds"] = time.time() - t
     rec["peak_rss_gb"] = F.peak_rss_gb()

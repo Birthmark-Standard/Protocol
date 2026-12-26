@@ -2,7 +2,7 @@
 
 The G series tests a new device mechanism: the fixed bundle. Every phone sends the same number of packets on the same schedule, with or without pictures.
 
-**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7 is done: the final design holds as a whole, and all eight predictions hold (`RESULTS_G7.md`). `ANALYSIS_G.md` pulls G1 to G7 together. **G8 is open.** It asks whether the second relays can release by their own clock, in place of the publication mark. A screening run comes first. See "G8: relay release". The phone test is set aside until an app is built (`PHONE_TEST.md`). The paper states the assumption about offline phones. `PAPER_DRAFT_G.md` is a draft of the paper's Appendix B, and `PAPER_CHANGES_G.md` lists what else changes in the paper.
+**Status.** Sam has locked the design, and it is built (`sna/g.py`, `sna/gscore.py`). Checks on the build found two leaks. Sam added the hourly mark, which closes them for crowds of 30 phones and more. It is now part of the locked design. G1 is done: the bundle passes the pass bar for all eight attackers at R = 100 and 300, and eight of nine predictions hold (`RESULTS_G1.md`). G3 is done: no party can tell filler from real packets, and all eleven predictions hold (`RESULTS_G3.md`). G2 is done: with the delay setting on, linked photos stay under the limit of 1 in 10, and all twelve predictions hold (`RESULTS_G2.md`). G5 is done: unlinked filler does as well as filler that C can read, and closes the leak at ten phones (`RESULTS_G5.md`). G6 is done: 24 hours for everyone who uses the delay setting beats 12 hours, and beats a second step for some (`RESULTS_G6.md`). G4 is done: 30 packets every 15 minutes, with marks and batches every 15 minutes, are as safe for single photos and publish in 51 minutes in place of 88, for the same data (`RESULTS_G4.md`). Sam changed the schedule to that. G7 is done: the final design holds as a whole, and all eight predictions hold (`RESULTS_G7.md`). `ANALYSIS_G.md` pulls G1 to G7 together. **G8 is closed.** It was two screening runs and changed nothing in the design. The first is the G8 screen. It asked whether the second relays can release by their own clock, in place of the publication mark. Every arm it ran fails the pass rule, so no full G8 run is planned (`RESULTS_G8_SCREEN.md`). A second screen kept the mark and cut the lead time from 15 to 5 minutes. It publishes 10 minutes sooner, but fails the pass rule by 1 to 2 points on linked photos and in the crowd of 10 (`RESULTS_G8_LEAD.md`). Sam decided to keep the lead time of 15 minutes. See "G8: relay release". The phone test is set aside until an app is built (`PHONE_TEST.md`). The paper states the assumption about offline phones. `PAPER_DRAFT_G.md` is a draft of the paper's Appendix B, and `PAPER_CHANGES_G.md` lists what else changes in the paper.
 
 This file holds the plan. It holds no predictions. `PREDICTIONS_G1.md` holds those of G1. Each G experiment gets its own `PREDICTIONS_G<n>.md`, committed before its run.
 
@@ -495,6 +495,26 @@ F and I keep their hold after the match in every arm.
 - **Several comparisons.** One cell makes 8 or 10 comparisons. The intervals of the differences are widened for that, so that a cell without any real difference fails by chance at most 1 time in 20.
 - **Records.** The arm passes where it loses no more records than arm A. It fails where it loses more and chance does not explain it (5% level). Otherwise it is undecided.
 - **An arm** fails if any of its cells fails. It passes if all of them pass. Otherwise it is undecided.
+
+**Outcome.** Arms B, C, D and E fail, and arm F did not run (`RESULTS_G8_SCREEN.md`). Relay release publishes 11 to 21 minutes sooner. Linked photos and the crowd of 10 give away more than in arm A, and arm B loses records. A full G8 run is not planned. The next screen, below, tried the mark with a lead time of 5 minutes in place of 15.
+
+#### The second screen: a lead time of 5 minutes (G8L)
+
+**Question.** Can the publication mark stay, and come 10 minutes sooner after the bundle, with no loss of privacy or records? Approved by Sam after the first screen. The plan is written before the run. The run is a screen like the first: no predictions, dry-run seeds, and no number in a paper.
+
+| Arm | Change |
+|---|---|
+| A | None. The lead time is 15 minutes (`release_lead_s` = 900) |
+| L | The lead time is 5 minutes (`release_lead_s` = 300) |
+
+- **What the lead time does.** A photo waits for the first mark that is at least this long after its bundle left. The content packets wait at their second relays. The credential passes its second relay and the validator first, and then waits at C. Its hold at the second relay is 5 minutes on average. So with a 5-minute lead about 1 credential in 5 reaches C after its mark, and C sends it on without waiting. With 15 minutes it is 1 in 100.
+- **What was seen before this plan.** Twelve runs per setting on scratch seeds, R = 100, 2,967 photos. The mean time to publication fell from 53.7 to 44.3 minutes. No record was lost. The attackers were not run.
+- **The attackers** know the lead time. A late credential makes the quorum late, so the content server uses the time of the quorum in arm L, as in arms B to E.
+- **Equal training.** The attackers of both arms have 80 model runs, so arm A runs again here. This closes the gap found in the first screen.
+- **The cells** are those of the first screen, with the control for both arms: `G8L_<arm>_<cell>` in `sna/g.py`, on the same photos.
+- **The pass rule** and how it is read are those of the first screen, with this arm A as the reference. The report adds how often a credential misses its mark.
+
+**Outcome.** Arm L fails in 4 of 68 comparisons, by 1.3 to 1.6 points (`RESULTS_G8_LEAD.md`). It publishes about 10 minutes sooner and loses no records. A late credential is a clue for the content server. **Decision by Sam:** the lead time stays at 15 minutes, and G8 is closed. No full G8 run follows.
 
 ## What every G table reports
 

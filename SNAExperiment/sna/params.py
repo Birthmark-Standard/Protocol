@@ -191,6 +191,13 @@ class Config:
         return 4.0 * self.bundle_s if self.bundle_slots > 0 else 0.0
 
     @property
+    def quorum_tells(self) -> bool:
+        """Whether the time of the quorum tells a content server more than the content's own arrival does (attacks.py). Under
+        relay_release it does. With marks it does once the lead time is short: the credential's holds come before the mark, so
+        with 5 minutes about 1 credential in 5 reaches C after it, and the quorum is late by as much. With 15 minutes it is 1 in 100."""
+        return self.relay_release or (self.release_every_s > 0 and self.release_lead_s < 900.0)
+
+    @property
     def release_wait_s(self) -> float:
         """The longest wait for a release mark, or for a relay release."""
         if self.relay_release:

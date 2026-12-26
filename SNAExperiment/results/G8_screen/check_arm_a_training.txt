@@ -1,0 +1,80 @@
+G8 screen: is arm A's attacker weaker because it has less training?
+
+Arm A's timing models rest on 26 model runs (as in G1 to G7), those of arms B to E on 80. Here arm A was run again on the same
+seeds with 80: in sna/g.py, models(), "else RELAY_TIMING if cfg.relay_release else None" became "else RELAY_TIMING".
+
+A26, A80: arm A's rate in % over all phones, with 26 and with 80. Then each arm's rate, and its verdict against A26 -> against A80
+(pass, unde(cided), fail). In the one-photo cells with R = 30 and 100 the pass rule is the busiest 1% bar instead, so the verdicts
+printed there are for information only. After each cell: its runs in both versions.
+
+G8_A_one 10 100 100 True
+  observer                         A26 10.05 A80 11.31 | B 10.88 unde->pass C 10.70 unde->pass D 10.71 unde->pass E 10.93 unde->unde
+  every_link                       A26 11.01 A80 12.66 | B 11.48 unde->pass C 11.98 unde->pass D 11.96 unde->pass E 10.94 unde->pass
+  content_server                   A26  9.94 A80 10.76 | B 12.72 fail->fail C 15.31 fail->fail D 15.37 fail->fail E 14.68 fail->fail
+  first_hop                        A26 10.13 A80 11.22 | B 10.89 unde->unde C 10.72 unde->pass D 10.72 unde->pass E 10.90 unde->unde
+  cred_processor                   A26 10.06 A80 11.03 | B 10.84 unde->unde C 10.56 unde->pass D 10.56 unde->pass E 10.65 unde->pass
+  gatekeeper                       A26 10.37 A80 10.94 | B 10.29 unde->pass C 10.12 unde->pass D 10.12 unde->pass E 10.59 unde->pass
+  combined                         A26 10.13 A80 11.00 | B 10.94 unde->unde C 10.96 unde->unde D 10.96 unde->unde E 11.01 unde->pass
+  validator                        A26 10.21 A80 10.29 | B 10.52 pass->pass C 10.67 pass->pass D 10.66 pass->pass E 10.59 pass->pass
+G8_A_one 30 100 100 True
+  observer                         A26  3.29 A80  3.41 | B  3.11 unde->unde C  3.60 unde->unde D  3.64 unde->unde E  2.89 pass->unde
+  every_link                       A26  3.31 A80  3.49 | B  2.92 unde->unde C  3.55 unde->unde D  3.55 unde->unde E  2.84 pass->pass
+  content_server                   A26  3.24 A80  3.34 | B  3.98 fail->fail C  5.10 fail->fail D  5.19 fail->fail E  4.20 fail->unde
+  first_hop                        A26  3.31 A80  3.42 | B  3.11 unde->unde C  3.61 unde->unde D  3.61 unde->unde E  2.90 pass->unde
+  cred_processor                   A26  3.34 A80  3.38 | B  3.09 unde->unde C  3.52 unde->unde D  3.53 unde->unde E  2.89 pass->unde
+  gatekeeper                       A26  3.38 A80  3.26 | B  3.42 unde->unde C  3.30 unde->unde D  3.30 unde->unde E  2.86 pass->unde
+  combined                         A26  3.33 A80  3.35 | B  3.22 unde->unde C  3.65 unde->unde D  3.65 unde->unde E  3.03 pass->unde
+  validator                        A26  3.15 A80  3.12 | B  3.30 unde->unde C  3.26 unde->unde D  3.26 unde->unde E  3.34 unde->unde
+G8_A_one 100 100 100 True
+  observer                         A26  0.98 A80  1.00 | B  0.92 unde->unde C  1.06 unde->unde D  1.06 unde->unde E  0.86 unde->unde
+  every_link                       A26  1.02 A80  1.05 | B  0.95 unde->unde C  0.91 unde->unde D  0.91 unde->unde E  0.86 unde->unde
+  content_server                   A26  1.01 A80  0.97 | B  1.26 fail->fail C  1.55 fail->fail D  1.56 fail->fail E  1.46 fail->fail
+  first_hop                        A26  0.98 A80  1.03 | B  0.94 unde->unde C  1.08 unde->unde D  1.08 unde->unde E  0.87 unde->unde
+  cred_processor                   A26  1.01 A80  0.98 | B  0.95 unde->unde C  1.00 unde->unde D  1.00 unde->unde E  0.86 unde->unde
+  gatekeeper                       A26  1.02 A80  0.95 | B  0.90 unde->unde C  0.93 unde->unde D  0.93 unde->unde E  0.85 unde->unde
+  combined                         A26  1.02 A80  0.98 | B  0.96 unde->unde C  1.03 unde->unde D  1.03 unde->unde E  0.92 unde->unde
+  validator                        A26  0.96 A80  0.98 | B  1.05 unde->unde C  1.03 unde->unde D  1.03 unde->unde E  1.04 unde->unde
+G8_A_off5_7d 30 20 20 True
+  ('observer', 20)                 A26 17.58 A80 16.88 | B 19.89 unde->fail C 25.16 fail->fail D 24.89 fail->fail E 24.78 fail->fail
+  ('observer', 50)                 A26 34.82 A80 35.70 | B 37.07 pass->pass C 46.64 fail->fail D 47.47 fail->fail E 46.70 fail->fail
+  ('observer_informed', 20)        A26 35.54 A80 35.32 | B 35.86 pass->pass C 39.84 fail->fail D 39.84 fail->fail E 41.67 fail->fail
+  ('observer_informed', 50)        A26 55.39 A80 55.50 | B 55.50 pass->pass C 57.59 pass->pass D 58.14 fail->pass E 58.42 fail->fail
+  ('content_server', 20)           A26 16.29 A80 17.26 | B 20.54 fail->fail C 28.60 fail->fail D 27.85 fail->fail E 28.66 fail->fail
+  ('content_server', 50)           A26 34.49 A80 36.19 | B 37.46 pass->pass C 50.94 fail->fail D 51.93 fail->fail E 51.49 fail->fail
+  ('validator', 20)                A26 13.71 A80 16.34 | B 17.63 fail->unde C 21.56 fail->fail D 21.24 fail->fail E 21.77 fail->fail
+  ('validator', 50)                A26 28.66 A80 31.02 | B 37.35 fail->fail C 40.76 fail->fail D 41.20 fail->fail E 41.09 fail->fail
+  ('validator_informed', 20)       A26 31.77 A80 34.52 | B 34.30 pass->pass C 37.20 fail->pass D 35.97 fail->pass E 35.97 fail->pass
+  ('validator_informed', 50)       A26 49.01 A80 51.76 | B 51.43 pass->pass C 54.95 fail->fail D 55.50 fail->fail E 53.96 fail->pass
+G8_A_off5_7d 100 20 20 True
+  ('observer', 20)                 A26  9.58 A80  9.34 | B 10.34 pass->unde C 14.79 fail->fail D 14.51 fail->fail E 14.46 fail->fail
+  ('observer', 50)                 A26 23.84 A80 24.02 | B 25.23 pass->pass C 34.71 fail->fail D 34.28 fail->fail E 34.34 fail->fail
+  ('observer_informed', 20)        A26 24.76 A80 25.16 | B 24.90 pass->pass C 29.75 fail->fail D 29.36 fail->fail E 30.69 fail->fail
+  ('observer_informed', 50)        A26 44.06 A80 44.23 | B 44.68 pass->pass C 49.47 fail->fail D 49.29 fail->fail E 49.85 fail->fail
+  ('content_server', 20)           A26  9.32 A80  9.84 | B 10.15 unde->pass C 15.69 fail->fail D 16.34 fail->fail E 16.44 fail->fail
+  ('content_server', 50)           A26 23.43 A80 24.72 | B 25.36 fail->pass C 37.25 fail->fail D 37.10 fail->fail E 36.94 fail->fail
+  ('validator', 20)                A26  7.04 A80  8.37 | B  9.40 fail->unde C 12.31 fail->fail D 12.66 fail->fail E 11.87 fail->fail
+  ('validator', 50)                A26 17.99 A80 21.59 | B 25.08 fail->fail C 30.49 fail->fail D 30.18 fail->fail E 30.14 fail->fail
+  ('validator_informed', 20)       A26 20.77 A80 23.18 | B 23.61 fail->pass C 27.82 fail->fail D 27.87 fail->fail E 27.80 fail->fail
+  ('validator_informed', 50)       A26 37.50 A80 41.62 | B 41.96 fail->pass C 46.05 fail->fail D 45.83 fail->fail E 45.25 fail->fail
+G8_A_off20_7d 30 20 20 True
+  ('observer', 20)                 A26 54.41 A80 55.11 | B 53.87 pass->pass C 62.69 fail->fail D 61.94 fail->fail E 62.31 fail->fail
+  ('observer', 50)                 A26 73.93 A80 74.37 | B 74.92 pass->pass C 80.14 fail->fail D 80.64 fail->fail E 81.08 fail->fail
+  ('observer_informed', 20)        A26 69.46 A80 69.95 | B 69.78 pass->pass C 73.76 fail->fail D 72.47 fail->pass E 73.23 fail->fail
+  ('observer_informed', 50)        A26 84.38 A80 84.60 | B 84.27 pass->pass C 86.19 pass->pass D 85.92 pass->pass E 85.70 pass->pass
+  ('content_server', 20)           A26 53.17 A80 54.41 | B 55.32 pass->pass C 65.00 fail->fail D 64.30 fail->fail E 64.41 fail->fail
+  ('content_server', 50)           A26 70.96 A80 74.04 | B 73.98 pass->pass C 81.85 fail->fail D 81.96 fail->fail E 82.01 fail->fail
+  ('validator', 20)                A26 48.49 A80 49.57 | B 53.71 fail->fail C 61.13 fail->fail D 60.65 fail->fail E 61.08 fail->fail
+  ('validator', 50)                A26 67.55 A80 68.48 | B 73.21 fail->fail C 78.49 fail->fail D 77.94 fail->fail E 78.93 fail->fail
+  ('validator_informed', 20)       A26 67.47 A80 68.39 | B 68.44 pass->pass C 71.99 fail->fail D 72.42 fail->fail E 72.42 fail->fail
+  ('validator_informed', 50)       A26 81.30 A80 83.00 | B 83.06 pass->pass C 84.27 fail->pass D 84.49 fail->pass E 85.26 fail->fail
+G8_A_off20_7d 100 20 20 True
+  ('observer', 20)                 A26 40.22 A80 40.69 | B 41.44 pass->pass C 51.13 fail->fail D 51.61 fail->fail E 51.78 fail->fail
+  ('observer', 50)                 A26 64.19 A80 64.90 | B 64.90 pass->pass C 73.71 fail->fail D 73.78 fail->fail E 74.01 fail->fail
+  ('observer_informed', 20)        A26 61.27 A80 61.35 | B 61.90 pass->pass C 66.10 fail->fail D 66.57 fail->fail E 66.26 fail->fail
+  ('observer_informed', 50)        A26 79.41 A80 79.60 | B 79.65 pass->pass C 82.32 fail->fail D 82.51 fail->fail E 82.19 fail->fail
+  ('content_server', 20)           A26 40.24 A80 41.80 | B 42.22 fail->pass C 53.42 fail->fail D 53.03 fail->fail E 53.66 fail->fail
+  ('content_server', 50)           A26 62.42 A80 65.64 | B 64.81 fail->pass C 76.19 fail->fail D 75.40 fail->fail E 75.68 fail->fail
+  ('validator', 20)                A26 35.60 A80 37.97 | B 41.39 fail->fail C 48.85 fail->fail D 48.64 fail->fail E 49.30 fail->fail
+  ('validator', 50)                A26 57.01 A80 60.76 | B 64.50 fail->fail C 71.03 fail->fail D 70.72 fail->fail E 71.10 fail->fail
+  ('validator_informed', 20)       A26 57.15 A80 58.58 | B 60.30 fail->fail C 64.95 fail->fail D 64.23 fail->fail E 64.80 fail->fail
+  ('validator_informed', 50)       A26 75.55 A80 77.73 | B 77.98 fail->pass C 80.61 fail->fail D 80.72 fail->fail E 80.70 fail->fail

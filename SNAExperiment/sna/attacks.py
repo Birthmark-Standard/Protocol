@@ -146,7 +146,7 @@ REF_DELAY_S = P.Config().max_delay_s   # bins widen with a configuration's delay
 
 # Under relay_release the credential packet can leave its second relay at another release time than the content packet does.
 # The quorum's time shows that to a content server, so there it is part of its evidence. With marks both wait for the same
-# mark, and the quorum's time says nothing more. Classes of (quorum known - content arrival), in seconds.
+# mark, and the quorum's time says nothing more, unless the lead time is short (Config.quorum_tells). Classes of (quorum known - content arrival), in seconds.
 Z_EDGES = np.arange(0.0, 1801.0, 300.0)
 Z_MIN = 500
 
@@ -180,7 +180,7 @@ def _true_samples(run, acc):
     add("cs_x", np.r_[s["arr_f"][sub] - sk, s["arr_i"][sub] - sk])
     add("cs_y", np.r_[y, y])
     add("cs_y_mid", np.r_[ym, ym])
-    if run.cfg.relay_release:                     # when it learned of the quorum, against its content arrival (quorum_class)
+    if run.cfg.quorum_tells:                      # when it learned of the quorum, against its content arrival (quorum_class)
         add("cs_z", quorum_class(np.r_[s["known_f"][sub] - s["arr_f"][sub], s["known_i"][sub] - s["arr_i"][sub]]))
     # gatekeeper: each of the three postings relative to the packet's departure
     add("gk_x", (s["posts"][sub] - sk[:, None]).ravel())
@@ -220,7 +220,7 @@ def build_models(cfg: P.Config, seed0=1_000_000_000, min_samples=300_000, max_ru
         xs = cat[f"{name}_x"]
         m.pdf[name + "_q"] = LT.EmpiricalLogPDF(xs[np.isfinite(xs)], bw_x)     # marginal of x
     if "cs_z" in cat:
-        # relay_release: one pair of densities per class of the quorum's time. A class with few samples keeps the pooled pair
+        # Config.quorum_tells: one pair of densities per class of the quorum's time. A class with few samples keeps the pooled pair
         m.pdf["cs_z"] = []
         for z in range(Z_EDGES.size + 1):
             k = cat["cs_z"] == z
