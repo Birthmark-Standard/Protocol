@@ -160,3 +160,7 @@ This has not been simulated. It is a reason to screen it, not a result.
 - **Seeds.** The dry-run seeds, 2250000000 + 1000 R + run id.
 - **Tables.** `results/G8_screen/tables/screen.md` has every attacker in every cell, with the difference to arm A. `screen.json` has the same numbers. `g.md` and `g.json` are the usual tables.
 - **To repeat it.** `python -m sna.g run --out FOLDER --exp G8 --dry`, then `python screen_g8.py FOLDER`. `--exp G8` alone also runs arm F.
+
+## Correction, added after this file was first committed
+
+"What to try next" says that all packets of a photo still share one mark, and that few would arrive after a mark 5 minutes away. That holds for the two content packets only. The credential passes its second relay's hold of 5 minutes before it waits for the mark at C. With a 5-minute lead time about 1 credential in 5 comes too late for its mark. The spread over the batches therefore does not stay the same. The second screen, G8L, tests this (`GPLAN.md`).

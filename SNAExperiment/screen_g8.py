@@ -2,6 +2,7 @@
 RESULTS_G8_SCREEN.md. The rules are those written in GPLAN.md before the run.
 
     python screen_g8.py results/G8_screen
+    python screen_g8.py results/G8_lead            the second screen, G8L
 
 It writes screen.json and screen.md into the folder's tables. Run "python -m sna.g tables" on the folder first."""
 import json
@@ -27,7 +28,7 @@ def per_run(a):
     recs = sorted(RN.load(Path(out), G.rec_name(cid, R)), key=lambda r: r["run"])
     if not recs:
         return (cid, R), None
-    lat, busy, late, lost, n, split, over, under, gap = [], [], 0, 0, 0, [], 0, 0, 0.0
+    lat, busy, late, lost, n, split, over, under, gap, past = [], [], 0, 0, 0, [], 0, 0, 0.0, []
     hit, link = {}, {}
     for r in recs:
         t = r["traffic"]
@@ -45,6 +46,8 @@ def per_run(a):
         gap = max(gap, float(g.max(initial=0.0)))
         if "split" in q:
             split.append(q["split"])
+        if "late" in q:
+            past.append(q["late"])
         for v in r["v"]:
             c = G.GS.tally(r, v)
             hit.setdefault(v, []).append((float(np.sum(c[1])), float(np.sum(c[0]))))
@@ -54,7 +57,8 @@ def per_run(a):
                 link.setdefault((v, K), []).append(np.stack([np.bincount(d, weights=h, minlength=m)[:m], np.bincount(d, minlength=m)[:m]], 1))
     lat, busy = np.concatenate(lat), np.concatenate(busy)
     return (cid, R), dict(runs=[r["run"] for r in recs], captures=n, lost=lost, late=late, over=over, under=under, gap_max_min=gap / 60,
-                          split=float(np.concatenate(split).mean()) if split else None, mean=float(lat.mean()), p95=float(np.percentile(lat, 95)),
+                          split=float(np.concatenate(split).mean()) if split else None,
+                          past_mark=float(np.concatenate(past).mean()) if past else None, mean=float(lat.mean()), p95=float(np.percentile(lat, 95)),
                           busy=float(lat[busy].mean()) if busy.any() else math.nan, longest=float(lat.max()), records=int(lat.size),
                           hit={v: np.array(x) for v, x in hit.items()}, link={k: np.stack(x) for k, x in link.items()})
 
@@ -84,7 +88,7 @@ def worst(words):
 def main(out):
     out = Path(out)
     rows = json.loads((out / "tables" / "g.json").read_text())
-    sel = [x for x in G.select(["G8"]) if (out / "raw" / f"{G.rec_name(*x)}.pkl.gz").exists()]
+    sel = [x for x in G.select(["G8", "G8L"]) if (out / "raw" / f"{G.rec_name(*x)}.pkl.gz").exists()]
     with ProcessPoolExecutor(2) as ex:
         X = dict(ex.map(per_run, [(str(out), *x) for x in sel]))
     rate = {(r["cell"], r["R"], r["vantage"], r["group"]): r for r in rows if r["kind"] == "rate"}
@@ -94,7 +98,7 @@ def main(out):
     pt = lambda x: f"{100 * x:+.2f}"                                                          # noqa: E731
     for (cid, R), x in X.items():
         arm, cell = cid.split("_")[1], "_".join(cid.split("_")[2:])
-        a = X.get((f"G8_A_{cell}", R))
+        a = X.get((f"{cid.split('_')[0]}_A_{cell}", R))
         o = res[f"{cid}|{R}"] = {k: v for k, v in x.items() if k not in ("hit", "link")}
         o.update(arm=arm, cell=cell, R=R, checks={})
         L += [f"## {cid}, R = {R}", "", f"{len(x['runs'])} runs, {x['records']:,} records.", ""]
@@ -127,7 +131,8 @@ def main(out):
         L += ["", f"Capture to publication, minutes: mean {x['mean']:.1f}, 95% {x['p95']:.1f}, busiest 1% {x['busy']:.1f}, longest {x['longest']:.1f}. "
               f"Records lost: {x['lost']} of {x['captures']:,}. More than 30 minutes from the content's arrival to the quorum: {x['over']}. The other way round: "
               f"{x['under']}. The longest wait for the quorum: {x['gap_max_min']:.1f} minutes. Captures with no bundle by the end of the run: {x['late']}. "
-              + (f"Different release times: {100 * x['split']:.2f}%." if x["split"] is not None else ""), ""]
+              + (f"Different release times: {100 * x['split']:.2f}%." if x["split"] is not None else "")
+              + (f"Credentials that reached C after the mark: {100 * x['past_mark']:.2f}%." if x["past_mark"] is not None else ""), ""]
     arms = {}
     for arm in dict.fromkeys(o["arm"] for o in res.values()):
         c = {k: (o["rate_check"], o["records_check"]) for k, o in res.items() if o["arm"] == arm and o["cell"] != "control"}

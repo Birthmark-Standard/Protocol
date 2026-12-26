@@ -498,6 +498,22 @@ F and I keep their hold after the match in every arm.
 
 **Outcome.** Arms B, C, D and E fail, and arm F did not run (`RESULTS_G8_SCREEN.md`). Relay release publishes 11 to 21 minutes sooner. Linked photos and the crowd of 10 give away more than in arm A, and arm B loses records. A full G8 run is not planned. The suggestion for a next screen is the mark with a lead time of 5 minutes in place of 15.
 
+#### The second screen: a lead time of 5 minutes (G8L)
+
+**Question.** Can the publication mark stay, and come 10 minutes sooner after the bundle, with no loss of privacy or records? Approved by Sam after the first screen. The plan is written before the run. The run is a screen like the first: no predictions, dry-run seeds, and no number in a paper.
+
+| Arm | Change |
+|---|---|
+| A | None. The lead time is 15 minutes (`release_lead_s` = 900) |
+| L | The lead time is 5 minutes (`release_lead_s` = 300) |
+
+- **What the lead time does.** A photo waits for the first mark that is at least this long after its bundle left. The content packets wait at their second relays. The credential passes its second relay and the validator first, and then waits at C. Its hold at the second relay is 5 minutes on average. So with a 5-minute lead about 1 credential in 5 reaches C after its mark, and C sends it on without waiting. With 15 minutes it is 1 in 100.
+- **What was seen before this plan.** Twelve runs per setting on scratch seeds, R = 100, 2,967 photos. The mean time to publication fell from 53.7 to 44.3 minutes. No record was lost. The attackers were not run.
+- **The attackers** know the lead time. A late credential makes the quorum late, so the content server uses the time of the quorum in arm L, as in arms B to E.
+- **Equal training.** The attackers of both arms have 80 model runs, so arm A runs again here. This closes the gap found in the first screen.
+- **The cells** are those of the first screen, with the control for both arms: `G8L_<arm>_<cell>` in `sna/g.py`, on the same photos.
+- **The pass rule** and how it is read are those of the first screen, with this arm A as the reference. The report adds how often a credential misses its mark.
+
 ## What every G table reports
 
 - **Two rates, side by side.**
