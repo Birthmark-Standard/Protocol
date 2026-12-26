@@ -41,16 +41,20 @@ def read_records(p: Path) -> list[dict]:
         # decompress in chunks and keep everything before a break, so a member cut off by an
         # interruption yields the same records whether or not another member follows it
         d = zlib.decompressobj(wbits=31)
-        parts, end = [], len(data)
-        try:
-            for i in range(pos, len(data), 1 << 20):
-                chunk = data[i:i + (1 << 20)]
+        parts, end, i, step = [], len(data), pos, 1 << 20
+        while i < len(data):
+            chunk, before = data[i:i + step], d.copy()
+            try:
                 parts.append(d.decompress(chunk))
-                if d.eof:
-                    end = i + len(chunk) - len(d.unused_data)      # where the next member starts
+            except zlib.error:                 # the break is in this chunk: read up to it in smaller steps, so nothing before it is lost
+                if step == 1:
                     break
-        except zlib.error:
-            pass
+                d, step = before, step >> 10
+                continue
+            if d.eof:
+                end = i + len(chunk) - len(d.unused_data)          # where the next member starts
+                break
+            i += len(chunk)
         raw, complete = b"".join(parts), d.eof
         buf = io.BytesIO(raw)
         while True:

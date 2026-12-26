@@ -30,6 +30,8 @@ The answer is the **G series**, experiments G1 to G7. It tests the final design,
 
 They ran in the order G1, G3, G2, G5, G6, G4, G7. The design changed after G5, G6 and G4, so G1 to G3 tested an earlier schedule of the same design. `ANALYSIS_G.md` says which number comes from which schedule.
 
+**G8 is a screening run, not a full experiment.** It asked whether the second relays can release by their own clock, in place of the mark. Every arm fails its pass rule, so the design did not change. It has no predictions, and none of its numbers go in a paper. See `RESULTS_G8_SCREEN.md`.
+
 ## Words used in these files
 
 | Word | Meaning |
@@ -68,6 +70,7 @@ The eight attackers, with the names used in the code:
 | `results/G1/` to `results/G7/` | One folder for each full run. `tables/g.md` has the tables and `g.json` the same numbers. `judge_g<n>.txt` checks the predictions. `run_info.json` records the settings and the code version, `run_log.txt` the console output, and `versions_before_run.txt` the Python packages |
 | `results/G1_checks/` to `results/G5_checks/`, `results/conf_checks/`, `results/phone_checks/` | The output of the check scripts, on scratch seeds. `results/G5_checks/raw.txt` compares raw files of the full runs |
 | `results/G1_dry_run/`, `results/G3_dry_run/` | The two dry runs, on dry-run seeds |
+| `results/G8_screen/` | The G8 screen, on dry-run seeds. `tables/screen.md` has every attacker in every arm |
 | `results/analysis_g.json`, `results/analysis_g.txt` | The numbers behind `ANALYSIS_G.md` |
 | `results/analysis_g_conf.txt` | Whether an attacker can tell which of its guesses are right |
 | `sna/` | The simulator and the attackers |
@@ -84,10 +87,11 @@ Run them from this folder.
 
 | Script | What it does |
 |---|---|
-| `python -m sna.g list` | Prints every cell of G1 to G7 |
+| `python -m sna.g list` | Prints every cell of G1 to G8 |
 | `python -m sna.g run --out FOLDER --exp G7` | Runs an experiment and writes its tables. See "Running it" |
 | `python -m sna.g tables --out FOLDER` | Rewrites the tables of a finished run from its raw files |
 | `python judge_g7.py results/G7` | Checks a finished run against its predictions. One script for each experiment, `judge_g1.py` to `judge_g7.py` |
+| `python screen_g8.py results/G8_screen` | Applies the pass rule of the G8 screen. It needs the raw files |
 | `python analyze_g.py` | Rebuilds the numbers of `ANALYSIS_G.md` from the committed tables |
 | `python check_conf.py raw\|scratch` | Whether an attacker can tell which of its guesses are right. `raw` needs the raw files |
 | `python check_g1.py scorer\|queue\|late` | Checks behind `RESULTS_G1.md` |
