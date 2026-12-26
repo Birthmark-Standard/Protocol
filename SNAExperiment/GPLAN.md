@@ -516,6 +516,14 @@ F and I keep their hold after the match in every arm.
 
 **Outcome.** Arm L fails in 4 of 68 comparisons, by 1.3 to 1.6 points (`RESULTS_G8_LEAD.md`). It publishes about 10 minutes sooner and loses no records. A late credential is a clue for the content server. **Decision by Sam:** the lead time stays at 15 minutes, and G8 is closed. No full G8 run follows.
 
+### G7T: part of G7 again, with better-trained attackers
+
+**Question.** Do the G7 numbers in the paper hold if the attackers' timing models rest on 80 model runs? Asked by Sam after the G8 screen, where some attackers did better with 80.
+
+- **Cells.** `small`, `small_decoys`, `delay_off5_7d` and `delay_off20_7d` of G7, copied as `G7T_<cell>` in `sna/g.py`. Only `timing=RELAY_TIMING` differs. The traffic, the seeds and the random draws are those of G7.
+- **Predictions.** `PREDICTIONS_G7T.md`: the items of G7 that rest on these cells, with no new limits.
+- **Report.** `compare_g7t.py` and `judge_g7t.py`, then `RESULTS_G7T.md`.
+
 ## What every G table reports
 
 - **Two rates, side by side.**

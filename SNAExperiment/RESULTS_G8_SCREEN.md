@@ -164,3 +164,7 @@ This has not been simulated. It is a reason to screen it, not a result.
 ## Correction, added after this file was first committed
 
 "What to try next" says that all packets of a photo still share one mark, and that few would arrive after a mark 5 minutes away. That holds for the two content packets only. The credential passes its second relay's hold of 5 minutes before it waits for the mark at C. With a 5-minute lead time about 1 credential in 5 comes too late for its mark. The spread over the batches therefore does not stay the same. The second screen, G8L, tests this (`GPLAN.md`).
+
+## Second correction, added later
+
+This file and `check_arm_a_training.txt` say that G1 to G7, and arm A, used 26 model runs. That number is not right. The program adds model runs until it has 300,000 records. In arm A that took 32 runs for one photo with 10, 31 and 103 phones and 25 with 308, and 20 runs for linked photos with 31 and 103 phones and 16 with 308. The comparison with 80 runs stands. In G7 the cells with the delay setting stopped after 3 or 4 model runs of 2 days each. `PREDICTIONS_G7T.md` has the table.
