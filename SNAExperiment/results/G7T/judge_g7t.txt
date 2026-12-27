@@ -1,0 +1,245 @@
+1. Small crowds: every attacker is near a plain guess: HOLDS
+  ok    small R=10 observer: 10.55% [9.49, 11.73], 1.05 times a guess
+  ok    small R=10 every_link: 12.13% [10.90, 13.33], 1.21 times a guess
+  ok    small R=10 first_hop: 10.54% [9.47, 11.64], 1.05 times a guess
+  ok    small R=10 cred_processor: 10.47% [9.44, 11.47], 1.05 times a guess
+  ok    small R=10 gatekeeper: 10.37% [9.38, 11.35], 1.04 times a guess
+  ok    small R=10 combined: 10.45% [9.53, 11.44], 1.04 times a guess
+  ok    small R=10 content_server: 10.29% [9.67, 11.00], 1.03 times a guess
+  ok    small R=10 validator: 9.86% [9.55, 10.18], 0.99 times a guess
+  ok    small_decoys R=10 observer: 1.25% [0.49, 2.25], a guess is 0.91%
+  ok    small_decoys R=10 every_link: 1.19% [0.37, 2.13], a guess is 0.91%
+  ok    small_decoys R=10 first_hop: 1.28% [0.51, 2.28], a guess is 0.91%
+  ok    small_decoys R=10 cred_processor: 1.29% [0.50, 2.29], a guess is 0.91%
+  ok    small_decoys R=10 gatekeeper: 1.24% [0.55, 2.13], a guess is 0.91%
+  ok    small_decoys R=10 combined: 1.25% [0.55, 2.20], a guess is 0.91%
+  ok    small_decoys R=10 content_server: 1.03% [0.74, 1.41], a guess is 0.91%
+  ok    small_decoys R=10 validator: 0.85% [0.71, 0.99], a guess is 0.91%
+  ok    small R=30 observer: 3.42% [3.02, 3.86], 1.06 times a guess
+  ok    small R=30 every_link: 3.41% [3.00, 3.84], 1.06 times a guess
+  ok    small R=30 first_hop: 3.43% [3.05, 3.87], 1.06 times a guess
+  ok    small R=30 cred_processor: 3.41% [3.06, 3.82], 1.06 times a guess
+  ok    small R=30 gatekeeper: 3.49% [3.13, 3.90], 1.08 times a guess
+  ok    small R=30 combined: 3.42% [3.10, 3.78], 1.06 times a guess
+  ok    small R=30 content_server: 3.32% [3.12, 3.53], 1.03 times a guess
+  ok    small R=30 validator: 3.23% [3.06, 3.40], 1.00 times a guess
+  ok    small_decoys R=30 observer: 0.68% [0.44, 0.95], a guess is 0.75%
+  ok    small_decoys R=30 every_link: 0.70% [0.48, 0.96], a guess is 0.75%
+  ok    small_decoys R=30 first_hop: 0.64% [0.42, 0.88], a guess is 0.75%
+  ok    small_decoys R=30 cred_processor: 0.68% [0.49, 0.89], a guess is 0.75%
+  ok    small_decoys R=30 gatekeeper: 0.73% [0.51, 0.98], a guess is 0.75%
+  ok    small_decoys R=30 combined: 0.70% [0.51, 0.90], a guess is 0.75%
+  ok    small_decoys R=30 content_server: 0.71% [0.61, 0.82], a guess is 0.75%
+  ok    small_decoys R=30 validator: 0.75% [0.60, 0.90], a guess is 0.75%
+4. The delay setting keeps linked photos under the limit: HOLDS
+  ok    delay_off5_7d R=30 observer K=1 all: 3.40% [3.12, 3.68], upper end 3.68%: pass
+  ok    delay_off5_7d R=30 observer K=2 all: 3.35% [3.03, 3.68], upper end 3.68%: pass
+  ok    delay_off5_7d R=30 observer K=5 all: 3.30% [2.97, 3.66], upper end 3.66%: pass
+  ok    delay_off5_7d R=30 observer K=10 all: 3.43% [3.05, 3.80], upper end 3.80%: pass
+  ok    delay_off5_7d R=30 observer K=20 all: 3.36% [3.02, 3.71], upper end 3.71%: pass
+  ok    delay_off5_7d R=30 observer K=50 all: 3.61% [3.30, 3.94], upper end 3.94%: pass
+  ok    delay_off5_7d R=30 validator K=1 all: 3.51% [3.20, 3.84], upper end 3.84%: pass
+  ok    delay_off5_7d R=30 validator K=2 all: 3.45% [3.06, 3.87], upper end 3.87%: pass
+  ok    delay_off5_7d R=30 validator K=5 all: 2.95% [2.62, 3.28], upper end 3.28%: pass
+  ok    delay_off5_7d R=30 validator K=10 all: 3.29% [2.93, 3.66], upper end 3.66%: pass
+  ok    delay_off5_7d R=30 validator K=20 all: 3.60% [3.25, 3.97], upper end 3.97%: pass
+  ok    delay_off5_7d R=30 validator K=50 all: 3.55% [3.20, 3.90], upper end 3.90%: pass
+  ok    delay_off5_7d R=30 content_server K=1 all: 3.05% [2.75, 3.38], upper end 3.38%: pass
+  ok    delay_off5_7d R=30 content_server K=2 all: 3.47% [3.13, 3.83], upper end 3.83%: pass
+  ok    delay_off5_7d R=30 content_server K=5 all: 3.28% [2.99, 3.59], upper end 3.59%: pass
+  ok    delay_off5_7d R=30 content_server K=10 all: 3.25% [2.93, 3.59], upper end 3.59%: pass
+  ok    delay_off5_7d R=30 content_server K=20 all: 3.14% [2.81, 3.47], upper end 3.47%: pass
+  ok    delay_off5_7d R=30 content_server K=50 all: 3.31% [3.00, 3.64], upper end 3.64%: pass
+  ok    delay_off5_7d R=30 observer_informed K=1 all: 3.65% [3.34, 3.96], upper end 3.96%: pass
+  ok    delay_off5_7d R=30 observer_informed K=2 all: 3.55% [3.20, 3.89], upper end 3.89%: pass
+  ok    delay_off5_7d R=30 observer_informed K=5 all: 3.61% [3.24, 4.00], upper end 4.00%: pass
+  ok    delay_off5_7d R=30 observer_informed K=10 all: 3.45% [3.08, 3.83], upper end 3.83%: pass
+  ok    delay_off5_7d R=30 observer_informed K=20 all: 3.57% [3.24, 3.93], upper end 3.93%: pass
+  ok    delay_off5_7d R=30 observer_informed K=50 all: 3.61% [3.21, 4.03], upper end 4.03%: pass
+  ok    delay_off5_7d R=30 validator_informed K=1 all: 3.54% [3.22, 3.86], upper end 3.86%: pass
+  ok    delay_off5_7d R=30 validator_informed K=2 all: 3.53% [3.20, 3.86], upper end 3.86%: pass
+  ok    delay_off5_7d R=30 validator_informed K=5 all: 3.42% [3.10, 3.73], upper end 3.73%: pass
+  ok    delay_off5_7d R=30 validator_informed K=10 all: 3.62% [3.31, 3.94], upper end 3.94%: pass
+  ok    delay_off5_7d R=30 validator_informed K=20 all: 3.54% [3.21, 3.93], upper end 3.93%: pass
+  ok    delay_off5_7d R=30 validator_informed K=50 all: 3.75% [3.39, 4.11], upper end 4.11%: pass
+  ok    delay_off5_7d R=100 observer K=1 all: 0.97% [0.87, 1.07], upper end 1.07%: pass
+  ok    delay_off5_7d R=100 observer K=2 all: 1.02% [0.91, 1.13], upper end 1.13%: pass
+  ok    delay_off5_7d R=100 observer K=5 all: 1.06% [0.94, 1.18], upper end 1.18%: pass
+  ok    delay_off5_7d R=100 observer K=10 all: 1.05% [0.96, 1.15], upper end 1.15%: pass
+  ok    delay_off5_7d R=100 observer K=20 all: 1.08% [0.98, 1.19], upper end 1.19%: pass
+  ok    delay_off5_7d R=100 observer K=50 all: 0.97% [0.86, 1.08], upper end 1.08%: pass
+  ok    delay_off5_7d R=100 validator K=1 all: 0.99% [0.89, 1.08], upper end 1.08%: pass
+  ok    delay_off5_7d R=100 validator K=2 all: 0.94% [0.83, 1.04], upper end 1.04%: pass
+  ok    delay_off5_7d R=100 validator K=5 all: 1.02% [0.91, 1.12], upper end 1.12%: pass
+  ok    delay_off5_7d R=100 validator K=10 all: 0.93% [0.82, 1.04], upper end 1.04%: pass
+  ok    delay_off5_7d R=100 validator K=20 all: 1.14% [1.02, 1.26], upper end 1.26%: pass
+  ok    delay_off5_7d R=100 validator K=50 all: 1.08% [0.98, 1.17], upper end 1.17%: pass
+  ok    delay_off5_7d R=100 content_server K=1 all: 1.04% [0.94, 1.14], upper end 1.14%: pass
+  ok    delay_off5_7d R=100 content_server K=2 all: 0.83% [0.74, 0.93], upper end 0.93%: pass
+  ok    delay_off5_7d R=100 content_server K=5 all: 0.97% [0.86, 1.09], upper end 1.09%: pass
+  ok    delay_off5_7d R=100 content_server K=10 all: 1.04% [0.94, 1.14], upper end 1.14%: pass
+  ok    delay_off5_7d R=100 content_server K=20 all: 1.06% [0.95, 1.16], upper end 1.16%: pass
+  ok    delay_off5_7d R=100 content_server K=50 all: 1.09% [0.97, 1.21], upper end 1.21%: pass
+  ok    delay_off5_7d R=100 observer_informed K=1 all: 1.00% [0.90, 1.11], upper end 1.11%: pass
+  ok    delay_off5_7d R=100 observer_informed K=2 all: 1.07% [0.97, 1.17], upper end 1.17%: pass
+  ok    delay_off5_7d R=100 observer_informed K=5 all: 1.16% [1.06, 1.27], upper end 1.27%: pass
+  ok    delay_off5_7d R=100 observer_informed K=10 all: 1.17% [1.07, 1.27], upper end 1.27%: pass
+  ok    delay_off5_7d R=100 observer_informed K=20 all: 1.30% [1.17, 1.44], upper end 1.44%: pass
+  ok    delay_off5_7d R=100 observer_informed K=50 all: 1.36% [1.23, 1.49], upper end 1.49%: pass
+  ok    delay_off5_7d R=100 validator_informed K=1 all: 1.12% [1.02, 1.22], upper end 1.22%: pass
+  ok    delay_off5_7d R=100 validator_informed K=2 all: 1.14% [1.04, 1.24], upper end 1.24%: pass
+  ok    delay_off5_7d R=100 validator_informed K=5 all: 1.15% [1.04, 1.25], upper end 1.25%: pass
+  ok    delay_off5_7d R=100 validator_informed K=10 all: 1.17% [1.06, 1.28], upper end 1.28%: pass
+  ok    delay_off5_7d R=100 validator_informed K=20 all: 1.15% [1.04, 1.25], upper end 1.25%: pass
+  ok    delay_off5_7d R=100 validator_informed K=50 all: 1.24% [1.11, 1.38], upper end 1.38%: pass
+  ok    delay_off5_7d R=300 observer K=1 all: 0.33% [0.26, 0.40], upper end 0.40%: pass
+  ok    delay_off5_7d R=300 observer K=2 all: 0.27% [0.22, 0.33], upper end 0.33%: pass
+  ok    delay_off5_7d R=300 observer K=5 all: 0.34% [0.27, 0.40], upper end 0.40%: pass
+  ok    delay_off5_7d R=300 observer K=10 all: 0.43% [0.37, 0.50], upper end 0.50%: pass
+  ok    delay_off5_7d R=300 observer K=20 all: 0.35% [0.28, 0.41], upper end 0.41%: pass
+  ok    delay_off5_7d R=300 observer K=50 all: 0.37% [0.29, 0.46], upper end 0.46%: pass
+  ok    delay_off5_7d R=300 validator K=1 all: 0.32% [0.26, 0.39], upper end 0.39%: pass
+  ok    delay_off5_7d R=300 validator K=2 all: 0.37% [0.30, 0.45], upper end 0.45%: pass
+  ok    delay_off5_7d R=300 validator K=5 all: 0.34% [0.26, 0.41], upper end 0.41%: pass
+  ok    delay_off5_7d R=300 validator K=10 all: 0.31% [0.25, 0.39], upper end 0.39%: pass
+  ok    delay_off5_7d R=300 validator K=20 all: 0.26% [0.21, 0.33], upper end 0.33%: pass
+  ok    delay_off5_7d R=300 validator K=50 all: 0.36% [0.29, 0.43], upper end 0.43%: pass
+  ok    delay_off5_7d R=300 content_server K=1 all: 0.35% [0.30, 0.40], upper end 0.40%: pass
+  ok    delay_off5_7d R=300 content_server K=2 all: 0.36% [0.29, 0.42], upper end 0.42%: pass
+  ok    delay_off5_7d R=300 content_server K=5 all: 0.37% [0.31, 0.44], upper end 0.44%: pass
+  ok    delay_off5_7d R=300 content_server K=10 all: 0.33% [0.29, 0.38], upper end 0.38%: pass
+  ok    delay_off5_7d R=300 content_server K=20 all: 0.35% [0.29, 0.43], upper end 0.43%: pass
+  ok    delay_off5_7d R=300 content_server K=50 all: 0.36% [0.30, 0.42], upper end 0.42%: pass
+  ok    delay_off5_7d R=300 observer_informed K=1 all: 0.38% [0.31, 0.44], upper end 0.44%: pass
+  ok    delay_off5_7d R=300 observer_informed K=2 all: 0.29% [0.23, 0.35], upper end 0.35%: pass
+  ok    delay_off5_7d R=300 observer_informed K=5 all: 0.27% [0.22, 0.34], upper end 0.34%: pass
+  ok    delay_off5_7d R=300 observer_informed K=10 all: 0.38% [0.32, 0.45], upper end 0.45%: pass
+  ok    delay_off5_7d R=300 observer_informed K=20 all: 0.44% [0.37, 0.51], upper end 0.51%: pass
+  ok    delay_off5_7d R=300 observer_informed K=50 all: 0.42% [0.37, 0.48], upper end 0.48%: pass
+  ok    delay_off5_7d R=300 validator_informed K=1 all: 0.32% [0.26, 0.38], upper end 0.38%: pass
+  ok    delay_off5_7d R=300 validator_informed K=2 all: 0.35% [0.28, 0.41], upper end 0.41%: pass
+  ok    delay_off5_7d R=300 validator_informed K=5 all: 0.38% [0.31, 0.45], upper end 0.45%: pass
+  ok    delay_off5_7d R=300 validator_informed K=10 all: 0.46% [0.37, 0.54], upper end 0.54%: pass
+  ok    delay_off5_7d R=300 validator_informed K=20 all: 0.46% [0.38, 0.55], upper end 0.55%: pass
+  ok    delay_off5_7d R=300 validator_informed K=50 all: 0.35% [0.28, 0.42], upper end 0.42%: pass
+  ok    delay_off20_7d R=30 observer K=1 all: 3.51% [3.17, 3.83], upper end 3.83%: pass
+  ok    delay_off20_7d R=30 observer K=2 all: 3.73% [3.38, 4.11], upper end 4.11%: pass
+  ok    delay_off20_7d R=30 observer K=5 all: 3.43% [3.02, 3.86], upper end 3.86%: pass
+  ok    delay_off20_7d R=30 observer K=10 all: 3.90% [3.51, 4.35], upper end 4.35%: pass
+  ok    delay_off20_7d R=30 observer K=20 all: 4.11% [3.64, 4.57], upper end 4.57%: pass
+  ok    delay_off20_7d R=30 observer K=50 all: 3.81% [3.38, 4.24], upper end 4.24%: pass
+  ok    delay_off20_7d R=30 validator K=1 all: 3.26% [2.98, 3.54], upper end 3.54%: pass
+  ok    delay_off20_7d R=30 validator K=2 all: 3.22% [2.90, 3.55], upper end 3.55%: pass
+  ok    delay_off20_7d R=30 validator K=5 all: 3.71% [3.35, 4.05], upper end 4.05%: pass
+  ok    delay_off20_7d R=30 validator K=10 all: 3.62% [3.26, 4.00], upper end 4.00%: pass
+  ok    delay_off20_7d R=30 validator K=20 all: 3.57% [3.24, 3.92], upper end 3.92%: pass
+  ok    delay_off20_7d R=30 validator K=50 all: 3.98% [3.52, 4.44], upper end 4.44%: pass
+  ok    delay_off20_7d R=30 content_server K=1 all: 3.58% [3.24, 3.94], upper end 3.94%: pass
+  ok    delay_off20_7d R=30 content_server K=2 all: 3.49% [3.12, 3.86], upper end 3.86%: pass
+  ok    delay_off20_7d R=30 content_server K=5 all: 3.55% [3.13, 3.97], upper end 3.97%: pass
+  ok    delay_off20_7d R=30 content_server K=10 all: 3.38% [3.03, 3.74], upper end 3.74%: pass
+  ok    delay_off20_7d R=30 content_server K=20 all: 3.64% [3.23, 4.07], upper end 4.07%: pass
+  ok    delay_off20_7d R=30 content_server K=50 all: 3.84% [3.40, 4.31], upper end 4.31%: pass
+  ok    delay_off20_7d R=30 observer_informed K=1 all: 3.73% [3.41, 4.05], upper end 4.05%: pass
+  ok    delay_off20_7d R=30 observer_informed K=2 all: 3.37% [3.06, 3.69], upper end 3.69%: pass
+  ok    delay_off20_7d R=30 observer_informed K=5 all: 3.92% [3.54, 4.31], upper end 4.31%: pass
+  ok    delay_off20_7d R=30 observer_informed K=10 all: 3.72% [3.32, 4.10], upper end 4.10%: pass
+  ok    delay_off20_7d R=30 observer_informed K=20 all: 4.19% [3.78, 4.64], upper end 4.64%: pass
+  ok    delay_off20_7d R=30 observer_informed K=50 all: 4.83% [4.39, 5.27], upper end 5.27%: pass
+  ok    delay_off20_7d R=30 validator_informed K=1 all: 3.26% [2.92, 3.60], upper end 3.60%: pass
+  ok    delay_off20_7d R=30 validator_informed K=2 all: 3.47% [3.09, 3.85], upper end 3.85%: pass
+  ok    delay_off20_7d R=30 validator_informed K=5 all: 3.65% [3.30, 4.00], upper end 4.00%: pass
+  ok    delay_off20_7d R=30 validator_informed K=10 all: 4.08% [3.67, 4.49], upper end 4.49%: pass
+  ok    delay_off20_7d R=30 validator_informed K=20 all: 4.19% [3.78, 4.61], upper end 4.61%: pass
+  ok    delay_off20_7d R=30 validator_informed K=50 all: 4.62% [4.17, 5.12], upper end 5.12%: pass
+  ok    delay_off20_7d R=100 observer K=1 all: 1.04% [0.95, 1.14], upper end 1.14%: pass
+  ok    delay_off20_7d R=100 observer K=2 all: 1.08% [0.97, 1.18], upper end 1.18%: pass
+  ok    delay_off20_7d R=100 observer K=5 all: 1.15% [1.04, 1.26], upper end 1.26%: pass
+  ok    delay_off20_7d R=100 observer K=10 all: 1.22% [1.08, 1.35], upper end 1.35%: pass
+  ok    delay_off20_7d R=100 observer K=20 all: 1.42% [1.29, 1.56], upper end 1.56%: pass
+  ok    delay_off20_7d R=100 observer K=50 all: 1.52% [1.37, 1.68], upper end 1.68%: pass
+  ok    delay_off20_7d R=100 validator K=1 all: 1.03% [0.94, 1.12], upper end 1.12%: pass
+  ok    delay_off20_7d R=100 validator K=2 all: 1.21% [1.08, 1.33], upper end 1.33%: pass
+  ok    delay_off20_7d R=100 validator K=5 all: 1.06% [0.95, 1.18], upper end 1.18%: pass
+  ok    delay_off20_7d R=100 validator K=10 all: 1.29% [1.15, 1.43], upper end 1.43%: pass
+  ok    delay_off20_7d R=100 validator K=20 all: 1.40% [1.26, 1.53], upper end 1.53%: pass
+  ok    delay_off20_7d R=100 validator K=50 all: 1.55% [1.42, 1.69], upper end 1.69%: pass
+  ok    delay_off20_7d R=100 content_server K=1 all: 1.06% [0.96, 1.16], upper end 1.16%: pass
+  ok    delay_off20_7d R=100 content_server K=2 all: 1.18% [1.06, 1.30], upper end 1.30%: pass
+  ok    delay_off20_7d R=100 content_server K=5 all: 1.16% [1.05, 1.27], upper end 1.27%: pass
+  ok    delay_off20_7d R=100 content_server K=10 all: 1.27% [1.14, 1.40], upper end 1.40%: pass
+  ok    delay_off20_7d R=100 content_server K=20 all: 1.32% [1.18, 1.46], upper end 1.46%: pass
+  ok    delay_off20_7d R=100 content_server K=50 all: 1.45% [1.31, 1.59], upper end 1.59%: pass
+  ok    delay_off20_7d R=100 observer_informed K=1 all: 1.15% [1.03, 1.26], upper end 1.26%: pass
+  ok    delay_off20_7d R=100 observer_informed K=2 all: 1.03% [0.92, 1.14], upper end 1.14%: pass
+  ok    delay_off20_7d R=100 observer_informed K=5 all: 1.24% [1.11, 1.36], upper end 1.36%: pass
+  ok    delay_off20_7d R=100 observer_informed K=10 all: 1.39% [1.26, 1.53], upper end 1.53%: pass
+  ok    delay_off20_7d R=100 observer_informed K=20 all: 1.62% [1.48, 1.76], upper end 1.76%: pass
+  ok    delay_off20_7d R=100 observer_informed K=50 all: 1.89% [1.73, 2.05], upper end 2.05%: pass
+  ok    delay_off20_7d R=100 validator_informed K=1 all: 1.21% [1.10, 1.33], upper end 1.33%: pass
+  ok    delay_off20_7d R=100 validator_informed K=2 all: 1.11% [0.99, 1.22], upper end 1.22%: pass
+  ok    delay_off20_7d R=100 validator_informed K=5 all: 1.29% [1.17, 1.42], upper end 1.42%: pass
+  ok    delay_off20_7d R=100 validator_informed K=10 all: 1.59% [1.45, 1.74], upper end 1.74%: pass
+  ok    delay_off20_7d R=100 validator_informed K=20 all: 1.56% [1.42, 1.71], upper end 1.71%: pass
+  ok    delay_off20_7d R=100 validator_informed K=50 all: 1.86% [1.72, 2.03], upper end 2.03%: pass
+  ok    delay_off20_7d R=300 observer K=1 all: 0.35% [0.29, 0.41], upper end 0.41%: pass
+  ok    delay_off20_7d R=300 observer K=2 all: 0.38% [0.29, 0.47], upper end 0.47%: pass
+  ok    delay_off20_7d R=300 observer K=5 all: 0.36% [0.30, 0.43], upper end 0.43%: pass
+  ok    delay_off20_7d R=300 observer K=10 all: 0.49% [0.42, 0.57], upper end 0.57%: pass
+  ok    delay_off20_7d R=300 observer K=20 all: 0.55% [0.46, 0.64], upper end 0.64%: pass
+  ok    delay_off20_7d R=300 observer K=50 all: 0.62% [0.52, 0.73], upper end 0.73%: pass
+  ok    delay_off20_7d R=300 validator K=1 all: 0.35% [0.30, 0.40], upper end 0.40%: pass
+  ok    delay_off20_7d R=300 validator K=2 all: 0.39% [0.30, 0.48], upper end 0.48%: pass
+  ok    delay_off20_7d R=300 validator K=5 all: 0.52% [0.42, 0.64], upper end 0.64%: pass
+  ok    delay_off20_7d R=300 validator K=10 all: 0.49% [0.42, 0.57], upper end 0.57%: pass
+  ok    delay_off20_7d R=300 validator K=20 all: 0.57% [0.48, 0.67], upper end 0.67%: pass
+  ok    delay_off20_7d R=300 validator K=50 all: 0.67% [0.58, 0.77], upper end 0.77%: pass
+  ok    delay_off20_7d R=300 content_server K=1 all: 0.33% [0.27, 0.39], upper end 0.39%: pass
+  ok    delay_off20_7d R=300 content_server K=2 all: 0.34% [0.28, 0.39], upper end 0.39%: pass
+  ok    delay_off20_7d R=300 content_server K=5 all: 0.48% [0.40, 0.56], upper end 0.56%: pass
+  ok    delay_off20_7d R=300 content_server K=10 all: 0.41% [0.35, 0.48], upper end 0.48%: pass
+  ok    delay_off20_7d R=300 content_server K=20 all: 0.55% [0.45, 0.64], upper end 0.64%: pass
+  ok    delay_off20_7d R=300 content_server K=50 all: 0.64% [0.53, 0.74], upper end 0.74%: pass
+  ok    delay_off20_7d R=300 observer_informed K=1 all: 0.39% [0.33, 0.45], upper end 0.45%: pass
+  ok    delay_off20_7d R=300 observer_informed K=2 all: 0.44% [0.37, 0.51], upper end 0.51%: pass
+  ok    delay_off20_7d R=300 observer_informed K=5 all: 0.47% [0.38, 0.56], upper end 0.56%: pass
+  ok    delay_off20_7d R=300 observer_informed K=10 all: 0.60% [0.49, 0.70], upper end 0.70%: pass
+  ok    delay_off20_7d R=300 observer_informed K=20 all: 0.64% [0.56, 0.72], upper end 0.72%: pass
+  ok    delay_off20_7d R=300 observer_informed K=50 all: 0.73% [0.61, 0.85], upper end 0.85%: pass
+  ok    delay_off20_7d R=300 validator_informed K=1 all: 0.33% [0.27, 0.39], upper end 0.39%: pass
+  ok    delay_off20_7d R=300 validator_informed K=2 all: 0.37% [0.31, 0.43], upper end 0.43%: pass
+  ok    delay_off20_7d R=300 validator_informed K=5 all: 0.45% [0.39, 0.52], upper end 0.52%: pass
+  ok    delay_off20_7d R=300 validator_informed K=10 all: 0.61% [0.53, 0.70], upper end 0.70%: pass
+  ok    delay_off20_7d R=300 validator_informed K=20 all: 0.60% [0.51, 0.69], upper end 0.69%: pass
+  ok    delay_off20_7d R=300 validator_informed K=50 all: 0.78% [0.69, 0.89], upper end 0.89%: pass
+5. With 103 phones and more, also for the phones that miss the most: HOLDS
+  ok    delay_off5_7d R=100 observer_informed K=50 missed over 10%: 5.65% [4.96, 6.28], upper end 6.28%: pass
+  ok    delay_off5_7d R=100 validator_informed K=50 missed over 10%: 5.03% [4.33, 5.75], upper end 5.75%: pass
+  ok    delay_off5_7d R=300 observer_informed K=50 missed over 10%: 2.12% [1.70, 2.54], upper end 2.54%: pass
+  ok    delay_off5_7d R=300 validator_informed K=50 missed over 10%: 1.70% [1.27, 2.13], upper end 2.13%: pass
+  ok    delay_off20_7d R=100 observer_informed K=50 missed over 10%: 3.09% [2.81, 3.39], upper end 3.39%: pass
+  ok    delay_off20_7d R=100 validator_informed K=50 missed over 10%: 3.04% [2.77, 3.33], upper end 3.33%: pass
+  ok    delay_off20_7d R=300 observer_informed K=50 missed over 10%: 1.21% [1.01, 1.41], upper end 1.41%: pass
+  ok    delay_off20_7d R=300 validator_informed K=50 missed over 10%: 1.30% [1.12, 1.48], upper end 1.48%: pass
+6. It protects as well as on the old schedule: HOLDS
+  ok    off5 R=30 observer_informed: 3.61% [3.21, 4.03] against 3.99% [3.64, 4.38] on the old schedule
+  ok    off5 R=30 validator_informed: 3.75% [3.39, 4.11] against 4.11% [3.73, 4.50] on the old schedule
+  ok    off5 R=100 observer_informed: 1.36% [1.23, 1.49] against 1.59% [1.44, 1.75] on the old schedule
+  ok    off5 R=100 validator_informed: 1.24% [1.11, 1.38] against 1.50% [1.35, 1.65] on the old schedule
+  ok    off5 R=300 observer_informed: 0.42% [0.37, 0.48] against 0.49% [0.38, 0.61] on the old schedule
+  ok    off5 R=300 validator_informed: 0.35% [0.28, 0.42] against 0.55% [0.44, 0.68] on the old schedule
+  ok    off20 R=30 observer_informed: 4.83% [4.39, 5.27] against 5.94% [5.42, 6.45] on the old schedule
+  ok    off20 R=30 validator_informed: 4.62% [4.17, 5.12] against 5.78% [5.26, 6.29] on the old schedule
+  ok    off20 R=100 observer_informed: 1.89% [1.73, 2.05] against 2.39% [2.18, 2.61] on the old schedule
+  ok    off20 R=100 validator_informed: 1.86% [1.72, 2.03] against 2.33% [2.15, 2.53] on the old schedule
+  ok    off20 R=300 observer_informed: 0.73% [0.61, 0.85] against 1.11% [0.97, 1.24] on the old schedule
+  ok    off20 R=300 validator_informed: 0.78% [0.69, 0.89] against 1.10% [0.96, 1.25] on the old schedule
+8. The waiting times: HOLDS
+  ok    R=10: 49.3 minutes from photo to publication on average
+  ok    R=30: 49.7 minutes from photo to publication on average
+  ok    delay setting, off5 R=30: 12.8 hours
+  ok    delay setting, off5 R=100: 13.0 hours
+  ok    delay setting, off5 R=300: 13.4 hours
+  ok    delay setting, off20 R=30: 13.7 hours
+  ok    delay setting, off20 R=100: 14.1 hours
+  ok    delay setting, off20 R=300: 14.5 hours

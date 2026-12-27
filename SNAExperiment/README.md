@@ -10,8 +10,8 @@ The answer is the **G series**, experiments G1 to G7. It tests the final design,
 |---|---|
 | What was found, and what it means | `ANALYSIS_G.md` |
 | The design that was tested, and why | `GPLAN.md`, section "The bundle" |
-| One experiment in detail | `RESULTS_G1.md` to `RESULTS_G7.md` |
-| What was predicted before each run | `PREDICTIONS_G1.md` to `PREDICTIONS_G7.md` |
+| One experiment in detail | `RESULTS_G1.md` to `RESULTS_G7.md`, and `RESULTS_G7T.md` |
+| What was predicted before each run | `PREDICTIONS_G1.md` to `PREDICTIONS_G7.md`, and `PREDICTIONS_G7T.md` |
 | What goes into the paper | `PAPER_DRAFT_G.md` and `PAPER_CHANGES_G.md` |
 
 **If you come from version 174 of the Protocol paper:** its Appendix B reports an earlier experiment, C2. That is in `archive/RESULTS_C2.md`, `archive/PREDICTIONS_C2.md` and `archive/results/C2/`.
@@ -31,6 +31,8 @@ The answer is the **G series**, experiments G1 to G7. It tests the final design,
 They ran in the order G1, G3, G2, G5, G6, G4, G7. The design changed after G5, G6 and G4, so G1 to G3 tested an earlier schedule of the same design. `ANALYSIS_G.md` says which number comes from which schedule.
 
 **G8 is closed. It was a screening run, not a full experiment.** It asked whether the second relays can release by their own clock, in place of the mark. Every arm fails its pass rule, so the design did not change. It has no predictions, and none of its numbers go in a paper. See `RESULTS_G8_SCREEN.md`. A second screen kept the mark and tried a lead time of 5 minutes in place of 15. It publishes 10 minutes sooner and fails the pass rule by 1 to 2 points. The lead time stays at 15 minutes. See `RESULTS_G8_LEAD.md`.
+
+**G7T repeats four cells of G7 with better-trained attackers.** The G7 numbers hold, and so do all five predictions. See `RESULTS_G7T.md`.
 
 ## Words used in these files
 
@@ -70,6 +72,7 @@ The eight attackers, with the names used in the code:
 | `results/G1/` to `results/G7/` | One folder for each full run. `tables/g.md` has the tables and `g.json` the same numbers. `judge_g<n>.txt` checks the predictions. `run_info.json` records the settings and the code version, `run_log.txt` the console output, and `versions_before_run.txt` the Python packages |
 | `results/G1_checks/` to `results/G5_checks/`, `results/conf_checks/`, `results/phone_checks/` | The output of the check scripts, on scratch seeds. `results/G5_checks/raw.txt` compares raw files of the full runs |
 | `results/G1_dry_run/`, `results/G3_dry_run/` | The two dry runs, on dry-run seeds |
+| `results/G7T/` | Part of G7 again, with better-trained attackers. `tables/compare.md` sets every rate beside G7's, `tables/conf.txt` has the confidence analysis, and `check_named.txt` the output of `check_named_g7t.py` |
 | `results/G8_screen/` | The G8 screen, on dry-run seeds. `tables/screen.md` has every attacker in every arm |
 | `results/G8_lead/` | The second G8 screen, the 5-minute lead time. Same layout |
 | `results/analysis_g.json`, `results/analysis_g.txt` | The numbers behind `ANALYSIS_G.md` |
@@ -88,10 +91,13 @@ Run them from this folder.
 
 | Script | What it does |
 |---|---|
-| `python -m sna.g list` | Prints every cell of G1 to G8 |
+| `python -m sna.g list` | Prints every cell of G1 to G8, with G7T |
 | `python -m sna.g run --out FOLDER --exp G7` | Runs an experiment and writes its tables. See "Running it" |
 | `python -m sna.g tables --out FOLDER` | Rewrites the tables of a finished run from its raw files |
 | `python judge_g7.py results/G7` | Checks a finished run against its predictions. One script for each experiment, `judge_g1.py` to `judge_g7.py` |
+| `python judge_g7t.py results/G7T` | Checks G7T against its predictions, with the rules of G7 |
+| `python compare_g7t.py results/G7T` | Sets every rate of G7T beside G7's. It needs the raw files |
+| `python check_named_g7t.py` | Which phone the attacker names when a phone misses many bundles, behind `RESULTS_G7T.md`. It needs the raw files |
 | `python screen_g8.py results/G8_screen` | Applies the pass rule of the G8 screen. It needs the raw files |
 | `python analyze_g.py` | Rebuilds the numbers of `ANALYSIS_G.md` from the committed tables |
 | `python check_conf.py raw\|scratch` | Whether an attacker can tell which of its guesses are right. `raw` needs the raw files |

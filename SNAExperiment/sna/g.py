@@ -30,7 +30,7 @@ import hashlib
 import json
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -231,8 +231,13 @@ CELLS += tuple(x for a, (k, t) in G8L_ARMS.items() for x in (
            note=f"arm {a}, {t}, offline {o[3:]}%, 7 days") for o, off in (("off5", OFF5), ("off20", OFF20))),
     Cell("G8L", f"{a}_control", (100,), kw=k, runs=40, opts=dict(vantages=ALL_V, filler_known=1.0, timing=RELAY_TIMING),
          note=f"arm {a}, {t}, positive control: everyone recognizes filler")))
+# G7T (GPLAN.md): four cells of G7 again, with RELAY_TIMING model runs behind the attackers' timing models. Nothing else changes, so
+# each cell also takes the random draws of the G7 cell it copies (draws_as)
+G7T_CELLS = ("small", "small_decoys", "delay_off5_7d", "delay_off20_7d")
+CELLS += tuple(replace(c, exp="G7T", opts=dict(c.opts, timing=RELAY_TIMING), note=f"{c.note}, {RELAY_TIMING} model runs")
+               for c in CELLS if c.exp == "G7" and c.name in G7T_CELLS)
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G8L")
+EXPERIMENTS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G8L", "G7T")
 NOT_BUILT = {"G2": "an attacker that works out who uses the delay setting; every_link under the delay setting"}
 
 
@@ -244,6 +249,13 @@ def eval_seed(R, run_id):
 
 def dry_seed(R, run_id):
     return DRY_SEED0 + 1000 * int(R) + int(run_id)
+
+
+def draws_as(cid):
+    """The place in the registry that seeds a cell's random draws: which linked records, how ties fall, and the resampling of
+    the intervals. A G7T cell takes that of the G7 cell it copies, every other cell its own."""
+    c = REG[cid]
+    return list(REG).index(f"G7_{c.name}" if c.exp == "G7T" else cid)
 
 
 _C = {}
@@ -434,7 +446,7 @@ def work(out, cid, R, run_id):
     t_sim = time.time() - t
     t = time.time()
     rec = dict(run=run_id, cell=cid, R=R, sim_seconds=t_sim, traffic=traffic_stats(run))
-    rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, list(REG).index(cid), int(R), int(run_id)],
+    rec.update(score_run(run, c, *models(out, cid, R), [PICK_SEED, draws_as(cid), int(R), int(run_id)],
                          filler_model(out, cid, R)))
     if c.exp in ("G8", "G8L"):
         rec["release"] = release_stats(run)
@@ -599,7 +611,7 @@ def cell_rows(recs, cid, R):
     n_id = recs[0]["ids"].size
     nr = recs[0]["traffic"]["captures"].size
     rate = [r["traffic"]["captures"] / r["traffic"]["hours"] for r in recs]
-    seed = [BOOT_SEED, list(REG).index(cid), int(R)]
+    seed = [BOOT_SEED, draws_as(cid), int(R)]
     pairs = [np.bincount(np.unique(np.stack([r["dev"], r["batch"]], 1), axis=0)[:, 0].astype(np.int64), minlength=nr)[:nr] for r in recs]
     for iv, v in enumerate(recs[0]["v"]):
         T = [GS.tally(r, v) for r in recs]

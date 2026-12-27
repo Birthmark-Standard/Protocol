@@ -226,8 +226,8 @@ def test_g8_cells_and_their_statistics():
     x = G.select(["G8"])
     assert len(x) == 6 * (4 + 2 * 3) + 2 and all(G.REG[c].exp == "G8" for c, _ in x)
     assert [G.REG["G8_A_one"].runs_at(R) for R in G.G1_R] == [100, 100, 100, 16]
-    e = [c.exp for c in G.CELLS]                                                                   # after all others: a cell's place seeds
-    assert e.index("G8") == len(e) - sum(x.startswith("G8") for x in e) and e.index("G8L") == len(e) - e.count("G8L")   # its ties
+    e = [c.exp for c in G.CELLS]                                                                   # after G1 to G7: a cell's place seeds
+    assert list(dict.fromkeys(e[69:])) == ["G8", "G8L", "G7T"] and set(e[:69]) == {f"G{i}" for i in range(1, 8)}               # its ties
     a, c = G.release_stats(_run("A")), G.release_stats(_run("C"))
     assert "split" not in a and 0.0 < c["split"].mean() < 0.3
     t = G.traffic_stats(_run("C"))

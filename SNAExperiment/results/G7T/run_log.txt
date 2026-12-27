@@ -1,0 +1,99 @@
+g: 6 cells that need up to 3.0 GB a run
+g: 1400 runs on 4 workers
+g: 50/1400 runs, 1.5 min elapsed, ETA 40.6 min
+g: 100/1400 runs, 3.0 min elapsed, ETA 38.7 min
+g: 150/1400 runs, 4.3 min elapsed, ETA 36.2 min
+g: 200/1400 runs, 5.8 min elapsed, ETA 34.9 min
+g: 250/1400 runs, 7.5 min elapsed, ETA 34.4 min
+g: 300/1400 runs, 9.3 min elapsed, ETA 33.9 min
+g: 350/1400 runs, 10.7 min elapsed, ETA 32.1 min
+g: 400/1400 runs, 12.4 min elapsed, ETA 31.1 min
+g: 450/1400 runs, 14.0 min elapsed, ETA 29.5 min
+g: 500/1400 runs, 15.7 min elapsed, ETA 28.2 min
+g: 550/1400 runs, 17.4 min elapsed, ETA 26.8 min
+g: 600/1400 runs, 19.0 min elapsed, ETA 25.3 min
+g: 650/1400 runs, 21.2 min elapsed, ETA 24.4 min
+g: 700/1400 runs, 23.2 min elapsed, ETA 23.2 min
+g: 750/1400 runs, 25.3 min elapsed, ETA 22.0 min
+g: 800/1400 runs, 27.2 min elapsed, ETA 20.4 min
+g: 850/1400 runs, 28.9 min elapsed, ETA 18.7 min
+g: 900/1400 runs, 30.5 min elapsed, ETA 16.9 min
+g: 950/1400 runs, 32.3 min elapsed, ETA 15.3 min
+g: 1000/1400 runs, 34.2 min elapsed, ETA 13.7 min
+g: 1050/1400 runs, 34.8 min elapsed, ETA 11.6 min
+g: 1100/1400 runs, 35.2 min elapsed, ETA 9.6 min
+g: 1150/1400 runs, 35.7 min elapsed, ETA 7.8 min
+g: 1200/1400 runs, 36.3 min elapsed, ETA 6.0 min
+g: 1250/1400 runs, 36.7 min elapsed, ETA 4.4 min
+g: 1300/1400 runs, 37.2 min elapsed, ETA 2.9 min
+g: 1350/1400 runs, 37.7 min elapsed, ETA 1.4 min
+g: 1400/1400 runs, 38.2 min elapsed, ETA 0.0 min
+g: 2 cells that need up to 6.5 GB a run
+g: 200 runs on 2 workers
+g: 10/200 runs, 2.6 min elapsed, ETA 50.3 min
+g: 20/200 runs, 5.3 min elapsed, ETA 48.0 min
+g: 30/200 runs, 7.8 min elapsed, ETA 44.3 min
+g: 40/200 runs, 10.3 min elapsed, ETA 41.4 min
+g: 50/200 runs, 13.5 min elapsed, ETA 40.4 min
+g: 60/200 runs, 16.5 min elapsed, ETA 38.6 min
+g: 70/200 runs, 19.3 min elapsed, ETA 35.9 min
+g: 80/200 runs, 21.8 min elapsed, ETA 32.7 min
+g: 90/200 runs, 25.2 min elapsed, ETA 30.9 min
+g: 100/200 runs, 28.0 min elapsed, ETA 28.0 min
+g: 110/200 runs, 31.4 min elapsed, ETA 25.7 min
+g: 120/200 runs, 34.7 min elapsed, ETA 23.2 min
+g: 130/200 runs, 37.7 min elapsed, ETA 20.3 min
+g: 140/200 runs, 40.6 min elapsed, ETA 17.4 min
+g: 150/200 runs, 43.9 min elapsed, ETA 14.6 min
+g: 160/200 runs, 46.8 min elapsed, ETA 11.7 min
+g: 170/200 runs, 49.3 min elapsed, ETA 8.7 min
+g: 180/200 runs, 52.5 min elapsed, ETA 5.8 min
+g: 190/200 runs, 56.6 min elapsed, ETA 3.0 min
+g: 200/200 runs, 59.4 min elapsed, ETA 0.0 min
+g: 2 cells that need up to 16.6 GB a run
+g: 60 runs on 1 workers
+g: 3/60 runs, 12.6 min elapsed, ETA 239.5 min
+g: 2 cells that need up to 16.6 GB a run
+g: 55 runs on 1 workers
+g: 2/55 runs, 7.4 min elapsed, ETA 196.4 min
+g: 4/55 runs, 15.1 min elapsed, ETA 192.7 min
+g: 6/55 runs, 23.3 min elapsed, ETA 190.2 min
+g: 8/55 runs, 31.4 min elapsed, ETA 184.6 min
+g: 10/55 runs, 39.2 min elapsed, ETA 176.5 min
+g: 12/55 runs, 46.9 min elapsed, ETA 168.2 min
+g: 14/55 runs, 55.0 min elapsed, ETA 160.9 min
+g: 16/55 runs, 62.8 min elapsed, ETA 153.0 min
+g: 18/55 runs, 70.7 min elapsed, ETA 145.3 min
+g: 20/55 runs, 78.8 min elapsed, ETA 137.9 min
+g: 22/55 runs, 87.1 min elapsed, ETA 130.6 min
+g: 24/55 runs, 94.9 min elapsed, ETA 122.6 min
+g: 26/55 runs, 103.4 min elapsed, ETA 115.4 min
+g: 28/55 runs, 111.7 min elapsed, ETA 107.7 min
+g: 2 cells that need up to 16.6 GB a run
+g: 26 runs on 1 workers
+g: 1/26 runs, 4.4 min elapsed, ETA 110.7 min
+g: 2/26 runs, 8.3 min elapsed, ETA 99.4 min
+g: 3/26 runs, 12.6 min elapsed, ETA 96.8 min
+g: 4/26 runs, 16.2 min elapsed, ETA 89.3 min
+g: 5/26 runs, 20.7 min elapsed, ETA 87.0 min
+g: 6/26 runs, 24.5 min elapsed, ETA 81.8 min
+g: 7/26 runs, 28.8 min elapsed, ETA 78.2 min
+g: 8/26 runs, 32.6 min elapsed, ETA 73.4 min
+g: 9/26 runs, 36.8 min elapsed, ETA 69.5 min
+g: 10/26 runs, 40.5 min elapsed, ETA 64.8 min
+g: 11/26 runs, 44.7 min elapsed, ETA 60.9 min
+g: 12/26 runs, 48.3 min elapsed, ETA 56.3 min
+g: 13/26 runs, 52.6 min elapsed, ETA 52.6 min
+g: 14/26 runs, 56.1 min elapsed, ETA 48.1 min
+g: 15/26 runs, 60.1 min elapsed, ETA 44.1 min
+g: 16/26 runs, 63.9 min elapsed, ETA 39.9 min
+g: 17/26 runs, 68.3 min elapsed, ETA 36.1 min
+g: 18/26 runs, 71.8 min elapsed, ETA 31.9 min
+g: 19/26 runs, 75.9 min elapsed, ETA 28.0 min
+g: 20/26 runs, 79.5 min elapsed, ETA 23.8 min
+g: 21/26 runs, 83.6 min elapsed, ETA 19.9 min
+g: 22/26 runs, 87.2 min elapsed, ETA 15.8 min
+g: 23/26 runs, 91.2 min elapsed, ETA 11.9 min
+g: 24/26 runs, 94.9 min elapsed, ETA 7.9 min
+g: 25/26 runs, 99.4 min elapsed, ETA 4.0 min
+g: 26/26 runs, 103.0 min elapsed, ETA 0.0 min

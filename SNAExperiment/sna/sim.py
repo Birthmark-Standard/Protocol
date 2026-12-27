@@ -58,11 +58,15 @@ class _Events:
         return ids
 
     def finalize(self):
-        cols = {c: np.concatenate(self.parts[c]) for c in self.COLS}
+        """The table and each row's place in it. The buffers are freed on the way, one column at a time: the largest runs would
+        not fit in 16 GB otherwise."""
+        cols = {c: np.concatenate(self.parts.pop(c)) for c in self.COLS}
         order = np.argsort(cols["t_send"], kind="stable")
         rank = np.empty_like(order)
         rank[order] = np.arange(order.shape[0])
-        return {c: v[order] for c, v in cols.items()}, rank
+        for c in self.COLS:
+            cols[c] = cols[c][order]
+        return cols, rank
 
 
 @dataclass
