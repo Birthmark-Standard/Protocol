@@ -296,3 +296,7 @@ Most items are expected to hold. Their value is that they can still fail with mo
 - **A crowd in which some use the delay setting and some do not.** All devices of a cell have the same setting, and the attackers know it.
 - **An attacker that delays or drops packets, or several nodes together.**
 - **That an app and the servers get it right.**
+
+## Addendum: approved as written
+
+Sam approved the predictions, with 2 places a bundle for the 24-hour mark, before any H run on evaluation seeds. The dry run had been made by then, with one or two runs of every cell on dry-run seeds, to measure time, memory and disk. No item and no rule of `judge_h.py` was changed after it.
