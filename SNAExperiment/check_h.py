@@ -41,7 +41,7 @@ def item4_run(k, evaluation):
     run = S.simulate(H.config(cid, N), H.eval_seed(N, k) if evaluation else 2_550_000_000 + k)
     rec = H.score_run(run, c, *H.models(OUT, cid, N), [H.PICK_SEED, list(H.REG).index(cid), N, k])
     t = GS.tally(rec, "every_link")
-    return t[0][:N], t[1][:N], run.bundles["captures"][:N] / run.cfg.horizon_s * 3600, t[2][:N], t[3][:N], t[2].sum()
+    return t[0][:N], t[1][:N], run.bundles["captures"][:N] / run.cfg.horizon_s * 3600, t[2][:N], t[3][:N], t[2].sum(), np.bincount(rec["pub_dev"], minlength=N)[:N]     # the last: all that it published, scored or not
 
 
 def item4(workers):
@@ -53,17 +53,18 @@ def item4(workers):
         rec, hit = np.array([r[0].sum() for r in R]), np.array([r[1].sum() for r in R])
         o = np.argsort(-hit)
         L += ["", f"{'Evaluation' if evaluation else 'Scratch'} seeds, {n} runs, {int(rec.sum()):,} records", f"  named: {share(hit, rec)}",
-              f"  {int(hit.sum())} right guesses. {int((hit == 0).sum())} runs have none, and the run with the most has {int(hit[o[0]])} of its {int(rec[o[0]])} records. Its busiest device takes {R[o[0]][2].max():.0f} captures an hour",
-              "  there it names that device on {:.0f}% of its own records and {:.0f}% of all others".format(*(lambda r, j: (100 * r[1][j] / r[0][j], 100 * (r[3] - r[4])[j] / (r[5] - r[0][j])))(R[o[0]], int(R[o[0]][2].argmax())))]
+              f"  the device it names is the source of {int(hit.sum())} records. {int((hit == 0).sum())} runs have none of them, and one run has {int(hit[o[0]])}, of its {int(rec[o[0]])} records. That run's busiest device takes {R[o[0]][2].max():.0f} captures an hour",
+              "  there it names that device on {:.0f}% of its own records and {:.0f}% of all others. When it names the device, it is the source {:.1f}% of the time. The device has {:.1f}% of the run's records".format(
+                  *(lambda r, j: (100 * r[1][j] / r[0][j], 100 * (r[3] - r[4])[j] / (r[5] - r[6][j]), 100 * r[4][j] / r[3][j], 100 * r[6][j] / r[5]))(R[o[0]], int(R[o[0]][2].argmax())))]
         L += [f"  without the {k} run{'s' if k > 1 else ''} with the most: {share(np.delete(hit, o[:k]), np.delete(rec, o[:k]))}" for k in (1, 2, 3)]
         a, b, c = (np.concatenate([r[i] for r in R]) for i in range(3))
         for name, m in (("up to 10.3 captures an hour", c <= G.TOP5), ("10.3 to 20.1", (c > G.TOP5) & (c <= G.TOP1)), ("more than 20.1", c > G.TOP1)):
             q = np.split(m, len(R))
             own = share([r[1][i].sum() for r, i in zip(R, q)], [r[0][i].sum() for r, i in zip(R, q)])
-            other = share([(r[3] - r[4])[i].sum() for r, i in zip(R, q)], [(r[5] - r[0])[i].sum() for r, i in zip(R, q)])     # all records of the run but its own
+            other = share([(r[3] - r[4])[i].sum() for r, i in zip(R, q)], [(r[5] - r[6])[i].sum() for r, i in zip(R, q)])     # all records of the run but its own
             right, named = sum(r[4][i].sum() for r, i in zip(R, q)), sum(r[3][i].sum() for r, i in zip(R, q))
             L.append(f"  devices with {name}: {int(m.sum())} devices, {int(a[m].sum())} records. Named on {own} of their own records, and on {other} of all others. "
-                     f"Right {100 * right / named:.1f}% of the times it names one of them")
+                     f"When it names one of them, that device is the source {100 * right / named:.1f}% of the time")
     return L
 
 

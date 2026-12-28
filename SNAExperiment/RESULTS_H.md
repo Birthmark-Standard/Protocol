@@ -2,7 +2,7 @@
 
 ## In short
 
-- **The design holds.** 19 of 20 predictions hold. Item 4 fails, on system decoys in a crowd of 10 devices. One run of 200 caused it, and 1,000 new runs give 1.1 times a guess.
+- **The design holds.** 19 of 20 predictions hold. Item 4 fails, on system decoys in a crowd of 10 devices. The attacker learned nothing there: in one run of 200 it named the same busy device on about 80% of all records, whoever took the photo. 1,000 new runs give 1.1 times a guess.
 - **One record, 100 and 300 devices.** All nine attackers pass the pass bar for the busiest 1% of devices. They name them on 0.7% to 1.0% and 0.3% to 0.5% of their records. A plain guess is right on 1.0% and 0.33%.
 - **50 linked records, delay setting on.** All 252 results are below 1 in 10. The highest is 8.6% [7.9, 9.2], with 30 devices offline 20% of the time.
 - **50 linked records, delay setting off.** Missed bundles expose a device, as in G7: 52.8%, 43.5% and 36.0% with 30, 100 and 300 devices.
@@ -51,18 +51,21 @@ Brackets are 95% intervals, from resampling whole runs. All rates are in percent
 
 ## Item 4: the prediction that failed
 
-**The decoys work. The prediction failed because of one run.** The verdict stands, because the rule was fixed before the run. The cause is in `results/H_checks/item4.txt`:
+**The attacker learned nothing here.** The rate is above the limit because of one run, in which the attacker gave the same answer to about 80% of all records. The verdict stands, because the rule was fixed before the run.
 
-| The observer of every link, 10 devices, 103 decoys | Records named correctly |
+| The observer of every link, 10 devices, 103 decoys | Share of records where the device it names is the source |
 |---|---|
 | The 200 runs of H | 1.47 [0.48, 2.96] |
-| The same without the run with the most right guesses | 0.86 [0.42, 1.49] |
+| The same without that one run | 0.86 [0.42, 1.49] |
 | 1,000 new runs, on seeds that the series does not use | 0.99 [0.76, 1.25] |
 | A plain guess | 0.88 |
 
-- **One run gave 248 of the 589 right guesses.** In it one device takes 34 captures an hour, and the attacker names it on 81% of its records.
-- **The attacker did not recognize this device.** It also names it on 79% of all other records in that run. Within a run this attacker often names the same device, whoever took the photo. Here that device was the busiest one.
-- **The same holds over all 1,000 new runs.** It names the busiest devices on 2.2 [0.3, 5.1] of their own records and on 2.7 [0.2, 6.7] of all others.
+- **What happened in that run.** The attacker names one device on 81% of the device's own records, and on 79% of all other records. The device has 9.1% of the run's records. When the attacker names it, it is the source 9.2% of the time. That is what the same answer gives without any information.
+- **Why it moves the rate so much.** That device takes 34 captures an hour, so it has many records. An attacker that always gives one answer matches all the records of the device it happens to pick. In most runs the pick has few records or is a decoy, and 159 of the 200 runs have no match at all.
+- **The attacker cannot tell a match from a miss.** In this cell it never states a confidence above 1.1%, against 0.88% for a plain guess. No group of its guesses is right more than half the time. The ROC area is 0.47, where 0.5 is no separation.
+- **The same holds over the 1,000 new runs.** It names the busiest devices on 2.22 [0.26, 5.06] of their own records and on 2.72 [0.18, 6.75] of all others. In the most extreme of these runs the device it names is the source 6.1% of the time, and has 6.1% of the records.
+
+The numbers are in `results/H_checks/item4.txt`, and those on confidence in `results/H/tables/h.md`.
 
 **What to do.** The protocol needs no change for this. In the paper, give both numbers: 1.47 [0.48, 2.96] from the series, and 0.99 [0.76, 1.25] from the 1,000 later runs, with the reason for them. A later series should use 1,000 runs for this cell, and a rule that looks at the whole interval. This rule looked at the rate alone.
 
