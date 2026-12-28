@@ -2,7 +2,7 @@
 
 ## In short
 
-- **The design holds.** 19 of 20 predictions hold. Item 4 fails, on system decoys in a crowd of 10 devices. The attacker learned nothing there: in one run of 200 it named the same busy device on almost every record. 1,000 new runs give 1.1 times a guess.
+- **The design holds.** 19 of 20 predictions hold. Item 4 fails, on system decoys in a crowd of 10 devices. The attacker learned nothing there: in one run of 200 it named the same busy device on about 80% of all records, whoever took the photo. 1,000 new runs give 1.1 times a guess.
 - **One record, 100 and 300 devices.** All nine attackers pass the pass bar for the busiest 1% of devices. They name them on 0.7% to 1.0% and 0.3% to 0.5% of their records. A plain guess is right on 1.0% and 0.33%.
 - **50 linked records, delay setting on.** All 252 results are below 1 in 10. The highest is 8.6% [7.9, 9.2], with 30 devices offline 20% of the time.
 - **50 linked records, delay setting off.** Missed bundles expose a device, as in G7: 52.8%, 43.5% and 36.0% with 30, 100 and 300 devices.
@@ -51,7 +51,7 @@ Brackets are 95% intervals, from resampling whole runs. All rates are in percent
 
 ## Item 4: the prediction that failed
 
-**The attacker learned nothing here.** The rate is above the limit because of one run, in which the attacker gave the same answer to almost every record. The verdict stands, because the rule was fixed before the run.
+**The attacker learned nothing here.** The rate is above the limit because of one run, in which the attacker gave the same answer to about 80% of all records. The verdict stands, because the rule was fixed before the run.
 
 | The observer of every link, 10 devices, 103 decoys | Share of records where the device it names is the source |
 |---|---|
