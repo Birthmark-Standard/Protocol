@@ -10,6 +10,7 @@ phone holds. Guesses are ranked from the most confident down. The test asks for 
 right more than half the time. Records of one batch have one confidence at most vantages, so they enter the group together."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -20,9 +21,10 @@ from pathlib import Path                                  # noqa: E402
 
 import numpy as np                                        # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, runner as RN, sim as S            # noqa: E402
 
-RES = Path(__file__).resolve().parent / "results"
+RES = Path(__file__).resolve().parent.parent / "results"
 OUT = RES / "conf_checks"
 SEED0 = 2_505_000_000
 RAW = tuple(("G1", c, R) for c in ("G1_none_mixed", "G1_none_mixed_decoys", "G1_fmech_mixed", "G1_fmech_mixed_decoys") for R in (100, 300)) + (("G4", "G4_all15_p30", 100), ("G4", "G4_all15_p30", 300)) \

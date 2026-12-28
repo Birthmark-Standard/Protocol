@@ -10,6 +10,7 @@ late    G1_bundle_mixed at R = 300 with 12 more hours after the scored window: i
         unpublished named more often? 480 runs."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -21,9 +22,10 @@ from pathlib import Path                                               # noqa: E
 
 import numpy as np                                                     # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import attacks as AT, f as F, g as G, gscore as GS, sim as S  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent                    # raw files, models and new output: SNAExperiment/results, not the archive
 OUT = ROOT / "results" / "G1_checks"
 MODELS = ROOT / "results" / "G1_dry_run"                               # its models; built there when missing (gitignored)
 DAY = 86400.0

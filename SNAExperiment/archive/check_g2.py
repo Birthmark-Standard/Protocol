@@ -6,6 +6,7 @@
 every phone, with marks 12 hours apart (the design) and 24 hours apart. Both on the same runs' captures. About 5 GB a run."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -14,9 +15,10 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 from multiprocessing import Pool                          # noqa: E402
 from pathlib import Path                                  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, sim as S                          # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent                    # raw files, models and new output: SNAExperiment/results, not the archive
 OUT = ROOT / "results" / "G2_checks"
 SEED0 = 2_493_000_000
 CELLS = {}

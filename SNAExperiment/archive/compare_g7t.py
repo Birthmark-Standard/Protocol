@@ -14,6 +14,7 @@ from pathlib import Path
 
 import check_conf as CC
 from judge_g7t import CELLS
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G
 
 ROOT = Path(__file__).resolve().parent
