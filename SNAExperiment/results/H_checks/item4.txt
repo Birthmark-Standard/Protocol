@@ -1,0 +1,23 @@
+The observer of every link, 10 devices and 103 system decoys. A plain guess is 0.88%
+
+Evaluation seeds, 200 runs, 40,055 records
+  named: 1.47% [0.49, 2.99]
+  589 right guesses. 159 runs have none, and the run with the most has 248 of its 496 records. Its busiest device takes 34 captures an hour
+  there it names that device on 81% of its own records and 79% of all others
+  without the 1 run with the most: 0.86% [0.42, 1.49]
+  without the 2 runs with the most: 0.62% [0.37, 0.90]
+  without the 3 runs with the most: 0.56% [0.32, 0.82]
+  devices with up to 10.3 captures an hour: 1922 devices, 31146 records. Named on 0.70% [0.42, 1.04] of their own records, and on 0.91% [0.61, 1.26] of all others. Right 0.6% of the times it names one of them
+  devices with 10.3 to 20.1: 64 devices, 5937 records. Named on 2.05% [0.00, 6.12] of their own records, and on 2.22% [0.00, 7.15] of all others. Right 3.2% of the times it names one of them
+  devices with more than 20.1: 14 devices, 2972 records. Named on 8.34% [0.00, 26.28] of their own records, and on 5.55% [0.00, 18.78] of all others. Right 9.2% of the times it names one of them
+
+Scratch seeds, 1000 runs, 197,722 records
+  named: 0.99% [0.76, 1.25]
+  1964 right guesses. 792 runs have none, and the run with the most has 138 of its 385 records. Its busiest device takes 24 captures an hour
+  there it names that device on 100% of its own records and 94% of all others
+  without the 1 run with the most: 0.93% [0.72, 1.14]
+  without the 2 runs with the most: 0.89% [0.70, 1.08]
+  without the 3 runs with the most: 0.85% [0.68, 1.04]
+  devices with up to 10.3 captures an hour: 9632 devices, 156638 records. Named on 0.90% [0.72, 1.11] of their own records, and on 0.83% [0.70, 0.96] of all others. Right 0.8% of the times it names one of them
+  devices with 10.3 to 20.1: 301 devices, 28610 records. Named on 0.94% [0.28, 1.81] of their own records, and on 0.94% [0.33, 1.79] of all others. Right 3.4% of the times it names one of them
+  devices with more than 20.1: 67 devices, 12474 records. Named on 2.22% [0.26, 5.06] of their own records, and on 2.70% [0.18, 6.70] of all others. Right 6.4% of the times it names one of them
