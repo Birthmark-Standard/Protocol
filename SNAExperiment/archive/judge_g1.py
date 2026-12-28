@@ -23,7 +23,7 @@ BRIDGE_MISS = 2               # of 28 comparisons
 class Tables:
     def __init__(self, folder):
         self.rows = json.loads((Path(folder) / "tables" / "g.json").read_text())
-        self.f1 = json.loads((ROOT / "archive" / "results" / "F1" / "TABLES_F.json").read_text())
+        self.f1 = json.loads((ROOT / "results" / "F1" / "TABLES_F.json").read_text())
 
     def rate(self, cell, R, v, group="all"):
         return next(r for r in self.rows if r["kind"] == "rate" and r["cell"] == f"G1_{cell}" and r["R"] == R and r["vantage"] == v and r["group"] == group)

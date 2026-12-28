@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binom, norm
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G
 from sna import runner as RN
 

@@ -9,6 +9,7 @@ decides, and each cell of the full runs has its own order. Phones keep their sta
 tie do so in every batch of it."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -19,9 +20,10 @@ from pathlib import Path                                  # noqa: E402
 
 import numpy as np                                        # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, gscore as GS, runner as RN, sim as S  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent                    # raw files, models and new output: SNAExperiment/results, not the archive
 OUT, MODELS = ROOT / "results" / "G5_checks", ROOT / "results" / "G1_dry_run"      # its models; built there when missing
 V, SEED0, DRAWS = ("observer", "first_hop", "validator", "content_server"), 2_492_000_000, 8
 PAIRS = (("G1_bundle_mixed", "G5_unlinked"), ("G1_bundle_mixed_decoys", "G5_unlinked_decoys"))

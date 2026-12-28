@@ -6,6 +6,7 @@ The locked bundle at R = 100. The validator and the passive observer recognize a
 it. Every share is scored on the same runs. The verdict is the pass bar's, on the records of the top 1% of devices."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -16,9 +17,10 @@ from pathlib import Path                                  # noqa: E402
 
 import numpy as np                                        # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, gscore as GS, sim as S            # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent                    # raw files, models and new output: SNAExperiment/results, not the archive
 OUT, MODELS = ROOT / "results" / "G3_checks", ROOT / "results" / "G3_dry_run"      # its models; built there when missing
 CID, SEED0, SHARES, V = "G1_bundle_mixed", 2_484_000_000, (0.0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.10), ("validator", "observer")
 

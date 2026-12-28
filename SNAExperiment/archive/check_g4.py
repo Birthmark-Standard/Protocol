@@ -10,6 +10,7 @@ linked  the same without the delay setting, at R = 100, 20 linked photos: the pa
 filler  the filler test at R = 100, 80 runs"""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -21,9 +22,10 @@ from pathlib import Path                                  # noqa: E402
 import numpy as np                                        # noqa: E402
 
 import check_g1 as Q                                      # noqa: E402  (the queue)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, sim as S                          # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "results" / "G4_checks"
+OUT = Path(__file__).resolve().parent.parent / "results" / "G4_checks"
 SEED0 = 2_501_000_000
 KW = dict(G.UNLINKED, **G.schedule(15, 10))
 for _c in (G.Cell("G4", "check_small", (10, 30), kw=KW, opts=dict(vantages=G.ALL_V)),

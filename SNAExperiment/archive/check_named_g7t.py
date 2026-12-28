@@ -6,6 +6,7 @@ The raw files keep whether a guess is right, not the device it names. This repea
 as well, and stops if any guess differs from the raw file. It writes nothing. The attacker is that of sna/gscore.py, with one line added."""
 from __future__ import annotations
 
+import sys
 import gzip
 import inspect
 import pickle
@@ -14,10 +15,11 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G
 from sna import gscore as GS
 
-OUT = Path(__file__).resolve().parent / "results" / "G7T"
+OUT = Path(__file__).resolve().parent.parent / "results" / "G7T"
 CID, R = "G7T_delay_off5_7d", 30
 LOG = []
 LINE = "hits.append(int(tie[np.argmax(t[tie])] == d))"

@@ -6,6 +6,7 @@ The final design with the 24-hour delay setting on, 7 days, 50 linked photos, th
 each phone missed. Phones are offline 5% to 60% of the time on average, in outages of 2 or 8 hours on average. G7 has 5% and 20%."""
 from __future__ import annotations
 
+import sys
 import argparse
 import os
 
@@ -16,9 +17,10 @@ from pathlib import Path                                  # noqa: E402
 
 import numpy as np                                        # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))     # sna/ is one folder up
 from sna import g as G, sim as S                          # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "results" / "phone_checks"
+OUT = Path(__file__).resolve().parent.parent / "results" / "phone_checks"
 SEED0 = 2_504_000_000
 CASES = ((0.05, 2), (0.05, 8), (0.20, 2), (0.40, 2), (0.60, 2), (0.20, 8), (0.40, 8), (0.60, 8))
 CID = {}

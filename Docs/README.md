@@ -12,8 +12,8 @@ The number after `v` is the version. Only the newest version of each document is
 
 ## A change that is not in the papers yet
 
-Version 174 of the Protocol paper describes a design with random holds and about one hundred decoys, and its Appendix B reports the simulation C2. The simulation has moved on. The G series tests a new design, in which every device sends the same number of packets on a fixed schedule.
+Version 174 of the Protocol paper describes a design with random holds and about one hundred decoys, and its Appendix B reports the simulation C2. The simulation has moved on. The G series tests a new design, in which every device sends the same number of packets on a fixed schedule. That design has changed again since, and the H series tests it (`../SNAExperiment/PREDICTIONS_H.md`). It has no results yet.
 
-- `../SNAExperiment/ANALYSIS_G.md` has the results.
+- `../SNAExperiment/archive/ANALYSIS_G.md` has the results of the G series.
 - `../SNAExperiment/PAPER_DRAFT_G.md` is a draft of the new Appendix B.
 - `../SNAExperiment/PAPER_CHANGES_G.md` lists the other places in the papers that change.
