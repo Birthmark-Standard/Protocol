@@ -1,0 +1,169 @@
+{
+ "jobs": {
+  "H1_single|N10": {
+   "hash": "130187a1944bb4af",
+   "runs": 2
+  },
+  "H1_single|N30": {
+   "hash": "2d7f098f3792ad4f",
+   "runs": 2
+  },
+  "H1_single|N100": {
+   "hash": "fef2f531ac44e15f",
+   "runs": 2
+  },
+  "H1_single|N300": {
+   "hash": "0b81e48593341e75",
+   "runs": 2
+  },
+  "H1_decoys|N10": {
+   "hash": "834f6a339ccb581a",
+   "runs": 2
+  },
+  "H1_decoys|N30": {
+   "hash": "1909b403b9ca2270",
+   "runs": 2
+  },
+  "H1_delay|N10": {
+   "hash": "17e87bfe1643a398",
+   "runs": 2
+  },
+  "H1_delay|N30": {
+   "hash": "63aae189f3eff78f",
+   "runs": 2
+  },
+  "H1_delay|N100": {
+   "hash": "da5d57620fac20b4",
+   "runs": 2
+  },
+  "H1_delay|N300": {
+   "hash": "d1b9369b4218b037",
+   "runs": 2
+  },
+  "H2_off5_7d|N30": {
+   "hash": "0682bdee82851fec",
+   "runs": 1
+  },
+  "H2_off5_7d|N100": {
+   "hash": "ccd4409bf1312b43",
+   "runs": 1
+  },
+  "H2_off5_7d|N300": {
+   "hash": "6fd01fa0b68e0ded",
+   "runs": 1
+  },
+  "H2_delay_off5_7d|N30": {
+   "hash": "9d06d57ee0818c81",
+   "runs": 1
+  },
+  "H2_delay_off5_7d|N100": {
+   "hash": "bbf66426a1f4f284",
+   "runs": 1
+  },
+  "H2_delay_off5_7d|N300": {
+   "hash": "84ecf4bd1fddefd4",
+   "runs": 1
+  },
+  "H2_delay_off20_7d|N30": {
+   "hash": "d66b7d3c76c81c73",
+   "runs": 1
+  },
+  "H2_delay_off20_7d|N100": {
+   "hash": "f9046e94adc988bf",
+   "runs": 1
+  },
+  "H2_delay_off20_7d|N300": {
+   "hash": "8edad6c8b2603253",
+   "runs": 1
+  },
+  "H3_filler|N100": {
+   "hash": "58373eee480c5cab",
+   "runs": 2
+  },
+  "H3_filler|N300": {
+   "hash": "c1539aae9432d398",
+   "runs": 2
+  },
+  "H3_control|N100": {
+   "hash": "e776b59d1740b3a5",
+   "runs": 2
+  },
+  "H3_control|N300": {
+   "hash": "0f622e61cfaa1a92",
+   "runs": 2
+  },
+  "H3_plant_split|N100": {
+   "hash": "2c434ea42d22badb",
+   "runs": 2
+  },
+  "H3_plant_size|N100": {
+   "hash": "3a77528a6f59b628",
+   "runs": 2
+  },
+  "H3_plant_order|N100": {
+   "hash": "c9388c4954a3b6c4",
+   "runs": 2
+  },
+  "H3_plant_hold|N100": {
+   "hash": "5a65f791d8c1b4b4",
+   "runs": 2
+  },
+  "H3_none|N10": {
+   "hash": "e84c328f6ab02861",
+   "runs": 2
+  },
+  "H3_none|N30": {
+   "hash": "63098e22cb7214ce",
+   "runs": 2
+  },
+  "H3_none|N100": {
+   "hash": "995845fb2d42f31f",
+   "runs": 2
+  },
+  "H3_none|N300": {
+   "hash": "0531a3c2a98c96ac",
+   "runs": 2
+  },
+  "H3_no_mark|N10": {
+   "hash": "756e7ddb419a995e",
+   "runs": 2
+  },
+  "H3_no_mark|N30": {
+   "hash": "19d3661424cc625c",
+   "runs": 2
+  },
+  "H3_no_mark|N100": {
+   "hash": "bba78b862425cbc3",
+   "runs": 2
+  },
+  "H3_no_mark|N300": {
+   "hash": "68cf59e92daa240b",
+   "runs": 2
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run",
+ "code_commit": "8c0ee9d1e07292e86136453a9e20af2fcb742135",
+ "seeds": {
+  "traffic": "2650000000 + 1000 N + run id",
+  "models": {
+   "timing": 2600000000,
+   "weights": 2600200000,
+   "filler": 2600300000,
+   "relay": 2600400000
+  },
+  "picks": 23000000,
+  "boot": 23100000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 8.115470838546754,
+  "runs": 5.912674995263417
+ }
+}

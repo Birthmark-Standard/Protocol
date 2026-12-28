@@ -326,7 +326,7 @@ def interior(run, t):
     return (t >= 3600.0) & (t < run.cfg.warmup_s + run.cfg.measure_s)
 
 
-def train(cfg, seeds, lag, kind="", parties=PARTIES):
+def train(cfg, seeds, lag, kind="", parties=PARTIES, views=None):
     """Per party (packet classifier, bundle classifier or None), on labeled runs of this configuration. The first half of the
     seeds trains the packet step, the second half the bundle step, so the second sees packet scores as they are on new
     runs."""
@@ -337,7 +337,7 @@ def train(cfg, seeds, lag, kind="", parties=PARTIES):
     def runs(sds):
         for sd in sds:
             run = plant(S.simulate(cfg, sd), kind, np.random.default_rng([sd, 1]))
-            yield sd, run, Views(run, lag)
+            yield sd, run, (views or Views)(run, lag)
     acc = {p: ([], []) for p in parties}
     for sd, run, v in runs(seeds[:half]):
         for p in parties:

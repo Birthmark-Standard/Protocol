@@ -183,6 +183,17 @@ class Config:
                                        #   to the first time at or after its arrival on the clock of release_every_s and release_phase_s,
                                        #   then applies its own hold (relay2_mean; 0: it leaves at that time). release_lead_s is not used
     gk_depart: bool = True             # G8: False removes the gatekeeper's departure bundle: a posting leaves when its own hold ends
+    # options of the H series (PREDICTIONS_H.md); every default leaves the run as before
+    mark_all: bool = False             # the mark is on all three packets. B, E and H each hold from it, then apply their own hold, and
+                                       #   remove it before they forward. C, F and I never see it: C fans out when the verdict is in
+    delay_slots: int = 0               # of the bundle_slots submissions of every bundle, this many carry a mark of the delay setting and
+                                       #   the others an ordinary one, on every device. A capture takes a place of its device's own kind
+    delay_phase_s: float = -1.0        # the clock time of the delay setting's marks (s after 00:00); below 0: release_phase_s after time zero
+    delay_drain_s: float = 0.0         # > 0: a second relay releases its delayed packets in batches, in random order, sized so that the
+                                       #   queue present at the mark is empty after this long; 0: all at the mark
+    delay_batch_s: float = 60.0        # the time between two of those batches
+    delay_hold_mean: float = -1.0      # the second relay's own hold on a packet of the delay setting, after its batch; below 0: relay2_mean
+    devices: int = 0                   # > 0: the number of real devices, set directly; 0: from real_rate at one capture per INTERVAL_MIN
 
     @property
     def bundle_wait_s(self) -> float:
@@ -203,7 +214,7 @@ class Config:
         if self.relay_release:
             return self.release_every_s
         every = max(self.release_every_s, self.delay_every_s * (2 if self.delay_long_miss >= 0 else 1) if self.delay_share > 0 else 0.0)
-        return every + self.release_lead_s if every > 0 else 0.0
+        return every + self.release_lead_s + (self.delay_drain_s if self.delay_share > 0 else 0.0) if every > 0 else 0.0
 
     @property
     def max_delay_s(self) -> float:
@@ -235,7 +246,7 @@ class Config:
 
     @property
     def real_devices(self) -> int:
-        return max(1, int(round(self.real_rate * INTERVAL_MIN * 60)))
+        return self.devices if self.devices > 0 else max(1, int(round(self.real_rate * INTERVAL_MIN * 60)))
 
     @property
     def decoy_sources(self) -> int:
@@ -278,4 +289,5 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "batch_min_wait_s", "clock_random_start",
               "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "filler_linked", "offline_share", "offline_mean_s", "release_every_s",
               "release_phase_s", "release_lead_s", "delay_share", "delay_every_s", "delay_long_miss",
-              "relay_release", "gk_depart")
+              "relay_release", "gk_depart", "mark_all", "delay_slots", "delay_phase_s", "delay_drain_s", "delay_batch_s",
+              "delay_hold_mean", "devices")
