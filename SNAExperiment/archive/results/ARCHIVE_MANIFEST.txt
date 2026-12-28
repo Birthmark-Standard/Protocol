@@ -732,3 +732,222 @@ tracked: 2 files, 275,733 bytes
 
 tracked: 1 files, 22,407 bytes
   42434945dccf72cee1ea4b6845bddcaf7192c5f569ec81f0283e222309b8029e         22,407  smoke/costs.json
+
+G: added when the G series was archived. Paths are as before the move. Files are now at archive/<path>.
+The commit before the move is 645cabc. The raw and model files were not moved, and are not listed.
+Totals: tracked 131 files, 20,444,944 bytes.
+
+== files at the top of SNAExperiment
+
+tracked: 40 files, 386,065 bytes
+  73ee49ea86ad7afb5bd3cde7a6d46b65bdd16ca9041f508dfe12989b78ac48eb         17,290  ANALYSIS_G.md
+  03cfa9d7963cd01f2c33e47f5326df0104083851241e13dc8bd7925fef380a02         50,626  GPLAN.md
+  899456f7162263900d4de327ddc773f2cd92416c839a8ed4aa7fb589b4edd408         16,793  PHONE_TEST.md
+  7d8063d9136e8ef7ecc07244472a484d131722e725c935a0184dc2468e727f39         13,165  PREDICTIONS_G1.md
+  e0dd0855aa7368ef7ec14f702cfa4b544c52c97f3af95ce733e72c80609f14c6         10,418  PREDICTIONS_G2.md
+  2566b5a4a3070804653bf6a10f1d20bfa0dd25241cb6c97cf235d2acd0a0db4d         13,136  PREDICTIONS_G3.md
+  80443aa2e10998d263ab036f57b26f4616a6c06d826f2533f3cdff98d91c9bec          7,987  PREDICTIONS_G4.md
+  e52204bf370bdf8dc7538f5da8c198806ffb84765cfd29fe6ddf0b798592482f          8,518  PREDICTIONS_G5.md
+  6ff78e77c69428cfdaea27fc95b8d774f3d3ef3f360573340cf38fa03ef4962d          7,081  PREDICTIONS_G6.md
+  377aa5ee6259aa8ea8e380383acd8565852bdfce780173d913298c6694f52342          7,602  PREDICTIONS_G7.md
+  57a05bc5e37dc9c4afb2fcd4af7f1cd93ce000dd993fc6a557ad5d38b7fdc262          5,987  PREDICTIONS_G7T.md
+  6c58c118b3f734085f7413217783b78d31f1813570d604560b738448a98648a7         10,484  RESULTS_G1.md
+  190ec8131bd6e772fa4f9ac529f16d370abf3a65bc67ca051cac4feb4027c1ee          9,604  RESULTS_G2.md
+  dee8f5d970df11dc97d1227b4d266a2f268aa875ad7a7db54a83d53e51fcf093          8,856  RESULTS_G3.md
+  74003b8731e74f3aaea321f42f747136993170383758e11cdec4b564af20f390          8,295  RESULTS_G4.md
+  013ae864574eae233e63542201a9f55a2e6eaf6545c5353c71dea1f307d71d1c         10,051  RESULTS_G5.md
+  096f6f11ec37fd2783821f87818b2e320cc04073ac565fb59c3cb4ad2dd31ed6          5,067  RESULTS_G6.md
+  71edd3425538e73736af7f404ddba843bdbf10bc033cf49a5f72d250154c9de9          7,117  RESULTS_G7.md
+  e03e8e8d2b369f84a6e6ad55da9956594383057fad08cd08d94256287941480a         37,380  RESULTS_G7T.md
+  ca58f61353f5cb87a4a0d89c65a9d7274d45463afa442e45c2138bee71bb7d23         11,274  RESULTS_G8_LEAD.md
+  3733b05a3dce00adfba60060cdf4c3f63ff884ed25bd6e7053a3fd16d8fc37b4         19,169  RESULTS_G8_SCREEN.md
+  ae09499ed518b0a4d7b56c00f712a52be80e3015b6f01bb3612c5f7a6881fbe0          5,253  analyze_g.py
+  6452b6702e3167851fde87a5c31f2f3bd2eddd046cfc6e1e510ba8dd796372a2          5,842  check_conf.py
+  55de298e5ef937c67186457a505f2cafab9040aedc71fa430e9098c43372c7c2          8,828  check_g1.py
+  0ab67d5828bd899c2b92961a245cbed9a5c12dde14088e3008792239349b0a2a          3,158  check_g2.py
+  eb7e2eb274f1f326594a25a07bfc1666b8310a0c5269fb1db83512118957e12d          3,000  check_g3.py
+  b2a8a79b6ea44a8360dfc164c011eec6930e801c57b95f7afd4dce36c76f5a2e          6,730  check_g4.py
+  4c1f330282a083722dfd4b05308aa0c37cb479137b933f59151b098f46dba19f          5,506  check_g5.py
+  49057ec918c46a92b813a65605f610a64769e3d0a3d984f8c6cc87da4e9cd847          2,967  check_named_g7t.py
+  dbf8583728851b21f9cfdb924cf6a5abcce02f05ae332550f0b3ad2a480596ac          4,573  check_phone.py
+  bf3ea304c934af1b182a00045c53862d11c6530c1c747e7c7880525b08a77a78          4,304  compare_g7t.py
+  9fdf3e1255bc5becfffb590ae86359345db6970a7b24ffd91d037ee5a03a9a31          6,810  judge_g1.py
+  c05b4f78299c19e244de48252f36b86249f2f11d0098fec34fe9c733607fe5a8          5,846  judge_g2.py
+  53a62ddc1418f638125aea5a78be6dd445c3674c101b3bec385fe5bf22b85147          6,504  judge_g3.py
+  fe0af3cab609ba22fe44e9610144c15d116eba6cb3cf0240779514000232f563          4,806  judge_g4.py
+  b6a3a5f127b32607f1a4f8699bb84ae208efee3a43bfe9663644cb1823243b56          5,901  judge_g5.py
+  cf967902cb02a3e4c8398fc8887b0f3d6e4f31d0b5056c6a99b95a1f897b8012          3,775  judge_g6.py
+  bbd66a0015b595f3b4ecb1c5537f4c802076f7c6443e4021b0c3ca8bfe3bf01f          5,549  judge_g7.py
+  6eb0c0a18e2e15da939cee5df97623ed91f5d085ce77362bbff65d9c50b17f75          1,889  judge_g7t.py
+  a7c2c190a733ff04b03bc9a36695bd849cb4238d93f524b2444765071212bf6f          8,924  screen_g8.py
+
+== results/G1
+
+tracked: 6 files, 1,243,090 bytes
+  91c61e6abad1da207a7342102172eec48068eb393916287c50db62514e810bc8         12,262  results/G1/judge_g1.txt
+  4657aeda11a8b8f8237bf146c66b583cba17bec4f4783ae5bfc86f8db7a5df9b          4,991  results/G1/run_info.json
+  062fcf21b7ca54a662febba58a6650c7b7035cd7262fec484f274f24617644ac         51,802  results/G1/run_log.txt
+  78e483c1d06fc9e1a27aead4fc901f7b05180028cea3f3f172289d6f3fb8d317      1,060,138  results/G1/tables/g.json
+  21197c6299de019262e70e0112803c621d1cba30c22194336bcddf007081205d        113,305  results/G1/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G1/versions_before_run.txt
+
+== results/G1_checks
+
+tracked: 3 files, 2,236 bytes
+  e9df8d0ce1b61d84d37bd68f84630565126fc02787cac4cd301dadf913c80a37            256  results/G1_checks/late.txt
+  3e4848b4c090c74f6edd2f2a61cbe569a7ca3546e58acde0431598df7874efde          1,452  results/G1_checks/queue.txt
+  32e41446676fec6232ad8e25403053f54115a2d03a07bb37d402b3f06b06f4e9            528  results/G1_checks/scorer.txt
+
+== results/G1_dry_run
+
+tracked: 5 files, 1,176,770 bytes
+  16a034ee86de75313ccd9abf3509782ade8594340ae8387baece7780bba0c7f0         12,334  results/G1_dry_run/judge_g1.txt
+  0110e7029905792994b0fcb8727b758027a160c84d7510e5de0fa977622a5215          4,967  results/G1_dry_run/run_info.json
+  f40448d26f75c86043fbc61316d279bf0fe803c3288b14037d9d9354ad68b7ce          3,116  results/G1_dry_run/run_log.txt
+  9af1fe278dd49f50f459d7eda9b8e947814aa77338f64986665edca9be526c07      1,044,164  results/G1_dry_run/tables/g.json
+  90b79c1900bdc119c863ba353fbd5161e8a07692c783211b13ba687ac8f5008e        112,189  results/G1_dry_run/tables/g.md
+
+== results/G2
+
+tracked: 6 files, 5,372,168 bytes
+  2a780fa016608473d786b995b50071c3aa037d58f7a6ca5e684509b0eef60e6b         40,015  results/G2/judge_g2.txt
+  601c64d0fe13695dbf02564d32173e62eee9849c55ac6596aefb34f2b9e71fb6          4,376  results/G2/run_info.json
+  96bf5b4d6cae4def28bce64850e36c00d552c1a2285f0584dc050f2c47ab6bf4         19,062  results/G2/run_log.txt
+  198147229409278e0049dfc406873c18ac6144ded104123d9cf3ef242fda1461      4,928,366  results/G2/tables/g.json
+  e711e3895365b48f8025b8666d1788099a5fbcdd72d935a0bf82c5f592ec841b        379,757  results/G2/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G2/versions_before_run.txt
+
+== results/G2_checks
+
+tracked: 1 files, 1,626 bytes
+  ea9c1b56c5e874f1667639fd11e018d9bdfebedc83cd7e52b2c251c10fca23bd          1,626  results/G2_checks/marks.txt
+
+== results/G3
+
+tracked: 6 files, 299,691 bytes
+  ae11178d309b64b5a0c805d2a944401a27d9ba9cba6bf81417693d651706e81e          8,210  results/G3/judge_g3.txt
+  d4a5bf7009f7a1685c437bfdc648a1e7b101973c8a2c57e74758fb7300a37cf5          1,420  results/G3/run_info.json
+  e18955781cd669c7916f45239bb0b5a375ec74520d2c9077e2d9afa6b8e780ae         12,644  results/G3/run_log.txt
+  6d87c701612b971d9b4e1f0b96f87ede5737e58ae80eaf82f3bd80108c6f0640        247,016  results/G3/tables/g.json
+  1cb29f66562e94f77bb7861525ffb720a32399f75f72bdb8b9bad16934745979         29,809  results/G3/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G3/versions_before_run.txt
+
+== results/G3_checks
+
+tracked: 1 files, 1,368 bytes
+  43ddaf2b54a79d186e78905ebb8c1815268cf7d8152156bb9684b17977fd1e07          1,368  results/G3_checks/share.txt
+
+== results/G3_dry_run
+
+tracked: 5 files, 283,707 bytes
+  0c78e905584655cdba2c61b91cdbbcb089709e0d7d9eec8bc0a78924dce68b09          8,310  results/G3_dry_run/judge_g3.txt
+  55aef540fc8a4f6aa467659e3eb15ca77d007f72b87747035d2bfc9f453c983c          1,446  results/G3_dry_run/run_info.json
+  11b71607f31110d029a49af751641e768d35a9882e9b92271447c8aa186f478c            949  results/G3_dry_run/run_log.txt
+  91fdcb1e5df93189da9fe0c7379e05fa6b60662bc448862cbdf26f557eceda76        243,207  results/G3_dry_run/tables/g.json
+  65e88731284fca03f8e4d919fdf1fcb25a6d2546d002a2b740127f741cffd31d         29,795  results/G3_dry_run/tables/g.md
+
+== results/G4
+
+tracked: 6 files, 456,374 bytes
+  e813a16dda1338d39f0006f45cced3c35d40c0f5ab44fe919f50abc15697bd74         17,403  results/G4/judge_g4.txt
+  8dd0dcdc9b253232b4669ebf11ff175c584e4288ea2e132c81856e7451b59b76          2,007  results/G4/run_info.json
+  f18c0c8f9dce828b9b46b2aac90c4960e06c55ad437c314c52ab677d0e0d935d         31,626  results/G4/run_log.txt
+  ddf9ddbe7733b49a06a68c55d9d86c7f949d931aa4ddab743bda68b7123110b7        363,309  results/G4/tables/g.json
+  b4669ea9579aef92ca5f88a2bf46104ad7b24f3c8a646c29dce2997c151ae5be         41,437  results/G4/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G4/versions_before_run.txt
+
+== results/G4_checks
+
+tracked: 5 files, 3,458 bytes
+  b8b7c520024382b375b1ca69a776520bea67273cf5769d78f0ed4c2a884cad67            606  results/G4_checks/day.txt
+  6d4cfca725f8eb68f02e672f0046b3ce56798f56af7dff43841dc7d9c4b71fc3            610  results/G4_checks/delay.txt
+  13bb3bd5b922183be0614c64ca1e12c028e49d1f0719a6a5a18e8695ae961e8c          1,049  results/G4_checks/filler.txt
+  80c6af1d27b3e79a6b1e2343bd3ca30b2872d4bbb996be137a69584c4746725f            216  results/G4_checks/linked.txt
+  6dbdaa0b15ddb7d54e8299c6c9c9a1e19862a2b09bef3d7c309b3ee543ae035f            977  results/G4_checks/small.txt
+
+== results/G5
+
+tracked: 6 files, 394,536 bytes
+  56dbab756404305633b3850f00b01cba294609f691945d07d6284a5d193c4177         13,376  results/G5/judge_g5.txt
+  82363e06402cb2a0f5c5bfa86d326e704bf5e24ff64e159ce20db5e80677f035          1,809  results/G5/run_info.json
+  74dbbc835b2d6aec22091439b02b620f09d9c9ef48cf9642ae0bb30c72ed9fb7         13,330  results/G5/run_log.txt
+  25a462d36d51d81ef738b59cd4c42b88d8143e35c470167b5c5e40fdd396877a        328,896  results/G5/tables/g.json
+  6e0980b87c3edc06845e3b0c9d184a3c6a268be70a11f81d48c275bbe0422380         36,533  results/G5/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G5/versions_before_run.txt
+
+== results/G5_checks
+
+tracked: 3 files, 2,294 bytes
+  961099b0381ec1335afd5572bc32c36668c9f7e64271a6a6275f61ea090c72be          1,041  results/G5_checks/raw.txt
+  ddc7095856f7c445bbddf5415767006b21f1d11b8f5acd655f2131a322e2a54c            718  results/G5_checks/same.txt
+  679efaa48487f4ca2edb17af09b6df017b29bc803431c4b9c5a63aa0a8a386be            535  results/G5_checks/ties.txt
+
+== results/G6
+
+tracked: 6 files, 1,187,215 bytes
+  0a81e83236189169bb4581cd4ad05b34f851f0d380116b90171b93e4e10186fc         18,278  results/G6/judge_g6.txt
+  cdb39abab929676674667c66308d574d21554a9b77cbe1d2c4221ad412766a5e          1,544  results/G6/run_info.json
+  e87bbef472c401bc9edccf7384e7c06e2245ab802ecc0a3d489b94d328a244eb          6,776  results/G6/run_log.txt
+  9312799c886e6b0c7e8f322da3a74730e2937ff2906d24fd882179b8c848572e      1,073,401  results/G6/tables/g.json
+  ba7c65fe9de6026d097b01896558ed6fccece87b2377264ff526a13fa14901f5         86,624  results/G6/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G6/versions_before_run.txt
+
+== results/G7
+
+tracked: 6 files, 1,309,053 bytes
+  e45d524793f150fae7f0761bc1e7a4a7309456d3d91637afb8850d7721e7dc92         24,928  results/G7/judge_g7.txt
+  905cbcc0d954317934093dfe77cf19a7266a8438d0ab62f287b88a48b7d07b9f          1,898  results/G7/run_info.json
+  84a7af27999a063bc9f5f7b8253bfb0a5cfd0827d23513cce845cf610f08dcd9         14,268  results/G7/run_log.txt
+  258a964da00b17a398d9b3580e09e4e91a5645196dd05da7eb7ff01d804604ed      1,172,306  results/G7/tables/g.json
+  406360592d72abd942f73ca8a2299bb55c54e611c93a0351e3ddfb82c389d688         95,061  results/G7/tables/g.md
+  6dbd96b000145b3627c077c80a7876aaefdb7235043f562a58128f54bbeaf93f            592  results/G7/versions_before_run.txt
+
+== results/G7T
+
+tracked: 9 files, 1,682,315 bytes
+  e374d693e47699a82eb314216701283d1cff43073cc0455277affda23b2a87a8          7,477  results/G7T/check_named.txt
+  282ddb92a065631ddecd19f4f4108f1215ae14787d73b565992ede52a3a2852a         22,070  results/G7T/judge_g7t.txt
+  effaee2cd4a8def573fb169fab1fe2d4ace6bd9768373eb1a81e1c9a0f79b14b          1,399  results/G7T/run_info.json
+  6bf19cb527bd2df932b4f780e4f52be0375175118e591c1a428cf99d4bdb71ac          4,522  results/G7T/run_log.txt
+  69801fa21b2f63cac1241944e66b1436fe9bab5b11540d9d06f59f7c533bc857        685,137  results/G7T/tables/compare.json
+  f0fdf57a0f6739fe8bdc2e8f06dc584afa951aa568525d80ba923275bc23eedb        147,378  results/G7T/tables/compare.md
+  471278c3e24315bf1dc4b1002222ca8d82f00bab7f47bd5d124eb9c0876a653c          3,106  results/G7T/tables/conf.txt
+  695826e889f293bb791cbbcb1897910287927a3d9dfb5b76272566aad00c9a3a        751,655  results/G7T/tables/g.json
+  ac498dacc2cabdcea20409ff68abae452d752fff75649aebc7a83cf632480b15         59,571  results/G7T/tables/g.md
+
+== results/G8_lead
+
+tracked: 5 files, 1,857,247 bytes
+  a71d14ba70f74b960e432bb20077a16e3f51a5df6a6977d91290b45a76a9470d          2,274  results/G8_lead/run_info.json
+  28c17487f3b0c7723c152154e0065864db8a74e4ad39719b47f0b475d302e665      1,508,663  results/G8_lead/tables/g.json
+  edafbf3d745b6ea64c3e494b8f990799dcb2659aa5c96a664fd7b167320a9af4        124,732  results/G8_lead/tables/g.md
+  7a1066100405364fc0affbfc49fc4ae9ca13c60b9c4259acc2d645d8a44262cc        170,725  results/G8_lead/tables/screen.json
+  182704273ea189acbbf3d36790105ceff4b2e40e61289706a6a64f947ce3a2a7         50,853  results/G8_lead/tables/screen.md
+
+== results/G8_screen
+
+tracked: 6 files, 4,628,833 bytes
+  238b9a2bfdca6faa1e0e502c800d0352c0e5260e2daeee206b18743e028bc168          9,361  results/G8_screen/check_arm_a_training.txt
+  1fad43abec0d79d48963d8f4bc53b65f7a5bad27581c2b99958cb05e4803796d          4,454  results/G8_screen/run_info.json
+  1d114da22950f96e5506925a15abc6ee850de1f38c1062301045002b6cd57494      3,700,952  results/G8_screen/tables/g.json
+  c1475cab38b21d035ac1070e784502fe3bdcebfc4ca7a20b8296309d5813f5ef        304,351  results/G8_screen/tables/g.md
+  d54064affeab138c9632cd10abd0aae41ece27bcda99d721037c2db2519770fd        479,354  results/G8_screen/tables/screen.json
+  bb03e60f4cec4df328cb10b2b5b7999900d7f8633388f5fd9cf4e9b5d43595a1        130,361  results/G8_screen/tables/screen.md
+
+== results (top level)
+
+tracked: 3 files, 147,695 bytes
+  a08415907b3a7294a34103d9571f841c338b56d9ef8f51fea764d198a45d1c29         86,397  results/analysis_g.json
+  6dd38dd4c1ba5553ae73d14b52545a668cc93ada47f251695ce5282b51530b0a         40,593  results/analysis_g.txt
+  fee0a5953370821ca0525ce0dcac13c32e86a55444d5f17e3c25e909377f5487         20,705  results/analysis_g_conf.txt
+
+== results/conf_checks
+
+tracked: 1 files, 6,006 bytes
+  cf46b77e7e6d1b182d77189db1e8e9b6bc10b8ab26676e1d44cdf749f301d1bf          6,006  results/conf_checks/scratch.txt
+
+== results/phone_checks
+
+tracked: 2 files, 3,197 bytes
+  1cd1e26b824bfdaec54c6453c0a9254020211c1b245d010a29f237c0a264e7eb          1,593  results/phone_checks/limits_R100.txt
+  038717ea4c99483c4db19bcf8fea44fd8ba5d009e2cafee1112e11ab34210505          1,604  results/phone_checks/limits_R30.txt
