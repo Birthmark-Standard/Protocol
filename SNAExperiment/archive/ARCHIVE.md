@@ -1,6 +1,6 @@
 # Archive: rounds C1 to C6, E1 to E6, F1, and G1 to G8
 
-Archived record. The current experiment is the H series (`../PREDICTIONS_H.md`), on a design that changed after G7. It has no results yet, so the G series is the last one with results (`ANALYSIS_G.md`), and the draft of the paper's Appendix B (`../PAPER_DRAFT_G.md`) still reports it. Of the older rounds the draft uses F1 only, as the baseline. Rounds C and E are not reported.
+Archived record. The current experiment is the H series (`../PREDICTIONS_H.md`), on a design that changed after G7. Its results are in `../RESULTS_H.md`. `ANALYSIS_G.md` has those of the G series, and the draft of the paper's Appendix B (`../PAPER_DRAFT_G.md`) still reports it. Of the older rounds the draft uses F1 only, as the baseline. Rounds C and E are not reported.
 
 The F series stops after F1 (`FPLAN.md`). The files of these rounds stay as they are.
 

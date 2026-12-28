@@ -2,15 +2,16 @@
 
 This experiment asks one question: **can someone who sees the network, or who runs one server of the Birthmark Protocol, work out which device took a photo?** It simulates the protocol's traffic, lets nine attackers try, and counts how often they are right.
 
-The current experiment is the **H series**. It tests the current design, in which every device sends 30 packets every 15 minutes, whether or not it took photos. **It has no results yet.** The last finished results are those of the G series, on the design before this one. They are in `archive/`.
+The current experiment is the **H series**. It tests the current design, in which every device sends 30 packets every 15 minutes, whether or not it took photos. The full run is done, and its report is `RESULTS_H.md`. The earlier series are in `archive/`.
 
 ## Start here
 
 | To see | Read |
 |---|---|
+| The results, and what they change in the paper | `RESULTS_H.md` |
 | The design under test, the cells and the predictions | `PREDICTIONS_H.md` |
 | What the full run needs: time, memory, disk | `results/H_dry_run/estimate.md` |
-| The last finished results, on the earlier design | `archive/ANALYSIS_G.md` |
+| The results of the G series, on the earlier design | `archive/ANALYSIS_G.md` |
 | The draft of the paper's Appendix B, with the numbers of the G series | `PAPER_DRAFT_G.md` and `PAPER_CHANGES_G.md` |
 | Everything older | `archive/ARCHIVE.md` |
 
@@ -83,8 +84,9 @@ The attackers, with the names used in the code:
 
 | Path | What it holds |
 |---|---|
-| `results/H/` | The full run, once it is done. `tables/h.md` has the tables and `h.json` the same numbers. `judge_h.txt` checks the predictions, `run_info.json` records the settings and the code version, and `run_log.txt` the console output |
+| `results/H/` | The full run. `tables/h.md` has the tables and `h.json` the same numbers. `judge_h.txt` checks the predictions, `run_info.json` records the settings and the code version, and `run_log.txt` the console output |
 | `results/H_dry_run/` | The dry run: the time, memory and disk that the full run needs |
+| `results/H_checks/` | Three checks made after the run, by `check_h.py`: item 4, and the number of places for the 24-hour mark |
 | `sna/` | The simulator and the attackers. `h.py`, `hscore.py` and `hclass.py` are the H series. They use the modules of the earlier series, so those stay here |
 | `tests/` | The tests. Those of the earlier series check the code that H shares with them |
 | `archive/` | The earlier rounds: C1 to C6, E1 to E6, F1, and G1 to G8 |

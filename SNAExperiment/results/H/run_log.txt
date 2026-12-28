@@ -1,0 +1,155 @@
+h: 2026-12-28 08:46. Full run of the H series in results\H, 16 workers, 55 GB
+h: H1 starts
+h: models ready after 1 min
+h: 9 cells, 2900 runs, 16 at a time, up to 2.2 GB each
+h: 1129/2900 runs of this group. Whole series: about 1 h 58 min left
+h: 1845/2900 runs of this group. Whole series: about 1 h 50 min left
+h: 2129/2900 runs of this group. Whole series: about 1 h 48 min left
+h: 2535/2900 runs of this group. Whole series: about 1 h 49 min left
+h: 2872/2900 runs of this group. Whole series: about 1 h 53 min left
+h: 2900/2900 runs of this group. Whole series: about 1 h 53 min left
+h: 1 cells, 30 runs, 10 at a time, up to 5.3 GB each
+h: 23/30 runs of this group. Whole series: about 1 h 52 min left
+h: 30/30 runs of this group. Whole series: about 1 h 52 min left
+h: H1 ends after 7 min
+h: H2 starts
+h: models ready after 3 min
+h: 4 cells, 400 runs, 16 at a time, up to 3.3 GB each
+h: 51/400 runs of this group. Whole series: about 1 h 56 min left
+h: 101/400 runs of this group. Whole series: about 1 h 59 min left
+h: 133/400 runs of this group. Whole series: about 2 h 02 min left
+h: 165/400 runs of this group. Whole series: about 2 h 04 min left
+h: 204/400 runs of this group. Whole series: about 2 h 06 min left
+h: 257/400 runs of this group. Whole series: about 2 h 07 min left
+h: 318/400 runs of this group. Whole series: about 2 h 09 min left
+h: 381/400 runs of this group. Whole series: about 2 h 11 min left
+h: 400/400 runs of this group. Whole series: about 2 h 12 min left
+h: 2 cells, 200 runs, 13 at a time, up to 4.1 GB each
+h: 14/200 runs of this group. Whole series: about 2 h 11 min left
+h: 40/200 runs of this group. Whole series: about 2 h 09 min left
+h: 66/200 runs of this group. Whole series: about 2 h 08 min left
+h: 92/200 runs of this group. Whole series: about 2 h 06 min left
+h: 118/200 runs of this group. Whole series: about 2 h 05 min left
+h: 144/200 runs of this group. Whole series: about 2 h 04 min left
+h: 170/200 runs of this group. Whole series: about 2 h 03 min left
+h: 198/200 runs of this group. Whole series: about 2 h 02 min left
+h: 200/200 runs of this group. Whole series: about 2 h 02 min left
+h: 1 cells, 30 runs, 6 at a time, up to 8.8 GB each
+h: 1/30 runs of this group. Whole series: about 2 h 01 min left
+h: 7/30 runs of this group. Whole series: about 1 h 59 min left
+h: 13/30 runs of this group. Whole series: about 1 h 56 min left
+h: 19/30 runs of this group. Whole series: about 1 h 54 min left
+h: 25/30 runs of this group. Whole series: about 1 h 51 min left
+h: 30/30 runs of this group. Whole series: about 1 h 49 min left
+h: 2 cells, 60 runs, 4 at a time, up to 11.1 GB each
+h: 1/60 runs of this group. Whole series: about 1 h 49 min left
+h: 5/60 runs of this group. Whole series: about 1 h 46 min left
+h: 9/60 runs of this group. Whole series: about 1 h 44 min left
+h: 13/60 runs of this group. Whole series: about 1 h 41 min left
+h: 17/60 runs of this group. Whole series: about 1 h 39 min left
+h: 21/60 runs of this group. Whole series: about 1 h 36 min left
+h: 25/60 runs of this group. Whole series: about 1 h 34 min left
+h: 29/60 runs of this group. Whole series: about 1 h 32 min left
+h: 33/60 runs of this group. Whole series: about 1 h 30 min left
+h: 37/60 runs of this group. Whole series: about 1 h 28 min left
+h: 41/60 runs of this group. Whole series: about 1 h 26 min left
+h: 45/60 runs of this group. Whole series: about 1 h 24 min left
+h: 49/60 runs of this group. Whole series: about 1 h 22 min left
+h: 53/60 runs of this group. Whole series: about 1 h 20 min left
+h: 57/60 runs of this group. Whole series: about 1 h 18 min left
+h: 60/60 runs of this group. Whole series: about 1 h 17 min left
+h: H2 ends after 46 min
+h: H3 starts
+h: models ready after 4 min
+h: 16 cells, 7200 runs, 16 at a time, up to 0.9 GB each
+h: 182/7200 runs of this group. Whole series: about 1 h 15 min left
+h: 383/7200 runs of this group. Whole series: about 1 h 13 min left
+h: 580/7200 runs of this group. Whole series: about 1 h 12 min left
+h: 777/7200 runs of this group. Whole series: about 1 h 10 min left
+h: 977/7200 runs of this group. Whole series: about 1 h 08 min left
+h: 1029/7200 runs of this group. Whole series: about 1 h 08 min left
+h: 1065/7200 runs of this group. Whole series: about 1 h 08 min left
+h: 1104/7200 runs of this group. Whole series: about 1 h 07 min left
+h: 1146/7200 runs of this group. Whole series: about 1 h 07 min left
+h: 1185/7200 runs of this group. Whole series: about 1 h 06 min left
+h: 1225/7200 runs of this group. Whole series: about 1 h 06 min left
+h: 1259/7200 runs of this group. Whole series: about 1 h 05 min left
+h: 1299/7200 runs of this group. Whole series: about 1 h 05 min left
+h: 1338/7200 runs of this group. Whole series: about 1 h 04 min left
+h: 1374/7200 runs of this group. Whole series: about 1 h 03 min left
+h: 1674/7200 runs of this group. Whole series: about 1 h 02 min left
+h: 1920/7200 runs of this group. Whole series: about 1 h 01 min left
+h: 2134/7200 runs of this group. Whole series: about 60 min left
+h: 2336/7200 runs of this group. Whole series: about 58 min left
+h: 2536/7200 runs of this group. Whole series: about 56 min left
+h: 2741/7200 runs of this group. Whole series: about 55 min left
+h: 2944/7200 runs of this group. Whole series: about 53 min left
+h: 3146/7200 runs of this group. Whole series: about 51 min left
+h: 3345/7200 runs of this group. Whole series: about 50 min left
+h: 3545/7200 runs of this group. Whole series: about 48 min left
+h: 3746/7200 runs of this group. Whole series: about 47 min left
+h: 3950/7200 runs of this group. Whole series: about 46 min left
+h: 4839/7200 runs of this group. Whole series: about 45 min left
+h: 5204/7200 runs of this group. Whole series: about 44 min left
+h: 5263/7200 runs of this group. Whole series: about 42 min left
+h: 5322/7200 runs of this group. Whole series: about 40 min left
+h: 5389/7200 runs of this group. Whole series: about 38 min left
+h: 5445/7200 runs of this group. Whole series: about 36 min left
+h: 5505/7200 runs of this group. Whole series: about 34 min left
+h: 5556/7200 runs of this group. Whole series: about 32 min left
+h: 5661/7200 runs of this group. Whole series: about 31 min left
+h: 5955/7200 runs of this group. Whole series: about 29 min left
+h: 6188/7200 runs of this group. Whole series: about 27 min left
+h: 6401/7200 runs of this group. Whole series: about 26 min left
+h: 6487/7200 runs of this group. Whole series: about 25 min left
+h: 6578/7200 runs of this group. Whole series: about 24 min left
+h: 6667/7200 runs of this group. Whole series: about 22 min left
+h: 6755/7200 runs of this group. Whole series: about 21 min left
+h: 6802/7200 runs of this group. Whole series: about 21 min left
+h: 6823/7200 runs of this group. Whole series: about 19 min left
+h: 6843/7200 runs of this group. Whole series: about 18 min left
+h: 6860/7200 runs of this group. Whole series: about 18 min left
+h: 6881/7200 runs of this group. Whole series: about 17 min left
+h: 6897/7200 runs of this group. Whole series: about 16 min left
+h: 6914/7200 runs of this group. Whole series: about 15 min left
+h: 6934/7200 runs of this group. Whole series: about 14 min left
+h: 6953/7200 runs of this group. Whole series: about 13 min left
+h: 6970/7200 runs of this group. Whole series: about 12 min left
+h: 6989/7200 runs of this group. Whole series: about 11 min left
+h: 7008/7200 runs of this group. Whole series: about 10 min left
+h: 7026/7200 runs of this group. Whole series: about 9 min left
+h: 7043/7200 runs of this group. Whole series: about 8 min left
+h: 7063/7200 runs of this group. Whole series: about 7 min left
+h: 7084/7200 runs of this group. Whole series: about 6 min left
+h: 7102/7200 runs of this group. Whole series: about 5 min left
+h: 7121/7200 runs of this group. Whole series: about 4 min left
+h: 7135/7200 runs of this group. Whole series: about 3 min left
+h: 7152/7200 runs of this group. Whole series: about 3 min left
+h: 7171/7200 runs of this group. Whole series: about 2 min left
+h: 7186/7200 runs of this group. Whole series: about 1 min left
+h: 7200/7200 runs of this group. Whole series: about 0 min left
+h: H3 ends after 1 h 11 min
+h: tables done
+1. With 100 and 300 devices every attacker passes the pass bar: HOLDS
+2. Over all records every attacker is near a plain guess: HOLDS
+3. Among 10 devices the observer of every link does better than a guess, at most twice as well: HOLDS
+4. System decoys bring every attacker in a small crowd near a plain guess: FAILS
+5. No attacker has a group of guesses that is right more than half the time: HOLDS
+6. The time from capture to publication: HOLDS
+7. Every capture that leaves a device publishes: HOLDS
+8. The delay setting keeps linked records under the limit: HOLDS
+9. With 100 devices and more, also for the devices that miss the most: HOLDS
+10. Without the setting, missed bundles expose linked records: HOLDS
+11. Devices that never miss a bundle are not exposed: HOLDS
+12. The daily release is a peak of 7 to 11 times the normal rate: HOLDS
+13. Two places a bundle are too few for the busiest devices with the delay setting: HOLDS
+14. No party tells a filler packet from a real one with the same kind of mark: HOLDS
+15. No party with one role tells which bundles hold a capture: HOLDS
+16. Every attacker with a classifier passes the pass bar: HOLDS
+17. When everyone recognizes filler, every attacker fails the pass bar: HOLDS
+18. The filler test finds every planted mistake: HOLDS
+19. Without the marks a content channel server does better than a guess: HOLDS
+20. Without the filler schedule every attacker fails the pass bar: HOLDS
+h: judge_h.py done
+h: finished after 2 h 05 min
+h: nothing failed

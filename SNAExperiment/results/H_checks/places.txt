@@ -1,0 +1,13 @@
+H2_delay_off20_7d, 30 devices, 24 runs each, 24 model runs. A plain guess is 3.33%
+  2 places: 15.1% of the week's captures had not left by the end, 28.3 hours to publication for the others, and 9.1 times the normal rate in the peak minute at the content servers
+    50 linked records, Passive observer, knows the gaps: 7.59% [6.47, 8.88]
+    50 linked records, Validator, knows the gaps: 7.44% [6.19, 8.64]
+    50 linked records, Observer of every link: 7.87% [6.65, 9.12]
+  3 places: 7.1% of the week's captures had not left by the end, 22.6 hours to publication for the others, and 13.4 times the normal rate in the peak minute at the content servers
+    50 linked records, Passive observer, knows the gaps: 7.63% [6.52, 8.78]
+    50 linked records, Validator, knows the gaps: 7.25% [6.04, 8.57]
+    50 linked records, Observer of every link: 7.68% [6.41, 8.87]
+  5 places: 2.1% of the week's captures had not left by the end, 18.3 hours to publication for the others, and 27.5 times the normal rate in the peak minute at the content servers
+    50 linked records, Passive observer, knows the gaps: 7.02% [6.16, 7.87]
+    50 linked records, Validator, knows the gaps: 6.69% [5.68, 7.67]
+    50 linked records, Observer of every link: 7.06% [5.94, 8.18]
