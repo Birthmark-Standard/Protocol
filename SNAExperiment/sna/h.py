@@ -83,7 +83,21 @@ OFF5, OFF20 = G.OFF5, G.OFF20
 KS = G.KS
 LINKERS = ("observer", "validator", "content_server", "every_link", "second_relay")
 # For the estimate of the time left: the seconds one run takes, by cell and crowd. Measured by all --dry on a 4-core cloud machine
-SECONDS = {}
+SECONDS = {(c, n): s for c, d in dict(
+    H1_single={10: 0.4, 30: 0.5, 100: 1.0, 300: 2.7},
+    H1_decoys={10: 1.8, 30: 1.3},
+    H1_delay={10: 0.4, 30: 1.2, 100: 4.6, 300: 15.7},
+    H2_off5_7d={30: 7.6, 100: 19.9, 300: 57.7},
+    H2_delay_off5_7d={30: 8.3, 100: 24.3, 300: 73.0},
+    H2_delay_off20_7d={30: 7.0, 100: 20.6, 300: 63.5},
+    H3_filler={100: 4.1, 300: 14.5},
+    H3_control={100: 0.9, 300: 2.3},
+    H3_plant_split={100: 4.1},
+    H3_plant_size={100: 4.2},
+    H3_plant_order={100: 4.3},
+    H3_plant_hold={100: 4.0},
+    H3_none={10: 0.3, 30: 0.4, 100: 1.6, 300: 18.8},
+    H3_no_mark={10: 3.9, 30: 4.2, 100: 9.7, 300: 38.2}).items() for n, s in d.items()}
 
 
 @dataclass
@@ -627,7 +641,7 @@ def all_(out, dry=False, workers="auto", memory=None, runs=None, quick_models=Fa
             failed[(e, "all")] = traceback.format_exc().strip().splitlines()[-1]
             say(f"h: FAILED {e}\n{traceback.format_exc()}")
         say(f"h: {e} ends after {_hm(time.time() - t)}")
-    for what, fn in (("tables", lambda: write_tables(out)), ("judge_h.py", lambda: judge(out, say)), *((("the estimate", lambda: estimate(out, say, workers, memory)),) if dry else ())):
+    for what, fn in (("tables", lambda: write_tables(out)), ("judge_h.py", lambda: judge(out, say, dry)), *((("the estimate", lambda: estimate(out, say, workers, memory)),) if dry else ())):
         try:
             fn()
             say(f"h: {what} done")
@@ -644,10 +658,13 @@ def all_(out, dry=False, workers="auto", memory=None, runs=None, quick_models=Fa
     return len(failed)
 
 
-def judge(out, say=print):
+def judge(out, say=print, dry=False):
     r = subprocess.run([sys.executable, str(ROOT / "judge_h.py"), str(Path(out).resolve())], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip())
+    if dry:
+        say("h: judge_h.py reads the tables. With one or two runs a cell its verdicts mean nothing, so they are not shown")
+        return
     (Path(out) / "judge_h.txt").write_text(r.stdout, encoding="utf-8")
     say("\n".join(x for x in r.stdout.splitlines() if x[:1].strip()))
 
@@ -673,7 +690,7 @@ def estimate(out, say=print, workers="auto", memory=None):
     head = ["# What the full H run needs, from a dry run", "",
             f"This machine: {os.cpu_count()} processors, {nw} workers" + (f", {gb:.0f} GB for the runs" if gb else "") + ". The seeds are dry-run seeds. No rate here is a result.", "",
             f"- **Time:** about {_hm(tot + 60 * models_min)}. {_hm(work_s)} of work for one worker, and {models_min:.0f} minutes for the models.",
-            f"- **Memory:** {peak:.1f} GB for the largest run.", f"- **Disk:** about {(disk + md) / 1000:.1f} GB, of which the models are {md / 1000:.1f} GB.", "",
+            f"- **Memory:** {peak:.1f} GB for the largest run.", f"- **Disk:** about {(disk + md) / 1000:.1f} GB, of which the models are {md:.0f} MB. The tables add a few MB.", "",
             "| Cell | Devices | Runs | Seconds a run | Peak GB | At a time | Minutes | Disk, MB |", "|---|---|---|---|---|---|---|---|"]
     (out / "estimate.md").write_text("\n".join(head + L) + "\n", encoding="utf-8")
     say("\n".join(head[4:7]))

@@ -1,0 +1,19 @@
+h: 2026-12-28 05:37. Dry run of the H series in results/H_dry_run, 4 workers, 13 GB
+h: H1 starts
+h: models ready after 0 min
+h: H1 ends after 0 min
+h: H2 starts
+h: models ready after 0 min
+h: H2 ends after 0 min
+h: H3 starts
+h: models ready after 0 min
+h: H3 ends after 0 min
+h: tables done
+h: judge_h.py reads the tables. With one or two runs a cell its verdicts mean nothing, so they are not shown
+h: judge_h.py done
+- **Time:** about 6 h 17 min. 19 h 15 min of work for one worker, and 8 minutes for the models.
+- **Memory:** 10.6 GB for the largest run.
+- **Disk:** about 0.9 GB, of which the models are 39 MB. The tables add a few MB.
+h: the estimate done
+h: finished after 0 min
+h: nothing failed

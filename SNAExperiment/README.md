@@ -34,6 +34,23 @@ They ran in the order G1, G3, G2, G5, G6, G4, G7. The design changed after G5, G
 
 **G7T repeats four cells of G7 with better-trained attackers.** The G7 numbers hold, and so do all five predictions. See `RESULTS_G7T.md`.
 
+## The H series: the current design
+
+The design changed after G7. All three second relays hold to the mark, C no longer waits, every bundle holds a fixed split of ordinary and 24-hour marks, and delayed records leave in batches. The H series tests that design, and replaces G1, G2, G3, G7 and G8. **It has not been run yet.** `PREDICTIONS_H.md` has the design, the cells and the predictions.
+
+```
+python -m sna.h all --out results/H
+```
+
+This runs H1, H2 and H3 back to back, builds the tables and judges the predictions. On Windows, `run_h.bat` does the same.
+
+- **It can be stopped and started again.** It goes on from the finished runs.
+- **It refuses to start** if `PREDICTIONS_H.md` is missing or has changes that are not committed.
+- **A cell that fails does not stop the others.** The failures are listed at the end, and the same command tries them again.
+- **`--dry`** makes one or two runs of every cell on other seeds, in `results/H_dry_run`, and writes what the full run needs to `estimate.md`.
+- **`--workers` and `--memory`** (GB) work as in the G series.
+- `python -m sna.h list` prints the cells. `run` and `tables` work as in `sna.g`, with `--N` for the number of devices.
+
 ## Words used in these files
 
 | Word | Meaning |
@@ -73,6 +90,7 @@ The eight attackers, with the names used in the code:
 | `results/G1_checks/` to `results/G5_checks/`, `results/conf_checks/`, `results/phone_checks/` | The output of the check scripts, on scratch seeds. `results/G5_checks/raw.txt` compares raw files of the full runs |
 | `results/G1_dry_run/`, `results/G3_dry_run/` | The two dry runs, on dry-run seeds |
 | `results/G7T/` | Part of G7 again, with better-trained attackers. `tables/compare.md` sets every rate beside G7's, `tables/conf.txt` has the confidence analysis, and `check_named.txt` the output of `check_named_g7t.py` |
+| `results/H_dry_run/` | The dry run of the H series: the time, memory and disk that the full run needs |
 | `results/G8_screen/` | The G8 screen, on dry-run seeds. `tables/screen.md` has every attacker in every arm |
 | `results/G8_lead/` | The second G8 screen, the 5-minute lead time. Same layout |
 | `results/analysis_g.json`, `results/analysis_g.txt` | The numbers behind `ANALYSIS_G.md` |
@@ -98,6 +116,7 @@ Run them from this folder.
 | `python judge_g7t.py results/G7T` | Checks G7T against its predictions, with the rules of G7 |
 | `python compare_g7t.py results/G7T` | Sets every rate of G7T beside G7's. It needs the raw files |
 | `python check_named_g7t.py` | Which phone the attacker names when a phone misses many bundles, behind `RESULTS_G7T.md`. It needs the raw files |
+| `python judge_h.py results/H` | Checks a finished H run against its predictions. `all` runs it at the end |
 | `python screen_g8.py results/G8_screen` | Applies the pass rule of the G8 screen. It needs the raw files |
 | `python analyze_g.py` | Rebuilds the numbers of `ANALYSIS_G.md` from the committed tables |
 | `python check_conf.py raw\|scratch` | Whether an attacker can tell which of its guesses are right. `raw` needs the raw files |

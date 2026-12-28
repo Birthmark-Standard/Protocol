@@ -472,7 +472,7 @@ def test_all_goes_on_after_an_experiment_breaks_and_lists_it(tmp_path, monkeypat
     monkeypatch.setattr(H, "run", broken)
     monkeypatch.setattr(H, "committed", lambda: None)
     monkeypatch.setattr(H, "write_tables", lambda out: ran.append("tables"))
-    monkeypatch.setattr(H, "judge", lambda out, say: ran.append("judge"))
+    monkeypatch.setattr(H, "judge", lambda out, say, dry: ran.append("judge"))
     assert H.all_(tmp_path / "H") == 2 and ran == ["H1", "H2", "H3", "tables", "judge"]
     text = capsys.readouterr().out
     assert "H2_off5_7d, 30: run 4: planted" in text and "H1, all: RuntimeError: planted" in text
