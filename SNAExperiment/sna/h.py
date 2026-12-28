@@ -181,11 +181,19 @@ def marked(cfg):
 
 # =========================================================================== models
 MODEL_DEVICES = {False: 240, True: 80}                   # by the delay setting: enough records, and a full queue at the daily mark
+MODEL_DEVICES_UNMARKED = 4800                            # see model_config
 
 
 def model_config(cfg):
     """What the timing models are built under: the cell's holds, schedule and marks, no decoys, no filler (it changes no real
-    packet's timing) and devices always on. No delay depends on the number of devices, so the crowds of a cell share a model."""
+    packet's timing) and devices always on. No delay depends on the number of devices, so the crowds of a cell share a model.
+
+    Without marks the delays are counted from the bundle, and a device sends all its bundles at one offset within the 15 minutes.
+    The density of the delay then has a bump wherever a busy model device has its offset, and each bump favors or hides the devices
+    of a run at that offset. So those models have many devices, all equally busy, with the same number of captures in all."""
+    if not marked(cfg):
+        return cfg.with_(devices=MODEL_DEVICES_UNMARKED, real_rate=240 * CAPTURES_H / HOUR, workload="W0", diurnal_amp=0.0, decoy_rate=0.0, offline_share=0.0,
+                         bundle_fill=False, measure_s=6 * HOUR, warmup_len=3 * HOUR, cooldown_len=3.5 * HOUR)
     n = MODEL_DEVICES[cfg.delay_share > 0]
     daily = DAY + LEAD_S + DRAIN_S if cfg.delay_share > 0 else 0.0
     return cfg.with_(devices=n, real_rate=n * CAPTURES_H / HOUR, decoy_rate=0.0, offline_share=0.0, bundle_fill=False,
@@ -273,6 +281,8 @@ def score_run(run, c, m, wt, extra, seed, filler=None):
         views = HC.Views(run, m)
         auc, guess = HC.judge(run, views, filler)
         sc.update({k: v for k, v in HC.named(run, views, guess, m).items() if k != "_ev"})
+    if not o.get("Ks"):
+        break_ties(sc, rng(6))
     rec = GS.decide(run, sc, rng(2))
     if o.get("Ks"):
         rec["linked"] = HS.linked(run, sc, o["Ks"], rng(3))
@@ -281,6 +291,15 @@ def score_run(run, c, m, wt, extra, seed, filler=None):
     if "_el" in sc:
         rec["trace"] = sc["_el"].quality() if isinstance(sc["_el"], HS.Trace) else G.trace_quality(run, sc["_el"])
     return rec
+
+
+def break_ties(sc, rng):
+    """Break ties anew for every batch. Where devices send the same number of packets for every mark, a vantage has exactly the same
+    evidence on all of them. gscore.decide orders ties once for the run, so it would name one device for all of a run's records.
+    That is right as often on average, but it makes the intervals much wider."""
+    for v, x in sc.items():
+        if not v.startswith("_") or v == "_combined_cs":
+            sc[v] = (x[0].astype(np.float64) + 1e-7 * rng.random(x[0].shape), x[1])
 
 
 def work(out, cid, N, run_id):
@@ -520,10 +539,10 @@ def add_time(out, **kw):
     _INFO.clear()
 
 
-def run(out, exps=None, cells=None, Ns=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True, memory=None, say=print, progress=None):
+def run(out, exps=None, cells=None, Ns=None, runs=None, workers="auto", label=None, dry=False, quick_models=False, tables=True, memory=None, say=None, progress=None):
     """Run the chosen cells and write the tables. Returns {(cell, N): why} for the cells that failed."""
     from . import runner as RN
-    out, sel = Path(out), select(exps, cells, Ns)
+    out, sel, say = Path(out), select(exps, cells, Ns), say or (lambda x: print(x, flush=True))
     if not sel:
         raise SystemExit("no cell selected")
     n_of = prepare(out, sel, runs, dry, quick_models, label)

@@ -497,3 +497,70 @@ def test_the_cells_and_their_runs_follow_the_g_cells_they_replace():
     seeds = [H.eval_seed(N, k) for N in H.CROWDS for k in range(1000)]
     assert len(set(seeds)) == 4000 and not set(seeds) & {G.eval_seed(R, k) for R in G.G1_R for k in range(1000)}
     assert H.MODEL_RUNS == 80 and all(c.opts.get("window") == 7 * 86400.0 for c in H.CELLS if c.exp == "H2")
+
+
+def test_ties_are_broken_anew_for_every_batch():
+    ev, L = np.arange(400) % 7, np.zeros((400, 5))
+    L[:, 0] = -1.0
+    sc = {"_ev": ev, "observer": (L, np.full(400, -1))}
+    H.break_ties(sc, np.random.default_rng(1))
+    p, conf = GS._pick(sc["observer"][0], np.arange(5))
+    n = np.bincount(p, minlength=5)
+    assert n[0] == 0 and (n[1:] > 60).all() and sc["_ev"] is ev and np.abs(conf - 1 / (4 + np.exp(-1))).max() < 1e-5
+
+
+# --------------------------------------------------------------------------- the judge
+def _table(**change):
+    """Rows in which every prediction holds, for every cell. change: {(kind, cell, N, ...): fields}, to break one."""
+    import judge_h as J
+    rows = []
+    for c in H.CELLS:
+        for N in c.Ns:
+            g, base = 1.0 / (N + (103 if c.decoys else 0)), dict(cell=c.id, N=N)
+            bad = c.id in ("H3_control", "H3_none")
+            for v in J.NINE + tuple(f"filler_{p}" for p in J.NAMERS):
+                hit = bad or v.startswith("filler_") and c.id[9:] in J.BREAKS and v[7:] in J.BREAKS[c.id[9:]]
+                x = 12 * g if hit else 1.5 * g if (v, N, c.id) == ("every_link", 10, "H1_single") else 2 * g if (c.id, v) == ("H3_no_mark", "content_server") else g
+                for group in ("all", "top 1%"):
+                    rows.append(dict(base, kind="rate", vantage=v, group=group, caught=x, caught_lo=0.9 * x, caught_hi=1.1 * x, guess=g, limit=5 * g, bar_hi=1.1 * x, verdict="fail" if hit else "pass"))
+                rows.append(dict(base, kind="conf", vantage=v, half=0, guesses=1000, auc=0.5))
+            for v in J.LINKERS if c.exp == "H2" else ():
+                for K in H.KS:
+                    for group in ("all", J.RISK, J.NEVER):
+                        x = 0.4 if c.id == J.OFF and group != J.NEVER else 0.03
+                        rows.append(dict(base, kind="linked", vantage=v, K=K, group=group, caught=x, caught_lo=x - 0.01, caught_hi=x + 0.01, bar_hi=x + 0.01, guess=g))
+            for p in J.PACKET if "classify" in c.opts else ():
+                least = J.FOUND.get(c.id[9:], {}).get(p)
+                for lv in ("packet", "bundle"):
+                    a = 0.5 if least is None or lv == "bundle" else least + 0.02
+                    a = 0.505 if (p, lv) == ("combined", "bundle") else a
+                    rows.append(dict(base, kind="filler", party=p, level=lv, auc=a, auc_lo=a - 0.003, auc_hi=a + 0.003))
+            m = 18 * 60.0 if "delay" in c.id else 54.0
+            rows.append(dict(base, kind="cost", group="all", publish_min=m, publish_p95=1.3 * m, publish_max=5 * m))
+            rows.append(dict(base, kind="run", lost=0, records=1000, waiting=90, over_capacity=0.06, capacity_day=192.0))
+            rows += [dict(base, kind="load", role=r, times=8.5, release_times=6.5, ordinary_times=2.6) for r in H.ROLES]
+    return rows
+
+
+def _judged(tmp_path, rows):
+    import judge_h as J
+    (tmp_path / "tables").mkdir(exist_ok=True)
+    (tmp_path / "tables" / "h.json").write_text(json.dumps(rows))
+    return {n: (title, word, lines) for n, title, word, lines in J.items(J.Tables(tmp_path))}
+
+
+def test_the_judge_holds_fails_and_leaves_open(tmp_path):
+    rows = _table()
+    good = _judged(tmp_path, rows)
+    assert all(w == "HOLDS" for _, w, _ in good.values()), {n: (t, w, [x for x in y if "ok" not in x[:7]][:2]) for n, (t, w, y) in good.items() if w != "HOLDS"}
+    x = next(r for r in rows if r["kind"] == "linked" and r["cell"] == "H2_delay_off20_7d" and r["N"] == 100 and r["vantage"] == "every_link" and r["K"] == 50 and r["group"] == "all")
+    n = next(k for k, (t, _, _) in good.items() if t.startswith("The delay setting keeps"))
+    x.update(caught_hi=0.12, bar_hi=0.12)
+    assert _judged(tmp_path, rows)[n][1] == "UNDECIDED"                         # it crosses the limit
+    x.update(caught=0.15, caught_lo=0.11)
+    after = _judged(tmp_path, rows)
+    assert after[n][1] == "FAILS" and [k for k in after if after[k][1] != "HOLDS"] == [n]
+    x.update(caught=0.03, caught_lo=0.02, bar_hi=0.04)
+    part = _judged(tmp_path, [r for r in rows if r["cell"] != "H3_control"])    # a cell that failed leaves its item open
+    assert [t for t, w, _ in part.values() if w != "HOLDS"] == ["When everyone recognizes filler, every attacker fails the pass bar"]
+    assert all(w == "UNDECIDED" for t, w, _ in part.values() if w != "HOLDS")
