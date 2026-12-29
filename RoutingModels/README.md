@@ -13,14 +13,15 @@ different code.
 
     pip install -r requirements.txt
     python run_all.py > output.txt
-    diff output.txt expected_output.txt      # no output means it reproduced
+    diff output.txt expected_output.txt      # no output with NumPy 2.5.3
 
 Runtime is about one second. Expected output was produced with Python 3.13 and
 NumPy 2.5.3. The two Monte Carlo scripts depend on NumPy's random generator
 (PCG64) and on the order in which cells run (one generator per script, seeded
 once). A different NumPy version can move an estimate: by a few tenths of a
 point in the cells the paper quotes, and by up to about a point in the cells
-with the fewest packets. `closed_form.py` and `coincidence_exact.py` do not
+with the fewest packets. `diff` then shows those lines, and the result is still
+reproduced if they are that close. `closed_form.py` and `coincidence_exact.py` do not
 sample.
 
 ## Which script supports which sentence in the paper

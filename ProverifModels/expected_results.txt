@@ -1,0 +1,147 @@
+The RESULT lines that Proverif 2.05 prints for every file in this folder. Made by run_all.py --write.
+
+== BM_Baseline_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_ContentChannelServer_Compromise_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_ContentChannelServer_Compromise_RegistryConvergence.pv
+RESULT event(registry_final(h_2,v,m_1)) ==> event(i_signed(h_2,v,m_1)) is true.
+RESULT event(i_signed_n(h_2,n_2,v,m_1)) ==> event(device_sent(h_2,n_2,m_1)) is true.
+RESULT event(i_signed_n(h_2,n_2,v,m_1)) ==> event(device_sent_hn(h_2,n_2)) is true.
+RESULT not event(registry_final(h_2,v,m_1)) is false.
+
+== BM_ContentChannelServer_Pair_Compromise_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_CredentialChannelServer_Compromise_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_CredentialChannelServer_Compromise_TokenBinding.pv
+RESULT event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is true.
+RESULT inj-event(v_issued(hd,e)) ==> inj-event(dev_committed(hd,e)) is true.
+RESULT not event(v_issued(hd,e)) is false.
+
+== BM_FirstRelay_Compromise_Secrecy.pv
+RESULT not attacker(hash(secret_img_1[])) is true.
+RESULT not attacker(hash(secret_img_2[])) is true.
+
+== BM_Gatekeeper_Compromise_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_Gatekeeper_Compromise_QuorumForgery.pv
+RESULT event(quorum_reached(p_2,v)) ==> event(c_checked(p_2,v)) is true.
+RESULT event(c_checked_w(p_2,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_2,w)) is true.
+RESULT not event(quorum_reached(p_2,v)) is false.
+
+== BM_Gatekeeper_Compromise_QuorumForgery_RingExclusion.pv
+RESULT event(quorum_reached(p_2,v)) ==> event(c_checked(p_2,v)) is true.
+RESULT event(c_checked_w(p_2,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_2,w)) is true.
+RESULT not event(quorum_reached(p_2,v)) is false.
+
+== BM_Gatekeeper_Pair_Compromise_Identity.pv
+RESULT Observational equivalence is true.
+
+== BM_Gatekeeper_Pair_Compromise_QuorumForgery.pv
+RESULT event(quorum_reached(p_1,v)) ==> event(c_checked(p_1,v)) is true.
+RESULT event(c_checked_w(p_1,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_1,w)) is true.
+RESULT not event(quorum_reached(p_1,v)) is false.
+
+== BM_Pipeline_Liveness.pv
+RESULT not event(v_issued(v,w)) is false.
+RESULT not event(c_checked(p_3,v)) is false.
+RESULT not event(board_post_1(p_3,v)) is false.
+RESULT not event(board_post_2(p_3,v)) is false.
+RESULT not event(board_post_3(p_3,v)) is false.
+RESULT not event(quorum_reached(p_3,v)) is false.
+RESULT not event(reg_out_f(h_4,v)) is false.
+RESULT not event(reg_out_i(h_4,v)) is false.
+
+== BM_Validator_And_CredentialChannelServer_Compromise_Content.pv
+RESULT Observational equivalence is true.
+
+== BM_Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting.pv
+RESULT Observational equivalence cannot be proved.
+
+== BM_Validator_And_Gatekeeper_Compromise_Content.pv
+RESULT Observational equivalence is true.
+
+== BM_Validator_Compromise_Content_SameClass.pv
+RESULT Observational equivalence is true.
+
+== BM_Validator_Compromise_Secrecy.pv
+RESULT not attacker(hash((hash(imgX[]),n_m[]))) is true.
+
+== twins/BM_Baseline_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_ContentChannelServer_Compromise_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_ContentChannelServer_Compromise_RegistryConvergence_TWIN.pv
+RESULT event(registry_final(h_2,v,m_1)) ==> event(i_signed(h_2,v,m_1)) is false.
+RESULT event(i_signed_n(h_2,n_2,v,m_1)) ==> event(device_sent(h_2,n_2,m_1)) is true.
+RESULT event(i_signed_n(h_2,n_2,v,m_1)) ==> event(device_sent_hn(h_2,n_2)) is true.
+RESULT not event(registry_final(h_2,v,m_1)) is false.
+
+== twins/BM_ContentChannelServer_Pair_Compromise_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_CredentialChannelServer_Compromise_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_CredentialChannelServer_Compromise_TokenBinding_NoNonceClaim_TWIN.pv
+RESULT event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is true.
+RESULT inj-event(v_issued(hd,e)) ==> inj-event(dev_committed(hd,e)) is false.
+RESULT (but event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is true.)
+RESULT not event(v_issued(hd,e)) is false.
+
+== twins/BM_CredentialChannelServer_Compromise_TokenBinding_NonAtomic_TWIN.pv
+RESULT event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is true.
+RESULT inj-event(v_issued(hd,e)) ==> inj-event(dev_committed(hd,e)) is false.
+RESULT (but event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is true.)
+RESULT not event(v_issued(hd,e)) is false.
+
+== twins/BM_CredentialChannelServer_Compromise_TokenBinding_TWIN.pv
+RESULT event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is false.
+RESULT inj-event(v_issued(hd,e)) ==> inj-event(dev_committed(hd,e)) is false.
+RESULT (even event(v_issued(hd,e)) ==> event(dev_committed(hd,e)) is false.)
+RESULT not event(v_issued(hd,e)) is false.
+
+== twins/BM_FirstRelay_Compromise_Secrecy_TWIN.pv
+RESULT not attacker(hash(secret_img_1[])) is false.
+RESULT not attacker(hash(secret_img_2[])) is false.
+
+== twins/BM_Gatekeeper_Compromise_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Gatekeeper_Compromise_QuorumForgery_RingExclusion_TWIN.pv
+RESULT event(quorum_reached(p_2,v)) ==> event(c_checked(p_2,v)) is false.
+RESULT event(c_checked_w(p_2,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_2,w)) is true.
+RESULT not event(quorum_reached(p_2,v)) is false.
+
+== twins/BM_Gatekeeper_Compromise_QuorumForgery_TWIN.pv
+RESULT event(quorum_reached(p_2,v)) ==> event(c_checked(p_2,v)) is false.
+RESULT event(c_checked_w(p_2,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_2,w)) is true.
+RESULT not event(quorum_reached(p_2,v)) is false.
+
+== twins/BM_Gatekeeper_Pair_Compromise_Identity_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Gatekeeper_Pair_Compromise_QuorumForgery_TWIN.pv
+RESULT event(quorum_reached(p_1,v)) ==> event(c_checked(p_1,v)) is false.
+RESULT event(c_checked_w(p_1,v,w)) ==> event(v_issued(v,w)) && event(c_asked(p_1,w)) is true.
+RESULT not event(quorum_reached(p_1,v)) is false.
+
+== twins/BM_Validator_And_CredentialChannelServer_Compromise_Content_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Validator_And_Gatekeeper_Compromise_Content_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Validator_Compromise_Content_SameClass_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Validator_Compromise_Secrecy_TWIN.pv
+RESULT not attacker(hash((hash(imgX[]),n_m[]))) is false.

@@ -1,6 +1,6 @@
 # Archive: rounds C1 to C6, E1 to E6, F1, and G1 to G8
 
-Archived record. The current experiment is the H series (`../PREDICTIONS_H.md`), on a design that changed after G7. Its results are in `../RESULTS_H.md`. `ANALYSIS_G.md` has those of the G series, and the draft of the paper's Appendix B (`../PAPER_DRAFT_G.md`) still reports it. Of the older rounds the draft uses F1 only, as the baseline. Rounds C and E are not reported.
+Archived record. The current experiment is the H series (`../PREDICTIONS_H.md`), on a design that changed after G7. Its results are in `../RESULTS_H.md`. `ANALYSIS_G.md` has those of the G series. The Protocol paper reports the H series from version 185 on. From the rounds in this folder it uses one control of G4, in its Appendix B.6. `../../EVIDENCE.md` shows where each number comes from.
 
 The F series stops after F1 (`FPLAN.md`). The files of these rounds stay as they are.
 
@@ -39,7 +39,7 @@ The F series also has its plan, `FPLAN.md`, the design note for F5, `F5_DESIGN.m
 
 **The README of these rounds** is `README_C_E.md`. It was the README of `SNAExperiment/` until the G series was finished, and it is unchanged. Its paths start from `SNAExperiment/`. One thing has changed since: `python -m sna run` now needs `--out DIR`. It used to write to `results/E1/` in this folder when no folder was given.
 
-**The G series.** `ANALYSIS_G.md` pulls it together, `GPLAN.md` is its plan, and `README_G.md` was the README of `SNAExperiment/` until the H series was built. The numbers behind the analysis are in `results/analysis_g.json`, `results/analysis_g.txt` and `results/analysis_g_conf.txt`. `PHONE_TEST.md` is a plan for a test on real phones. It is based on the G design, and was set aside until an app is built. Its checks are in `results/phone_checks/`.
+**The G series.** `ANALYSIS_G.md` pulls it together, `GPLAN.md` is its plan, and `README_G.md` was the README of `SNAExperiment/` until the H series was built. The numbers behind the analysis are in `results/analysis_g.json`, `results/analysis_g.txt` and `results/analysis_g_conf.txt`. `PHONE_TEST.md` is a plan for a test on real phones. It is based on the G design, and was set aside until an app is built. Its checks are in `results/phone_checks/`. `PAPER_DRAFT_G.md` is a draft of the paper's Appendix B with the numbers of the G series, and `PAPER_CHANGES_G.md` lists the other places in the paper that it changed. `PAPER_CHANGES_H.md` lists what the H series changed after that.
 
 **Older references.** The files of the G series are not edited. They were written when they stood at the top of `SNAExperiment/`. Where one names a file of the G series or a folder under `results/`, it is in this folder. Where one says `archive/`, that is this folder too. The comments in `../sna/` and `../tests/` also name `GPLAN.md` and `FPLAN.md`, which are here.
 
@@ -49,6 +49,6 @@ The scripts of the G series are here as well: `judge_g1.py` to `judge_g7.py`, `j
 
 `check_f1_skip.py` writes to `../results/F1_skip_check/`, so it does not write over the archived output.
 
-C6's two runs also carry the tags `sna-c6-run1` (42509f0) and `sna-c6-run2` (d3d9fc4).
+Some files name the tags `sna-c6-run1` and `sna-c6-run2`. These tags are not on GitHub. They stand for the commits 42509f0 and d3d9fc4.
 
 The gitignored `raw/` and `models/` folders of each round live under `results/<round>/` on the machine that ran it. They are not in the repository and were not moved.
