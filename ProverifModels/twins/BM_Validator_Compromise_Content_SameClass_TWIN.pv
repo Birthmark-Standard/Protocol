@@ -12,8 +12,8 @@ differs is which content the device authenticates, and that is hidden inside the
 
 The registry is idealized, and this is the one abstraction in the model. F's record goes to a private sink. The public registry output is fixed outside the
 device processes: (hash(imgX), verdict) then (hash(imgY), verdict), the same in both worlds. This stands for a registry that publishes records in bundles, so
-that the order and the timing of publication carry nothing. Without it the model would be false for a reason the paper states and does not model: a validator
-that answers one request and watches the registry sees which record follows (Appendix A, selective denial). Because the sink is private and the
+that the order and the timing of publication carry nothing. Without it the model would be false for a reason outside its question, selective denial: a validator
+that answers one request and watches the registry sees which record follows. Because the sink is private and the
 pipeline's other outputs are ciphertexts to keys the attacker does not hold, the processes behind V add only ciphertexts under keys the attacker does not hold
 (C's gatekeeper packets). What the upgrade adds is that the whole pipeline runs under the attacker's control of V's answers: V may answer, delay or alter
 any reply.

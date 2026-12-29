@@ -6,6 +6,8 @@ This folder measures three things on one machine.
 - **Part B.** The cost of proving, in zero knowledge, knowledge of a message whose SHA-256 hash is public, at growing message sizes, on the same machine. The prover is Longfellow-zk.
 - **Part C.** The device-side primitives of the two designs in Protocol paper Table 5 that need no online validator: blind-signed tokens, and a DAA or EPID signature. Each is measured with one ECIES wrap to the first relay.
 
+**Parts A and C use the encryption of an earlier design, which was X25519 only.** The current design uses hybrid X25519 and ML-KEM-768 encryption, so the encryption results do not apply to it. In Part A these are the X25519, ECIES and whole-capture rows. In Part C it is the relay wrap. The other rows do not use this encryption.
+
 The target machine is a **Raspberry Pi 4 Model B, 4 GB, Cortex-A72 at 1.5 GHz**, running Raspberry Pi OS 64-bit (aarch64). A Raspberry Pi 5 is also recognised. Any other machine is a dry run. Its output files carry `DRY_RUN_NOT_PI` in the file name and `DRY RUN, NOT PI` on the first line.
 
 ## What the papers use, and what `results/` holds
@@ -35,6 +37,8 @@ From `Benchmark/`:
 On a Pi, the output files carry no `DRY_RUN_NOT_PI` and land in `results/` beside the dry runs. Parts A, B and C below describe each step and each file.
 
 Section and table numbers refer to the Protocol and Integration papers. Section names such as "Device-side construction" refer to the Messaging Structure specification.
+
+Parts A and C follow Messaging Structure v129 and Integration paper v52. In those parts, "the specification" means that version. The current versions use other layers and sizes. Older versions are in the Git history of `Docs/`.
 
 ## Part A
 
@@ -106,7 +110,7 @@ The C program runs these tests before timing anything. If any test fails, it pri
 - X25519, RFC 7748 section 6.1.
 - AES-256-GCM, GCM specification test cases 13 and 14, a round trip on 203 B, and rejection of a modified ciphertext.
 - Generator Point check. Each GP is accepted. The point u = 0 is rejected, and so is GP plus an order-2 point.
-- ECIES overhead equals 49 B, the figure in Integration paper Table A.1.
+- ECIES overhead equals 49 B, the figure in Integration paper v52, Table A.1.
 - One full capture, then decryption of all seven layers with the matching secret keys:
   - The first relays open layers 5 to 7 and check the routing code.
   - C, F and I open layers 2 to 4.
@@ -147,7 +151,7 @@ Each row is timed with `clock_gettime(CLOCK_MONOTONIC_RAW)`, one sample per oper
 - Key derivation in this code:
   - HKDF-SHA256, with ikm = the shared secret e·pk, salt = EPK, and one fixed info string for every layer, ECIES and ECIESb alike.
   - It outputs the 32 B AES-256-GCM key and a 12 B nonce. The nonce is not sent.
-- Wire layout: a version byte (1 B), EPK (32 B), the ciphertext, then the AES-256-GCM tag (16 B). The overhead is 49 B, which matches Integration paper Table A.1.
+- Wire layout: a version byte (1 B), EPK (32 B), the ciphertext, then the AES-256-GCM tag (16 B). The overhead is 49 B, which matches Integration paper v52, Table A.1.
 - AEAD nonce: the specification uses a fixed all-zero 96-bit nonce and empty associated data on every ECIES layer, because each key is single-use (e is fresh). This code uses the HKDF-derived nonce, and the version byte and EPK as associated data.
 - Padding: in the specification, a wrap's plaintext is a 2-byte length prefix, the payload, then padding up to the drawn wire size minus 49 B. The drawn wire size is uniform over 420 to 460 B, or 820 to 860 B for the gatekeeper fan-out. This code has no length prefix and no draw. It pads with zero bytes to a fixed 460 B plaintext, 509 B on the wire.
 
@@ -222,7 +226,7 @@ The summary checks two claims against measured medians. Each claim line names th
 
 | Claim | Source | Compared rows |
 |---|---|---|
-| "6.6 to 9.2 ms for encryption" | Protocol paper, Section 7 and Appendix B; Integration §8.1 | `ecies_seven_layers`, variant `default` |
+| "6.6 to 9.2 ms for encryption" | Protocol paper v152, Section 7 and Appendix B; Integration paper v52, §8.1. The current papers give 24 to 28 ms, for the hybrid encryption (Protocol paper, Section 6.1; Integration paper, §8.1) | `ecies_seven_layers`, variant `default` |
 | "430 to 600 ms for hashing a 30 MB file without hardware extensions" | Integration §8.2 | At 30,000,000 B: `sha256_file_openssl` in `default` (only if the CPU has no SHA extensions); `sha256_file_openssl` in `caps_off`; `sha256_file_libsodium` in `default` |
 
 Each comparison gets one of three labels: "within range", "below range (faster than calculated)" or "above range (slower than calculated)".
@@ -245,8 +249,8 @@ The papers' figures are calculated for their slowest hardware class, a Cortex-A8
 - **Clock.** The Cortex-A72 is named here at 1.5 GHz. Some Pi 4 boards run at 1.8 GHz. The summary records the maximum frequency the board reports and notes any difference.
 - **No SHA extensions on the Pi 4.** No row on this board uses ARMv8 SHA instructions.
 - **KDF and AEAD inputs.** The code's HKDF-SHA256 call uses salt = EPK and one fixed info string. The specification uses an empty salt and an info string of a layer label, EPK and the recipient public key, with GP for ECIESb. The code derives the AES-256-GCM nonce and authenticates the version byte and EPK. The specification uses an all-zero nonce and empty associated data. The HKDF call is timed as its own row.
-- **Sizes.** The plaintext sizes match the specification's layer table: T 82 B (131 B encrypted), CredP 203 B (252 B), ContP 49 B (98 B) with 32 B per optional field. Cred_HW, key_ref and claim are estimates in Table A.1. The 300 B ContP is outside the spec.
-- **replay_nonce.** The Integration paper defines it as a 15-bit UTC day count, an offline bit and 14 random bytes. The benchmark fills its 16 bytes with random bytes. The size, and so the encryption cost, is the same.
+- **Sizes.** The plaintext sizes match the specification's layer table: T 82 B (131 B encrypted), CredP 203 B (252 B), ContP 49 B (98 B) with 32 B per optional field. Cred_HW, key_ref and claim are estimates in Table A.1 of Integration paper v52. The 300 B ContP is outside the spec.
+- **replay_nonce.** Integration paper v52 defines it as a 15-bit UTC day count, an offline bit and 14 random bytes. The benchmark fills its 16 bytes with random bytes. The size, and so the encryption cost, is the same.
 - **Padding.** The code pads with zero bytes to a fixed 460 B plaintext, with no 2-byte length prefix and no drawn size. The specification's wire size is 420 to 460 B, or 820 to 860 B for the gatekeeper fan-out, so the padded rows encrypt more bytes than the specification's largest ordinary wrap.
 - **Subgroup check.** The spec checks ℓ·GP with an unclamped multiplication. This code instead converts GP to Edwards form and calls libsodium's `crypto_core_ed25519_is_valid_point`, which includes the prime-order subgroup check. The check runs at setup and is not timed.
 - **Libraries.** The results depend on the installed libsodium and OpenSSL versions. Both are recorded in every raw log.
