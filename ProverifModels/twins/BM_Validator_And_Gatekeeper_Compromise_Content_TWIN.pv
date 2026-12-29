@@ -10,7 +10,7 @@ Recomputing the wrap ties the two, so the pair links a device to FullPacketHash 
 How the scenarios differ. The contents are swapped, not the tokens, as in BM_Validator_Compromise_Content_SameClass.pv. Both devices carry claim_std. T1 and T2 are public.
 
 The registry is idealized, as in BM_Validator_Compromise_Content_SameClass.pv: F's record goes to a private sink and the public registry output is fixed, the same in both worlds.
-Because the attacker plays V, it can answer one request and withhold the others. That is selective denial (Table A.2, row 16), which the idealization removes
+Because the attacker plays V, it can answer one request and withhold the others. That is selective denial, which the idealization removes
 and which does not need a gatekeeper.
 
 What "true" means: with the registry idealized, nothing visible to V and a gatekeeper separates the two contents. FullPacketHash covers n, which only F and I hold.

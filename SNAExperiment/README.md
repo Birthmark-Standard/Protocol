@@ -12,10 +12,8 @@ The current experiment is the **H series**. It tests the current design, in whic
 | The design under test, the cells and the predictions | `PREDICTIONS_H.md` |
 | What the full run needs: time, memory, disk | `results/H_dry_run/estimate.md` |
 | The results of the G series, on the earlier design | `archive/ANALYSIS_G.md` |
-| The draft of the paper's Appendix B, with the numbers of the G series | `PAPER_DRAFT_G.md` and `PAPER_CHANGES_G.md` |
+| An earlier draft of the paper's Appendix B, with the numbers of the G series. The paper now reports the H series | `PAPER_DRAFT_G.md` and `PAPER_CHANGES_G.md` |
 | Everything older | `archive/ARCHIVE.md` |
-
-**If you come from version 174 of the Protocol paper:** its Appendix B reports an earlier experiment, C2. That is in `archive/RESULTS_C2.md`, `archive/PREDICTIONS_C2.md` and `archive/results/C2/`.
 
 ## The H series
 
