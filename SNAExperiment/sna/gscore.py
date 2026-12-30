@@ -379,12 +379,26 @@ def tally(d, v):
     return recs, caught, named, hit
 
 
-def linked(run, sc, vantages, Ks, rng, per_dev=1, norm=True):
+def stated(t, tie):
+    """The identity with the highest summed score t, and the attacker's confidence in it: the softmax of t over all identities, at
+    that identity. The identities of one highest score share it equally, and tie decides which of them is named."""
+    x = int(tie[np.argmax(t[tie])])
+    return x, float(1.0 / np.exp(np.asarray(t, np.float64) - float(t[x])).sum())
+
+
+def named_conf(more):
+    """The pairs of stated, one per decision, as two arrays."""
+    return np.array([x for x, _ in more], np.int32), np.array([c for _, c in more], np.float64)
+
+
+def linked(run, sc, vantages, Ks, rng, per_dev=1, norm=True, detail=False):
     """The attacker that knows K records share a device: names the identity that best explains all of them. One decision
     per real device with at least K scored records, and per_dev draws. content_server: one compromised content server a
     draw, with its own evidence on the records it holds and the observer's on the rest.
     norm: each identity's score is taken against its mean over the batches, weighted by their records, so an identity that
-    is likely to publish at any time gains nothing from it. Returns {vantage: {K: (decisions, hits, true devices)}}."""
+    is likely to publish at any time gains nothing from it. Returns {vantage: {K: (decisions, hits, true devices, hit per decision)}}.
+    detail: two more arrays at the end of each, for each decision the identity named and the confidence in it (stated). No random
+    draw depends on it."""
     ev = sc["_ev"]
     w = np.bincount(ev.pub_batch, minlength=ev.us.size).astype(float)
     w /= w.sum()
@@ -410,7 +424,7 @@ def linked(run, sc, vantages, Ks, rng, per_dev=1, norm=True):
             continue
         out[v] = {}
         for K in Ks:
-            hits, devs = [], []
+            hits, devs, more = [], [], []
             for d in np.nonzero(np.diff(st) >= K)[0]:
                 for _ in range(per_dev):
                     q = rng.choice(order[st[d]:st[d + 1]], K, replace=False)
@@ -424,7 +438,9 @@ def linked(run, sc, vantages, Ks, rng, per_dev=1, norm=True):
                         t = base[v][ev.batch[q]].sum(0) - K * nm[v]
                     hits.append(int(tie[np.argmax(t[tie])] == d))
                     devs.append(int(d))
-            out[v][K] = (len(hits), int(np.sum(hits)), np.array(devs, np.int32), np.array(hits, np.int8))
+                    if detail:
+                        more.append(stated(t, tie))
+            out[v][K] = (len(hits), int(np.sum(hits)), np.array(devs, np.int32), np.array(hits, np.int8), *(named_conf(more) if detail else ()))
     return out
 
 
