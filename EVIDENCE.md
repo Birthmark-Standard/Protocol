@@ -62,11 +62,11 @@ The means of Protocol Table 2 are set in `SNAExperiment/sna/params.py` and `sna/
 
 ## The routing table: Integration paper, Section 3.9
 
-| Claim | Script in `RoutingModels/` |
+| Claim (Integration v70) | Script in `RoutingModels/` |
 |---|---|
-| A first relay names the validator's tag 51%, 83% and 99.7% of the time after 100, 300 and 1,000 packets | `jurisdiction_inference.py` |
-| The skew lowers the largest gap from 5.1 to 0.5 points | `skew_gap.py` |
-| 1.6 times and 2.6 times as likely, and 12.5% to about 27%. Protocol Section 6.3 also gives the 2.6 | `closed_form.py` |
+| Without the skew a first relay names the validator's tag about 38%, 63% and 94% of the time after 100, 300 and 1,000 packets | `jurisdiction_inference.py` |
+| The skew lowers the largest gap from 4.8 to 0.0 points | `skew_gap.py` |
+| 1.6 times as likely for one server, 1.8 times for each of the two tags of F and I, and 12.5% to about 19%. Protocol Section 6.3 also gives the 1.8 | `closed_form.py` |
 | About 30% of transactions have a coincidence (30.5% by enumeration) | `coincidence_exact.py` |
 
 **To reproduce:** `python run_all.py` in `RoutingModels/`, about 1 second. The stored output is `expected_output.txt`.
