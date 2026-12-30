@@ -58,6 +58,16 @@ RESULT not event(quorum_reached(p_3,v)) is false.
 RESULT not event(reg_out_f(h_4,v)) is false.
 RESULT not event(reg_out_i(h_4,v)) is false.
 
+== BM_Pipeline_Liveness_SkippedGatekeeper.pv
+RESULT not event(v_issued(v,w)) is false.
+RESULT not event(c_checked(p_3,v)) is false.
+RESULT not event(board_post_1(p_3,v)) is true.
+RESULT not event(board_post_2(p_3,v)) is false.
+RESULT not event(board_post_3(p_3,v)) is false.
+RESULT not event(quorum_reached(p_3,v)) is false.
+RESULT not event(reg_out_f(h_4,v)) is false.
+RESULT not event(reg_out_i(h_4,v)) is false.
+
 == BM_Validator_And_CredentialChannelServer_Compromise_Content.pv
 RESULT Observational equivalence is true.
 
@@ -65,6 +75,9 @@ RESULT Observational equivalence is true.
 RESULT Observational equivalence cannot be proved.
 
 == BM_Validator_And_Gatekeeper_Compromise_Content.pv
+RESULT Observational equivalence is true.
+
+== BM_Validator_And_SkippedGatekeeper_Compromise_Linking.pv
 RESULT Observational equivalence is true.
 
 == BM_Validator_Compromise_Content_SameClass.pv
@@ -138,6 +151,9 @@ RESULT not event(quorum_reached(p_1,v)) is false.
 RESULT Observational equivalence cannot be proved.
 
 == twins/BM_Validator_And_Gatekeeper_Compromise_Content_TWIN.pv
+RESULT Observational equivalence cannot be proved.
+
+== twins/BM_Validator_And_SkippedGatekeeper_Compromise_Linking_TWIN.pv
 RESULT Observational equivalence cannot be proved.
 
 == twins/BM_Validator_Compromise_Content_SameClass_TWIN.pv

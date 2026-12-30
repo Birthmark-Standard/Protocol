@@ -9,18 +9,18 @@ For the architecture these models formalize (the capture device, the credential
 channel server (C), the credential validator, the three gatekeepers and their paired match
 boards, the two content channel servers, and the registry) see the paper.
 
-**Status of the results below.** All 18 models and 18 twins returned these results on 2026-12-25 and again on 2026-12-29 with ProVerif 2.05.
+**Status of the results below.** All 20 models and 19 twins returned these results on 2026-12-29 with ProVerif 2.05. 18 models and 18 twins had returned them on 2026-12-25 as well.
 
 ## Running all of them
 
-`run_all.py` runs the 36 files and compares the results with `expected_results.txt`, which holds the results that ProVerif
+`run_all.py` runs the 39 files and compares the results with `expected_results.txt`, which holds the results that ProVerif
 2.05 prints. It needs Python 3.8 or later and takes a few seconds:
 
 ```
 python run_all.py
 ```
 
-It prints one line per file, and ends with "36 as expected, 0 different". `python run_all.py --proverif PATH` names the
+It prints one line per file, and ends with "39 as expected, 0 different". `python run_all.py --proverif PATH` names the
 program if it is not on the PATH.
 
 ## Running one model
@@ -64,9 +64,10 @@ means there is no model for that pair. It does not necessarily mark a gap.
 | first relay | | | FirstRelay_Compromise_Secrecy | |
 | validator and C (different roles) | | Validator_And_CredentialChannelServer_Compromise_Content; Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting (boundary) | | |
 | validator and one gatekeeper (different roles) | | Validator_And_Gatekeeper_Compromise_Content | | |
+| validator and a gatekeeper that C skips (same jurisdiction) | | Validator_And_SkippedGatekeeper_Compromise_Linking | | |
 
 `BM_Pipeline_Liveness.pv` has no compromised party. It checks that the honest pipeline
-reaches every stage.
+reaches every stage. `BM_Pipeline_Liveness_SkippedGatekeeper.pv` checks the same when C skips one gatekeeper.
 
 The models cover two coalitions within one role (two of the three gatekeepers; the two
 content channel servers) and two across roles (the validator with C; the validator with one
@@ -94,6 +95,8 @@ gatekeeper).
 | `BM_Validator_And_CredentialChannelServer_Compromise_Content.pv` | none (Table 4, row 1) | The validator and C fully compromised together, with the registry idealized. The pair links a device to a FullPacketHash. Can it tell which content the device authenticated? | Observational equivalence is true |
 | `BM_Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting.pv` | none (Table 4, row 1) | The same pair with the registry idealization removed: F's records reach the public registry output in the order they are produced. C posts one FullPacketHash and reads which record appears. | Observational equivalence cannot be proved. This is the intended result (see Boundary models). |
 | `BM_Validator_And_Gatekeeper_Compromise_Content.pv` | none (Table 4, row 2) | The validator and gatekeeper 1 fully compromised together, with the registry idealized. The pair links a device to a FullPacketHash. Can it tell which content the device authenticated? | Observational equivalence is true |
+| `BM_Validator_And_SkippedGatekeeper_Compromise_Linking.pv` | none (Section 4.6, jurisdiction rules) | The validator and a gatekeeper in its jurisdiction fully compromised together. C skips that gatekeeper. Can the pair tell which device made which FullPacketHash? | Observational equivalence is true |
+| `BM_Pipeline_Liveness_SkippedGatekeeper.pv` | none | Does a record still publish when C skips gatekeeper 1? | 7 events reachable; `board_post_1` not reachable |
 
 ## Twins
 
@@ -122,6 +125,7 @@ model cannot see the fault, and its "true" proves nothing.
 | `BM_ContentChannelServer_Pair_Compromise_Identity_TWIN.pv` | The validator folds the credential into its verdict | Observational equivalence cannot be proved |
 | `BM_Validator_And_CredentialChannelServer_Compromise_Content_TWIN.pv` | The device sends n to C inside the credential bundle | Observational equivalence cannot be proved |
 | `BM_Validator_And_Gatekeeper_Compromise_Content_TWIN.pv` | The device sends n to C, and C forwards it to gatekeeper 1 | Observational equivalence cannot be proved |
+| `BM_Validator_And_SkippedGatekeeper_Compromise_Linking_TWIN.pv` | C also sends to the gatekeeper it should skip | Observational equivalence cannot be proved |
 
 
 ## Boundary models
@@ -204,6 +208,8 @@ The correspondence queries, numbered as in the files:
 
 - The device token is modeled as a header `hdr(x)` and `senc` under `tkey(x)`, with `x = mac(j, k_dev)`. The `precomputed`
   table stands for the headers the validator derives in advance for its members.
+- The skipped gatekeeper, in the other models. There C sends to all three gatekeepers over a channel that the attacker controls. The attacker can drop any of the packets, so these results also cover a skipped gatekeeper.
+- The jurisdiction rules for relays and content channel servers.
 - Time. No model carries holds, timing or padding. SNAExperiment evaluates timing (Protocol paper, Appendix B).
 - Selective denial by a compromised validator.
 - In `BM_Validator_Compromise_Content_SameClass.pv` and the two `BM_Validator_And_*_Content.pv` models, F's record goes to a private channel and the public registry output is fixed, the same in both scenarios whatever the validator does. This excludes selective denial from all three, and the active posting attack of Table 4 from the validator-and-C model. `BM_Validator_And_CredentialChannelServer_Compromise_Content_ActivePosting.pv` drops the fixed output and shows that attack.

@@ -21,7 +21,7 @@ Every property of Table A.1 has a model and at least one twin. A twin is a copy 
 
 **To reproduce:** `python run_all.py` in `ProverifModels/`. It needs ProVerif 2.05 and takes a few seconds. The results are stored in `ProverifModels/expected_results.txt`.
 
-**More than the papers report.** Six further models are here. They test two gatekeepers together, F and I together, the validator with C (two models), the validator with one gatekeeper, and a gatekeeper that holds the C-Ring key. `ProverifModels/README.md` explains each.
+**More than the papers report.** Eight further models are here. They test two gatekeepers together, F and I together, the validator with C (two models), the validator with one gatekeeper, a gatekeeper that holds the C-Ring key, the validator with a gatekeeper that C skips, and the honest run with one gatekeeper skipped. `ProverifModels/README.md` explains each.
 
 ## The simulation: Protocol paper, Appendix B
 

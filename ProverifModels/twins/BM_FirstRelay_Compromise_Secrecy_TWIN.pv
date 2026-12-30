@@ -12,7 +12,7 @@ What the relay layer looks like here: the device encrypts the payload (ContentHa
 under A's Server Transit Key. A decrypts, reads the routing code, and re-wraps (routing code, payload) under B's Server Transit Key. B reads the routing code
 and re-wraps the payload alone under F's Server Transit Key. F decrypts both layers.
 The routing code is a public name: A learns it, and it is the same for both devices because both reach the same destination.
-pk(f_chan_sk) is public: it stands for the blinded Channel Key that the device routing table carries. The blinding itself is not modeled.
+pk(f_chan_sk) is public: it stands for the Channel Key of one line of the device routing table. How that key is derived is not modeled.
 
 What is tested: two devices at the public addresses ip1 and ip2 submit two contents. The contents are PRIVATE names (secret_img_1, secret_img_2), so the
 attacker cannot compute their hashes itself. The attacker sees every address together with the packet that address sent, and holds a_sk.
