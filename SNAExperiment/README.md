@@ -84,7 +84,7 @@ The attackers, with the names used in the code:
 |---|---|
 | `results/H/` | The full run. `tables/h.md` has the tables and `h.json` the same numbers. `judge_h.txt` checks the predictions, `run_info.json` records the settings and the code version, and `run_log.txt` the console output |
 | `results/H_dry_run/` | The dry run: the time, memory and disk that the full run needs |
-| `results/H_checks/` | Three checks made after the run, by `check_h.py`: item 4, and the number of places for the 24-hour mark |
+| `results/H_checks/` | Checks made after the run, by `check_h.py`: item 4, the number of places for the 24-hour mark, and how confident the attackers with linked records are (`linkconf.txt`, with the same numbers in `linkconf.json`) |
 | `sna/` | The simulator and the attackers. `h.py`, `hscore.py` and `hclass.py` are the H series. They use the modules of the earlier series, so those stay here |
 | `tests/` | The tests. Those of the earlier series check the code that H shares with them |
 | `archive/` | The earlier rounds: C1 to C6, E1 to E6, F1, and G1 to G8 |

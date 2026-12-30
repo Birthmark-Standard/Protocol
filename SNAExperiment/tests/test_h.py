@@ -357,6 +357,87 @@ def test_all_attackers_run_with_the_delay_setting_and_missed_bundles():
     assert np.isfinite(after).all() and np.isfinite(wt).all()
 
 
+def test_detail_adds_the_named_device_and_the_confidence_and_changes_nothing():
+    """linked(detail=True) of both modules: the same decisions and hits, no other random draw, and the softmax of the summed score."""
+    from sna import params as P
+    cfg = H.config("H2_delay_off5_7d", 30).with_(measure_s=2 * 86400.0)
+    run, m = S.simulate(cfg, SEED + 81), _models("H1_delay")
+    wt = HS.bundle_weights(cfg.with_(measure_s=86400.0, bundle_fill=False), [SEED + 300_000])
+    sc = HS.scores(run, m, H.LINKERS, 0.0, np.random.default_rng(5), wt, [0, 7, 12])
+    Ks = (1, 5, 50)
+    ra, rb = np.random.default_rng(9), np.random.default_rng(9)
+    plain, more = HS.linked(run, sc, Ks, ra), HS.linked(run, sc, Ks, rb, detail=True)
+    assert ra.bit_generator.state == rb.bit_generator.state
+    assert set(plain) == set(more) == set(H.LINKERS) | {"observer_informed", "validator_informed"}
+    for v in plain:
+        for K in Ks:
+            a, b = plain[v][K], more[v][K]
+            assert len(a) == 4 and len(b) == 6 and a[:2] == b[:2]
+            assert np.array_equal(a[2], b[2]) and np.array_equal(a[3], b[3]) and a[3].dtype == b[3].dtype
+            _, _, d, h, named, conf = b
+            assert named.size == conf.size == d.size > 30 and np.array_equal(named == d, h == 1)
+            assert (conf >= 1 / 30 - 1e-12).all() and (conf <= 1 + 1e-12).all()             # the named device has the highest share
+        assert np.median(more[v][50][5]) >= np.median(more[v][1][5])                         # more records, more confidence
+    # gscore alone, with its own defaults
+    v = ["observer", "content_server"]
+    a, b = (GS.linked(run, sc, v, (1, 5), np.random.default_rng(3), **k) for k in ({}, dict(detail=True)))
+    assert all(np.array_equal(a[x][K][3], b[x][K][3]) and len(a[x][K]) == 4 for x in v for K in (1, 5))
+    # the confidence is the softmax over all devices, and tied devices share it
+    t = np.array([1.0, 3.0, 2.0, 3.0])
+    x, c = GS.stated(t, np.array([0, 3, 1, 2]))
+    assert x == 3 and abs(c - np.exp(3.0) / np.exp(t).sum()) < 1e-15
+    assert GS.stated(np.zeros(8), np.arange(8)[::-1]) == (7, 0.125) and P.N_NODES > 12
+
+
+def _fake_link_runs(rng, runs=12, N=6):
+    out = []
+    for k in range(runs):
+        n = int(rng.integers(4, 9)) * 3
+        d, named = rng.integers(0, N, n), rng.integers(0, N, n)
+        named = np.where(rng.random(n) < 0.4, d, named)
+        conf = np.round(rng.random(n), 1) + 0.05                                              # many equal ones
+        out.append(dict(run=k, missed=np.r_[0.2, 0.3, np.zeros(N - 2)] if k % 3 else np.r_[0.2, np.zeros(N - 1)],
+                        linked=dict(observer={5: (n, int((named == d).sum()), d, (named == d).astype(np.int8), named, conf)})))
+    return out
+
+
+def test_the_statistics_of_linkconf_against_a_plain_count():
+    import check_h as C
+    recs = _fake_link_runs(np.random.default_rng(4))
+    nr = len(recs)
+    M = np.stack([np.bincount(q, minlength=nr) for q in np.random.default_rng(1).integers(0, nr, (300, nr))]).astype(float)
+    got = C.link_stats(recs, "observer", 5, M)
+
+    def plain(rs):                                                                            # straight from the definitions
+        x = [np.concatenate([r["linked"]["observer"][5][i] for r in rs]) for i in range(2, 6)]
+        d, h, named, conf = x
+        g = [r["missed"] > 0.10 for r in rs]
+        own, nam = (np.concatenate([q[r["linked"]["observer"][5][i]] for q, r in zip(g, rs)]) for i in (2, 4))
+        pick = np.concatenate([np.full(r["linked"]["observer"][5][2].size, 1 / q.sum()) for q, r in zip(g, rs)])
+        a, b = conf[h == 1], conf[h == 0]
+        auc = np.mean([(p > q) + 0.5 * (p == q) for p in a for q in b])
+        m, left, right = max(1, round(0.25 * h.size)), max(1, round(0.25 * h.size)), 0.0
+        for c in sorted(set(conf), reverse=True):
+            z = conf == c
+            take = min(left, z.sum())
+            right, left = right + take * h[z].mean(), left - take
+        return dict(auc=auc, right=h.mean(), top=right / m, own=own.mean(), nam=nam.mean(), then=h[nam].mean(), caught=h[own].mean(), pick=pick[own].mean(),
+                    mr=np.median(a), mw=np.median(b))
+    p, o = plain(recs), got["over10"]
+    for x, y in ((got["auc"][0], p["auc"]), (got["right"][0], p["right"]), (got["top"][3]["right"][0], p["top"]), (o["share_of_decisions"][0], p["own"]), (o["names_one"][0], p["nam"]),
+                 (o["right_when_named"][0], p["then"]), (o["own_named"][0], p["caught"]), (o["random_pick"][0], p["pick"]), (got["median_right"][0], p["mr"]), (got["median_wrong"][0], p["mw"])):
+        assert abs(x - y) < 1e-9
+    # the intervals: the same resamples of whole runs, counted plainly
+    B = [plain([recs[i] for i in np.repeat(np.arange(nr), m.astype(int))]) for m in M]
+    for x, k in ((got["auc"], "auc"), (got["right"], "right"), (o["names_one"], "nam"), (o["right_when_named"], "then"), (o["own_named"], "caught"), (o["random_pick"], "pick")):
+        assert np.allclose(x[1:], np.percentile([b[k] for b in B], [2.5, 97.5]), atol=1e-9)
+    assert np.allclose(got["top"][3]["right"][1:], np.percentile([b["top"] for b in B], [2.5, 97.5]), atol=0.02)      # a share of the guesses, not rounded to whole ones
+    # one run and only wrong guesses: no ROC area, and no failure
+    r = recs[0]["linked"]["observer"][5]
+    z = C.link_stats([dict(recs[0], linked=dict(observer={5: (r[0], 0, r[2], r[3] * 0, (r[2] + 1) % 6, r[5])}))], "observer", 5, np.ones((10, 1)))
+    assert np.isnan(z["auc"][0]) and np.isnan(z["median_right"][0]) and z["right"][0] == 0
+
+
 def test_the_filler_test_sees_the_marks_only_where_a_party_reads_them():
     run, m = _run("H3_filler", 100, 0), _models("H1_single")
     v, base = HC.Views(run, m), HC.GC.Views(run, m)

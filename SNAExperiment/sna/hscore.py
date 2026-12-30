@@ -541,11 +541,12 @@ class Trace:
 
 
 # =========================================================================== K linked records
-def linked(run, sc, Ks, rng, per_dev=3):
+def linked(run, sc, Ks, rng, per_dev=3, detail=False):
     """gscore.linked for the vantages it knows, and the same for the second relay: each draw has one compromised node, the
-    first draw the first of its nodes, and so on. Returns {vantage: {K: (decisions, hits, true devices, hit per decision)}}."""
+    first draw the first of its nodes, and so on. Returns {vantage: {K: (decisions, hits, true devices, hit per decision)}}, and with
+    detail also the device named in each decision and the confidence in it (gscore.stated)."""
     v = [x for x in sc if not x.startswith("_") and x != "second_relay"]
-    out = GS.linked(run, sc, v, Ks, rng, per_dev)
+    out = GS.linked(run, sc, v, Ks, rng, per_dev, detail=detail)
     if "second_relay" not in sc:
         return out
     ev = sc["_ev"]
@@ -560,7 +561,7 @@ def linked(run, sc, Ks, rng, per_dev=3):
     st = np.searchsorted(ev.true[order], np.arange(ev.n_id + 1))
     out["second_relay"] = {}
     for K in Ks:
-        hits, devs = [], []
+        hits, devs, more = [], [], []
         for d in np.nonzero(np.diff(st) >= K)[0]:
             for i in range(per_dev):
                 z = i % L.shape[0]
@@ -568,5 +569,7 @@ def linked(run, sc, Ks, rng, per_dev=3):
                 t = L[z][ev.batch[r]].sum(0) - K * nm[z]
                 hits.append(int(tie[np.argmax(t[tie])] == d))
                 devs.append(int(d))
-        out["second_relay"][K] = (len(hits), int(np.sum(hits)), np.array(devs, np.int32), np.array(hits, np.int8))
+                if detail:
+                    more.append(GS.stated(t, tie))
+        out["second_relay"][K] = (len(hits), int(np.sum(hits)), np.array(devs, np.int32), np.array(hits, np.int8), *(GS.named_conf(more) if detail else ()))
     return out
