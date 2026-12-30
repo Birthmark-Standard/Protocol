@@ -1,23 +1,23 @@
-"""Section 3.9, first model: can a first hop infer the validator's jurisdiction code?
+"""Section 3.9, first model: can a first hop infer the validator's jurisdiction tag?
 
 Model
 -----
-k equal-sized jurisdiction codes. A device never uses its validator's code (J)
-for the credential destination C, so J is under-represented among the codes a
+k equal-sized jurisdiction tags. A device never uses its validator's tag (J)
+for the credential destination C, so J is under-represented among the tags a
 first hop sees. Each of the device's packets goes to C (probability 1/3) or to
-F or I (probability 2/3). C is uniform over the k-1 codes other than J. F and
-I are uniform over all k codes.
+F or I (probability 2/3). C is uniform over the k-1 tags other than J. F and
+I are uniform over all k tags.
 
-    P(packet's code = J)   = (2/3) / k
-    P(packet's code = j)   = (1/3) / (k-1) + (2/3) / k        for each j != J
+    P(packet's tag = J)   = (2/3) / k
+    P(packet's tag = j)   = (1/3) / (k-1) + (2/3) / k        for each j != J
 
 The first hop sees n packets from one device and guesses that the least-seen
-code is J (ties broken at random). The script reports how often that guess is
+tag is J (ties broken at random). The script reports how often that guess is
 right, over T independent trials per cell.
 
 Paper statement reproduced
 --------------------------
-Section 3.9: "eight equal codes, 4,000 trials per cell ... 51% of the time
+Section 3.9: "eight equal tags, 4,000 trials per cell ... 51% of the time
 after 100 packets from one device, 83% after 300 and 99.7% after 1,000. Chance
 is 12.5%."
 

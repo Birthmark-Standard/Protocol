@@ -32,8 +32,8 @@ skew True
  max gap = 0.5 points   P(F in J) = 0.272
 
 == closed_form.py ==
-P(F in J | J is validator's code)  = 0.1875  (3/16)
-P(F in X | X is not the code)      = 0.1161  (13/112)
+P(F in J | J is validator's tag)   = 0.1875  (3/16)
+P(F in X | X is not the tag)       = 0.1161  (13/112)
 likelihood ratio, F in X           = 1.615
 likelihood ratio, F and I in X     = 2.609
 prior (chance)                     = 12.5 %

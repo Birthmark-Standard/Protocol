@@ -951,3 +951,9 @@ tracked: 1 files, 6,006 bytes
 tracked: 2 files, 3,197 bytes
   1cd1e26b824bfdaec54c6453c0a9254020211c1b245d010a29f237c0a264e7eb          1,593  results/phone_checks/limits_R100.txt
   038717ea4c99483c4db19bcf8fea44fd8ba5d009e2cafee1112e11ab34210505          1,604  results/phone_checks/limits_R30.txt
+
+== drafts for the paper, moved after the H series
+
+Moved unchanged to archive/<path>.
+  bf84c88ebcfc450e5beef13ec3c1e19cf20c26f7ad298fde85043eabd566d89e         14,485  PAPER_DRAFT_G.md
+  3a3178551da941712b174724e203beb94448a641c5b40a548f6b9f87a3e08535          5,122  PAPER_CHANGES_G.md

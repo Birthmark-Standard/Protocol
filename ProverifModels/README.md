@@ -9,9 +9,21 @@ For the architecture these models formalize (the capture device, the credential
 channel server (C), the credential validator, the three gatekeepers and their paired match
 boards, the two content channel servers, and the registry) see the paper.
 
-**Status of the results below.** All 18 models and 18 twins returned these results on 2026-12-25 with ProVerif 2.05.
+**Status of the results below.** All 18 models and 18 twins returned these results on 2026-12-25 and again on 2026-12-29 with ProVerif 2.05.
 
-## Running a model
+## Running all of them
+
+`run_all.py` runs the 36 files and compares the results with `expected_results.txt`, which holds the results that ProVerif
+2.05 prints. It needs Python 3.8 or later and takes a few seconds:
+
+```
+python run_all.py
+```
+
+It prints one line per file, and ends with "36 as expected, 0 different". `python run_all.py --proverif PATH` names the
+program if it is not on the PATH.
+
+## Running one model
 
 Each file is a complete ProVerif specification. With ProVerif 2.05 installed:
 

@@ -8,11 +8,11 @@ The current experiment is the **H series**. It tests the current design, in whic
 
 | To see | Read |
 |---|---|
-| The results, and what they change in the paper | `RESULTS_H.md` |
+| The results | `RESULTS_H.md` |
+| Which file supports which number in the papers | `../EVIDENCE.md` |
 | The design under test, the cells and the predictions | `PREDICTIONS_H.md` |
 | What the full run needs: time, memory, disk | `results/H_dry_run/estimate.md` |
 | The results of the G series, on the earlier design | `archive/ANALYSIS_G.md` |
-| An earlier draft of the paper's Appendix B, with the numbers of the G series. The paper now reports the H series | `PAPER_DRAFT_G.md` and `PAPER_CHANGES_G.md` |
 | Everything older | `archive/ARCHIVE.md` |
 
 ## The H series

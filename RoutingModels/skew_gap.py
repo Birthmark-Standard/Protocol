@@ -2,30 +2,30 @@
 
 Model
 -----
-17 destination servers spread over 8 unequal-sized jurisdiction codes (server
+17 destination servers spread over 8 unequal-sized jurisdiction tags (server
 counts 3,2,2,2,2,2,2,2). Every server has the same number of device-table
-lines, so a code's share of lines equals its share of servers. The device's
-validator is in code J = 0.
+lines, so a tag's share of lines equals its share of servers. The device's
+validator is in tag J = 0.
 
 For each simulated transaction the device picks C, F and I with these rules
 (Section 3.7), requiring three different servers:
     C : uniform over servers outside J
-    F, I : uniform over all servers (skew off), or weighted so that the codes
+    F, I : uniform over all servers (skew off), or weighted so that the tags
            a first hop sees follow the line shares (skew on)
 
-Skew weights: F and I take code J with weight 1.5 * s_J and any other code c
+Skew weights: F and I take tag J with weight 1.5 * s_J and any other tag c
 with weight s_c * (1.5 - 0.5 / (1 - s_J)), where s is the line share. These
 are the weights that make C, F and I together match the shares when C never
 uses J.
 
-The script reports the largest absolute gap between the code frequencies a
+The script reports the largest absolute gap between the tag frequencies a
 first hop sees (over all C, F and I) and the line shares.
 
 Paper statement reproduced
 --------------------------
-Section 3.9: "17 destination servers in 8 unequal-sized codes, the largest gap
+Section 3.9: "17 destination servers in 8 unequal-sized tags, the largest gap
 ... fell from 5.1 points to 0.5 points. The small residue comes from the rule
-that C, F and I be different servers."
+that C, F and I be run by different operators."
 
 Reproducibility note
 --------------------
@@ -52,7 +52,7 @@ def run(rng, codes_of_server, J, N=N, skew=True):
         w = np.where(np.arange(K) == J, 1.5 * sJ, share * (1.5 - 0.5 / (1 - sJ)))
     else:
         w = share.copy()
-    # a code's weight is split evenly across its servers
+    # a tag's weight is split evenly across its servers
     ws = np.array([w[codes[s]] / nper[codes[s]] for s in range(S)])
     ws /= ws.sum()
     non_J = np.array([s for s in range(S) if codes[s] != J])
