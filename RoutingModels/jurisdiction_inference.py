@@ -1,25 +1,29 @@
-"""Section 3.9, first model: can a first hop infer the validator's jurisdiction tag?
+"""Section 3.9, first model: can a first relay infer the validator's jurisdiction tag?
 
 Model
 -----
-k equal-sized jurisdiction tags. A device never uses its validator's tag (J)
-for the credential destination C, so J is under-represented among the tags a
-first hop sees. Each of the device's packets goes to C (probability 1/3) or to
-F or I (probability 2/3). C is uniform over the k-1 tags other than J. F and
-I are uniform over all k tags.
+k equal-sized jurisdiction tags, and no skew. C, F and I are in three different
+tags (Section 3.7). A device never uses its validator's tag (J) for the
+credential destination C, so C is uniform over the k-1 tags other than J. F and
+I are two different tags, drawn uniformly from the k-1 tags other than C's.
 
-    P(packet's tag = J)   = (2/3) / k
-    P(packet's tag = j)   = (1/3) / (k-1) + (2/3) / k        for each j != J
+J is never C's tag, so it is always one of the k-1 tags that F and I are drawn
+from, and it is one of their two with probability 2/(k-1). A packet is equally
+likely to go to C, F or I:
 
-The first hop sees n packets from one device and guesses that the least-seen
-tag is J (ties broken at random). The script reports how often that guess is
-right, over T independent trials per cell.
+    P(packet's tag = J)   = 2 / (3 (k-1))
+    P(packet's tag = j)   = (1 - P(packet's tag = J)) / (k-1)   for each j != J
 
-Paper statement reproduced
---------------------------
-Section 3.9: "eight equal tags, 4,000 trials per cell ... 51% of the time
-after 100 packets from one device, 83% after 300 and 99.7% after 1,000. Chance
-is 12.5%."
+A first relay gets at most one packet of a submission, so the tags it sees are
+independent draws. The first relay sees n packets from one device and guesses
+that the least-seen tag is J (ties broken at random). The script reports how
+often that guess is right, over T independent trials per cell.
+
+Paper statement supported
+-------------------------
+Integration v70, Section 3.9. With eight equal tags and no skew, a first relay
+names the validator's tag about 38% of the time after 100 packets from one
+device, 63% after 300 and 94% after 1,000. Chance is 12.5%.
 
 Reproducibility note
 --------------------
@@ -37,8 +41,8 @@ NS = (10, 30, 100, 300, 1000, 3000)
 
 
 def trial(rng, k, n, T=T):
-    p_J = (2 / 3) / k
-    p_j = (1 / 3) / (k - 1) + (2 / 3) / k
+    p_J = 2 / (3 * (k - 1))
+    p_j = (1 - p_J) / (k - 1)
     p = np.array([p_J] + [p_j] * (k - 1))
     counts = rng.multinomial(n, p, size=T)
     # argmin with a random tie-break: noise < 0.5 never reorders distinct integer counts
