@@ -22,7 +22,7 @@ Each folder has a README that says what it holds, how to run it and what the out
 
 | Folder | Needs | Command | Time |
 |---|---|---|---|
-| `ProverifModels/` | ProVerif 2.05, and Python 3.8 or later for the script | `python run_all.py` from `ProverifModels/` runs all 36 files. `proverif BM_Baseline_Identity.pv` runs one | about 6 seconds for all |
+| `ProverifModels/` | ProVerif 2.05, and Python 3.8 or later for the script | `python run_all.py` from `ProverifModels/` runs all 39 files. `proverif BM_Baseline_Identity.pv` runs one | about 6 seconds for all |
 | `RoutingModels/` | Python 3 and NumPy | `python run_all.py > output.txt`, then compare with `expected_output.txt`, from `RoutingModels/` | about 1 second |
 | `SNAExperiment/` | Python 3.10 or later, NumPy, SciPy and Matplotlib | H series: `python -m sna.h all --out results/my_H`. G series: `python -m sna.g run --out results/my_G7 --exp G7`, then `python archive/judge_g7.py results/my_G7`. Both from `SNAExperiment/` | H series: about 2 hours with 16 worker processes. G7: about 2.5 hours with 20 |
 | `Benchmark/` | A Raspberry Pi 4 with the packages `python3 check_prereqs.py` lists | `python3 run_partA.py` for Part A; `python3 run_partB.py setup`, `prove` and `hash` for Part B; `python3 run_partC.py --partA-json PATH` for Part C, from `Benchmark/` | not recorded for a Pi |
