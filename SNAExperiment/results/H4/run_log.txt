@@ -1,0 +1,4 @@
+h4: 2026-12-31 05:03. Full run in /home/user/Protocol/SNAExperiment/results/H4
+h: models ready after 0 min
+h: 4 cells, 400 runs, 3 at a time, up to 3.3 GB each
+h: 109/400 runs of this group. Whole series: about 31 min left

@@ -1,0 +1,65 @@
+{
+ "jobs": {
+  "H4_none_off5_7d|N30": {
+   "hash": "93ea32ee046080aa",
+   "runs": 5
+  },
+  "H4_none_off5_7d|N100": {
+   "hash": "6c82e97070996bbb",
+   "runs": 5
+  },
+  "H4_none_off5_7d|N300": {
+   "hash": "75dc19a4f4873fc7",
+   "runs": 5
+  },
+  "H4_log_off5_7d|N30": {
+   "hash": "61ef486b6956990f",
+   "runs": 5
+  },
+  "H4_log_off5_7d|N100": {
+   "hash": "ab032ee435a908df",
+   "runs": 5
+  },
+  "H4_log_off5_7d|N300": {
+   "hash": "e47bfefee0679f3b",
+   "runs": 5
+  },
+  "H2_off5_7d|N30": {
+   "hash": "0682bdee82851fec",
+   "runs": 5
+  },
+  "H2_off5_7d|N100": {
+   "hash": "ccd4409bf1312b43",
+   "runs": 5
+  },
+  "H2_off5_7d|N300": {
+   "hash": "6fd01fa0b68e0ded",
+   "runs": 5
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run",
+ "code_commit": "f2916a6b55631ac7fe97aec9546461772fe8464b",
+ "seeds": {
+  "traffic": "2650000000 + 1000 N + run id",
+  "models": {
+   "timing": 2600000000,
+   "weights": 2600200000,
+   "filler": 2600300000,
+   "relay": 2600400000
+  },
+  "picks": 23000000,
+  "boot": 23100000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 1.9590532263120015,
+  "runs": 11.941531956195831
+ }
+}

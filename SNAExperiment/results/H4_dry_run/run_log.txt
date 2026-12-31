@@ -1,0 +1,23 @@
+h4: 2026-12-31 04:37. Dry run in /home/user/Protocol/SNAExperiment/results/H4_dry_run
+h: models ready after 0 min
+h: 4 cells, 20 runs, 3 at a time, up to 3.3 GB each
+h: 20/20 runs of this group. Whole series: about 3 min left
+h: 2 cells, 10 runs, 1 at a time, up to 8.8 GB each
+h: 5/10 runs of this group. Whole series: about 1 min left
+h: 7/10 runs of this group. Whole series: about 1 min left
+h: 9/10 runs of this group. Whole series: about 0 min left
+h: 10/10 runs of this group. Whole series: about 0 min left
+h4: H2_off5_7d is run for the comparison, with 30, 100, 300 devices
+h: models ready after 2 min
+h: 2 cells, 10 runs, 3 at a time, up to 3.3 GB each
+h: 7/10 runs of this group. Whole series: about 9 min left
+h: 10/10 runs of this group. Whole series: about 8 min left
+h: 1 cells, 5 runs, 1 at a time, up to 8.8 GB each
+h: 1/5 runs of this group. Whole series: about 6 min left
+h: 2/5 runs of this group. Whole series: about 4 min left
+h: 3/5 runs of this group. Whole series: about 3 min left
+h: 4/5 runs of this group. Whole series: about 1 min left
+h: 5/5 runs of this group. Whole series: about 0 min left
+h4: tables written to /home/user/Protocol/SNAExperiment/results/H4_dry_run/tables
+- **Time:** about 33 minutes, of which the models are 2.
+h4: finished after 14 min

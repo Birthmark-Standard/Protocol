@@ -494,6 +494,42 @@ def _diurnal(w, rate, n_src):
     return t, rg.integers(0, n, t.size).astype(np.int64)
 
 
+def _outages(w, n, decoy):
+    """The offset of each identity's bundles, and its outages under offline_share: for each identity a list of (start, end), in order.
+    An identity's share of time offline is exponential around offline_share, at most 0.9, and an outage lasts offline_mean_s on
+    average. The draws come from a stream of their own, so an identity has the same outages in every arm with the same seed, horizon
+    and number of identities. Returns (stream, offsets, outages); the bundle goes on drawing from the stream."""
+    cfg, H = w.cfg, w.cfg.horizon_s
+    rg = np.random.default_rng([int(w.seed), 0xB0D, int(decoy)])
+    ph, out = rg.uniform(0, cfg.bundle_s, n), [[] for _ in range(n)]
+    if cfg.offline_share > 0:
+        share = np.minimum(cfg.offline_share * rg.exponential(1.0, n), 0.9)
+        for i in range(n):
+            mean_on = cfg.offline_mean_s * (1 - share[i]) / max(share[i], 1e-9)
+            x, down = 0.0, rg.random() < share[i]
+            while x < H:
+                e = x + rg.exponential(cfg.offline_mean_s if down else mean_on)
+                if down:
+                    out[i].append((x, e))
+                x, down = e, not down
+    return rg, ph, out
+
+
+def _after_outage(w, t0, src, n_src, decoy):
+    """Outages without the bundle: when each capture starts on its way. One taken during an outage starts when the outage ends, any
+    other at once. Then the device's own holds follow, as they do without outages. As with the bundle, a capture that is still
+    waiting at the horizon has no row. Returns (t0, start, src)."""
+    dep = t0.copy()
+    for i, x in enumerate(_outages(w, max(n_src, 1), decoy)[2] if n_src > 0 else []):
+        if x:
+            a, q = np.array(x), np.nonzero(src == i)[0]
+            j = np.searchsorted(a[:, 0], t0[q], "right") - 1
+            off = (j >= 0) & (t0[q] < a[np.maximum(j, 0), 1])
+            dep[q[off]] = a[j[off], 1]
+    m = dep < w.cfg.horizon_s
+    return t0[m], dep[m], src[m]
+
+
 def _bundle(w, t0, src, n_src, decoy):
     """The fixed bundle (GPLAN.md). Every identity sends one bundle of bundle_slots submissions every bundle_s, from a
     random offset of its own. A capture waits for the identity's next bundle, first in, first out, at most bundle_slots in
@@ -511,27 +547,19 @@ def _bundle(w, t0, src, n_src, decoy):
         return t0, t0.copy(), src, np.zeros(t0.size, bool), dict(T=z, sent=z.astype(bool), real=z.astype(np.int64),
                                                                                      captures=np.zeros(0, np.int64), waiting=np.zeros(0, np.int64),
                                                                                      late=np.zeros(0, np.int64), kind=np.zeros(t0.size, bool))
-    rg = np.random.default_rng([int(w.seed), 0xB0D, int(decoy)])
+    rg, ph, down = _outages(w, n, decoy)
     step, cap = cfg.bundle_s, int(cfg.bundle_slots)
     split = int(cfg.delay_slots)                 # the places for captures of devices with the delay setting on
     if split:
         on = _setting(w, n, decoy)
         caps = np.where(on, split, cap - split)
-    ph = rg.uniform(0, step, n)
     K = int(np.ceil(H / step))
     T = ph[:, None] + step * np.arange(K)[None, :]
     inside = T < H
     up = np.ones((n, K), bool)
-    if cfg.offline_share > 0:
-        share = np.minimum(cfg.offline_share * rg.exponential(1.0, n), 0.9)
-        for i in range(n):
-            mean_on = cfg.offline_mean_s * (1 - share[i]) / max(share[i], 1e-9)
-            x, down = 0.0, rg.random() < share[i]
-            while x < H:
-                e = x + rg.exponential(cfg.offline_mean_s if down else mean_on)
-                if down:
-                    up[i, (T[i] >= x) & (T[i] < e)] = False
-                x, down = e, not down
+    for i in range(n):
+        for x, e in down[i]:
+            up[i, (T[i] >= x) & (T[i] < e)] = False
     k_of = np.empty(t0.size, np.int64)
     by = np.lexsort((t0, src))
     st = np.searchsorted(src[by], np.arange(n + 1))
@@ -641,6 +669,9 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
             S = t0.shape[0]
         if cfg.bundle_slots > 0:
             t0, dep0, k_src, filler, w.bundles[bool(decoy)] = _bundle(w, t0, src - src0, n_src, decoy)
+            src, S = src0 + k_src, t0.shape[0]
+        elif cfg.offline_share > 0:
+            t0, dep0, k_src = _after_outage(w, t0, src - src0, n_src, decoy)
             src, S = src0 + k_src, t0.shape[0]
         lat_src = r.uniform(*P.LAT_EXT_MS, size=(max(n_src, 1), P.N_NODES)) / 1000
         w.lat_tab[src0] = lat_src
@@ -772,8 +803,10 @@ def gen_transactions(w: World, r, rate, n_src, src0, sub0, decoy: bool, t0=None,
         out[name] = (hold, det, post, ok, ready, known)
 
     extra = {}
+    if dep0 is not None:
+        extra["dep"] = dep0
     if filler is not None:
-        extra["dep"], extra["filler"] = dep0, filler
+        extra["filler"] = filler
     if mark is not None:
         extra["release"] = mark
     if cfg.delay_slots > 0:
