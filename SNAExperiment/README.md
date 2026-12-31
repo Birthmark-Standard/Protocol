@@ -9,6 +9,7 @@ The current experiment is the **H series**. It tests the current design, in whic
 | To see | Read |
 |---|---|
 | The results | `RESULTS_H.md` |
+| The results of H4, on photos that an attacker already knows share a device | `RESULTS_H4.md` |
 | Which file supports which number in the papers | `../EVIDENCE.md` |
 | The design under test, the cells and the predictions | `PREDICTIONS_H.md` |
 | What the full run needs: time, memory, disk | `results/H_dry_run/estimate.md` |
@@ -25,7 +26,7 @@ The current experiment is the **H series**. It tests the current design, in whic
 
 `python -m sna.h list` prints every cell.
 
-**H4** was added after H1 to H3 were known. It asks two questions about photos that an attacker already knows share a device: how much the traffic schedule protects them, and what the validator's stored log reveals about them. The design and the predictions are in `PREDICTIONS_H4.md`. `python run_h4.py` runs it, and `run_h4.bat` does the same on Windows. It can be stopped and started again.
+**H4** was added after H1 to H3 were known. It asks two questions about photos that an attacker already knows share a device: how much the traffic schedule protects them, and what the validator's stored log reveals about them. The design and the predictions are in `PREDICTIONS_H4.md`, and the results in `RESULTS_H4.md`. `python run_h4.py` runs it, and `run_h4.bat` does the same on Windows. It can be stopped and started again.
 
 ## Running it
 
@@ -88,6 +89,7 @@ H4 has one more attacker, `stored_log`. It holds the validator's transaction log
 |---|---|
 | `results/H/` | The full run. `tables/h.md` has the tables and `h.json` the same numbers. `judge_h.txt` checks the predictions, `run_info.json` records the settings and the code version, and `run_log.txt` the console output |
 | `results/H_dry_run/` | The dry run: the time, memory and disk that the full run needs |
+| `results/H4/` | The full run of H4. `tables/h4.md` has the tables, `h4.json` the same numbers, and `h4_runs.json` the counts of every run |
 | `results/H4_dry_run/` | The trial run of H4 on dry-run seeds: its tables, and the time and memory that the full run needs |
 | `results/H_checks/` | Checks made after the run, by `check_h.py`: item 4, the number of places for the 24-hour mark, and how confident the attackers with linked records are (`linkconf.txt`, with the same numbers in `linkconf.json`) |
 | `sna/` | The simulator and the attackers. `h.py`, `hscore.py` and `hclass.py` are the H series. They use the modules of the earlier series, so those stay here |
