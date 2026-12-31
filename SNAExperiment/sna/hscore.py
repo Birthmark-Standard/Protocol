@@ -540,6 +540,88 @@ class Trace:
         return float(np.corrcoef(x, y)[0, 1]) if x.size > 2 and x.std() > 0 and y.std() > 0 else None
 
 
+# =========================================================================== a week without the schedule
+def scores_none(run, m, vantages=("observer", "validator")):
+    """The passive observer and the validator of gscore.scores, for arm none over many days. The evidence is the same, but each batch
+    reads only the packets or replies that can explain it. There are thousands of batches, and gscore.scores takes every packet for
+    every batch, which needs more memory than there is."""
+    if set(vantages) - {"observer", "validator"} or run.bundles is not None:
+        raise ValueError("scores_none is for the observer and the validator, without bundles")
+    ev, s = GS.Evidence(run), run.subs
+    out, none = {"_ev": ev}, np.full(ev.us.size, -1, np.int64)
+
+    def table(pdf, t, d, n):
+        lo, hi = np.searchsorted(t, ev.us - pdf.support[1] - 1.0), np.searchsorted(t, ev.us - pdf.support[0] + 1.0, "right")
+        L = np.zeros((ev.us.size, ev.n_id))
+        for i, u in enumerate(ev.us):
+            z = slice(lo[i], hi[i])
+            L[i] = np.bincount(d[z], weights=GS._exp(pdf, u - t[z]) * n[z], minlength=ev.n_id)
+        return _log(L), none
+    if "observer" in vantages:
+        out["observer"] = table(m.pdf["g"], ev.t, ev.dev, ev.n)
+    if "validator" in vantages:
+        t = run.events["t_send"][s["ev_cv2"]]
+        o = np.argsort(t, kind="stable")
+        out["validator"] = table(m.pdf["gV"], t[o], np.searchsorted(ev.ids, s["src"])[o], np.ones(o.size))
+    return out
+
+
+# =========================================================================== the validator's stored log
+DAY = 86400.0
+
+
+def validator_log(run, rng):
+    """What the validator keeps of each accepted transaction, filler included: a random tx_id, the calendar date on which it received
+    the transaction, and the device. The rows are in the order of the tx_id, so their order says nothing. Day 0 is the date on which
+    the run starts. The simulated validator accepts every transaction."""
+    s = run.subs
+    n = s["src"].size
+    tx = rng.integers(0, 2 ** 63, n)
+    o = np.argsort(tx, kind="stable")
+    t = run.events["t_arr"][s["ev_cv1"]] + run.clock0
+    return dict(tx_id=tx[o], date=np.floor(t / DAY).astype(np.int64)[o], device=s["src"].astype(np.int64)[o])
+
+
+def log_lag(cfg, seeds):
+    """The time from the validator's receipt of a transaction to the publication of its record, over the records of model runs, sorted.
+    Records publish every 15 minutes and marks come as often, so the time of day changes nothing in it."""
+    out = []
+    for sd in seeds:
+        run = S.simulate(cfg, sd)
+        k = np.nonzero(np.isfinite(run.subs["posted"]))[0]
+        out.append(run.subs["posted"][k] - run.events["t_arr"][run.subs["ev_cv1"][k]])
+    return np.sort(np.concatenate(out))
+
+
+def date_shares(clock, lag):
+    """For records published at these clock times (seconds after 00:00 of day 0): the last date on which the validator can have received
+    them, and the probability of each date, that date first and then the days before it."""
+    last = np.floor((clock - lag[0]) / DAY).astype(np.int64)
+    back = int(np.max(last - np.floor((clock - lag[-1]) / DAY), initial=0)) + 1
+    # received on a date or later: the lag is at most the time since that date began
+    late = np.stack([np.searchsorted(lag, clock - (last - j) * DAY, "right") / lag.size for j in range(back)], 1)
+    return last, np.diff(late, axis=1, prepend=0.0)
+
+
+def scores_log(log, clock, ids, lag):
+    """The attacker that holds the stored log and the public registry, and nothing else. For each publication time a score for each
+    device: the log of its entries on each date times the probability that the record was received on that date. clock: the
+    publication times, in seconds after 00:00 of day 0. ids: the registered devices."""
+    d = np.searchsorted(ids, log["device"])
+    last, p = date_shares(clock, lag)
+    first = int(min(log["date"].min(initial=0), last.min(initial=0) - p.shape[1] + 1))
+    days = int(max(log["date"].max(initial=0), last.max(initial=0))) - first + 1
+    n = np.bincount((log["date"] - first) * ids.size + d, minlength=days * ids.size).reshape(days, ids.size).astype(float)
+    return _log(sum(p[:, j, None] * n[last - j - first] for j in range(p.shape[1])))
+
+
+def stored_log(run, lag, rng):
+    """scores for the linked records: the stored log's attacker, on the scored records of the run."""
+    ev = GS.Evidence(run)                                                      # for the records and the true devices only
+    L = scores_log(validator_log(run, rng), ev.us + run.clock0, ev.ids, lag)
+    return {"_ev": ev, "stored_log": (L, np.full(ev.us.size, -1, np.int64))}
+
+
 # =========================================================================== K linked records
 def linked(run, sc, Ks, rng, per_dev=3, detail=False):
     """gscore.linked for the vantages it knows, and the same for the second relay: each draw has one compromised node, the

@@ -4,6 +4,7 @@
     python -m sna.h all --out results/H --dry       a few runs of every cell on dry-run seeds, in results/H_dry_run, and what the
                                                     full run will need: time, memory and disk
     python -m sna.h list | run | tables             as in sna.g
+    python run_h4.py                                H4, which was added later (PREDICTIONS_H4.md)
 
 The design. Every device sends 30 packets (10 submissions) every 15 minutes, filler in every empty place. Every bundle of every
 device holds 8 submissions with an ordinary mark and 2 with a 24-hour mark, and a capture takes a place of its device's own
@@ -48,6 +49,7 @@ EVAL_TAG = "sna-h"
 MODEL_SEED0 = 2_600_000_000
 DRY_SEED0 = 2_650_000_000
 SLOT = dict(timing=0, weights=200_000, filler=300_000, relay=400_000)
+LOG_SLOT = 500_000                                       # H4: the lag of the stored log. Not in SLOT, which is part of every cell's hash
 PICK_SEED, BOOT_SEED = 23_000_000, 23_100_000
 MODEL_RUNS = G.RELAY_TIMING                              # behind every timing model, in every cell
 FILLER_MODEL_RUNS = 8                                    # behind the classifiers of the filler test, as in G3
@@ -97,7 +99,9 @@ SECONDS = {(c, n): s for c, d in dict(
     H3_plant_order={100: 4.3},
     H3_plant_hold={100: 4.0},
     H3_none={10: 0.3, 30: 0.4, 100: 1.6, 300: 18.8},
-    H3_no_mark={10: 3.9, 30: 4.2, 100: 9.7, 300: 38.2}).items() for n, s in d.items()}
+    H3_no_mark={10: 3.9, 30: 4.2, 100: 9.7, 300: 38.2},
+    H4_none_off5_7d={30: 1.2, 100: 3.7, 300: 12.9},
+    H4_log_off5_7d={30: 2.6, 100: 9.1, 300: 31.5}).items() for n, s in d.items()}
 
 
 @dataclass
@@ -140,9 +144,14 @@ CELLS = (
     Cell("H3", "none", CROWDS, 400, opts=dict(vantages=GS.F1_VANTAGES + ("second_relay",), arm="none"), note="no filler schedule: no bundles, no filler, no marks",
          replaces="G1_none_mixed"),
     Cell("H3", "no_mark", CROWDS, 400, kw=NO_MARK, opts=dict(vantages=HS.ALL_V), note="the current design without the publication mark", replaces="G5_unlinked_no_mark"),
+    # H4 was added after the full run of H1 to H3. New cells go at the end, because some seeds depend on a cell's place in this list
+    Cell("H4", "none_off5_7d", (30, 100, 300), WEEK, kw=OFF5, opts=dict(vantages=("observer", "validator"), Ks=KS, window=7 * DAY, arm="none", detail=True),
+         note="no filler schedule, offline 5% of the time, 7 days"),
+    Cell("H4", "log_off5_7d", (30, 100, 300), WEEK, kw=OFF5, opts=dict(vantages=("stored_log",), Ks=KS, window=7 * DAY, detail=True),
+         note="the traffic of H2_off5_7d, and an attacker with the validator's stored log"),
 )
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("H1", "H2", "H3")
+EXPERIMENTS = ("H1", "H2", "H3")                         # what all runs. H4 has a command of its own, run_h4.py
 
 
 # =========================================================================== seeds and configurations
@@ -224,18 +233,22 @@ def models(out, cid, N):
     mc, q = model_config(cfg), quick(out)
     n = QUICK["timing"] if q else MODEL_RUNS
     h, sd = F._hash(mc.hash_dict()), MODEL_SEED0 + SLOT["timing"]
+    if "stored_log" in c.opts["vantages"]:                             # it sees no packet, so it needs no timing model
+        return None, None, _load(out, f"log_{h}_n{n}", lambda: HS.log_lag(mc, [MODEL_SEED0 + LOG_SLOT + k for k in range(n)]))
     if marked(cfg):
         m = _load(out, f"timing_{h}_n{n}", lambda: HS.build_models(mc, sd, n))
         extra = None
     else:
         m = _load(out, f"timing_{h}_n{n}", lambda: AT.build_models(mc, seed0=sd, runs=n))
         r0 = MODEL_SEED0 + SLOT["relay"]
-        extra = _load(out, f"relay_{h}_n{n}", lambda: dict(
-            sr0=HS.LT.EmpiricalLogPDF(HS.release_to_record(mc, [r0 + k for k in range(n)]), 5.0),
-            lag=GS.reg_lag(mc, [r0 + k for k in range(n)]) if "every_link" in c.opts["vantages"] else None))
-        m.pdf["sr0"] = extra["sr0"]
+        extra = None
+        if "second_relay" in c.opts["vantages"]:
+            extra = _load(out, f"relay_{h}_n{n}", lambda: dict(
+                sr0=HS.LT.EmpiricalLogPDF(HS.release_to_record(mc, [r0 + k for k in range(n)]), 5.0),
+                lag=GS.reg_lag(mc, [r0 + k for k in range(n)]) if "every_link" in c.opts["vantages"] else None))
+            m.pdf["sr0"] = extra["sr0"]
     wt = None
-    if cfg.offline_share > 0:
+    if cfg.offline_share > 0 and cfg.bundle_slots > 0:
         wc = cfg.with_(devices=100, real_rate=100 * CAPTURES_H / HOUR, decoy_rate=0.0, measure_s=DAY, bundle_fill=False)
         wt = _load(out, f"weights_{F._hash(wc.hash_dict())}_n{n}", lambda: HS.bundle_weights(wc, [MODEL_SEED0 + SLOT["weights"] + k for k in range(n)]))
     return m, wt, extra
@@ -285,7 +298,11 @@ def score_run(run, c, m, wt, extra, seed, filler=None):
     auc = None
     if filler is not None:
         run = GC.plant(run, o["classify"], rng(4))
-    if marked(run.cfg):
+    if "stored_log" in o["vantages"]:
+        sc = HS.stored_log(run, extra, rng(1))
+    elif o.get("arm") == "none" and o.get("Ks"):
+        sc = HS.scores_none(run, m, o["vantages"])
+    elif marked(run.cfg):
         nodes = [int(x) for x in rng(5).permutation(P.N_NODES)[:3]] if o.get("Ks") else None      # linked records: one relay a draw
         sc = HS.scores(run, m, o["vantages"], o.get("filler_known", 0.0), rng(1), wt, nodes)
     else:
@@ -299,7 +316,7 @@ def score_run(run, c, m, wt, extra, seed, filler=None):
         break_ties(sc, rng(6))
     rec = GS.decide(run, sc, rng(2))
     if o.get("Ks"):
-        rec["linked"] = HS.linked(run, sc, o["Ks"], rng(3))
+        rec["linked"] = HS.linked(run, sc, o["Ks"], rng(3), detail=o.get("detail", False))
     if auc is not None:
         rec["filler"] = auc
     if "_el" in sc:
@@ -340,6 +357,8 @@ def work(out, cid, N, run_id):
 
 # =========================================================================== running
 def select(exps=None, cells=None, Ns=None):
+    """The chosen cells. Without a choice of experiments or cells: H1 to H3."""
+    exps = exps or (None if cells else EXPERIMENTS)
     return [(c.id, N) for c in CELLS for N in c.Ns if (not exps or c.exp in exps) and (not cells or c.id in cells) and (not Ns or N in Ns)]
 
 
@@ -756,7 +775,7 @@ def linked_rows(recs, base, seed, guess, rate, delay):
             for ig, (g, sel, by_) in enumerate(by):
                 num, den, dev = [], [], 0
                 for r, x in zip(recs, by_):
-                    _, _, d, h = r["linked"][v][K]
+                    d, h = r["linked"][v][K][2:4]
                     q = sel(x)[d]
                     num.append(h[q].sum())
                     den.append(q.sum())
@@ -931,7 +950,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m sna.h")
     ap.add_argument("command", choices=["all", "list", "run", "tables"])
     ap.add_argument("--out")
-    ap.add_argument("--exp", nargs="+", choices=EXPERIMENTS)
+    ap.add_argument("--exp", nargs="+", choices=(*EXPERIMENTS, "H4"))
     ap.add_argument("--cells", nargs="+", choices=list(REG))
     ap.add_argument("--N", type=int, nargs="+", help="numbers of real devices")
     ap.add_argument("--runs", type=int, default=None, help="runs per cell (default: the cell's own number)")
