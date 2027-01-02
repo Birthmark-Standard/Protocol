@@ -8,6 +8,9 @@
     python check_h.py linkconf [--workers 4]    the three H2 cells again, on their evaluation seeds: how confident the attackers with linked
                                                 records are, and which devices they name. Several hours. It goes on from the finished runs
                                                 when it is started again. It stops if a rate differs from results/H/tables/h.json
+    python check_h.py gapweights [--workers 4]  H2_off5_7d again, on its evaluation seeds: the attackers that know the gaps, with the weights
+                                                of H2 and with weights from simulated runs as long as the scored ones. It goes on from
+                                                the finished runs when it is started again
 
 Each writes results/H_checks/<name>.txt. The models are built in that folder when missing (gitignored)."""
 from __future__ import annotations
@@ -422,13 +425,137 @@ def linkconf(workers):
     return link_text(rows).rstrip("\n").split("\n")
 
 
+# --------------------------------------------------------------------------- the weights of the attackers that know the gaps
+GAP_CELL, GAP_RAW = "H2_off5_7d", OUT / "raw" / "gapweights"              # one file a run, gitignored
+GAP_KNOW = ("observer_informed", "every_link", "validator_informed")      # the three that use the weights
+GAP_HEAD = """The attackers of H2_off5_7d that know which bundles each device missed, with better weights. Made by check_h.py gapweights.
+
+These attackers learn from simulated runs how many captures a bundle holds after a gap. In H2 the runs had one day between their
+start and end phases, 1.6 days in all. Here they have 7 days, as the scored runs do. Their number is the same, 80, and so are their
+seeds. Nothing else changes.
+
+Every run of the cell was simulated again on its evaluation seed and scored with both sets of weights, on the same linked records.
+With the weights of H2 every linked row equals results/H/tables/h.json, with its interval. With the new weights the four attackers
+that do not know the gaps do not change.
+
+Rates are in percent, with 95% intervals from resampling whole runs. A difference resamples both on the same runs. It is in
+percentage points.
+"""
+
+
+def gap_weights(measure_s):
+    """Bundle weights as in sna.h.models, from as many runs on the same seeds, each with measure_s between its start and end phases."""
+    cfg, n = H.config(GAP_CELL, 100), H.MODEL_RUNS
+    wc = cfg.with_(devices=100, real_rate=100 * H.CAPTURES_H / H.HOUR, decoy_rate=0.0, measure_s=measure_s, bundle_fill=False)
+    return H._load(OUT, f"weights_{H.F._hash(wc.hash_dict())}_n{n}", lambda: HS.bundle_weights(wc, [H.MODEL_SEED0 + H.SLOT["weights"] + k for k in range(n)]))
+
+
+def gap_file(N, k):
+    return GAP_RAW / f"N{N}__{k:03d}.pkl"
+
+
+def gap_run(a):
+    """One evaluation run as in link_run, scored with the weights of H2 and with those of the longer runs."""
+    N, k = a
+    RN.lower_priority()
+    c, seed = H.REG[GAP_CELL], [H.PICK_SEED, list(H.REG).index(GAP_CELL), N, k]
+    rng = lambda j: np.random.default_rng(seed + [j])                    # noqa: E731
+    m, old, _ = H.models(OUT, GAP_CELL, N)
+    run = S.simulate(H.config(GAP_CELL, N), H.eval_seed(N, k))
+    tr, out = G.traffic_stats(run), {}
+    for name, wt in (("old", old), ("new", gap_weights(H.config(GAP_CELL, N).measure_s))):
+        sc = HS.scores(run, m, c.opts["vantages"], c.opts.get("filler_known", 0.0), rng(1), wt, [int(x) for x in rng(5).permutation(P.N_NODES)[:3]])
+        out[name] = HS.linked(run, sc, c.opts["Ks"], rng(3), detail=True)
+    p = gap_file(N, k)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps(dict(run=k, hash=H.job_hash(GAP_CELL, N), missed=tr["missed"], rate=tr["captures"] / tr["hours"], **out)))
+    tmp.replace(p)
+
+
+def gap_rows(N):
+    """The linked rows of one crowd with the new weights, in all groups of devices, beside those of H2. Returns (rows, what does not agree)."""
+    recs = [pickle.loads(gap_file(N, k).read_bytes()) for k in range(H.REG[GAP_CELL].runs_at(N))]
+    if any(r["hash"] != H.job_hash(GAP_CELL, N) for r in recs):
+        raise SystemExit(f"{GAP_RAW} holds runs made under other settings. Move them away.")
+    base, seed = dict(cell=GAP_CELL, exp="H2", N=N, runs=len(recs)), [H.BOOT_SEED, list(H.REG).index(GAP_CELL), N]
+    of = {w: list(H.linked_rows([dict(linked=r[w], traffic=dict(missed=r["missed"])) for r in recs], base, seed, 1.0 / N, [r["rate"] for r in recs], False)) for w in ("old", "new")}
+    key = lambda r: (r["vantage"], r["K"], r["group"])                   # noqa: E731
+    stored = {key(r): r for r in json.loads(STORED.read_text()) if r["kind"] == "linked" and r["cell"] == GAP_CELL and r["N"] == N}
+    plain = lambda r: {k: None if isinstance(x, float) and not math.isfinite(x) else x for k, x in r.items()}                             # noqa: E731
+    bad = [] if len(stored) == len(of["old"]) else [f"{N} devices: {len(stored)} stored rows, {len(of['old'])} here"]
+    bad += [f"{N} devices, {key(r)}: differs from h.json" for r in of["old"] if plain(r) != stored.get(key(r))]
+    bad += [f"{N} devices, {key(b)}: changed with the weights" for a, b in zip(of["old"], of["new"]) if b["vantage"] not in GAP_KNOW and plain(a) != plain(b)]
+    M = np.stack([np.bincount(q, minlength=len(recs)) for q in np.random.default_rng([BOOT_SEED, 9, N]).integers(0, len(recs), (BOOT, len(recs)))]).astype(float)
+    for r in of["new"]:
+        z = stored[key(r)]
+        r.update(h2=[z["caught"], z["caught_lo"], z["caught_hi"]])
+        if r["group"] == "all":
+            n, a, b = (np.array([x[w][r["vantage"]][r["K"]][i] for x in recs], float) for w, i in (("new", 0), ("new", 1), ("old", 1)))
+            r["difference"] = boot_ratio(M, a - b, n)                    # both have the same guesses
+            if r["vantage"] in GAP_KNOW:
+                s = link_stats([dict(x, linked=x["new"]) for x in recs], r["vantage"], r["K"], M)
+                r.update(auc=s["auc"], top=s["top"])
+    return [plain(r) for r in of["new"]], bad
+
+
+def gap_text(rows):
+    pc = lambda x: "-" if x[0] is None else f"{100 * x[0]:.1f} [{100 * x[1]:.1f}, {100 * x[2]:.1f}]"                                      # noqa: E731
+    ix = {(r["N"], r["vantage"], r["K"], r["group"]): r for r in rows}
+    own = lambda r: [r["caught"], r["caught_lo"], r["caught_hi"]]        # noqa: E731
+    Ns, L = H.REG[GAP_CELL].Ns, GAP_HEAD.rstrip("\n").split("\n")
+
+    def table(title, head, body):
+        w = [max(len(str(r[i])) for r in [head, *body]) for i in range(len(head))]
+        return ["", title, "", *("  ".join(str(c).ljust(k) if i == 0 else str(c).rjust(k) for i, (c, k) in enumerate(zip(r, w))).rstrip() for r in [head, *body])]
+    for N in Ns:
+        body = [[LINK_NAME[v], K, f"{r['decisions']:,}", pc(own(r)), pc(r["h2"]), pc(r["difference"])] for v in GAP_KNOW for K in H.KS for r in [ix[N, v, K, "all"]]]
+        L += table(f"Table 1. {N} devices, {ix[N, 'observer', 1, 'all']['runs']} runs. A plain guess is {100 / N:.2f}", ["Attacker", "K", "Guesses", "Better weights", "H2", "Difference"], body)
+    for N in Ns:
+        body = [[LINK_NAME[v], g, r["devices"], pc(own(r)), pc(r["h2"])] for v in GAP_KNOW for g, _ in H.MISSED for r in [ix[N, v, 50, g]]]
+        L += table(f"Table 2. {N} devices, K = 50, by the share of bundles that a device missed", ["Attacker", "Devices that", "Devices", "Better weights", "H2"], body)
+    for N in Ns:
+        body = [[LINK_NAME[v], K, "{:.3f} [{:.3f}, {:.3f}]".format(*r["auc"]), *(f"{pc(t['right'])} of {t['guesses']:,}" for t in r["top"][:3])] for v in GAP_KNOW for K in H.KS
+                for r in [ix[N, v, K, "all"]]]
+        L += table(f"Table 3. {N} devices. The confidence with the better weights: ROC area, and how often the most confident guesses are right", ["Attacker", "K", "ROC area", "Top 1%", "Top 5%", "Top 10%"], body)
+    lo = min((r["caught_lo"], N, v) for N in Ns for v in GAP_KNOW for r in [ix[N, v, 50, "all"]])
+    hi = max((G.link_verdict(r["caught_lo"], r["caught_hi"], r["devices"])[1], N, v) for N in (100, 300) for v in LINK_NAME for r in [ix[N, v, 50, "never missed"]])
+    L += ["", "The two predictions of PREDICTIONS_H.md that rest on this cell, judged again with the better weights", "",
+          f"Item 10 (without the setting, missed bundles expose linked records): {'holds' if lo[0] > G.LINK_LIMIT else 'FAILS'}. Every interval is above 10. The lowest lower end is {100 * lo[0]:.1f}, {LINK_NAME[lo[2]]}, {lo[1]} devices"
+          if lo[0] > G.LINK_LIMIT else f"Item 10: FAILS. {LINK_NAME[lo[2]]}, {lo[1]} devices reaches down to {100 * lo[0]:.1f}",
+          f"Item 11 (devices that never miss a bundle are not exposed, 100 and 300 devices): {'holds' if hi[0] < G.LINK_LIMIT else 'FAILS'}. The highest upper end is {100 * hi[0]:.1f}, {LINK_NAME[hi[2]]}, {hi[1]} devices. The limit is 10"]
+    return L
+
+
+def gapweights(workers):
+    t, say, Ns = time.time(), lambda x: print(x, flush=True), H.REG[GAP_CELL].Ns                                                          # noqa: E731
+    GAP_RAW.mkdir(parents=True, exist_ok=True)
+    gap_weights(H.config(GAP_CELL, 100).measure_s)                       # the models first: the runs share them
+    for N in Ns:
+        H.models(OUT, GAP_CELL, N)
+    say(f"gapweights: models ready after {(time.time() - t) / 60:.0f} min")
+    for N in Ns:
+        todo, slots = [(N, k) for k in range(H.REG[GAP_CELL].runs_at(N)) if not gap_file(N, k).exists()], H.slots_of([(GAP_CELL, N)], workers, H.memory_gb(None) or 12.0)[GAP_CELL, N]
+        with ProcessPoolExecutor(slots, mp_context=mp.get_context("spawn"), max_tasks_per_child=1) as ex:
+            for i, _ in enumerate(ex.map(gap_run, todo), 1):
+                if i % 10 == 0 or i == len(todo):
+                    say(f"gapweights: {N} devices, {i}/{len(todo)} runs, {(time.time() - t) / 60:.0f} min")
+        bad = gap_rows(N)[1]                                             # each crowd is checked before the next one starts
+        if bad:
+            raise SystemExit("gapweights: stopped, nothing is written.\n" + "\n".join(bad[:40]) + f"\n{len(bad)} differences")
+        say(f"gapweights: {N} devices: every stored row reproduces, and the other four attackers do not change")
+    rows = [r for N in Ns for r in gap_rows(N)[0]]
+    (OUT / "gapweights.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    say(f"gapweights: done after {(time.time() - t) / 60:.0f} min")
+    return gap_text(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("item4", "capacity", "places", "linkconf"))
+    ap.add_argument("what", choices=("item4", "capacity", "places", "linkconf", "gapweights"))
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    text = "\n".join({"item4": item4, "capacity": capacity, "places": places, "linkconf": linkconf}[a.what](a.workers)) + "\n"
+    text = "\n".join({"item4": item4, "capacity": capacity, "places": places, "linkconf": linkconf, "gapweights": gapweights}[a.what](a.workers)) + "\n"
     (OUT / f"{a.what}.txt").write_text(text, encoding="utf-8")
     print(text if a.what != "linkconf" else f"Written: {OUT / 'linkconf.txt'} and linkconf.json\n", end="")
 
