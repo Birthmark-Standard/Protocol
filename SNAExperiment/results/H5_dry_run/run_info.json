@@ -1,0 +1,105 @@
+{
+ "jobs": {
+  "H5_now_off5_7d|N30": {
+   "hash": "092489098accfcbe",
+   "runs": 5
+  },
+  "H5_now_off5_7d|N100": {
+   "hash": "7ad2edc8dd0112d9",
+   "runs": 5
+  },
+  "H5_now_off5_7d|N300": {
+   "hash": "92a560e28b939b0b",
+   "runs": 5
+  },
+  "H5_seg6_off5_7d|N30": {
+   "hash": "0d782c351d53d699",
+   "runs": 5
+  },
+  "H5_seg6_off5_7d|N100": {
+   "hash": "3097b5f954a126de",
+   "runs": 5
+  },
+  "H5_seg6_off5_7d|N300": {
+   "hash": "ac05c4df1f47b5b2",
+   "runs": 5
+  },
+  "H5_now_long_7d|N30": {
+   "hash": "5cdf0c80863f4821",
+   "runs": 5
+  },
+  "H5_now_long_7d|N100": {
+   "hash": "b80f0c5b980f0c99",
+   "runs": 5
+  },
+  "H5_now_long_7d|N300": {
+   "hash": "6765684ff085e37f",
+   "runs": 5
+  },
+  "H5_seg6_long_7d|N30": {
+   "hash": "d127ca66a30144ec",
+   "runs": 5
+  },
+  "H5_seg6_long_7d|N100": {
+   "hash": "7aa1f6e23e5d4d6f",
+   "runs": 5
+  },
+  "H5_seg6_long_7d|N300": {
+   "hash": "522228e591ee2bff",
+   "runs": 5
+  },
+  "H5_seg6_single|N10": {
+   "hash": "d7fe4e808d615db0",
+   "runs": 5
+  },
+  "H5_seg6_single|N30": {
+   "hash": "9c9cbbb24f9aaa42",
+   "runs": 5
+  },
+  "H5_seg6_single|N100": {
+   "hash": "d70e7be5277d52e3",
+   "runs": 5
+  },
+  "H5_seg6_single|N300": {
+   "hash": "4d9d203a09dc4ec3",
+   "runs": 5
+  },
+  "H2_delay_off5_7d|N30": {
+   "hash": "9d06d57ee0818c81",
+   "runs": 5
+  },
+  "H2_delay_off5_7d|N100": {
+   "hash": "bbf66426a1f4f284",
+   "runs": 5
+  },
+  "H2_delay_off5_7d|N300": {
+   "hash": "84ecf4bd1fddefd4",
+   "runs": 5
+  }
+ },
+ "seed_set": "model (dry run)",
+ "quick_models": false,
+ "label": "dry run",
+ "code_commit": "a20b2ed1b3315a871c28997ef48b30061ec62a49",
+ "seeds": {
+  "traffic": "2650000000 + 1000 N + run id",
+  "models": {
+   "timing": 2600000000,
+   "weights": 2600200000,
+   "filler": 2600300000,
+   "relay": 2600400000
+  },
+  "picks": 23000000,
+  "boot": 23100000
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 8.360473716259003,
+  "runs": 40.313675379753114
+ }
+}
