@@ -1,0 +1,1 @@
+h5: 2027-01-02 04:07. Dry run in /home/user/Protocol/SNAExperiment/results/H5_dry_run

@@ -4,7 +4,7 @@
     python -m sna.h all --out results/H --dry       a few runs of every cell on dry-run seeds, in results/H_dry_run, and what the
                                                     full run will need: time, memory and disk
     python -m sna.h list | run | tables             as in sna.g
-    python run_h4.py                                H4, which was added later (PREDICTIONS_H4.md)
+    python run_h4.py, python run_h5.py              H4 and H5, which were added later (PREDICTIONS_H4.md, PREDICTIONS_H5.md)
 
 The design. Every device sends 30 packets (10 submissions) every 15 minutes, filler in every empty place. Every bundle of every
 device holds 8 submissions with an ordinary mark and 2 with a 24-hour mark, and a capture takes a place of its device's own
@@ -79,6 +79,8 @@ DESIGN.update(reg_post_s=BUNDLE_S, post_phase_zero=True, bundle_slots=SUBMISSION
               delay_every_s=DAY, delay_phase_s=DAILY_MARK_S, delay_drain_s=DRAIN_S, delay_batch_s=DRAIN_BATCH_S, delay_hold_mean=DELAY_HOLD_S,
               quorum_timeout_s=MATCH_WINDOW_S)
 NONE = dict(F.POP, **F.MECH_OFF)                         # arm none: no filler schedule, no bundles and no marks, as in G1
+SEG6 = dict(release_every_s=6 * HOUR, release_phase_s=MARK_PHASE_S, release_drain_s=DRAIN_S)          # H5: 0:05, 6:05, 12:05 and 18:05
+LONG = dict(offline_mean_s=8 * HOUR)                     # H5: outages of 8 hours on average
 NO_MARK = dict(release_every_s=0.0, delay_every_s=0.0)   # the places keep their kinds, so the capacity of a bundle stays
 DELAY_ON = dict(delay_share=1.0)
 OFF5, OFF20 = G.OFF5, G.OFF20
@@ -149,9 +151,14 @@ CELLS = (
          note="no filler schedule, offline 5% of the time, 7 days"),
     Cell("H4", "log_off5_7d", (30, 100, 300), WEEK, kw=OFF5, opts=dict(vantages=("stored_log",), Ks=KS, window=7 * DAY, detail=True),
          note="the traffic of H2_off5_7d, and an attacker with the validator's stored log"),
+    # H5, on the longer run of H2_delay_off5_7d, so the captures are the same in all of them
+    *(Cell("H5", f"{a}_{o}_7d", (30, 100, 300), WEEK, kw=dict(OFF5, **m, **f), opts=dict(_K, detail=True, long_run=True), note=f"{t}, offline 5%, outages of {u}, 7 days")
+      for o, f, u in (("off5", {}, "2 hours"), ("long", LONG, "8 hours")) for a, m, t in (("now", {}, "the current design"), ("seg6", SEG6, "every photo waits for a 6-hour mark"))),
+    Cell("H5", "seg6_single", CROWDS, {10: 100, 30: 100, 100: 100, 300: 30}, kw=SEG6, opts=dict(vantages=HS.ALL_V, window=2 * DAY, long_run=True),
+         note="every photo waits for a 6-hour mark, one photo at a time, 2 days"),
 )
 REG = {c.id: c for c in CELLS}
-EXPERIMENTS = ("H1", "H2", "H3")                         # what all runs. H4 has a command of its own, run_h4.py
+EXPERIMENTS = ("H1", "H2", "H3")                         # what all runs. H4 and H5 have commands of their own, run_h4.py and run_h5.py
 
 
 # =========================================================================== seeds and configurations
@@ -193,6 +200,8 @@ def config(cid, N):
     probe = P.Config(**kw)
     gaps = 2 * probe.offline_mean_s if probe.offline_share > 0 else 0.0
     daily = DAY + LEAD_S + DRAIN_S if probe.delay_share > 0 else 0.0
+    if c.opts.get("long_run"):                                         # H5: the run around the window is that of the delay cells
+        gaps, daily = 2 * P.Config().offline_mean_s if probe.offline_share > 0 else 0.0, DAY + LEAD_S + DRAIN_S
     return P.Config(real_rate=N * per, devices=N, decoy_rate=DECOYS * per if c.decoys else 0.0,
                     measure_s=c.opts.get("window") or max(EE.E_PARAMS["window"], P.MIN_REAL_PER_RUN / (N * per)),
                     warmup_len=3 * HOUR + daily + gaps, cooldown_len=3.5 * HOUR + daily + gaps, **kw)
@@ -218,7 +227,7 @@ def model_config(cfg):
         return cfg.with_(devices=MODEL_DEVICES_UNMARKED, real_rate=240 * CAPTURES_H / HOUR, workload="W0", diurnal_amp=0.0, decoy_rate=0.0, offline_share=0.0,
                          bundle_fill=False, measure_s=6 * HOUR, warmup_len=3 * HOUR, cooldown_len=3.5 * HOUR)
     n = MODEL_DEVICES[cfg.delay_share > 0]
-    daily = DAY + LEAD_S + DRAIN_S if cfg.delay_share > 0 else 0.0
+    daily = DAY + LEAD_S + DRAIN_S if cfg.delay_share > 0 else cfg.release_every_s + LEAD_S + DRAIN_S if cfg.release_drain_s > 0 else 0.0
     return cfg.with_(devices=n, real_rate=n * CAPTURES_H / HOUR, decoy_rate=0.0, offline_share=0.0, bundle_fill=False,
                      measure_s=HOUR if cfg.delay_share > 0 else 6 * HOUR, warmup_len=3 * HOUR + daily, cooldown_len=3.5 * HOUR + daily)
 
@@ -950,7 +959,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m sna.h")
     ap.add_argument("command", choices=["all", "list", "run", "tables"])
     ap.add_argument("--out")
-    ap.add_argument("--exp", nargs="+", choices=(*EXPERIMENTS, "H4"))
+    ap.add_argument("--exp", nargs="+", choices=(*EXPERIMENTS, "H4", "H5"))
     ap.add_argument("--cells", nargs="+", choices=list(REG))
     ap.add_argument("--N", type=int, nargs="+", help="numbers of real devices")
     ap.add_argument("--runs", type=int, default=None, help="runs per cell (default: the cell's own number)")

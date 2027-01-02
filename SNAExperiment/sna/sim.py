@@ -251,7 +251,7 @@ def _chains_marked(w, r, out0, wire, lat, roles, sub, means, mark, kind, decoy):
     """mark_all: the three paths of every submission together. The first relays hold as in _chain. Every second relay, on every
     path alike, holds a packet to its mark and then applies its own hold. A packet that comes after its mark goes on at once.
     delay_drain_s: the packets of the delay setting (kind) that wait at a relay when their mark comes leave in batches (_drain).
-    Returns ((arrivals at C, F and I), (their events))."""
+    release_drain_s: all packets do. Returns ((arrivals at C, F and I), (their events))."""
     cfg, n = w.cfg, out0.shape[0]
     legs = ((CRED1, CRED2, CRED3), (CA1, CA2, CA3), (CB1, CB2, CB3))
     ids, at2 = np.empty((3, n, 3), np.int64), np.empty((3, n))
@@ -263,9 +263,9 @@ def _chains_marked(w, r, out0, wire, lat, roles, sub, means, mark, kind, decoy):
         at2[i] = rel + w.lat_int[first, second] + _jit(r, n)
         ids[i, :, 1] = w.ev.add(rel, at2[i], first, second, w.size(r, "relay", n), P.RT_APPDATA, K_BIRTHMARK, legs[i][1], sub)
     ready = at2 if mark is None else np.maximum(at2, mark[None, :])
-    if mark is not None and kind is not None and cfg.delay_drain_s > 0 and kind.any():
+    if mark is not None and kind is not None and cfg.delay_drain_s > 0 and (kind.any() or cfg.release_drain_s > 0):
         relay = np.stack([x[1] for x in roles])
-        q = np.broadcast_to(kind, at2.shape) & (at2 <= mark[None, :])
+        q = np.broadcast_to(kind | (cfg.release_drain_s > 0), at2.shape) & (at2 <= mark[None, :])
         rg = np.random.default_rng([int(w.seed), 0xD7A1, int(decoy)])
         t, tab = _drain(rg, relay[q], np.broadcast_to(mark, at2.shape)[q], cfg.delay_drain_s, cfg.delay_batch_s)
         ready = ready.copy()
@@ -304,7 +304,8 @@ def mark_time(cfg, clock0, t, delayed):
     marks, or on those of the delay setting where delayed. -inf where that kind has no marks."""
     t, delayed = np.asarray(t, float), np.asarray(delayed, bool)
     every = np.where(delayed, float(cfg.delay_every_s), float(cfg.release_every_s))
-    phase = np.where(delayed & (cfg.delay_phase_s >= 0), cfg.delay_phase_s - clock0, cfg.release_phase_s)
+    ordinary = cfg.release_phase_s - (clock0 if cfg.release_drain_s > 0 else 0.0)
+    phase = np.where(delayed & (cfg.delay_phase_s >= 0), cfg.delay_phase_s - clock0, ordinary)
     e = np.where(every > 0, every, 1.0)
     return np.where(every > 0, phase + e * np.ceil((t + cfg.release_lead_s - phase) / e), -np.inf)
 
@@ -949,6 +950,8 @@ def gen_birthmark(w: World):
         raise ValueError("relay_release needs release_every_s, and is not built with the delay setting")
     if (cfg.mark_all or cfg.delay_slots > 0) and (not cfg.mark_all or cfg.bundle_slots <= cfg.delay_slots or cfg.relay_release or cfg.delay_long_miss >= 0):
         raise ValueError("mark_all and delay_slots go together with the fixed bundle, and not with relay_release or delay_long_miss")
+    if cfg.release_drain_s > 0 and (cfg.delay_slots <= 0 or cfg.release_drain_s != cfg.delay_drain_s):
+        raise ValueError("release_drain_s goes with delay_slots, and must equal delay_drain_s")
     grow = 1.0 + cfg.edits_per_capture           # edits are transactions too: captures slow so the volume holds
     real = gen_transactions(w, w.rng_real, cfg.real_rate / grow, cfg.real_devices, 0, 0, decoy=False)
     S_r = real["t0"].shape[0]

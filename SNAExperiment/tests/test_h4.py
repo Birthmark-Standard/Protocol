@@ -56,7 +56,7 @@ BEFORE = {"H1_single": "9bcde88a04150fd7",
           "H3_no_mark": "5c6c96f0af008b74"}
 
 
-@pytest.mark.parametrize("cid", [c.id for c in H.CELLS if c.exp != "H4"])
+@pytest.mark.parametrize("cid", [c.id for c in H.CELLS if c.exp in H.EXPERIMENTS])
 def test_the_cells_of_h1_to_h3_reproduce_bit_for_bit(cid):
     N = min(H.REG[cid].Ns)
     if np.__version__ != "2.4.6":
@@ -66,9 +66,9 @@ def test_the_cells_of_h1_to_h3_reproduce_bit_for_bit(cid):
 
 def test_the_settings_and_places_of_h1_to_h3_are_those_of_the_full_run():
     jobs = json.loads((Path(H.ROOT) / "results" / "H" / "run_info.json").read_text())["jobs"]
-    old = [(c.id, N) for c in H.CELLS if c.exp != "H4" for N in c.Ns]
+    old = [(c.id, N) for c in H.CELLS if c.exp in H.EXPERIMENTS for N in c.Ns]
     assert {f"{c}|N{N}" for c, N in old} == set(jobs) and all(jobs[f"{c}|N{N}"]["hash"] == H.job_hash(c, N) for c, N in old)
-    assert [c.id for c in H.CELLS][-2:] == [NONE, LOG] and list(H.REG).index(H2) == 3
+    assert [c.id for c in H.CELLS].index(NONE) == 14 and [c.id for c in H.CELLS].index(LOG) == 15 and list(H.REG).index(H2) == 3
 
 
 def test_all_runs_h1_to_h3_only():
