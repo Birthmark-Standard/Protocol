@@ -193,6 +193,9 @@ class Config:
                                        #   queue present at the mark is empty after this long; 0: all at the mark
     delay_batch_s: float = 60.0        # the time between two of those batches
     delay_hold_mean: float = -1.0      # the second relay's own hold on a packet of the delay setting, after its batch; below 0: relay2_mean
+    release_drain_s: float = 0.0       # H5. > 0: the ordinary marks count from 00:00 on the clock, and a second relay releases what waits for
+                                       #   one in batches, as with delay_drain_s, which must be the same. Where an ordinary mark and one of the
+                                       #   delay setting fall together, the relay sees one mark and has one queue
     devices: int = 0                   # > 0: the number of real devices, set directly; 0: from real_rate at one capture per INTERVAL_MIN
 
     @property
@@ -214,7 +217,7 @@ class Config:
         if self.relay_release:
             return self.release_every_s
         every = max(self.release_every_s, self.delay_every_s * (2 if self.delay_long_miss >= 0 else 1) if self.delay_share > 0 else 0.0)
-        return every + self.release_lead_s + (self.delay_drain_s if self.delay_share > 0 else 0.0) if every > 0 else 0.0
+        return every + self.release_lead_s + (self.delay_drain_s if self.delay_share > 0 else self.release_drain_s) if every > 0 else 0.0
 
     @property
     def max_delay_s(self) -> float:
@@ -290,4 +293,4 @@ NEW_FIELDS = ("decoy_factor", "workload", "edit_share", "edit_same_source", "quo
               "bundle_slots", "bundle_s", "bundle_fill", "bundle_skip", "filler_linked", "offline_share", "offline_mean_s", "release_every_s",
               "release_phase_s", "release_lead_s", "delay_share", "delay_every_s", "delay_long_miss",
               "relay_release", "gk_depart", "mark_all", "delay_slots", "delay_phase_s", "delay_drain_s", "delay_batch_s",
-              "delay_hold_mean", "devices")
+              "delay_hold_mean", "release_drain_s", "devices")

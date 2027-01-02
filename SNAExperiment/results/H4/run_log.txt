@@ -2,3 +2,31 @@ h4: 2026-12-31 05:03. Full run in /home/user/Protocol/SNAExperiment/results/H4
 h: models ready after 0 min
 h: 4 cells, 400 runs, 3 at a time, up to 3.3 GB each
 h: 109/400 runs of this group. Whole series: about 31 min left
+h: 149/400 runs of this group. Whole series: about 31 min left
+h: 188/400 runs of this group. Whole series: about 30 min left
+h: 246/400 runs of this group. Whole series: about 29 min left
+h: 304/400 runs of this group. Whole series: about 28 min left
+h: 324/400 runs of this group. Whole series: about 27 min left
+h: 344/400 runs of this group. Whole series: about 25 min left
+h: 367/400 runs of this group. Whole series: about 23 min left
+h: 388/400 runs of this group. Whole series: about 22 min left
+h: 400/400 runs of this group. Whole series: about 21 min left
+h: 2 cells, 60 runs, 1 at a time, up to 8.8 GB each
+h: 6/60 runs of this group. Whole series: about 20 min left
+h: 12/60 runs of this group. Whole series: about 19 min left
+h: 18/60 runs of this group. Whole series: about 17 min left
+h: 24/60 runs of this group. Whole series: about 16 min left
+h: 30/60 runs of this group. Whole series: about 14 min left
+h: 33/60 runs of this group. Whole series: about 13 min left
+h: 36/60 runs of this group. Whole series: about 11 min left
+h: 39/60 runs of this group. Whole series: about 10 min left
+h: 41/60 runs of this group. Whole series: about 9 min left
+h: 44/60 runs of this group. Whole series: about 8 min left
+h: 46/60 runs of this group. Whole series: about 7 min left
+h: 49/60 runs of this group. Whole series: about 5 min left
+h: 52/60 runs of this group. Whole series: about 4 min left
+h: 55/60 runs of this group. Whole series: about 2 min left
+h: 58/60 runs of this group. Whole series: about 1 min left
+h: 60/60 runs of this group. Whole series: about 0 min left
+h4: tables written to /home/user/Protocol/SNAExperiment/results/H4/tables
+h4: finished after 30 min

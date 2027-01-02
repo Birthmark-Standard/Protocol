@@ -57,6 +57,11 @@ def places(cfg):
     return cfg.delay_slots if ours(cfg) else cfg.bundle_slots - cfg.delay_slots
 
 
+def drained(cfg):
+    """A second relay releases the captures' own kind in batches over delay_drain_s."""
+    return cfg.delay_drain_s > 0 and (ours(cfg) or cfg.release_drain_s > 0)
+
+
 def marks_of(run, t):
     """The mark that a capture leaving in a bundle at t follows. t is read on the wire, a few milliseconds after the bundle."""
     return S.mark_time(run.cfg, run.clock0, np.asarray(t, float) - 0.01, np.full(np.shape(t), ours(run.cfg)))
@@ -102,7 +107,7 @@ def build_models(cfg, seed0, runs):
     for i in range(runs):
         _samples(S.simulate(cfg, seed0 + i), acc)
     cat = {n: np.concatenate(v) for n, v in acc.items()}
-    bw = 60.0 if ours(cfg) else 15.0
+    bw = 60.0 if ours(cfg) or drained(cfg) else 15.0
     g = LT.EmpiricalLogPDF(cat["y"], BW_Y)
     m = Models(runs=runs, reply=float(cat["reply"].max()) + 30.0)
     m.pdf["g"], m.pdf["gV"] = g, LT.EmpiricalLogPDF(cat["gV"], 5.0)
@@ -121,6 +126,12 @@ def build_models(cfg, seed0, runs):
 
 
 # ---------------------------------------------------------------- captures expected in a bundle, from the gaps
+def gap_edges(cfg):
+    """The classes of waiting captures, in intervals between bundles. Outages longer than 2 hours on average get finer ones at the
+    top, so that the attacker can tell a gap of 5 hours from one of 20."""
+    return np.r_[GS.GAP_EDGES, 32.5, 64.5, 128.5] if cfg.offline_mean_s > 7200.0 else GS.GAP_EDGES
+
+
 def bundle_features(run):
     """Per identity and bundle a class, from the captures that must be waiting if the device takes them at the mean rate (in
     intervals between bundles) and the share of its bundles sent; -1 where none was sent. With fewer places in a bundle than
@@ -134,14 +145,15 @@ def bundle_features(run):
         q += per
         wait[:, k] = q
         q = np.where(sent[:, k], np.maximum(q - cap, 0.0), q)
-    c = np.digitize(wait / per, GS.GAP_EDGES)
+    edges = gap_edges(cfg)
+    c = np.digitize(wait / per, edges)
     share = np.digitize(sent.sum(1) / np.maximum((b["T"] < cfg.horizon_s).sum(1), 1), GS.SHARE_EDGES)
-    return np.where(sent, share[:, None] * (GS.GAP_EDGES.size + 1) + c, -1)
+    return np.where(sent, share[:, None] * (edges.size + 1) + c, -1)
 
 
 def bundle_weights(cfg, seeds):
     """Mean captures in a sent bundle, per class of bundle_features."""
-    n = (GS.SHARE_EDGES.size + 1) * (GS.GAP_EDGES.size + 1)
+    n = (GS.SHARE_EDGES.size + 1) * (gap_edges(cfg).size + 1)
     tot, cnt = np.zeros(n), np.zeros(n)
     for sd in seeds:
         run = S.simulate(cfg, sd)
@@ -310,7 +322,11 @@ def _validator(run, ev, b, m, wt, out, none):
     g = m.pdf["gV"]
     w = None
     if wt is not None:                                                         # captures expected per credential of that mark
-        w = (b.table(ev.n * b.wt) / np.maximum(b.table(ev.n), 1.0))[np.maximum(j, 0), d] * (j >= 0)
+        per = b.table(ev.n)
+        if cfg.release_drain_s > 0:                                            # a mark can bring the filler of the 24-hour places too: what
+            z = j >= 0                                                         # it expects of a mark is spread over all that came after it
+            per = 3.0 * np.bincount(j[z] * ev.n_id + d[z], minlength=per.size).reshape(per.shape)
+        w = (b.table(ev.n * b.wt) / np.maximum(per, 1.0))[np.maximum(j, 0), d] * (j >= 0)
     L, Lw = np.zeros((us.size, ev.n_id)), np.zeros((us.size, ev.n_id))
     lo, hi = np.searchsorted(t, us - g.support[1]), np.searchsorted(t, us - g.support[0], "right")
     for i in range(us.size):
@@ -463,8 +479,7 @@ class Trace:
                 at[g[first]] += np.add.reduceat(go[tick(ta[z], x)], first, axis=0)
         self.at = at / ev.n[:, None]
         # from the marks on
-        late = ours(cfg)
-        batches = int(round(cfg.delay_drain_s / cfg.delay_batch_s)) if late and cfg.delay_drain_s > 0 else 1
+        batches = int(round(cfg.delay_drain_s / cfg.delay_batch_s)) if drained(cfg) else 1
         wait = np.zeros(int(batches * cfg.delay_batch_s / T) + 1 if batches > 1 else 1)
         wait[(np.arange(batches) * cfg.delay_batch_s / T).astype(int)] = 1.0 / batches
         f = np.convolve(wait, f2 if f2 is not None else np.array([0.0, 1.0]))
