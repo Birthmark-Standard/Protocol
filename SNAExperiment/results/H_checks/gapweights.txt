@@ -1,0 +1,197 @@
+The attackers of H2_off5_7d that know which bundles each device missed, with better weights. Made by check_h.py gapweights.
+
+These attackers learn from simulated runs how many captures a bundle holds after a gap. In H2 the runs had one day between their
+start and end phases, 1.6 days in all. Here they have 7 days, as the scored runs do. Their number is the same, 80, and so are their
+seeds. Nothing else changes.
+
+Every run of the cell was simulated again on its evaluation seed and scored with both sets of weights, on the same linked records.
+With the weights of H2 every linked row equals results/H/tables/h.json, with its interval. With the new weights the four attackers
+that do not know the gaps do not change.
+
+Rates are in percent, with 95% intervals from resampling whole runs. A difference resamples both on the same runs. It is in
+percentage points.
+
+Table 1. 30 devices, 100 runs. A plain guess is 3.33
+
+Attacker                               K  Guesses     Better weights                 H2        Difference
+Passive observer that knows the gaps   1    9,000     6.5 [6.1, 7.0]     6.5 [6.1, 7.0]   0.0 [-0.2, 0.3]
+Passive observer that knows the gaps   2    9,000    9.7 [9.1, 10.3]     9.2 [8.6, 9.8]    0.5 [0.2, 0.8]
+Passive observer that knows the gaps   5    9,000  16.1 [15.3, 17.0]  15.4 [14.6, 16.3]    0.7 [0.3, 1.1]
+Passive observer that knows the gaps  10    9,000  24.3 [23.3, 25.4]  22.5 [21.6, 23.5]    1.8 [1.3, 2.3]
+Passive observer that knows the gaps  20    8,991  35.9 [34.7, 37.3]  33.3 [32.0, 34.6]    2.7 [2.1, 3.2]
+Passive observer that knows the gaps  50    8,814  54.4 [52.7, 56.1]  52.8 [51.3, 54.4]    1.6 [1.0, 2.1]
+Observer of every link                 1    9,000     6.8 [6.4, 7.3]     6.9 [6.4, 7.4]  -0.1 [-0.4, 0.2]
+Observer of every link                 2    9,000    9.5 [8.9, 10.2]     9.1 [8.5, 9.8]    0.4 [0.1, 0.7]
+Observer of every link                 5    9,000  16.8 [16.1, 17.6]  15.6 [14.9, 16.3]    1.2 [0.9, 1.6]
+Observer of every link                10    9,000  24.3 [23.3, 25.4]  22.8 [21.7, 24.0]    1.5 [1.1, 1.9]
+Observer of every link                20    8,991  36.1 [34.9, 37.4]  33.4 [32.1, 34.6]    2.8 [2.3, 3.3]
+Observer of every link                50    8,814  54.4 [52.8, 56.0]  52.6 [51.0, 54.1]    1.8 [1.3, 2.3]
+Validator that knows the gaps          1    9,000     6.7 [6.1, 7.2]     6.6 [6.0, 7.1]   0.1 [-0.1, 0.3]
+Validator that knows the gaps          2    9,000    9.8 [9.2, 10.5]    9.4 [8.8, 10.1]    0.4 [0.1, 0.6]
+Validator that knows the gaps          5    9,000  16.0 [15.3, 16.8]  15.1 [14.3, 15.9]    0.9 [0.6, 1.2]
+Validator that knows the gaps         10    9,000  23.6 [22.7, 24.5]  21.6 [20.8, 22.5]    2.0 [1.5, 2.5]
+Validator that knows the gaps         20    8,991  33.6 [32.3, 34.8]  31.1 [29.8, 32.2]    2.5 [2.0, 3.0]
+Validator that knows the gaps         50    8,814  51.0 [49.5, 52.7]  49.6 [48.0, 51.2]    1.4 [1.0, 1.8]
+
+Table 1. 100 devices, 100 runs. A plain guess is 1.00
+
+Attacker                               K  Guesses     Better weights                 H2      Difference
+Passive observer that knows the gaps   1   30,000     3.8 [3.6, 4.0]     3.5 [3.3, 3.7]  0.3 [0.2, 0.4]
+Passive observer that knows the gaps   2   30,000     6.0 [5.7, 6.2]     5.6 [5.4, 5.9]  0.3 [0.2, 0.5]
+Passive observer that knows the gaps   5   30,000   10.1 [9.8, 10.5]     9.3 [9.0, 9.6]  0.8 [0.6, 1.0]
+Passive observer that knows the gaps  10   29,997  16.7 [16.3, 17.2]  15.1 [14.6, 15.6]  1.6 [1.4, 1.9]
+Passive observer that knows the gaps  20   29,970  27.4 [26.8, 28.1]  24.8 [24.2, 25.5]  2.6 [2.3, 2.9]
+Passive observer that knows the gaps  50   29,421  46.4 [45.6, 47.3]  43.5 [42.6, 44.4]  3.0 [2.7, 3.3]
+Observer of every link                 1   30,000     4.0 [3.8, 4.3]     3.9 [3.7, 4.1]  0.1 [0.0, 0.3]
+Observer of every link                 2   30,000     5.9 [5.6, 6.1]     5.6 [5.3, 5.8]  0.3 [0.1, 0.4]
+Observer of every link                 5   30,000    9.8 [9.5, 10.2]     9.0 [8.7, 9.4]  0.8 [0.6, 0.9]
+Observer of every link                10   29,997  15.9 [15.4, 16.4]  14.5 [14.1, 15.0]  1.4 [1.1, 1.6]
+Observer of every link                20   29,970  26.8 [26.2, 27.5]  24.7 [24.1, 25.3]  2.1 [1.9, 2.4]
+Observer of every link                50   29,421  45.8 [45.0, 46.6]  43.1 [42.3, 43.9]  2.7 [2.4, 3.0]
+Validator that knows the gaps          1   30,000     3.8 [3.5, 4.0]     3.5 [3.3, 3.7]  0.2 [0.1, 0.3]
+Validator that knows the gaps          2   30,000     5.9 [5.6, 6.1]     5.6 [5.3, 5.8]  0.3 [0.2, 0.4]
+Validator that knows the gaps          5   30,000     9.6 [9.3, 9.9]     8.7 [8.4, 9.0]  0.8 [0.7, 1.0]
+Validator that knows the gaps         10   29,997  15.2 [14.7, 15.6]  13.8 [13.4, 14.3]  1.3 [1.1, 1.5]
+Validator that knows the gaps         20   29,970  25.0 [24.4, 25.7]  23.0 [22.4, 23.6]  2.0 [1.8, 2.3]
+Validator that knows the gaps         50   29,421  42.5 [41.7, 43.3]  40.0 [39.2, 40.9]  2.5 [2.2, 2.8]
+
+Table 1. 300 devices, 30 runs. A plain guess is 0.33
+
+Attacker                               K  Guesses     Better weights                 H2      Difference
+Passive observer that knows the gaps   1   27,000     2.3 [2.1, 2.5]     2.2 [2.0, 2.3]  0.1 [0.0, 0.2]
+Passive observer that knows the gaps   2   27,000     3.1 [2.9, 3.3]     2.9 [2.7, 3.1]  0.3 [0.1, 0.4]
+Passive observer that knows the gaps   5   27,000     5.9 [5.7, 6.2]     5.2 [5.0, 5.5]  0.7 [0.5, 0.9]
+Passive observer that knows the gaps  10   26,997  10.8 [10.4, 11.3]    9.7 [9.3, 10.1]  1.1 [0.9, 1.3]
+Passive observer that knows the gaps  20   26,967  20.7 [19.9, 21.4]  18.1 [17.4, 18.7]  2.6 [2.3, 3.0]
+Passive observer that knows the gaps  50   26,421  39.7 [38.8, 40.6]  36.0 [35.0, 36.8]  3.8 [3.5, 4.1]
+Observer of every link                 1   27,000     2.2 [2.1, 2.3]     2.0 [1.9, 2.1]  0.2 [0.1, 0.3]
+Observer of every link                 2   27,000     3.0 [2.7, 3.2]     2.8 [2.5, 3.0]  0.2 [0.0, 0.4]
+Observer of every link                 5   27,000     5.7 [5.5, 6.0]     5.1 [4.9, 5.4]  0.6 [0.4, 0.8]
+Observer of every link                10   26,997   10.3 [9.9, 10.8]     9.3 [8.9, 9.7]  1.0 [0.9, 1.2]
+Observer of every link                20   26,967  20.3 [19.6, 21.0]  18.0 [17.2, 18.6]  2.4 [2.1, 2.7]
+Observer of every link                50   26,421  39.0 [37.9, 40.0]  35.7 [34.8, 36.6]  3.3 [2.9, 3.7]
+Validator that knows the gaps          1   27,000     2.2 [2.0, 2.3]     2.0 [1.9, 2.2]  0.2 [0.1, 0.3]
+Validator that knows the gaps          2   27,000     3.0 [2.8, 3.2]     2.7 [2.6, 2.9]  0.3 [0.2, 0.4]
+Validator that knows the gaps          5   27,000     5.7 [5.5, 6.0]     5.3 [5.1, 5.5]  0.5 [0.3, 0.6]
+Validator that knows the gaps         10   26,997  10.3 [10.0, 10.7]     9.4 [9.0, 9.8]  0.9 [0.7, 1.2]
+Validator that knows the gaps         20   26,967  18.9 [18.2, 19.5]  16.7 [16.0, 17.3]  2.2 [1.9, 2.4]
+Validator that knows the gaps         50   26,421  36.1 [35.2, 37.0]  33.0 [32.2, 33.9]  3.1 [2.8, 3.4]
+
+Table 2. 30 devices, K = 50, by the share of bundles that a device missed
+
+Attacker                                  Devices that  Devices     Better weights                 H2
+Passive observer that knows the gaps      never missed      532     0.1 [0.0, 0.3]     0.1 [0.0, 0.2]
+Passive observer that knows the gaps   missed under 2%     1195  13.2 [11.8, 14.6]  12.4 [11.1, 13.8]
+Passive observer that knows the gaps  missed 2% to 10%     1295  77.2 [75.5, 79.0]  74.3 [72.5, 76.2]
+Passive observer that knows the gaps   missed over 10%      448  98.4 [97.7, 99.1]  98.5 [97.7, 99.2]
+Observer of every link                    never missed      532     0.1 [0.0, 0.2]     0.0 [0.0, 0.0]
+Observer of every link                 missed under 2%     1195  13.5 [12.2, 14.9]  12.5 [11.2, 13.9]
+Observer of every link                missed 2% to 10%     1295  77.2 [75.4, 79.0]  74.0 [72.1, 75.8]
+Observer of every link                 missed over 10%      448  97.6 [96.6, 98.5]  97.8 [96.8, 98.7]
+Validator that knows the gaps             never missed      532     4.4 [3.4, 5.6]     4.4 [3.3, 5.6]
+Validator that knows the gaps          missed under 2%     1195  12.6 [11.3, 14.1]  12.3 [11.0, 13.7]
+Validator that knows the gaps         missed 2% to 10%     1295  70.3 [68.3, 72.2]  67.3 [65.1, 69.3]
+Validator that knows the gaps          missed over 10%      448  97.7 [96.6, 98.6]  97.8 [96.7, 98.8]
+
+Table 2. 100 devices, K = 50, by the share of bundles that a device missed
+
+Attacker                                  Devices that  Devices     Better weights                 H2
+Passive observer that knows the gaps      never missed     1839     0.0 [0.0, 0.0]     0.0 [0.0, 0.0]
+Passive observer that knows the gaps   missed under 2%     3929     5.0 [4.5, 5.6]     4.7 [4.2, 5.3]
+Passive observer that knows the gaps  missed 2% to 10%     4243  64.8 [63.7, 65.9]  58.2 [57.0, 59.4]
+Passive observer that knows the gaps   missed over 10%     1635  98.2 [97.8, 98.6]  98.3 [97.9, 98.7]
+Observer of every link                    never missed     1839     0.0 [0.0, 0.0]     0.0 [0.0, 0.0]
+Observer of every link                 missed under 2%     3929     5.3 [4.8, 5.8]     5.0 [4.5, 5.5]
+Observer of every link                missed 2% to 10%     4243  63.4 [62.3, 64.5]  57.2 [56.1, 58.4]
+Observer of every link                 missed over 10%     1635  97.6 [97.1, 98.0]  97.9 [97.5, 98.4]
+Validator that knows the gaps             never missed     1839     0.7 [0.5, 0.9]     0.7 [0.5, 0.9]
+Validator that knows the gaps          missed under 2%     3929     4.3 [3.8, 4.7]     4.1 [3.7, 4.5]
+Validator that knows the gaps         missed 2% to 10%     4243  56.9 [56.0, 58.0]  51.3 [50.3, 52.4]
+Validator that knows the gaps          missed over 10%     1635  97.0 [96.4, 97.6]  97.2 [96.6, 97.7]
+
+Table 2. 300 devices, K = 50, by the share of bundles that a device missed
+
+Attacker                                  Devices that  Devices     Better weights                 H2
+Passive observer that knows the gaps      never missed     1596     0.0 [0.0, 0.0]     0.0 [0.0, 0.0]
+Passive observer that knows the gaps   missed under 2%     3502     2.0 [1.7, 2.3]     1.9 [1.6, 2.2]
+Passive observer that knows the gaps  missed 2% to 10%     3912  53.3 [52.1, 54.4]  44.8 [43.5, 45.9]
+Passive observer that knows the gaps   missed over 10%     1393  96.6 [96.1, 97.1]  96.8 [96.3, 97.3]
+Observer of every link                    never missed     1596     0.0 [0.0, 0.0]     0.0 [0.0, 0.0]
+Observer of every link                 missed under 2%     3502     2.3 [2.0, 2.7]     2.3 [2.0, 2.6]
+Observer of every link                missed 2% to 10%     3912  51.6 [50.3, 52.8]  44.1 [42.9, 45.4]
+Observer of every link                 missed over 10%     1393  95.9 [95.3, 96.5]  96.1 [95.5, 96.8]
+Validator that knows the gaps             never missed     1596     0.0 [0.0, 0.0]     0.0 [0.0, 0.0]
+Validator that knows the gaps          missed under 2%     3502     1.6 [1.4, 1.9]     1.6 [1.4, 1.9]
+Validator that knows the gaps         missed 2% to 10%     3912  46.1 [44.8, 47.3]  39.1 [37.9, 40.3]
+Validator that knows the gaps          missed over 10%     1393  94.8 [94.2, 95.6]  95.2 [94.5, 95.9]
+
+Table 3. 30 devices. The confidence with the better weights: ROC area, and how often the most confident guesses are right
+
+Attacker                               K              ROC area                      Top 1%                       Top 5%                      Top 10%
+Passive observer that knows the gaps   1  0.702 [0.682, 0.721]     27.8 [18.9, 36.7] of 90     24.7 [20.4, 28.4] of 450     21.2 [18.4, 24.2] of 900
+Passive observer that knows the gaps   2  0.741 [0.724, 0.757]     48.9 [37.8, 60.0] of 90     31.6 [28.0, 36.0] of 450     27.7 [24.7, 30.9] of 900
+Passive observer that knows the gaps   5  0.752 [0.739, 0.766]     90.0 [82.2, 95.6] of 90     59.1 [53.1, 64.9] of 450     47.7 [44.3, 51.4] of 900
+Passive observer that knows the gaps  10  0.779 [0.766, 0.793]   100.0 [96.7, 100.0] of 90     89.3 [85.8, 91.8] of 450     74.9 [71.6, 78.4] of 900
+Passive observer that knows the gaps  20  0.827 [0.818, 0.837]  100.0 [100.0, 100.0] of 90   100.0 [99.3, 100.0] of 450     98.0 [96.7, 99.1] of 899
+Passive observer that knows the gaps  50  0.891 [0.883, 0.898]  100.0 [100.0, 100.0] of 88  100.0 [100.0, 100.0] of 441  100.0 [100.0, 100.0] of 881
+Observer of every link                 1  0.712 [0.693, 0.731]     32.2 [23.3, 42.2] of 90     24.0 [19.8, 28.4] of 450     21.7 [19.0, 23.9] of 900
+Observer of every link                 2  0.724 [0.706, 0.742]     48.9 [38.9, 58.9] of 90     28.7 [24.2, 32.9] of 450     26.0 [22.9, 29.1] of 900
+Observer of every link                 5  0.743 [0.729, 0.757]     84.4 [74.4, 91.1] of 90     63.8 [58.2, 68.4] of 450     47.3 [43.9, 51.0] of 900
+Observer of every link                10  0.771 [0.760, 0.783]    98.9 [95.6, 100.0] of 90     86.7 [84.0, 89.8] of 450     73.4 [70.2, 76.7] of 900
+Observer of every link                20  0.818 [0.810, 0.826]  100.0 [100.0, 100.0] of 90    99.6 [98.9, 100.0] of 450     97.8 [96.4, 98.7] of 899
+Observer of every link                50  0.893 [0.885, 0.900]  100.0 [100.0, 100.0] of 88  100.0 [100.0, 100.0] of 441  100.0 [100.0, 100.0] of 881
+Validator that knows the gaps          1  0.695 [0.667, 0.722]     23.3 [14.4, 32.2] of 90     26.2 [22.0, 30.2] of 450     21.9 [19.2, 24.7] of 900
+Validator that knows the gaps          2  0.733 [0.716, 0.749]     50.0 [40.0, 61.1] of 90     31.1 [26.7, 35.1] of 450     27.0 [24.0, 30.1] of 900
+Validator that knows the gaps          5  0.741 [0.728, 0.755]     85.6 [78.9, 92.2] of 90     59.3 [54.9, 63.6] of 450     48.4 [44.6, 51.6] of 900
+Validator that knows the gaps         10  0.762 [0.751, 0.772]    98.9 [96.7, 100.0] of 90     83.8 [80.0, 88.2] of 450     71.3 [67.6, 75.2] of 900
+Validator that knows the gaps         20  0.811 [0.802, 0.821]  100.0 [100.0, 100.0] of 90     98.9 [97.6, 99.8] of 450     96.0 [94.2, 97.1] of 899
+Validator that knows the gaps         50  0.879 [0.872, 0.886]  100.0 [100.0, 100.0] of 88  100.0 [100.0, 100.0] of 441  100.0 [100.0, 100.0] of 881
+
+Table 3. 100 devices. The confidence with the better weights: ROC area, and how often the most confident guesses are right
+
+Attacker                               K              ROC area                       Top 1%                         Top 5%                        Top 10%
+Passive observer that knows the gaps   1  0.709 [0.694, 0.724]     14.0 [10.3, 18.0] of 300      11.1 [9.6, 12.7] of 1,500      10.1 [8.9, 11.3] of 3,000
+Passive observer that knows the gaps   2  0.685 [0.675, 0.696]     31.7 [26.3, 37.0] of 300     18.8 [16.7, 20.7] of 1,500     14.9 [13.6, 16.3] of 3,000
+Passive observer that knows the gaps   5  0.713 [0.704, 0.723]     67.3 [62.0, 74.0] of 300     45.0 [42.5, 47.9] of 1,500     33.7 [32.0, 35.4] of 3,000
+Passive observer that knows the gaps  10  0.759 [0.751, 0.767]     98.3 [96.7, 99.3] of 300     77.5 [74.6, 80.1] of 1,500     60.9 [58.6, 62.7] of 3,000
+Passive observer that knows the gaps  20  0.827 [0.820, 0.833]  100.0 [100.0, 100.0] of 300     98.5 [97.8, 99.3] of 1,498     91.9 [90.3, 93.5] of 2,997
+Passive observer that knows the gaps  50  0.900 [0.896, 0.903]  100.0 [100.0, 100.0] of 294  100.0 [100.0, 100.0] of 1,471  100.0 [100.0, 100.0] of 2,942
+Observer of every link                 1  0.698 [0.686, 0.711]       9.7 [6.7, 13.7] of 300       8.7 [7.4, 10.1] of 1,500        7.8 [7.0, 8.8] of 3,000
+Observer of every link                 2  0.667 [0.654, 0.680]     33.7 [28.3, 38.7] of 300     16.9 [14.9, 19.0] of 1,500     13.0 [11.7, 14.3] of 3,000
+Observer of every link                 5  0.700 [0.689, 0.711]     70.7 [64.3, 76.7] of 300     43.1 [40.5, 45.5] of 1,500     31.9 [29.9, 34.1] of 3,000
+Observer of every link                10  0.764 [0.755, 0.771]     97.0 [95.0, 98.7] of 300     75.5 [72.7, 78.3] of 1,500     58.2 [56.3, 60.1] of 3,000
+Observer of every link                20  0.826 [0.820, 0.832]  100.0 [100.0, 100.0] of 300     98.1 [97.3, 99.1] of 1,498     91.0 [89.4, 92.7] of 2,997
+Observer of every link                50  0.898 [0.895, 0.902]  100.0 [100.0, 100.0] of 294  100.0 [100.0, 100.0] of 1,471   100.0 [99.9, 100.0] of 2,942
+Validator that knows the gaps          1  0.708 [0.695, 0.721]      11.7 [8.7, 16.0] of 300      10.5 [9.1, 11.7] of 1,500       9.7 [8.6, 10.7] of 3,000
+Validator that knows the gaps          2  0.695 [0.683, 0.706]     35.7 [29.7, 41.0] of 300     17.7 [15.8, 19.2] of 1,500     14.1 [13.1, 15.4] of 3,000
+Validator that knows the gaps          5  0.710 [0.700, 0.720]     68.0 [61.7, 72.7] of 300     43.2 [40.5, 46.2] of 1,500     31.7 [30.0, 33.6] of 3,000
+Validator that knows the gaps         10  0.765 [0.757, 0.772]     97.0 [94.7, 99.0] of 300     73.7 [71.1, 76.5] of 1,500     56.8 [54.5, 58.6] of 3,000
+Validator that knows the gaps         20  0.823 [0.816, 0.830]  100.0 [100.0, 100.0] of 300     98.1 [97.0, 98.8] of 1,498     88.8 [87.0, 90.3] of 2,997
+Validator that knows the gaps         50  0.895 [0.890, 0.899]  100.0 [100.0, 100.0] of 294  100.0 [100.0, 100.0] of 1,471    99.9 [99.8, 100.0] of 2,942
+
+Table 3. 300 devices. The confidence with the better weights: ROC area, and how often the most confident guesses are right
+
+Attacker                               K              ROC area                       Top 1%                         Top 5%                       Top 10%
+Passive observer that knows the gaps   1  0.631 [0.608, 0.653]        5.6 [3.3, 8.1] of 270        4.6 [3.7, 5.8] of 1,350       4.6 [3.7, 5.4] of 2,700
+Passive observer that knows the gaps   2  0.642 [0.623, 0.661]     18.9 [13.3, 24.4] of 270      10.2 [8.4, 12.1] of 1,350       7.4 [6.3, 8.5] of 2,700
+Passive observer that knows the gaps   5  0.722 [0.708, 0.736]     51.9 [46.7, 58.5] of 270     29.3 [27.0, 31.6] of 1,350    22.0 [20.6, 23.4] of 2,700
+Passive observer that knows the gaps  10  0.768 [0.757, 0.778]     86.7 [83.3, 91.1] of 270     57.9 [54.7, 61.3] of 1,350    42.9 [40.5, 45.2] of 2,700
+Passive observer that knows the gaps  20  0.837 [0.831, 0.842]  100.0 [100.0, 100.0] of 270     95.5 [94.2, 97.0] of 1,348    82.7 [80.5, 84.4] of 2,697
+Passive observer that knows the gaps  50  0.900 [0.896, 0.904]  100.0 [100.0, 100.0] of 264  100.0 [100.0, 100.0] of 1,321  100.0 [99.8, 100.0] of 2,642
+Observer of every link                 1  0.592 [0.571, 0.612]        3.3 [1.5, 5.2] of 270        2.9 [1.9, 3.9] of 1,350       3.1 [2.5, 3.7] of 2,700
+Observer of every link                 2  0.607 [0.587, 0.626]     17.4 [12.2, 23.3] of 270       9.8 [8.2, 11.5] of 1,350       6.9 [5.9, 7.9] of 2,700
+Observer of every link                 5  0.712 [0.696, 0.727]     50.7 [45.6, 57.0] of 270     27.4 [25.0, 29.8] of 1,350    20.6 [18.9, 22.4] of 2,700
+Observer of every link                10  0.781 [0.773, 0.789]     90.4 [86.3, 94.8] of 270     58.1 [54.7, 61.5] of 1,350    41.9 [39.5, 44.0] of 2,700
+Observer of every link                20  0.829 [0.822, 0.835]    99.6 [98.9, 100.0] of 270     93.9 [92.4, 95.8] of 1,348    81.3 [78.8, 83.5] of 2,697
+Observer of every link                50  0.897 [0.893, 0.901]  100.0 [100.0, 100.0] of 264  100.0 [100.0, 100.0] of 1,321    99.8 [99.5, 99.9] of 2,642
+Validator that knows the gaps          1  0.642 [0.628, 0.657]        6.7 [3.7, 9.0] of 270        4.6 [3.6, 5.8] of 1,350       4.1 [3.4, 5.0] of 2,700
+Validator that knows the gaps          2  0.621 [0.605, 0.638]     14.8 [10.7, 18.9] of 270       8.9 [7.2, 10.4] of 1,350       6.6 [5.7, 7.3] of 2,700
+Validator that knows the gaps          5  0.709 [0.692, 0.725]     48.1 [42.2, 55.9] of 270     27.5 [24.7, 30.1] of 1,350    20.1 [18.4, 21.8] of 2,700
+Validator that knows the gaps         10  0.763 [0.752, 0.775]     87.4 [81.8, 91.9] of 270     55.9 [51.9, 59.7] of 1,350    40.9 [38.7, 43.4] of 2,700
+Validator that knows the gaps         20  0.830 [0.823, 0.836]    99.3 [98.1, 100.0] of 270     94.4 [92.6, 95.6] of 1,348    78.2 [75.8, 80.2] of 2,697
+Validator that knows the gaps         50  0.893 [0.889, 0.897]  100.0 [100.0, 100.0] of 264  100.0 [100.0, 100.0] of 1,321  100.0 [99.8, 100.0] of 2,642
+
+The two predictions of PREDICTIONS_H.md that rest on this cell, judged again with the better weights
+
+Item 10 (without the setting, missed bundles expose linked records): holds. Every interval is above 10. The lowest lower end is 35.2, Validator that knows the gaps, 300 devices
+Item 11 (devices that never miss a bundle are not exposed, 100 and 300 devices): holds. The highest upper end is 0.9, Validator that knows the gaps, 100 devices. The limit is 10
