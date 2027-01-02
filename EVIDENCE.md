@@ -36,7 +36,7 @@ The results come from the H series in `SNAExperiment/`. In this table `h.md` is 
 | B.3 | Small crowds: 4.14%, 16.89%, 49.8% | H1, 10 and 30 devices | `h.md`, `H1_single` |
 | B.3 | Decoys: 1.47%, and 0.99% in 1,000 later runs | Item 4 | `h.md`, `H1_decoys`, and `SNAExperiment/results/H_checks/item4.txt` |
 | B.4 | Whether an attacker can tell which guesses are right | H1, Can an attacker tell which guesses are right? | `h.md`, `H1_single`, second table |
-| Table B.2 and B.5 | Linked records, missed bundles, 252 results below 1 in 10 | H2 | `h.md`, `H2_off5_7d`, `H2_delay_off5_7d`, `H2_delay_off20_7d` |
+| Table B.2 and B.5 | Linked records, missed bundles, 252 results below 1 in 10 | H2 | `h.md`, `H2_off5_7d`, `H2_delay_off5_7d`, `H2_delay_off20_7d`. Later, better attackers gave higher rates for `H2_off5_7d`: `SNAExperiment/results/H_checks/gapweights.txt`. The paper has the rates of `h.md` |
 | B.6 | Everyone recognizes filler: 44% to 49%, and 20% to 26% | H3, What each part of the design is for | `h.md`, `H3_control` |
 | B.6 | Filler is not recognized: ROC area 0.499 to 0.506 | H3, Filler | `h.md`, `H3_filler` |
 | B.6 | The four planted mistakes are found | H3, Planted mistakes | `h.md`, `H3_plant_split`, `_size`, `_order`, `_hold` |

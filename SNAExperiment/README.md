@@ -96,7 +96,7 @@ H4 has one more attacker, `stored_log`. It holds the validator's transaction log
 | `results/H4_dry_run/` | The trial run of H4 on dry-run seeds: its tables, and the time and memory that the full run needs |
 | `results/H5/` | The full run of H5. `tables/h5.md` has the tables, `h5.json` the same numbers, and `h5_runs.json` the counts of every run |
 | `results/H5_dry_run/` | The trial run of H5 on dry-run seeds: its tables, and the time and memory that the full run needs |
-| `results/H_checks/` | Checks made after the run, by `check_h.py`: item 4, the number of places for the 24-hour mark, and how confident the attackers with linked records are (`linkconf.txt`, with the same numbers in `linkconf.json`) |
+| `results/H_checks/` | Checks made after the run, by `check_h.py`: item 4, the number of places for the 24-hour mark, and how confident the attackers with linked records are (`linkconf.txt`, with the same numbers in `linkconf.json`). `gapweights.txt` and `gapweights.json` have better attackers for `H2_off5_7d`, made later. The end of `RESULTS_H.md` explains them |
 | `sna/` | The simulator and the attackers. `h.py`, `hscore.py` and `hclass.py` are the H series. They use the modules of the earlier series, so those stay here |
 | `tests/` | The tests. Those of the earlier series check the code that H shares with them |
 | `archive/` | The earlier rounds: C1 to C6, E1 to E6, F1, and G1 to G8 |

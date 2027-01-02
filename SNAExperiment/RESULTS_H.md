@@ -332,3 +332,70 @@ The lowest and the highest attacker, in percent. A plain guess is 1.0 and 0.33.
 - **A crowd in which only some use the delay setting.** All devices of a cell have the same setting.
 - **An attacker that delays or drops packets, or several nodes together.**
 - **That an app and the servers get it right.**
+
+# Added later: better attackers without the delay setting
+
+This was made after H5 was finished. It was not predicted. The text above is unchanged.
+
+**In short.** Without the delay setting, the three attackers that know the gaps were too weak. With better training and 50 linked records, the passive observer is right on 54.4%, 46.4% and 39.7% of its guesses with 30, 100 and 300 devices. Above it is 52.8%, 43.5% and 36.0%. The same test on the results with the delay setting, in two rows, showed no change.
+
+## The cause and the rerun
+
+- **The cause.** These attackers learn from 80 simulated runs how many captures a bundle holds after a gap. For `H2_off5_7d` those runs were 1.6 days long. The scored runs are longer than 7 days. `RESULTS_H5.md` has the test that shows that the length matters and the number of runs does not.
+- **The rerun.** All 230 runs of `H2_off5_7d` were simulated again, on the same seeds. The attackers now learn from 80 runs that are as long as the scored ones. Nothing else changes.
+- **Checks.** With the old training, every linked rate and interval equals `results/H/tables/h.json`. The four attackers that do not know the gaps do not change with the new training. A second count of the raw runs, with separate code, gives the same rates.
+- **A second cell agrees.** `H5_now_off5_7d` has the same design and other captures. At K = 50 the passive observer that knows the gaps is right there on 55.4%, 46.9% and 39.8%.
+- **Files.** `python check_h.py gapweights` makes `results/H_checks/gapweights.txt` and `gapweights.json`.
+
+## 50 linked records
+
+Devices offline 5% of the time. The difference is in percentage points, on the same runs. This replaces three rows of "Delay setting off".
+
+| Attacker | Devices | In H2 | With better training | Difference |
+|---|---|---|---|---|
+| Passive observer that knows the gaps | 30 | 52.8 [51.3, 54.4] | 54.4 [52.7, 56.1] | 1.6 [1.0, 2.1] |
+| Passive observer that knows the gaps | 100 | 43.5 [42.6, 44.4] | 46.4 [45.6, 47.3] | 3.0 [2.7, 3.3] |
+| Passive observer that knows the gaps | 300 | 36.0 [35.0, 36.8] | 39.7 [38.8, 40.6] | 3.8 [3.5, 4.1] |
+| Observer of every link | 30 | 52.6 [51.0, 54.1] | 54.4 [52.8, 56.0] | 1.8 [1.3, 2.3] |
+| Observer of every link | 100 | 43.1 [42.3, 43.9] | 45.8 [45.0, 46.6] | 2.7 [2.4, 3.0] |
+| Observer of every link | 300 | 35.7 [34.8, 36.6] | 39.0 [37.9, 40.0] | 3.3 [2.9, 3.7] |
+| Validator that knows the gaps | 30 | 49.6 [48.0, 51.2] | 51.0 [49.5, 52.7] | 1.4 [1.0, 1.8] |
+| Validator that knows the gaps | 100 | 40.0 [39.2, 40.9] | 42.5 [41.7, 43.3] | 2.5 [2.2, 2.8] |
+| Validator that knows the gaps | 300 | 33.0 [32.2, 33.9] | 36.1 [35.2, 37.0] | 3.1 [2.8, 3.4] |
+
+## By the number of linked records, with better training
+
+The passive observer that knows the gaps, devices offline 5% of the time. This replaces the three columns "no delay" above.
+
+| K | 30 devices | 100 devices | 300 devices |
+|---|---|---|---|
+| 1 | 6.5 [6.1, 7.0] | 3.8 [3.6, 4.0] | 2.3 [2.1, 2.5] |
+| 2 | 9.7 [9.1, 10.3] | 6.0 [5.7, 6.2] | 3.1 [2.9, 3.3] |
+| 5 | 16.1 [15.3, 17.0] | 10.1 [9.8, 10.5] | 5.9 [5.7, 6.2] |
+| 10 | 24.3 [23.3, 25.4] | 16.7 [16.3, 17.2] | 10.8 [10.4, 11.3] |
+| 20 | 35.9 [34.7, 37.3] | 27.4 [26.8, 28.1] | 20.7 [19.9, 21.4] |
+| 50 | 54.4 [52.7, 56.1] | 46.4 [45.6, 47.3] | 39.7 [38.8, 40.6] |
+| Chance | 3.3 | 1.0 | 0.3 |
+
+## By the number of missed bundles, with better training
+
+50 linked records. Each number is that of the best of the three attackers that know the gaps. This replaces the three rows "Off, 5%" above.
+
+| Devices | Never missed a bundle | Missed 2% to 10% | Missed over 10% |
+|---|---|---|---|
+| 30 | 4.4 [3.4, 5.6] | 77.2 [75.5, 79.0] | 98.4 [97.7, 99.1] |
+| 100 | 0.7 [0.5, 0.9] | 64.8 [63.7, 65.9] | 98.2 [97.8, 98.6] |
+| 300 | 0.0 [0.0, 0.0] | 53.3 [52.1, 54.4] | 96.6 [96.1, 97.1] |
+
+- **The gain is in the middle group.** For devices that miss 2% to 10% of their bundles it is 2.9, 6.6 and 8.5 points.
+- **Devices that never miss a bundle** are as safe as before.
+
+## What changes and what does not
+
+- **Item 10 holds.** The rates are 36.1 to 54.4, instead of 33.0 to 52.8. The lowest lower end of an interval is 35.2, against the 10 of the prediction.
+- **Item 11 holds.** The highest rate is 0.7, as before.
+- **The other 18 predictions** do not rest on these three attackers in this cell.
+- **The delay setting.** For those cells the attackers learned from runs of 3.7 days. Runs of more than 7 days did not change the two rows tested, both with 30 devices. One of them has the highest of the 252 results. See `RESULTS_H5.md`. Those cells were not run again.
+- **Confidence.** `results/H_checks/linkconf.txt` has the confidence of the attackers of H2. For these three in this cell, Table 3 of `gapweights.txt` replaces it. With 100 devices and K = 10, the most confident 10% of the passive observer's guesses are right 60.9% of the time, instead of 56.6%.
+- **H4.** It compares its rates with those of H2. The smallest difference at K = 10 is 72.5 points instead of 74.3, and at K = 50 45.6 instead of 47.2. Its conclusions do not change.
+- **The paper.** Version 185 of the Protocol paper has the rates of H2 as they were.
