@@ -63,6 +63,18 @@
   "H5_seg6_single|N300": {
    "hash": "4d9d203a09dc4ec3",
    "runs": 5
+  },
+  "H2_delay_off5_7d|N30": {
+   "hash": "9d06d57ee0818c81",
+   "runs": 5
+  },
+  "H2_delay_off5_7d|N100": {
+   "hash": "bbf66426a1f4f284",
+   "runs": 5
+  },
+  "H2_delay_off5_7d|N300": {
+   "hash": "84ecf4bd1fddefd4",
+   "runs": 5
   }
  },
  "seed_set": "model (dry run)",
@@ -85,5 +97,9 @@
   "numpy": "2.4.6",
   "scipy": "1.17.1",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "elapsed_min": {
+  "models": 8.360473716259003,
+  "runs": 40.313675379753114
  }
 }

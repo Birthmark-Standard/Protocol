@@ -1,1 +1,47 @@
 h5: 2027-01-02 04:07. Dry run in /home/user/Protocol/SNAExperiment/results/H5_dry_run
+h: models ready after 5 min
+h: 7 cells, 35 runs, 3 at a time, up to 2.2 GB each
+h: 23/35 runs of this group. Whole series: about 31 min left
+h: 35/35 runs of this group. Whole series: about 30 min left
+h: 5 cells, 25 runs, 2 at a time, up to 5.3 GB each
+h: 5/25 runs of this group. Whole series: about 29 min left
+h: 11/25 runs of this group. Whole series: about 27 min left
+h: 17/25 runs of this group. Whole series: about 26 min left
+h: 21/25 runs of this group. Whole series: about 25 min left
+h: 25/25 runs of this group. Whole series: about 25 min left
+h: 4 cells, 20 runs, 1 at a time, up to 11.1 GB each
+h: 1/20 runs of this group. Whole series: about 23 min left
+h: 2/20 runs of this group. Whole series: about 22 min left
+h: 3/20 runs of this group. Whole series: about 21 min left
+h: 4/20 runs of this group. Whole series: about 20 min left
+h: 5/20 runs of this group. Whole series: about 18 min left
+h: 6/20 runs of this group. Whole series: about 17 min left
+h: 7/20 runs of this group. Whole series: about 16 min left
+h: 8/20 runs of this group. Whole series: about 15 min left
+h: 9/20 runs of this group. Whole series: about 14 min left
+h: 10/20 runs of this group. Whole series: about 12 min left
+h: 11/20 runs of this group. Whole series: about 11 min left
+h: 12/20 runs of this group. Whole series: about 10 min left
+h: 13/20 runs of this group. Whole series: about 9 min left
+h: 14/20 runs of this group. Whole series: about 7 min left
+h: 15/20 runs of this group. Whole series: about 6 min left
+h: 16/20 runs of this group. Whole series: about 5 min left
+h: 17/20 runs of this group. Whole series: about 4 min left
+h: 18/20 runs of this group. Whole series: about 2 min left
+h: 19/20 runs of this group. Whole series: about 1 min left
+h: 20/20 runs of this group. Whole series: about 0 min left
+h5: H2_delay_off5_7d is run for the comparison, with 30, 100, 300 devices
+h: models ready after 3 min
+h: 1 cells, 5 runs, 3 at a time, up to 1.7 GB each
+h: 5/5 runs of this group. Whole series: about 7 min left
+h: 1 cells, 5 runs, 2 at a time, up to 4.1 GB each
+h: 5/5 runs of this group. Whole series: about 6 min left
+h: 1 cells, 5 runs, 1 at a time, up to 11.1 GB each
+h: 1/5 runs of this group. Whole series: about 5 min left
+h: 2/5 runs of this group. Whole series: about 4 min left
+h: 3/5 runs of this group. Whole series: about 2 min left
+h: 4/5 runs of this group. Whole series: about 1 min left
+h: 5/5 runs of this group. Whole series: about 0 min left
+h5: tables written to /home/user/Protocol/SNAExperiment/results/H5_dry_run/tables
+- **Time:** about 4 h 33 min, of which the models are 8 minutes.
+h5: finished after 49 min

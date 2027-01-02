@@ -27,6 +27,8 @@ The current experiment is the **H series**. It tests the current design, in whic
 
 **H4** was added after H1 to H3 were known. It asks two questions about photos that an attacker already knows share a device: how much the traffic schedule protects them, and what the validator's stored log reveals about them. The design and the predictions are in `PREDICTIONS_H4.md`. `python run_h4.py` runs it, and `run_h4.bat` does the same on Windows. It can be stopped and started again.
 
+**H5** tests a change to the design: every photo waits for a mark that comes every 6 hours. The design and the predictions are in `PREDICTIONS_H5.md`. `python run_h5.py` runs it, and `run_h5.bat` does the same on Windows.
+
 ## Running it
 
 It needs Python 3.10 or later, and Git.
@@ -89,6 +91,7 @@ H4 has one more attacker, `stored_log`. It holds the validator's transaction log
 | `results/H/` | The full run. `tables/h.md` has the tables and `h.json` the same numbers. `judge_h.txt` checks the predictions, `run_info.json` records the settings and the code version, and `run_log.txt` the console output |
 | `results/H_dry_run/` | The dry run: the time, memory and disk that the full run needs |
 | `results/H4_dry_run/` | The trial run of H4 on dry-run seeds: its tables, and the time and memory that the full run needs |
+| `results/H5_dry_run/` | The trial run of H5 on dry-run seeds: its tables, and the time and memory that the full run needs |
 | `results/H_checks/` | Checks made after the run, by `check_h.py`: item 4, the number of places for the 24-hour mark, and how confident the attackers with linked records are (`linkconf.txt`, with the same numbers in `linkconf.json`) |
 | `sna/` | The simulator and the attackers. `h.py`, `hscore.py` and `hclass.py` are the H series. They use the modules of the earlier series, so those stay here |
 | `tests/` | The tests. Those of the earlier series check the code that H shares with them |

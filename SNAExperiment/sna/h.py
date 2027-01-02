@@ -103,7 +103,9 @@ SECONDS = {(c, n): s for c, d in dict(
     H3_none={10: 0.3, 30: 0.4, 100: 1.6, 300: 18.8},
     H3_no_mark={10: 3.9, 30: 4.2, 100: 9.7, 300: 38.2},
     H4_none_off5_7d={30: 1.2, 100: 3.7, 300: 12.9},
-    H4_log_off5_7d={30: 2.6, 100: 9.1, 300: 31.5}).items() for n, s in d.items()}
+    H4_log_off5_7d={30: 2.6, 100: 9.1, 300: 31.5},
+    **{f"H5_{a}_7d": {30: 9.0, 100: 24.6, 300: 73.0} for a in ("now_off5", "seg6_off5", "now_long", "seg6_long")},
+    H5_seg6_single={10: 1.9, 30: 3.9, 100: 12.0, 300: 37.9}).items() for n, s in d.items()}
 
 
 @dataclass
