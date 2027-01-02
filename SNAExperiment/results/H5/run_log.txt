@@ -111,3 +111,106 @@ h5: 2027-01-02 07:15. Full run in /home/user/Protocol/SNAExperiment/results/H5
 h: models ready after 0 min
 h: 4 cells, 99 runs, 1 at a time, up to 11.1 GB each
 h: 1/99 runs of this group. Whole series: about 1 h 54 min left
+h: 2/99 runs of this group. Whole series: about 1 h 53 min left
+h: 3/99 runs of this group. Whole series: about 1 h 51 min left
+h: 4/99 runs of this group. Whole series: about 1 h 50 min left
+h: 5/99 runs of this group. Whole series: about 1 h 49 min left
+h: 6/99 runs of this group. Whole series: about 1 h 48 min left
+h: 7/99 runs of this group. Whole series: about 1 h 46 min left
+h: 8/99 runs of this group. Whole series: about 1 h 45 min left
+h: 9/99 runs of this group. Whole series: about 1 h 45 min left
+h: 10/99 runs of this group. Whole series: about 1 h 44 min left
+h: 11/99 runs of this group. Whole series: about 1 h 44 min left
+h: 12/99 runs of this group. Whole series: about 1 h 43 min left
+h: 13/99 runs of this group. Whole series: about 1 h 42 min left
+h: 14/99 runs of this group. Whole series: about 1 h 41 min left
+h: 15/99 runs of this group. Whole series: about 1 h 40 min left
+h: 16/99 runs of this group. Whole series: about 1 h 39 min left
+h: 17/99 runs of this group. Whole series: about 1 h 38 min left
+h: 18/99 runs of this group. Whole series: about 1 h 37 min left
+h: 19/99 runs of this group. Whole series: about 1 h 36 min left
+h: 20/99 runs of this group. Whole series: about 1 h 35 min left
+h: 21/99 runs of this group. Whole series: about 1 h 34 min left
+h: 22/99 runs of this group. Whole series: about 1 h 33 min left
+h: 23/99 runs of this group. Whole series: about 1 h 32 min left
+h: 24/99 runs of this group. Whole series: about 1 h 31 min left
+h: 25/99 runs of this group. Whole series: about 1 h 30 min left
+h: 26/99 runs of this group. Whole series: about 1 h 29 min left
+h: 27/99 runs of this group. Whole series: about 1 h 27 min left
+h: 28/99 runs of this group. Whole series: about 1 h 26 min left
+h: 29/99 runs of this group. Whole series: about 1 h 25 min left
+h: 30/99 runs of this group. Whole series: about 1 h 24 min left
+h: 31/99 runs of this group. Whole series: about 1 h 23 min left
+h: 32/99 runs of this group. Whole series: about 1 h 21 min left
+h: 33/99 runs of this group. Whole series: about 1 h 20 min left
+h: 34/99 runs of this group. Whole series: about 1 h 19 min left
+h: 35/99 runs of this group. Whole series: about 1 h 18 min left
+h: 36/99 runs of this group. Whole series: about 1 h 17 min left
+h: 37/99 runs of this group. Whole series: about 1 h 15 min left
+h: 38/99 runs of this group. Whole series: about 1 h 14 min left
+h: 39/99 runs of this group. Whole series: about 1 h 13 min left
+h: 40/99 runs of this group. Whole series: about 1 h 12 min left
+h: 41/99 runs of this group. Whole series: about 1 h 11 min left
+h: 42/99 runs of this group. Whole series: about 1 h 09 min left
+h: 43/99 runs of this group. Whole series: about 1 h 08 min left
+h: 44/99 runs of this group. Whole series: about 1 h 07 min left
+h: 45/99 runs of this group. Whole series: about 1 h 06 min left
+h: 46/99 runs of this group. Whole series: about 1 h 05 min left
+h: 47/99 runs of this group. Whole series: about 1 h 03 min left
+h: 48/99 runs of this group. Whole series: about 1 h 02 min left
+h: 49/99 runs of this group. Whole series: about 1 h 01 min left
+h: 50/99 runs of this group. Whole series: about 1 h 00 min left
+h: 51/99 runs of this group. Whole series: about 59 min left
+h: 52/99 runs of this group. Whole series: about 58 min left
+h: 53/99 runs of this group. Whole series: about 56 min left
+h: 54/99 runs of this group. Whole series: about 55 min left
+h: 55/99 runs of this group. Whole series: about 54 min left
+h: 56/99 runs of this group. Whole series: about 53 min left
+h: 57/99 runs of this group. Whole series: about 52 min left
+h: 58/99 runs of this group. Whole series: about 50 min left
+h: 59/99 runs of this group. Whole series: about 49 min left
+h: 60/99 runs of this group. Whole series: about 48 min left
+h: 61/99 runs of this group. Whole series: about 47 min left
+h: 62/99 runs of this group. Whole series: about 45 min left
+h: 63/99 runs of this group. Whole series: about 44 min left
+h: 64/99 runs of this group. Whole series: about 43 min left
+h: 65/99 runs of this group. Whole series: about 42 min left
+h: 66/99 runs of this group. Whole series: about 40 min left
+h: 67/99 runs of this group. Whole series: about 39 min left
+h: 68/99 runs of this group. Whole series: about 38 min left
+h: 69/99 runs of this group. Whole series: about 37 min left
+h: 70/99 runs of this group. Whole series: about 35 min left
+h: 71/99 runs of this group. Whole series: about 34 min left
+h: 72/99 runs of this group. Whole series: about 33 min left
+h: 73/99 runs of this group. Whole series: about 32 min left
+h: 74/99 runs of this group. Whole series: about 30 min left
+h: 75/99 runs of this group. Whole series: about 29 min left
+h: 76/99 runs of this group. Whole series: about 28 min left
+h: 77/99 runs of this group. Whole series: about 27 min left
+h: 78/99 runs of this group. Whole series: about 26 min left
+h: 79/99 runs of this group. Whole series: about 24 min left
+h: 80/99 runs of this group. Whole series: about 23 min left
+h: 81/99 runs of this group. Whole series: about 22 min left
+h: 82/99 runs of this group. Whole series: about 21 min left
+h: 83/99 runs of this group. Whole series: about 19 min left
+h: 84/99 runs of this group. Whole series: about 18 min left
+h: 85/99 runs of this group. Whole series: about 17 min left
+h: 86/99 runs of this group. Whole series: about 16 min left
+h: 87/99 runs of this group. Whole series: about 15 min left
+h: 88/99 runs of this group. Whole series: about 13 min left
+h: 89/99 runs of this group. Whole series: about 12 min left
+h: 90/99 runs of this group. Whole series: about 11 min left
+h: 91/99 runs of this group. Whole series: about 10 min left
+h: 92/99 runs of this group. Whole series: about 9 min left
+h: 93/99 runs of this group. Whole series: about 7 min left
+h: 94/99 runs of this group. Whole series: about 6 min left
+h: 95/99 runs of this group. Whole series: about 5 min left
+h5: 2027-01-02 09:15. Full run in /home/user/Protocol/SNAExperiment/results/H5
+h: models ready after 0 min
+h: 1 cells, 4 runs, 1 at a time, up to 11.1 GB each
+h: 1/4 runs of this group. Whole series: about 4 min left
+h: 2/4 runs of this group. Whole series: about 2 min left
+h: 3/4 runs of this group. Whole series: about 1 min left
+h: 4/4 runs of this group. Whole series: about 0 min left
+h5: tables written to /home/user/Protocol/SNAExperiment/results/H5/tables
+h5: finished after 18 min
